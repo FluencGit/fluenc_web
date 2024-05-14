@@ -1,0 +1,507 @@
+mod: Module 7
+uniq_id: mm7
+topics:
+  - name: Topic 2
+    title:  Conversation ladder and Conversation starters
+    uniq_id: mm7t2
+    order: 2
+    video:
+      url: m7/m7t2/M7T2.mp4
+
+      uniq_id: mm7t2in
+      voiceover: |
+
+        • You are learning English and want to start real conversations with others.
+        •  Well, it can be scary to start a conversation with someone, or to join a group conversation – especially in English.
+        • You might be wondering "what if I say the wrong thing?".
+        • All languages, including English are much more than just a list of words and grammar rules.
+        • The main purpose of language is communication. It's about connecting with people to say something.
+        • Conversational or spoken English is usually just about knowing the right thing to say in the right situation.
+
+    sections:
+
+      - title: Read
+        uniq_id: mm7t2r1
+        type: text-reading
+        chunks:
+          - instructions_as_text: The conversation ladder
+            content:
+              - image_url: m7/m7t2/Conversation_Ladder.png  
+                text: |
+                       <ol>
+                        <li>Starting a conversation</li>
+                        <li>Engaging in an appropriate topic for conversation</li>
+                        <li>Maintaining a topic and switching topics</li>
+                        <li>Showing interest in others</li>
+                        <li>Turn taking</li>
+                        <li>Ending a conversation</li></ol>
+
+          - instructions_as_text: Let us learn about starting and interrupting conversations.
+            content: 
+              - image_url: m7/m7t2/Conversation_Starters.png
+                text: |
+                      <br><b><u>Conversation Starters</u></b>
+                       <ul>
+                        <li>A conversation starter is a topic or question that is used to initiate a conversation with someone. It's a way to break the ice and get the conversation flowing.</li>
+                        <li>Conversation starters can be anything from a simple "hello, how are you?" to a more specific question about someone's interests or experiences.</li>
+                        <li>The goal of a conversation starter is to engage the other person and create a comfortable and natural flow of conversation.</li>
+                        <li>Conversations are orderly, contain patterns, and proceed in an organised way and all the participants have to work at the conversation. A conversation is very much the work of at least two people. Conversations involve not only what is said but also how it is said. One way in which conversation is organised is through utterances of a certain type that go together. For example: A greeting is also followed by another greeting.<br>
+                         Hello Ram, How are you ? ---- Hi, I am good. How are you?</li></ul>
+
+          - instructions_as_text: Types of situations in which we start conversations.
+            content:
+  
+              - image_url: m7/m7t2/Speaking_one-on-one.jpg
+                text: |
+                  <ul><li>Speaking one-on-one – Hi, how is your day going?</li></ul>
+              - image_url: m7/m7t2/Speaking_in_a_group.jpg
+                text: |
+                  <ul><li>Speaking in a group – Hello everyone, are you excited for this summit?</li></ul>
+              - |
+                <b>Typical conversation starters,</b>
+                 <ul>
+                  <li>Lovely day, isn't it?</li>
+                  <li>So, how do you know Ben?</li>
+                  <li>Hi, Is this seat taken?</li>
+                  <li>That is a really nice dress. Can I ask where you got it?</li>
+                  <li>How do you like the house?</li></ul>
+
+          - instructions_as_text: Context of the conversation.
+            content:              
+              - |
+                <ul>
+                <li>Context as in place or location - College, home, workplace, park</li>
+                <li>Context as in event - College day, sports meet, Project presentation</li>
+                <li>Context as in situation - Students waiting in queue for hall ticket, eating in college canteen</li></ul>
+                <b>Few examples based on situation/event/ place</b><br>
+                At the workplace,
+                 <ul>
+                  <li>Hi, Can you show me the annual sales report?</li>
+                  <li>Hello, what do you think of our new brand manager?</li></ul>
+                In sports day event,
+                 <ul>
+                   <li>Hey, you played so well.</li>
+                   <li>Would you mind representing our team?</li></ul>
+                While waiting somewhere like a bus stop or bank,
+                 <ul>
+                  <li>Hi, how long have you been waiting?</li>
+                  <li>The bus must be running late today.</li></ul>
+
+          - instructions_as_text: Interrupting Conversations
+            content:
+              - image_url: m7/m7t2/Interrupting_Conversations.png
+                text: |
+                       <ul>
+                        <li>Sometimes we need to interrupt the conversation. This can be because the speaker is talking too much or has gone off topic.</li>
+                        <li>Other times, we need to interrupt because we need to say something, express our opinion or make a suggestion.</li>
+                        <li>Interrupting politely is many times difficult , more so in a language in which one is not fluent</li>
+                        <li>At times when we interrupt we may sound rude, nervous or we may hesitate</li>
+                        <li>Sometimes we hesitate and the person continues speaking.</li></ul>
+          
+          - instructions_as_text:
+            content:              
+              - table:
+                  -
+
+                    - <b>Points to remember when you interrupt</b>
+                    - <b>Examples</b>
+                  -
+
+                    - <br>Have a purpose
+                    - |
+                       <ol>
+                        <li> Can I add a point here?</li>
+                        <li> Can I stop you there for a moment?</li></ol>
+                  -
+                    - <br>Check the timing
+                    - |
+                       <ol>
+                        <li> Do you mind if I join now?</li>
+                        <li> Sorry to interrupt, can I join later?</li></ol>
+                  -
+                    - <br>Be polite
+                    - |
+                       <ol>
+                        <li> Excuse me for interrupting.</li>
+                        <li> Before you go on, I'd like to say something.</li></ol>
+                  -
+                    - <br>Thank others
+                    - |
+                       <ol>
+                        <li> Before you move on, I'd like to take this opportunity to express my gratitude.</li>
+                        <li> Just a moment, I would like to thank you.</li></ol>
+                  -
+                    - <br>Interrupt with questions
+                    - |
+                       <ol>
+                        <li> Can I mention something now?</li>
+                        <li> May I come in here to add my take?</li></ol>
+
+          - instructions_as_text:         
+            content:               
+              - table:
+                  -
+
+                    - <b>Reasons to interrupt conversations</b>
+                    - <b>Examples</b>
+
+                  -
+                    - <br>Give a message to someone
+
+                    - |
+                      <ol>
+                       <li> Sorry for the interruption. It's Raj on the phone.</li>
+                       <li> I'm sorry to interrupt but you're needed in the classroom.</li></ol>
+
+                  -
+                    - <br>Give your opinion about something that has been said
+
+                    - |
+                       <ol>
+                        <li> Before you move on, I'd like to say something.</li>
+                        <li> Hi, would you mind if I add something here?</li></ol>
+
+                  -
+                    - <br>Interrupt to join the conversation
+
+                    - |
+                      <ol>
+                       <li> Hi guys, would you mind if I join the conversation?</li>
+                       <li> Sorry to butt in, but I think I should add this point.</li></ol>
+
+                  -
+                    - <br>Interrupting to ask a quick unrelated question
+
+                    - |
+                       <ol>
+                        <li> I'm sorry to interrupt. Do you take classes online?</li>
+                        <li> I apologise for the interruption, but I have an important question.</li></ol>
+
+                  -
+                    - <br>Interrupting someone who has interrupted you
+
+                    - |
+                       <ol>
+                        <li> Can I continue, please?</li>
+                        <li> Let me complete my thoughts.</li></ol>
+
+                  -
+                    - <br>Allowing an Interruption
+
+                    - |
+                       <ol>
+                        <li> Sure, what do you think?</li>
+                        <li> That's OK. What do you want to know?</li></ol>
+
+                  -
+                    - Continuing After an Interruption
+
+                    - |
+                       <ol>
+                        <li> To get back to what I was saying, I feel….</li>
+                        <li> I'd like to return to my point.</li></ol>
+
+      - title: Write
+        subtitle: Practice 1
+        uniq_id: mm7t2wp1
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        tech: "Tech instructions - Let users be able to drag and drop the situations. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        chunks:
+          - instructions_as_text: Choose the relevant situations for the conversation starters given below from the dropdown list.
+            score: 0
+
+            content:
+              - question_passage: |
+                  
+              - questions:
+
+                  - question: 1. Good evening Mam. Do you have an appointment?
+                    options:                                         
+                    - Hospital
+                    - Party                
+                    - Park                   
+                    ans:
+                    - Hospital
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 2. Hi, can you guide me to the beach?
+                    options:                                                           
+                    - School
+                    - Home
+                    - Travel     
+                    ans:
+                    - Travel
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 3. I like your dress. Can I ask where you got it?
+                    options:                                        
+                    - School
+                    - Party 
+                    - Hospital                                         
+                    ans:
+                    - Party
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 4. Hello, how is the project coming up?
+                    options:                    
+                    - Work space
+                    - Travel
+                    - Home                                            
+                    ans:
+                    - Work space
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 5. Hi, what's today's menu?
+                    options:                    
+                    - Park                                        
+                    - Restaurant
+                    - Railway station
+                        
+                    ans:
+                    - Restaurant
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 6. Hi, can I use your pen?
+                    options:                   
+                    - School
+                    - Gatherings                                        
+                    - Park                         
+                    ans:
+                    - School
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 7. Is this your dog? He looks so cute.
+                    options:                                       
+                    - Park
+                    - Work space
+                    - Hospital                       
+                    ans:
+                    - Park
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 8. Hi everyone, how do you feel about being here today?
+                    options:                                       
+                    - Home
+                    - Gatherings
+                    - Hospital                       
+                    ans:
+                    - Gatherings
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 9. How long have you been waiting?
+                    options:                    
+                    - Railway station
+                    - Party                                                          
+                    - Home                   
+                       
+                    ans:
+                    - Railway station
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 10. Can I make you a cup of coffee?
+                    options:                                      
+                    - Home
+                    - Park
+                    - Travel                          
+                    ans:
+                    - Home
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Listen
+        subtitle: Practice 2.1
+        uniq_id: mm7t2lp2
+        type: listen_now
+        instructions_as_text: |
+          Listen to the following conversation starters and interrupters to understand better.
+        chunks:
+          - title: MBA student starting a conversation
+            listen_now: yes
+            audio_url: mm7/mm7t2/MM7_T2_R2.mp3
+            voiceover: |
+             <span><b>Amir :</b> Hi Raji, what's the next period?</span>
+             <span><b>Raji :</b> I think it is financial accounting.</span>
+             <span><b>Amir :</b> Have you completed the assignment ?</span>
+             <span><b>Raji :</b> Yes, But I have some doubts to clarify.</span>
+
+          - title: Employee in a workspace
+            listen_now: yes
+            audio_url: mm7/mm7t2/MM7_T2_R3.mp3
+            voiceover: |
+              <span><b>Radha:</b> Hello, have you had a chance to review the project requirements and scope?</span>
+              <span><b>David :</b> Hi, I was looking at it last night. Looks similar to the last project we did.</span>
+              <span><b>Radha :</b> Oh yes, I felt the same.</span>
+              <span><b>David:</b> I hope we will get enough time for this one.</span>
+
+      - title: Listen
+        subtitle: Practice 2.2
+        uniq_id: mm7t2lp2a
+        type: listen_now
+        instructions_as_text: |
+          Next, let’s listen to how we can effectively interrupt conversations.
+        chunks:
+          - title: Interrupting a conversation to give your opinion
+            listen_now: yes
+            audio_url: mm7/mm7t2/MM7_T2_R4.mp3
+            voiceover: |
+              <span><b>Laila :</b> Hope the design slide was clear, I will move on to the next one.</span>
+              <span><b>Tim:</b> Hi Laila, before you move on, I'd like to say something.</span>
+              <span><b>Laila:</b> Sure Tim. Go ahead.</span>
+              <span><b>Tim :</b> Can we make the size of text a little bigger in the design slide?</span>
+              <span><b>Laila:</b> Definitely, I will make the changes.</span>
+
+          - title: Interrupting to join the conversation
+            listen_now: yes
+            audio_url: mm7/mm7t2/MM7_T2_R5.mp3
+            voiceover: |
+              <span><b>Maya :</b> If we continue to improve our sales in Delhi, we should be able to open new branches.</span> 
+              <span><b>Suresh :</b> Could I add something? </span>
+              <span><b>Maya :</b> Of course, go ahead. </span>
+              <span><b>Suresh :</b> Thanks Maya. I think we should open new branches in any case. If we improve sales greatly, but if we don't, we still need to open stores.</span>
+              <span><b>Maya :</b> Thanks Suresh, let me think of it and get back to you.</span>
+
+      - title: Speak
+        subtitle: Practice 3.1
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: mm7t2sp3
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Start conversations based on the given situations.
+            
+            content:
+              - questions:
+                  - question: |
+                      1. During an intercollege fest lunch, you notice a student who gave a great presentation earlier, standing alone, with whom you want to start a conversation.
+                      
+                    speak_now: yes
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+      
+      - title: Speak
+        subtitle: Practice 3.2
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: mm7t2sp3a
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Start conversations based on the given situations.
+            
+            content:
+              - questions:
+                  - question: |
+                      2. You see an old school teacher in a fair suddenly after six years.                      
+
+                    speak_now: yes
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+      - title: Speak
+        subtitle: Practice 4.1
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: mm7t2sp4
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Interrupt the following ongoing conversations.
+            
+            content:
+              - questions:          
+                  - question: |
+                      <br><span><b>1. Professor : Hope you understood the second Chapter. I am moving on to the next one.</b></span>
+                      Now, how will you interrupt and ask doubts if you cannot understand what your professor explained?
+                      
+                    speak_now: yes
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+      
+      - title: Speak
+        subtitle: Practice 4.2
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: mm7t2sp4a
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Interrupt the following ongoing conversations.
+            
+            content:
+              - questions:
+                  - question: |
+                      <br><span><b>2. Lissa : I was waiting to share my internship experience with you. I loved my role as an operations manager.</b></span>
+                      How will you interrupt Lissa and take leave as you are heading somewhere in a hurry?
+
+                    speak_now: yes
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 2.</b><br>
+        <b>All the best for Topic 3!</b>
+      </p>                
+

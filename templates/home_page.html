@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+  </head>
+  <body >
+    {% if request.user.is_authenticated %}
+      <div >
+        <div  >
+          <div >
+            <h1 > Welcome ! </h1>
+
+          </div>
+        </div>
+
+
+      </div>
+    {%else %}
+      <div  >
+        <h1>Please login, to continue</h1>
+      </div>
+    {% endif %}
+
+  </body>
+</html>

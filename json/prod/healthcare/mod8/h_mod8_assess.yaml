@@ -1,0 +1,126 @@
+mod: Module 8
+uniq_id: hm8
+assess:
+  title: Assessment8
+  uniq_id: hm8as
+  pass_weightage: 40
+  sections:
+    - title: Read and write
+      uniq_id: hm8asrw1
+      score: 0
+      tech: "Tech - Grammar check"
+      type: listen_ans_q_na
+      capture_q_a: yes
+      score_weightage: 60
+      score_obtained: ''
+      instructions_as_text: Read the situation and write one or two sentences expressing the emotion in it by answering the questions
+      chunks:        
+        - content:
+            - questions:
+                - question: |
+                    1. Sameer was a big fan of cricket. He met his favourite cricket player at the stadium after a match. How did he express his admiration?
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: ""
+                  no_of_sentences: 1
+                  grammar_checked_ans: []
+
+                - question: |
+                    2. Anusha was attending an interview as a lab technician. She was given the choice of location and timing for the same. How did she express her preference?
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: ""
+                  no_of_sentences: 1
+                  grammar_checked_ans: []
+
+
+                - question: |
+                    3. The experiment that you are working on has been given an unrealistic deadline. How will you express your dissatisfaction to your team lead?
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: ""
+                  no_of_sentences: 1
+                  grammar_checked_ans: []
+
+
+                - question: |
+                    4. Suresh was a dentist and he was consulted to advise on the proper brushing and flossing techniques for maintaining good oral health. How did he advise the client?
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: ""
+                  no_of_sentences: 1
+                  grammar_checked_ans: []
+
+
+
+    - title: Listen and Speak
+      uniq_id: hm8asls1
+      tech: "Tech - Grammar check"
+      score: 0
+      type: speaking-on-a-topic
+      capture_q_a: yes
+      capture_audio: yes
+      score_weightage: 40
+      chunks:       
+        - instructions_as_text: |
+            Listen to the audio byte where Rahim expresses his admiration to his role model and mentor. 
+          listen_now: yes
+          audio_url: hm8/HM8_AR1.mp3
+          voiceover: |
+            Hi, I wanted to take a moment to express my admiration for you as my role model and mentor in the field of medicine.
+
+            Your dedication to your patients and your expertise in the way you handle and guide them towards better health inspires me every day.
+
+            I have followed your journey for years now, and I am constantly amazed by the incredible impact you have had on the field of medicine and youngsters like us. Your vision, determination, and unwavering commitment towards a healthy community,  have set a high standard for all of us to strive towards.
+            As a young person aspiring for a career in physiotherapy, I am grateful for your example and the impact you have had on society. You are a true role model, and I hope to one day emulate your perseverance and dedication to making the world a better place through my service.
+
+            I feel incredibly fortunate to have the opportunity to witness your brilliance and to learn from your example. Please know that you have my deepest respect and admiration, and I look forward to continuing to follow your journey.
+
+            I hope to follow in your footsteps and make a positive impact on the lives of my patients, just like you do.
+            Thank you for everything you do and for being such an incredible mentor to me. 
+
+        - instructions_as_text: |
+
+              Now, write a similar one to your Role model and speak out the same. You can use the words below to frame your speech.You can speak for 60 seconds or in about 10 -12 sentences.
+                   
+          content:
+            - questions:
+                - question: 
+                  speak_now: yes
+                  write_here: yes
+                  grammar_check: yes
+                  words:
+                  - admire
+                  - respect 
+                  - love
+                  - happy 
+                  - excited 
+                  - hopeful 
+                  - surprised 
+                  - enthusiastic 
+                  - positive
+                  - brilliant 
+                  - remarkable 
+                  - dedicated 
+                  - creative 
+                  - innovative 
+                  - exceptional
+ 
+                  ans: []
+                  user_ans: []
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  is_correct: ''
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  no_of_sentences: 10
+                  record_time_limit_in_mins: 1
+

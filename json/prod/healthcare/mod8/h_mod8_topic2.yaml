@@ -1,0 +1,514 @@
+mod: Module 8
+uniq_id: hm8
+topics:
+  - name: Topic 2
+    uniq_id: hm8t2
+    order: 2    
+    title: Expressing -Satisfaction/ Dissatisfaction, Preference, Pleasure/ Displeasure
+    video:
+      url: m8/m8t2/M8T2_V1.mp4
+      uniq_id: hm8t2in
+      voiceover: |
+        • As English learners we have a habit of building our vocabularies one word at a time. This is useful when you're a beginner. 
+        • As you advance, you will find it easier to build your language based on common phrases or utterances of English.
+        • This holds true especially when expressing emotion or feelings. 
+        • Therefore we need to learn and become comfortable with English expressions and deliberately learning emotional expressions. 
+
+        • Let us now imagine a scenario.
+        • 
+        • It is holiday time and you have planned a trip with your friends. How do you feel about it? Do you feel happy?
+
+        • "Happy" is a good word, but does it work for every situation? There are many other words you could use to describe your feelings in a better way. If you want to tell others how you feel exactly, you should be able to put more life and colour in your conversations. After all, if you repeatedly use the same words or phrases they lose impact. So use your imagination. But before that let us study some expressions. 
+
+    sections:
+      - title: Read
+        uniq_id: hm8t2r1
+        type: text-reading        
+        chunks:
+          - instructions_as_text: |
+              Now that we are familiar with expressions, let us explore some of them.We will begin with,<br>           
+              • Satisfaction and Dissatisfaction<br>
+              • Preference<br>
+              • Pleasure /Displeasure
+            content:             
+              - |
+                <b><u>Satisfaction and Dissatisfaction</u></b><br>
+                Satisfaction and dissatisfaction refers to how content or displeased someone feels with a particular situation, experience, or outcome. Satisfaction typically results from achieving a desired goal or receiving a positive outcome, while dissatisfaction arises when expectations are not met or negative outcomes occur. These feelings can be influenced by a variety of factors, including personal preferences, past experiences, and external circumstances.
+                <br><b>Here are some examples,</b>
+              - image_url: m8/m8t2/Satisfaction.jpg 
+                text: |
+                  <br><b>Satisfaction</b>
+                   <ul>
+                    <li>This is exactly what I was looking for!</li>
+                    <li>It's perfect now.</li></ul>
+              - image_url: m8/m8t2/Dissatisfaction.jpg  
+                text: |
+                  <b>Dissatisfaction</b>
+                   <ul>
+                    <li>This is not what I need.</li>
+                    <li>That won't do.</li></ul>
+          - content: 
+              - |
+                <b><u>Preference</u></b><br>
+                Preference refers to a person's inclination or liking for one option over another. It is a subjective judgement based on individual values, tastes, and experiences. Preferences can vary from person to person and may change over time depending on personal circumstances and external influences.
+                <br><b>Here are some examples,</b>
+                <br><b>Expressing preference</b> 
+                 <ul>
+                  <li>I prefer blue, I think.</li> 
+                  <li>I like places that are cool.</li></ul>
+                <b>Asking for preference</b> 
+                 <ul>
+                  <li>Do you like coffee, hot or cold?</li> 
+                  <li>Which of these dresses do you like best?</li></ul>
+                <b>Having no preference</b> 
+                 <ul>
+                  <li>Whatever you like.</li> 
+                  <li>Either of them will do.</li></ul>
+          - content:
+              - |
+                <b><u>Pleasure</u></b><br>
+                Pleasure refers to the feeling of enjoyment, satisfaction, or happiness that arises from positive experience or situation.
+                <br><b>Examples,</b>
+                 <ul>
+                  <li>"I'm so happy!"</li>
+                  <li>"This is great news!"</li></ul>
+                <b><u>Displeasure</u></b><br>
+                Displeasure, on the other hand, refers to the feeling of discomfort, unhappiness, or dissatisfaction that arises from a negative experience or situation. These feelings can be influenced by various factors such as personal preferences, values, and expectations.
+                <br><b>Examples,</b>
+                 <ul>
+                  <li>I didn’t like the new approach at all.</li>
+                  <li>I hate the canteen food.</li></ul>
+   
+      - title: Write
+        subtitle: Practice 1
+        uniq_id: hm8t2p1
+        tech: |
+          Tech - When a user selects the correct answer, it should be highlighted in green. If the user selects the wrong answer, highlight in red and display the correct answer in green immediately.
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        instructions_as_text: Identify the correct expressions in the sentences.
+        score: 0
+        chunks:
+          - content:
+              - questions:
+
+                  - question: |
+                      1. I prefer to have a thorough medical exam rather than a simple check-up to ensure the patien’ts health is fully assessed.
+                    ans:
+                      - Preference
+                    user_ans: []
+                    is_correct: ""
+                    options:
+
+                      - Preference
+                      - Satisfaction
+                      - Dissatisfaction
+                      - Pleasure
+                      - Displeasure
+
+                  - question: |
+                      2. Sashi felt relieved to know that her blood pressure was normal during the check-up.
+                    ans:
+                      - Satisfaction
+                    user_ans: []
+                    is_correct: ""
+                    options:
+
+                      - Preference
+                      - Satisfaction
+                      - Dissatisfaction
+                      - Pleasure
+                      - Displeasure
+
+                  - question: |
+                      3. The patient was really upset to find out that he still had a fever even after taking medicine for several days.
+                    ans:
+                      - Dissatisfaction
+                    user_ans: []
+                    is_correct: ""
+                    options:
+
+                      - Preference
+                      - Satisfaction
+                      - Dissatisfaction
+                      - Pleasure
+                      - Displeasure
+
+                  - question: |
+                      4. Emma is absolutely thrilled and overjoyed that her mother was completely cured of the disease!
+                    ans:
+                      - Pleasure
+                    user_ans: []
+                    is_correct: ""
+                    options:
+
+                      - Preference
+                      - Satisfaction
+                      - Dissatisfaction
+                      - Pleasure
+                      - Displeasure
+     
+                  - question: |
+                      5. Sarah was annoyed with the lack of attention and care she received from the nurse during her recovery at the hospital.
+                    ans:
+                      - Displeasure
+                    user_ans: []
+                    is_correct: ""
+                    options:
+
+                      - Preference
+                      - Satisfaction
+                      - Dissatisfaction
+                      - Pleasure
+                      - Displeasure
+
+      - title: Write
+        subtitle: Practice 2
+        uniq_id: hm8t2wp2
+        type: q-ans-drop-down
+        capture_q_a: yes
+        score: 0
+        tech: |
+          Tech - Provide space for the users to write in the blank spaces. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version. 
+        instructions_as_text: |
+          Choose the correct words from the dropdown list based on the given expressions.          
+        chunks:
+          - content:                
+              - questions:                  
+                  - question_word: <b>Satisfaction</b>
+                    question: |
+                      1. As a lab technician, I feel $select$ when I am able to correctly identify a patient's medical condition.
+                    ans:
+                    - As a lab technician, I feel gratified when I am able to correctly identify a patient's medical condition.
+                    bold_ans:
+                    - As a lab technician, I feel <span style="background:lightgreen;">gratified</span> when I am able to correctly identify a patient's medical condition.
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                    - pleased
+                    - gratified
+                    - opted
+                    - dislikes
+                    - vexed  
+                  
+                  - question_word: <b>Pleasure</b>
+                    question: |
+                      2. Dieticians feel $select$ when their clients achieve health goals by following the right nutrition plans.
+                    ans:
+                    - Dieticians feel pleased when their clients achieve health goals by following the right nutrition plans.
+                    bold_ans:
+                    - Dieticians feel <span style="background:lightgreen;">pleased</span> when their clients achieve health goals by following the right nutrition plans.
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                    - pleased
+                    - gratified
+                    - opted
+                    - dislikes
+                    - vexed
+                  
+                  - question_word: <b>Preference</b>
+                    question: |
+                      3. I $select$ to study B Pharmacy because I enjoy learning about the science of medicine and wanted to work in the healthcare field.
+                    ans:
+                    - I opted to study B Pharmacy because I enjoy learning about the science of medicine and wanted to work in the healthcare field.
+                    bold_ans:
+                    - I <span style="background:lightgreen;">opted</span> to study B Pharmacy because I enjoy learning about the science of medicine and wanted to work in the healthcare field.
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                    - pleased
+                    - gratified
+                    - opted
+                    - dislikes
+                    - vexed
+                  
+                  - question_word: <b>Displeasure</b> 
+                    question: |
+                      4. Rajesh $select$ it  when he has to wait a long time for the doctor’s appointment.
+                    ans:
+                    - Rajesh dislikes it when he has to wait a long time for the doctor’s appointment.
+                    bold_ans:
+                    - Rajesh <span style="background:lightgreen;">dislikes</span> it when he has to wait a long time for the doctor’s appointment.
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                    - pleased
+                    - gratified
+                    - opted
+                    - dislikes
+                    - vexed
+          
+                  - question_word: <b>Dissatisfaction</b> 
+                    question: |
+                      5. I feel $select$ when I can't provide my patients with proper care due to limited staff.
+                    ans:
+                    - I feel vexed when I can't provide my patients with proper care due to limited staff.
+                    bold_ans:
+                    - I feel <span style="background:lightgreen;">vexed</span> when I can't provide my patients with proper care due to limited staff.
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                    - pleased
+                    - gratified
+                    - opted
+                    - dislikes
+                    - vexed
+
+      - title: Read
+        uniq_id: hm8t2l1
+        type: text-reading
+        instructions_as_text_and_voiceover: |
+          Sometimes the degree of expression varies on the intensity of our feelings and how much we want to share. We must use words according to that intensity. Here are some examples that show us which word to use based on the intensity.
+        chunks:
+          - content:
+              - table:
+                -
+                  - <b>Intensity of feelings</b>
+                  - <b>Extreme</b>
+                  - <b>Moderate</b>
+                  - <b>Mild</b>                   
+                -
+                  - <br><b>Satisfaction</b>
+                  - |
+                    Ecstatic<br>
+                    Overjoyed<br>
+                    Delighted
+                  - |
+                    Pleased<br>
+                    Happy<br>
+                    Fulfilled
+                  - |
+                    Adequate<br>
+                    Decent<br>
+                    Good
+                    enough 
+
+                -
+                  - <br><b>Dissatisfac
+                    tion</b>
+                  - |
+                    Enraged<br>
+                    Outraged<br>
+                    Incensed
+                  - |
+                    Displeased<br>
+                    Unhappy<br>
+                    Frustrated
+                  - |
+                    Disappointing<br>
+                    Unhappy<br>
+                    Concerned
+
+                -
+                  - <br><b>Preference</b>
+                  - |
+                    Grateful<br>
+                    Obsessed<br>
+                    Passionate
+                  - |
+                    Favourite<br>
+                    Enjoy<br>
+                    Love
+                  - |
+                    Like<br>
+                    Interested<br>
+                    Appreciate
+
+                -
+                  - <br><b>Pleasure</b>
+                  - |
+                    Exquisite<br>
+                    Heavenly<br>
+                    Delirious
+                  - |
+                    Enjoyable<br>
+                    Pleasant<br>
+                    Satisfying                  
+                  - |
+                    Pleasant<br>
+                    Lovely<br>
+                    Good
+
+                -
+                  - <br><b>Displeasure</b>
+                  - |
+                    Disgusting<br>
+                    Abhorrent<br>
+                    Repulsive
+                  - |
+                    Unpleasant<br>
+                    Irritating<br>
+                    Annoying
+                  - |
+                    Awkward<br>
+                    Bothering<br>
+                    Tiresome
+           
+      - title: Listen
+        subtitle: Practice 3
+        uniq_id: hm8t2p3
+        type: audio_bytes
+        instructions_as_text: |
+          Listen to these conversations expressing various levels of intensity. 
+        listen_now: yes        
+        chunks:
+          - audio_url: hm8/hm8t2/HM8_T2_R3.mp3
+            voiceover: |
+              <br><b>Conversation 1</b><br> 
+              <b>Pleasure</b>
+              <span><b>Alice:</b> Hey, guess what? I just got a promotion at work!</span>
+              <span><b>Bob:</b> That's fantastic news, Alice! I'm so happy for you.</span>
+              <span><b>Alice:</b> Thanks, Bob. I'm absolutely thrilled!</span>
+              <span><b>Bob:</b> You deserve it. Let's celebrate tonight!</span>
+              <span><b>Alice:</b> Sounds great! Thanks again, Bob. I'm over the moon about it.</span>
+
+              <br><b>Conversation 2</b><br>
+              <b>Preference</b> 
+              <span><b>Sophie:</b> What's your favourite kind of music?</span>
+              <span><b>Ben:</b> I really love classical music. What about you, Sophie?</span>
+              <span><b>Sophie:</b> I prefer rock music myself. But I can definitely appreciate the beauty of classical music.</span>
+              <span><b>Ben:</b> I agree, there's something so timeless about classical music. But I just love the energy and power of rock.</span>
+              <span><b>Sophie:</b> It's amazing how music can speak to us in different ways, right Ben?</span>
+
+              <br><b>Conversation 3</b><br>
+              <b>Dissatisfaction</b> 
+              <span><b>Sonal:</b> Shreya, I'm not happy with the care I'm receiving.</span>
+              <span><b>Shreya:</b> I'm sorry to hear that, Sonal. What's been bothering you?</span>
+              <span><b>Sonal:</b> My medications aren't being managed properly and I've had to wait a long time for assistance.</span>
+              <span><b>Shreya:</b> I'll bring up your concerns with the healthcare team and see what we can do to improve.</span>
+
+      - title: Speak
+        subtitle: Practice 4.1
+        uniq_id: hm8t2sp4
+        tech: "Tech – Grammar check."
+        instructions_as_text: |
+          It’s time to speak. Remember what you have learnt so far and express yourself based on the situations using the right words in three to five sentences for each situation. You can write before you speak.
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                      1. You have been giving treatment for a few weeks now to help a young athlete with an injury. She feels much better. Express your satisfaction to her about the improvement.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 3
+                    record_time_limit_in_mins: 1
+      
+      - title: Speak
+        subtitle: Practice 4.2
+        uniq_id: hm8t2sp4a
+        tech: "Tech – Grammar check."
+        instructions_as_text: |
+          It’s time to speak. Remember what you have learnt so far and express yourself based on the situations using the right words in three to five sentences for each situation. You can write before you speak.
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        chunks:
+          - content:
+              - questions:        
+                  - question: |
+                      2. Imagine that you have participated in a medical camp and this was the first time . Express your pleasure in assisting patients to your friend.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 3
+                    record_time_limit_in_mins: 1
+              
+      - title: Speak
+        subtitle: Practice 4.3
+        uniq_id: hm8t2sp4b
+        tech: "Tech – Grammar check."
+        instructions_as_text: |
+          It’s time to speak. Remember what you have learnt so far and express yourself based on the situations using the right words in three to five sentences for each situation. You can write before you speak.
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                      3. Imagine you are a successful celebrity with a busy schedule. Share your daily food preferences with your fans on Instagram. 
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 3
+                    record_time_limit_in_mins: 1
+              
+      - title: Speak
+        subtitle: Practice 4.4
+        uniq_id: hm8t2sp4c
+        tech: "Tech – Grammar check."
+        instructions_as_text: |
+          It’s time to speak. Remember what you have learnt so far and express yourself based on the situations using the right words in three to five sentences for each situation. You can write before you speak.
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                      4. Imagine you have gone to the supermarket to shop but you are not happy with the service, express your dissatisfaction to the manager.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 3
+                    record_time_limit_in_mins: 1
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 2.</b><br>
+        <b>All the best for Topic 3!</b>
+      </p>                
+              

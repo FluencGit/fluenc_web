@@ -1,0 +1,122 @@
+mod: Module 3
+uniq_id: mm3
+assess:
+  uniq_id: mm3as
+  title: Assessment
+  pass_weightage: 40
+  sections:
+  - uniq_id: mm3asrw1
+    type: fill_in_blanks_ans
+    capture_q_a: yes
+    score_weightage: 60
+    score_obtained: ''
+    title: Read and Write
+    tech: the users have to type in the correct forms of the words given. Correct answers can then be shown in green highlight and wrong in red highlight.
+    instructions_as_text: |
+      Complete the exercise with correct forms of the given nouns. It could be using the right number or gender. You can use each noun only once.
+      
+      women, attorney, discovery, king, tooth, nephew, flocks, David
+
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. The age at which the first tooth appears differs greatly from child to child. Very occasionally, children are born with $blank$ .
+                options: []
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The age at which the first tooth appears differs greatly from child to child. Very occasionally, children are born with teeth .
+                bold_ans:
+                - The age at which the first tooth appears differs greatly from child to child. Very occasionally, children are born with <span style="background:lightgreen;">teeth</span> .  
+              - question: |
+                  2. Studies show that $blank$ process information differently from women.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Studies show that men process information differently from women.
+                bold_ans:
+                - Studies show that <span style="background:lightgreen;">men</span> process information differently from women.  
+              - question: 3. Maria needed some legal advice for her businesses, so she contacted two $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Maria needed some legal advice for her businesses, so she contacted two attorneys .
+                bold_ans:
+                - Maria needed some legal advice for her businesses, so she contacted two <span style="background:lightgreen;">attorneys</span> .  
+              - question: |
+                  4. New scientific $blank$ are made every day in the world.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - New scientific discoveries are made every day in the world.
+                bold_ans:
+                - New scientific <span style="background:lightgreen;">discoveries</span> are made every day in the world.  
+              - question: 5. The people decided to name the $blank$ as the ruler after her husband abdicated the throne.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The people decided to name the queen as the ruler after her husband abdicated the throne.
+                bold_ans:
+                - The people decided to name the <span style="background:lightgreen;">queen</span> as the ruler after her husband abdicated the throne.  
+              - question: |
+                  6. My sister's daughter is my $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                - My sister's daughter is my niece .
+                bold_ans:
+                - My sister's daughter is my <span style="background:lightgreen;">niece</span> .  
+              - question: 7. A $blank$ of birds is always a beautiful sight.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - A flock of birds is always a beautiful sight.
+                bold_ans:
+                - A <span style="background:lightgreen;">flock</span> of birds is always a beautiful sight.  
+              - question: 8. $blank$ father is very tall.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - David's father is very tall.
+                bold_ans:
+                - <span style="background:lightgreen;">David's</span> father is very tall.  
+  - uniq_id: mm3asls1
+    title: Listen and Speak
+    type: form_story
+    capture_audio: yes
+    capture_q_a: yes
+    score_weightage: 40
+    chunks:
+    - instructions_as_text_and_voiceover: |
+        Listen to an audio byte about a group of friends. Create your own story about them in about 10-12 sentences after you listen. You can write the story in the allotted section before you speak it out
+      audio_url: em3/EM3_AR21.mp3   
+      listen_now: yes
+      voiceover: |
+
+        <p><b>Ila</b> is a creative and artistic person. She loves to draw, paint, and create crafts. She is very outgoing and is always up for trying new things, meeting others and exploring new places.</p>
+        <p><b>Mike</b> is a very deep person. He loves to solve puzzles and listen to podcasts. He is introverted and quiet, but he is always willing to help his friends.</p>
+        <p><b>Sara</b> is a very athletic person. She loves sports and outdoor activities. She is very independent and likes to be alone at times.</p>
+        <p><b>Dev</b> is very academic. He loves to read and learn about new things. He enjoys having deep conversations with his friends, especially Mike.</p>
+        <p>Despite their differences, these four friends have a strong bond and respect for each other's unique qualities. They often challenge each other to try new things and learn from each other's perspectives. <br>
+        <i>Now use these four characters and tell us an interesting story about them in about ten sentences.</i></p>
+
+    - score: 0
+      content:
+        - questions:
+            - question:
+              user_ans: []
+              ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []
+              write_here: yes
+              speak_now: yes
+              no_of_sentences: 10
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              record_time_limit_in_mins: 1

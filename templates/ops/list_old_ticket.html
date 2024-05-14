@@ -1,0 +1,64 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+{% block css %}
+  <style>
+    .cont {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+  </style>
+{% endblock css %}
+{% block content %}
+
+
+  <div class="flex space-x-4">
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Old Tickets</h1>
+
+  </div>
+
+  <div class="relative overflow-x-auto shadow-md sm:rounded-lg"><table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+    <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+      <tr>
+        <th class="px-3">Issue id</th>
+        <th class="px-3">Issue summary</th>
+        <th class="px-3">Status</th>
+        <th class="px-3">Issue date</th>
+        <th class="px-3">Issue description</th>
+        <th class="px-3">Institution</th>
+        <th class="px-3">Dept</th>
+        <th class="px-3">Institution admin</th>
+        <th class="px-3">Dept admin</th>
+        <th class="px-3">Student</th>
+        <th class="px-3">Assigned to</th>
+        <th class="px-3">Logged by</th>
+      </tr>
+    </thead>
+    {% for obj in objs %}
+
+      <tr>
+        <td class="px-3">{{obj.id}}
+
+          <a class="text-blue-600 visited:text-purple-600" href="{% url 'detail_ticket' pk=obj.id %}">Detail</a>
+
+        </td>
+        <td class="px-3">{{obj.issue_summ}}</td>
+        <td class="px-3">{{obj.status}}</td>
+        <td class="px-3">{{obj.issue_dt}}</td>
+        <td class="px-3">{{obj.issue_desc|default_if_none:""}}</td>
+        <td class="px-3">{{obj.institution|default_if_none:""}}</td>
+        <td class="px-3">{{obj.dept|default_if_none:""}}</td>
+        <td class="px-3">{{obj.inst_adm|default_if_none:""}}</td>
+        <td class="px-3">{{obj.dept_adm|default_if_none:""}}</td>
+        <td class="px-3">{{obj.student|default_if_none:""}}</td>
+        <td class="px-3">{{obj.assigned_to|default_if_none:""}}</td>
+        <td class="px-3">{{obj.logged_by}}</td>
+
+      </tr>
+
+    {% endfor %}
+
+  </table></div>
+
+{% endblock %}

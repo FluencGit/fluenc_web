@@ -1,0 +1,82 @@
+{% extends "org/base.html" %}
+{% block content %}
+
+  <section>
+
+
+
+    {% include "org/_inst_tabs.html" %}
+
+    <div class="grid grid-cols-1 gap-y-4">
+
+
+
+      <div class="grid grid-cols-1 md:grid-cols-3">
+        <div><span class="font-semibold">Title:</span> {{inst.title}}</div>
+        <div><span class="font-semibold">Id:</span> {{inst.uniq_id}}</div>
+        <div><span class="font-semibold">Status:</span> {{inst.status}}</div>
+      </div>
+
+
+    </div>
+  </section>
+
+
+
+  <section class="mt-4">
+    <h5>Depts</h5>
+
+    <div class="relative overflow-x-auto shadow-md sm:rounded-lg"><table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+      <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+
+        <tr>
+          <th class="px-3"></th>
+          <th class="px-3">Title</th>
+          <th class="px-3">Student Count</th>
+          <th class="px-3">Description</th>
+          <th class="px-3">Domain</th>
+          <th class="px-3">Paid ?</th>
+          <th class="px-3">Pricing</th>
+        </tr>
+      </thead>
+
+      {% for d, d_price in dept_tup  %}
+        <tr>
+          <td class="px-3">
+            {% if perms.org.view_deptadm %}
+
+              <a class="text-blue-600 visited:text-purple-600" href="{% url 'list_deptadm' dept=d.id inst=inst.id %}">Department Admin</a>
+            {% endif %}
+
+          </td>
+          <td class="px-3">{{d.title}}</td>
+          <td class="px-3">{{d.num_students}}</td>
+          <td class="px-3">{{d.description}}</td>
+          <td class="px-3">{{d.domain}}</td>
+          <td class="px-3">{{d.paid_ind|default_if_none:""}}</td>
+          <td class="px-3">
+            <a class="text-blue-600 visited:text-purple-600" href="{% url 'update_dept_pricing' inst=inst.id dept=d.id %}">Update Pricing</a> <br>
+
+            <div>Pricing:</div>
+            <div>Price: {{d_price.price}}</div>
+            <div>Discount: {{d_price.disc_perc}}</div>
+            <div>Intra State Taxes:
+
+              {% for tx  in d_price.intra_st_taxes.all%}
+                {{tx}},
+              {% endfor %}
+            </div>
+            <div>Inter State Taxes:
+
+              {% for tx in d_price.inter_st_taxes.all  %}
+                {{tx}},
+              {% endfor %}
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+    </table></div>
+  </section>
+
+
+{% endblock content %}

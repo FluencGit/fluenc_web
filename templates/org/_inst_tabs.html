@@ -1,0 +1,130 @@
+<div class="text-sm font-medium text-center text-gray-500 border-b border-gray-200 dark:text-gray-400 dark:border-gray-700">
+  <ul class="flex flex-wrap -mb-px">
+
+    {% if perms.org.view_institution %}
+
+
+      <li class="me-2">
+        {% if curr_tab == "detail_institution" %}
+
+          <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Institution Detail</a>
+        {% else %}
+
+          <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'detail_institution' pk=inst.id %}" >Institution Detail</a>
+
+        {% endif %}
+      </li>
+    {% endif %}
+
+    {% if perms.org.view_institution %}
+
+      <li class="me-2">
+        {% if curr_tab == "detail_inst_dept" %}
+
+          <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Dept</a>
+        {% else %}
+
+          <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'detail_inst_dept' pk=inst.id %}" >Dept</a>
+
+        {% endif %}
+      </li>
+    {% endif %}
+
+    {% if perms.org.view_institution %}
+
+      <li class="me-2">
+        {% if curr_tab == "detail_inst_stu" %}
+
+          <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Students</a>
+        {% else %}
+
+          <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'detail_inst_stu' pk=inst.id %}" >Students</a>
+
+        {% endif %}
+      </li>
+    {% endif %}
+
+    {% if perms.org.change_institution %}
+      <li class="me-2">
+        {% if curr_tab == "update_institution" %}
+          <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Update / Approve</a>
+
+        {% else %}
+
+          <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'update_institution' pk=inst.id %}">Update / Approve</a>
+        {% endif %}
+      </li>
+
+    {% endif %}
+
+    {% if perms.org.view_invoiceapproval %}
+      <li class="me-2">
+        {% if curr_tab == "list_inv" %}
+          <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Student Onboarding</a>
+
+        {% else %}
+
+          <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'list_inv' inst=inst.id %}">Student Onboarding</a>
+        {% endif %}
+      </li>
+    {% endif %}
+
+    {% if perms.org.view_pricing %}
+
+
+      <li class="me-2">
+
+        {% if curr_tab == "update_inst_pricing" %}
+          <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Pricing</a>
+
+        {% else %}
+
+
+          <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'update_inst_pricing' inst=inst.id %}">Pricing</a>
+        {% endif %}
+      </li>
+    {% endif %}
+
+    {% if perms.org.view_mainadm %}
+
+      <li class="me-2">
+        {% if curr_tab == "list_instadm" %}
+          <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Admin</a>
+
+        {% else %}
+
+          <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'list_instadm' inst=inst.id %}">Admin</a>
+        {% endif %}
+      </li>
+    {% endif %}
+
+    {% if perms.org.add_courseduration or perms.org.change_courseduration %}
+
+      <li class="me-2">
+        {% if curr_tab == "update_inst_coursedur" %}
+          <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Course Duration</a>
+
+        {% else %}
+
+          <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'update_inst_coursedur' inst=inst.id %}">Course Duration</a>
+        {% endif %}
+
+      </li>
+    {% endif %}
+    {% if perms.org.add_passpercent or perms.org.change_passpercent %}
+
+      <li class="me-2">
+        {% if curr_tab == "update_inst_passpercent" %}
+
+          <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Pass Percentage</a>
+
+        {% else %}
+
+          <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'update_inst_passpercent' inst=inst.id %}">Pass Percentage</a>
+        {% endif %}
+
+      </li>
+    {% endif %}
+
+  </ul>
+</div>

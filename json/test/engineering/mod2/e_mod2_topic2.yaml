@@ -1,0 +1,235 @@
+mod: Module 2
+uniq_id: em2
+topics:
+- uniq_id: em2t2in
+  order: 2
+  name: Topic 2
+  title: Verbal Communication
+  video:
+    url: m2/m2t2/M2T2_V1.mp4
+    code: ''
+    voiceover: |
+      • Verbal communication is the communication that we use to express our views, share information, and ideas in the form of sound and words. It can be, face to face, telephonic conversation, or video conferences.
+      • It can also be one way through media and movies.
+      • The different forms of verbal communication, are one-to-one communication between two individuals, communication that occurs internally, communication within groups and public forums
+      Verbal communication is most effective when it has these five components
+      1. Thought process
+      2. Diction and Vocabulary
+      3. Grammatical correctness
+      4. Fluency – flow and efficiency in communication
+      5. Listening and comprehension
+  sections:
+  - uniq_id: em2t2r1
+    tech: ''
+    title: Read
+    type: text-reading
+    chunks:
+    - instructions_as_text: Now that we know the components, let us read about them.
+      content:
+        - image_url: m2/m2t2/thought_process.jpg
+          text: |
+            <br><b>1. Thought process</b>
+            <ul>
+             <li>Close your eyes as you listen and think of a beautiful experience in your life.</li>
+             <li>What language did you think in?</li>
+             <li>It wasn't any language right. It was like a film, it was visual.</li></ul></p>
+            <p>All of us think in images first. Language and words come only later.<br>
+            This means that we can think in the language we want to speak in.<br>
+            So, it is natural that we can easily learn any language directly from the foundation, without having to think of translating from other languages we know.<br>
+            This is especially true with English as it is one of the easiest languages to learn.
+
+
+    - instructions_as_text: Let us continue reading.
+
+      content:
+        - image_url: m2/m2t2/Vocab.jpg
+          text: |
+            <br><b>2. Diction and Vocabulary</b><br>
+            We all know a lot of words in English. Some you use and some you only understand<br>
+            All the words you know and understand are called "vocabulary." The art of choosing the right words or how to use those words is called "diction."<br>
+            They are both important, but in different ways. The context may be formal or informal. The response will be the same but words used are different.<br>
+            For example-
+            <ul>
+             <li>Formal – It was a privilege meeting you today</li>
+             <li>Informal – Nice meeting you</li></ul>            
+            <p>Vocabulary or the number of words you know is constant effort that you have to keep updating. Diction, the choice of words you will make,  will come with practice.</p>
+
+    - content:
+        - image_url: m2/m2t2/Grammatical_correctness.jpg
+          text: |
+            <br><b>3. Grammatical correctness</b><br>
+            Grammar plays a very important role in both written and spoken language. As a good communicator, it is important that you relay your message in a way that it is easily understood. It will be difficult to understand if there are too many grammar mistakes and makes it difficult for people to follow your meaning.<br>
+            For example- a common tenses error.
+              <ul><li>Incorrect: I went to a restaurant with my sister. We will eat fancy food.</li>
+                  <li>Correct: I went to a restaurant with my sister. We ate fancy food.</li></ul>
+            <p>We can avoid these mistakes if we learn to use tenses, articles, parts of speech and other grammatical aspects.</p>
+
+    - content:
+        - image_url: m2/m2t2/Listening.jpg
+          text: |
+            <br><b>4. Listening and comprehension</b><br>
+            Hearing is an in-voluntary response. We hear everything around us, noises, conversations. We may not even be involved. However, listening is voluntary. It is the ability to understand spoken language, involving hearing and being able to understand.<br>
+            Listening comprehension means being able to understand, summarise and respond effectively.<br>
+            For example-
+              <ul><li>Ravi is attending an online interview. He has to be active as a listener, not only answering the questions asked but keeping eye contact, asking questions and giving short verbal confirmations of listening like – I understand, Thank you, I see and Sure. This will make sure the conversation is effective.</li></ul>
+            <p>Develop focused listening skills and you will develop into an amazing communicator.</p>
+
+    - content:
+        - image_url: m2/m2t2/Fluency.jpg
+          text: |
+            <br><b>5. Fluency – flow and efficiency</b><br>
+            Fluency means, speaking clearly, spontaneously, quickly and comprehensively with as few errors as possible.<br>
+            It means being aware of all the points above and making sure that your thought process before speaking is well practised, vocabulary and diction is spot on, very less grammatical errors and that you are a great listener.<br>
+            To achieve all this, keep in mind the Smart tips that you have already studied, prepare well and finally practice, practice and practice again. Never miss an opportunity to speak out.<br>
+
+
+  - uniq_id: em2t2wp1
+    tech: ''
+    title: Write
+    subtitle : Practice 1
+    instructions_as_text: Drag and drop to unjumble the sentences.
+    type: rearrange-sentence
+    capture_q_a: yes
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. TV / you watch / at night? / Do
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Do you watch TV at night?
+              - question: 2. as a / work / software developer. / I
+                user_ans: []
+                is_correct: ''
+                ans:
+                - I work as a software developer.
+              - question: 3. pays / well. / job / The analyst
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The analyst job pays well.
+              - question: 4. I am / Python. / learning 
+                user_ans: []
+                is_correct: ''
+                ans:
+                - I am learning Python.
+              - question: 5. in / electronic engineering. / He majors
+                user_ans: []
+                is_correct: ''
+                ans:
+                - He majors in electronic engineering.
+              - question: 6. Can we / a movie tonight? / watch
+                user_ans: []
+                is_correct: ''
+                ans:
+                -  Can we watch a movie tonight?
+              - question: 7. a civil engineer, / his house. / Henry, / designed
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Henry, a civil engineer, designed his house.
+              - question: 8.  to an / architecture firm. / subcontracted / Deena
+                user_ans: []
+                is_correct: ''
+                ans:
+                -  Deena subcontracted to an architecture firm.
+              - question: 9.  project presentation? / Have you completed your
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Have you completed your project presentation?
+              - question: 10.   Amir / classmate. / is my / engineering
+                user_ans: []
+                is_correct: ''
+                ans:
+                -  Amir is my engineering classmate.
+  - uniq_id: em2t2lp2
+    title: Listen
+    subtitle: Practice 2
+    type: audio_bytes
+    chunks:
+      - instructions_as_text: Listen to the examples to understand the components better.
+        listen_now: yes
+        audio_url: em2/em2t2/EM2_T2_R2.mp3
+        voiceover: |
+          <ol><li><p><b>Think before you speak</b><br>
+                        My colleague at work presented an idea in a meeting that I strongly disagreed with. I felt that the idea is poorly thought out and will not be effective. I was tempted to immediately voice my disagreement and criticise the idea. However, I paused and took a moment to think before I spoke. I expressed my disagreement in a constructive and respectful way. I acknowledged his creativity and then gave a few suggestions. By doing so, I avoided causing conflict or tension and worked towards finding a better solution together.</li></p>
+                    <li><p><b>Being clear and precise with the correct word choice</b><br>
+                        Imagine that you are a technical writer working on a user manual of a bluetooth speaker. In the manual, you need to describe the usage instructions to the end-user. If you use vague or imprecise language, the user may not understand how to use the device properly, which can result in safety hazards or failure. For example, instead of saying "Use the button to turn on device" you should use clear and specific language such as "Long press the power button for 3 seconds to turn on the device". By using precise terminology and language, you can ensure that the user knows exactly how to use the device safely and effectively.</li></p>
+                    <li><p><b>Grammatical correctness for better understanding</b><br>
+                        When I asked Ira if she had completed the project, she replied ‘I finished the project tomorrow’. I was confused and couldn't understand if she has already completed or if she will be completing by tomorrow.  Grammatical correctness is very important for better understanding because it helps ensure that sentences and messages are clear, logical, and easy to comprehend.</li></p>
+                    <li><p><b>Fluency – flow and efficiency in communication</b><br>
+                        Ram was able to communicate his thoughts and ideas in a way that is easy to understand and follow. He did a lot of practice before that. By practising public speaking and by writing regularly, Ram improved his fluency and became a more confident and effective communicator. He also got placed in a good job with ease. I am really proud of him.</li></p>
+                    <li><p><b>Active listening and response </b><br>
+                        Yesterday I was on the way to the Banjara mountains and I lost my way. I got stuck in a village and there was no network. I enquired about the route to the villagers and it was a complex one. By actively listening to what the villagers told me, I was able to reach the destination successfully. </li></ol></p>
+
+  - uniq_id: em2t2sp3
+    title: Speak 
+    subtitle: Practice 3
+    instructions_as_text_and_voiceover: |
+      It's time to speak. Keep the points below in mind before you do so. Also remember what you have learnt so far.             
+      • Think before you speak
+      • Use correct words      
+      • Mind your tone     
+      • Be an active listener    
+      • Speak with confidence      
+      Now speak for 60 seconds on any one of the images shown below.
+    tech: Refer images in ppt
+    tech2: Record button will be enabled. We can set a time limit of 75 seconds for the recording. Once they start, the done/submit button can come up or get enabled. After that a listen to your Self-introduction button should come up and we can give them the AI based feedback and 2 more chances to re-record.
+    type: speaking-on-a-topic
+    speak_now: yes
+    write_here: yes    
+    capture_audio: yes
+    capture_q_a: yes
+    no_of_retries: 3
+    no_times_recorded: 0
+    no_of_sentences: 8
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question:
+
+                ans: []
+                user_ans: []
+                user_audio_1_url: ''
+                user_audio_2_url: ''
+                user_audio_3_url: ''
+                user_audio_final_url: ''
+                user_audio_final_to_text: []                
+                grammar_checked_ans: []
+                user_selected_topic: ''
+                no_of_retries: 3
+                no_times_recorded: 0
+                no_of_sentences: 8
+                record_time_limit_in_mins: 1
+                is_correct: ''
+                topics:
+                - topic: |
+                    1. Global Warming - Gradual increase in the temperature near the earth's surface
+                  image_url: m2/m2t2/Global_warming.jpg
+                - topic: |
+                    2. Artificial Intelligence - Refers to the ability of machines to perform tasks that would typically require human intelligence.
+                  image_url: m2/m2t2/artificial-intelligence.jpg
+                - topic: |
+                    3. Exercise - Activity requiring physical effort, carried out to sustain or improve health and fitness.
+                  image_url: m2/m2t2/Exercise.png
+                - topic: |
+                    4. Honey bee - A type of insect that is well-known for its role in pollination and honey production.
+                  image_url: m2/m2t2/Honey_bee.jpg
+                - topic: |
+                    5. Social Media -  Interactive technologies that facilitate the sharing of information through virtual communities and networks.
+                  image_url: m2/m2t2/social_media.jpg
+                - topic: |
+                    6. Pizza - A dish of Italian origin with a round and flat base, made of wheat-based dough.
+                  image_url: m2/m2t2/pizza.jpg
+                - topic: |
+                    7. Solar System - The gravitationally bound system of the Sun and the objects that orbit it.
+                  image_url: m2/m2t2/solar_system.jpg
+
+
+  closing: |
+    <p>
+      <b>You have successfully completed Topic 2.</b><br>
+      <b>All the best for Topic 3!</b><br></p>

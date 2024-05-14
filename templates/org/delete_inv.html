@@ -1,0 +1,26 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+{% block content %}
+
+  {% if inst_obj %}
+
+    {% include "org/_inst_tabs.html" with inst=inst_obj %}
+  {% endif %}
+
+  <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Student Onboarding Deletion</h1>
+
+  <form action="" method="post">
+    {% csrf_token %}
+
+
+    <p class="mt-8">Delete Student Onboarding - {{obj}} ?</p>
+    <div class="flex space-x-4 items-baseline mt-8">
+      <input type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" value="Yes">
+      <a href="{{cancel_url}}" class="text-blue-600 visited:text-purple-600">Cancel</a>
+    </div>
+
+
+  </form>
+
+{% endblock content %}

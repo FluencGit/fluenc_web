@@ -1,0 +1,399 @@
+mod: Module 6
+uniq_id: mm6
+topics:
+  - uniq_id: mm6t2
+    order: 2  
+    name: Topic 2
+    title: Linking or transition Words
+    video:
+      uniq_id: mm6t2in
+      url: m6/m6t2/M6T2.mp4
+      voiceover: |
+        Have you wondered why we need to use conjunctions in spoken language?
+        Consider these sentences.
+        1. Reena went to the mall.
+        2. Tara went to the mall.
+        3. Kamal went to the mall.
+
+        Now look at this sentence:
+        4. Reena, Tara and Kamal went to the mall.
+        Which sentence sounds better?
+        Sentence 4, right?
+
+        Linking or transition words are an essential part of communication as they are used to connect words, phrases, and clauses together to form sentences that convey a complete idea. Overall, conjunctions are used to connect ideas and create meaning in sentences. It's important to use them correctly to ensure clear communication and avoid misunderstandings.
+
+        Conjunctions are used not just to connect words or sentences but they are used in order to,
+        • Add relationship to the parts of the sentence
+        • make the sentence elegant
+        • Avoid the abruptness of short sentences
+        They also serve various purposes in communication, joining clauses, expressing contrast and expressing cause and effect.
+
+    sections:
+      - title: Read
+        uniq_id: mm6t2r1
+        instructions_as_text: Conjunctions
+        type: "text-reading"
+        chunks:
+          - content:
+
+              - |
+                <br><b>We now know that conjunctions are words that link two similar elements in a sentence.</b><br>
+                <i>Examples:</i>
+              - image_url: m6/m6t2/A_boy_and_a_girl.jpg
+                text: |
+                 <ul>
+                  <li>A boy <b>and</b> a girl.</li>                             
+                  <li>A book <b>as well as</b> a film.</li>
+                  <li>She excels in problem-solving, <b>so</b> she pursued a career in engineering.</li>
+                  <li>I wanted to go, <b>but</b> it started raining.</li></ul>
+
+              - image_url: closing_deal_TJYclsj.jpg
+                text: |
+                  <ul>
+                   <li>The sales team needs to prioritise not only closing deals <b>but also</b> building relationships with clients.</li>
+                   <li>The company decided to expand internationally because it sees potential for growth in international markets.</li></ul>
+
+              - image_url: m6/m6t2/Observe_these_sentences_and_the_explanations_given_for_each..png
+                text: |
+                  <p><b> Observe these sentences and the explanations given for each.</b></p>
+              - table:
+                  -
+                    - She drinks coffee. He drinks tea.
+                    - Two separate sentences
+                  -
+                    - She drinks coffee, but he drinks tea.
+                    - Coordination
+                  -
+                    - She drinks coffee, and he drinks tea.
+                    - Equal ideas
+                  -
+                    - Although she drinks coffee, he drinks tea.
+                    - Subordination
+                  -
+                    - She drinks coffee although he drinks tea.
+                    - One idea is stronger
+                  -
+                    - She drinks coffee; however, he drinks tea.
+                    - Sentence connector
+
+              - |
+                <p><em>So, what do these words actually do,</em></p>
+                <p><i>Joining clauses:</i> Conjunctions like "because," "since," and "although" are used to connect two clauses. For example, "I cannot go to the party because I have to work," or "Although it was raining, we still went for a walk."</p>
+                <p><i>Expressing contrast:</i> Conjunctions like "but," "yet," and "however" are used to show contrast between two ideas. For example, "I like pizza, but I don't like pepperoni," or "I was tired, yet I couldn't sleep."</p>
+                <p><i>Expressing cause and effect:</i> Conjunctions like "therefore," "thus," and "so" are used to show the cause -effect relationship between two ideas. For example, "I studied hard, so I passed the exam," or "The roads were icy, thus the cars were sliding.</p>
+
+              - <p><b><u>Some common conjunctions</u></b></p>
+              - table:
+                -
+                  - and
+                  - as well as
+                  - but
+                  - or
+                  - yet
+                -
+                  - because
+                  - when
+                  - nevertheless
+                  - however
+                  - so that
+                -
+                  - as long as
+                  - while
+                  - until
+                  - unless
+                  - if
+                -
+                  - as if
+                  - because
+                  - than
+                  - after
+                  - though
+                -
+                  - either/or
+                  - before
+                  - not only
+                  - but also
+                  - neither/
+                    nor
+
+      - title: Write
+        subtitle: Practice 1
+        uniq_id: mm6t2p1
+        type: q_ans_drop_down
+        capture_q_a: yes
+        tech: "Tech instructions – Multiple choice question. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version. Correct answers are in green."
+        instructions_as_text: |
+          The sentences below lack a joining word. Choose the correct word from the ones given below each sentence.
+        score: 0
+        chunks:
+          - content:
+              
+              - questions:
+
+                  - question: 1. I brought along lunch, $select$ I got hungry.
+                    ans:
+                    - I brought along lunch, "in case" I got hungry.
+                    bold_ans:
+                    - 1. I brought along lunch, <span style="background:lightgreen;">in case</span> I got hungry.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - but
+                      - in case
+                      - however
+                  - question: 2. The customer was satisfied with the product; $select$ they had some concerns about the delivery.
+                    ans:
+                    - The customer was satisfied with the product; however, they had some concerns about the delivery.
+                    bold_ans:
+                    - 2. The customer was satisfied with the product; <span style="background:lightgreen;">however</span>, they had some concerns about the delivery.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - because,
+                      - as well as,
+                      - however,
+                  - question: 3. He was late $select$ the train was delayed.
+                    ans:
+                    - He was late because the train was delayed.
+                    bold_ans:
+                    - 3. He was late <span style="background:lightgreen;">because</span> the train was delayed.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - because
+                      - until
+                      - after
+                  - question: 4. Raghu had many years of experience, $select$ he learns new things every day.
+                    ans:
+                    - Raghu had many years of experience, yet he learns new things every day.
+                    bold_ans:
+                    - 4. Raghu had many years of experience, <span style="background:lightgreen;">yet</span> he learns new things every day.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - until
+                      - yet
+                      - when
+                  - question: 5. We can $select$ increase revenue $select$ reduce expenses to improve profitability.                  
+                    ans:
+                    - We can either increase revenue or reduce expenses to improve profitability.
+                    bold_ans:
+                    - 5. We can <span style="background:lightgreen;">either</span> increase revenue <span style="background:lightgreen;">or</span> reduce expenses to improve profitability.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - neither
+                      - nor
+                      - either
+                      - or
+                      - but
+                      - yet
+                  - question: 6. She likes tea as $select$ as coffee.
+                    ans:
+                    - She likes tea as well as coffee.
+                    bold_ans:
+                    - 6. She likes tea as <span style="background:lightgreen;">well</span> as coffee.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - well
+                      - because
+                      - but
+                  - question: 7. We need to focus on getting the best prices $select$ we negotiate with suppliers.
+                    ans:
+                    - We need to focus on getting the best prices when we negotiate with suppliers.
+                    bold_ans:
+                    - 7. We need to focus on getting the best prices <span style="background:lightgreen;">when</span> we negotiate with suppliers.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - however
+                      - then
+                      - when
+                  - question: 8. We need to review all the proposed expenses $select$ we finalise the budget.
+                    ans:
+                    - We need to review all the proposed expenses before we finalise the budget.
+                    bold_ans:
+                    - 8. We need to review all the proposed expenses <span style="background:lightgreen;">before</span> we finalise the budget.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - before
+                      - yet
+                      - as well as
+                  - question: 9. Geetha has come $select$ Rita has not come.
+                    ans:
+                    - Geetha has come but Rita has not come.
+                    bold_ans:
+                    - 9. Geetha has come <span style="background:lightgreen;">but</span> Rita has not come.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - yet
+                      - but
+                      - either   
+                  - question: 10. The project will be on hold $select$ we secure additional funding.
+                    ans:
+                    - The project will be on hold until we secure additional funding.
+                    bold_ans:
+                    - 10. The project will be on hold <span style="background:lightgreen;">until</span> we secure additional funding.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - though
+                      - not only
+                      - until
+
+      - title: Write
+        subtitle: Practice 2
+        tech: "Tech instructions – After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        uniq_id: mm6t2wp2
+        type: sentence-correction
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text:  You can see 5 pairs of sentences below. They seem to lack meaning and context. Use any one of the conjunctions from the list to join the two sentences and write them in the space provided to make them clear.Observe the example below before you begin.
+                              
+            question_passage:                  
+              <ul><li>Without conjunctions - He lost. He did not work hard.</li>
+                  <li>With conjunctions - He lost <b>because</b> he did not work hard.</li></ul>
+                  <b>Conjunctions to use -</b><br>but, before, when, and, until                          
+                                
+            compare_sentence: yes
+            score: 0
+            content:
+             
+              - questions:
+
+                  - question: 1. The project team will work overtime. The project is completed on time.
+                    ans:
+                    - The project team will work overtime until the project is completed on time.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 2. The budget is limited. We can still achieve our goals with careful planning.
+                    ans:
+                    - The budget is limited, but we can still achieve our goals with careful planning.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 3. We need to increase sales  to improve profitability. We need to reduce costs to improve profitability.
+                    ans:
+                    - We need to increase sales and reduce costs to improve profitability.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 4. Sabir needs to resolve the issue. It escalates into a bigger problem.
+                    ans:
+                    - Sabir needs to resolve the issue before it escalates into a bigger problem.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 5. We need to reorder supplies to avoid stockouts. The inventory runs low.
+                    ans:
+                    - When the inventory runs low, we need to reorder supplies to avoid stockouts.
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Listen
+        subtitle: Practice 3
+        tech: "Tech instructions – Grammar check. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        uniq_id: mm6t2lp3
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: audio_bytes
+        chunks:
+          - audio_url: mm6/mm6t2/MM6_T2_R2.mp3
+
+            voiceover: |
+              Sheena is my friend. I went to her house. She was not there. I went back home. I went again the next day.
+              <b>This is one way of speaking.</b><br>
+              <b>Now observe this way</b>
+              Sheena is my friend. I went to her house, but she was not there so I went back home and went again the next day.<br>
+              <i>Which one sounds more fluent?</i>
+              The second one right, as we have added conjunctions.
+            
+      - title: Listen
+        subtitle: Practice 4
+        tech: "Tech instructions – Grammar check. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        uniq_id: mm6t2lp3a
+        grammar_check: yes
+        capture_q_a: yes
+        type: listen-and-ans-q
+        chunks:
+          - instructions_as_text: |
+              Now listen to the following paragraph. Some sentences don't have joining words and in some places they are wrong. Once you have listened, write the same below with correct joining words and create a clear and fluent paragraph like the example you heard just now.
+            audio_url: mm6/mm6t2/MM6_T2_R3.mp3
+            listen_now: yes
+            
+            content:
+              
+              - instructions_as_text: |
+                  <b>List of conjunctions to use</b>
+                  and, but also, however, so that, ultimately, in order, thereby  
+              - questions:
+                  - question: |
+                      The marketing team had a big project to complete in just two weeks. The team leader, Antony, knew that they needed to work efficiently to meet the deadline. Antony knew that they needed to work collaboratively to meet the deadline. He not only delegated tasks to each team member. He made sure to monitor their progress and provide support when needed. Just a few days before the deadline, one of the team members fell ill. He was unable to work. This caused a delay in the project timeline. Antony had to quickly come up with a solution. He asked another team member, Sarah, to take over the tasks of the ill team member. The project can be delivered on time as assured to the stakeholders. As a result of Antony's quick thinking and effective leadership, the team was able to complete the project successfully, meeting the deadline. As a result of Antony's quick thinking and effective leadership, the team was able to complete the project successfully, satisfying the stakeholders.
+                    ans:
+                    - The marketing team had a big project to complete in just two weeks, and the team leader, Antony, knew that they needed to work efficiently in order to meet the deadline. Antony knew that they needed to work collaboratively and, as a result, he not only delegated tasks to each team member, but also made sure to monitor their progress and provide support when needed. Just a few days before the deadline, one of the team members fell ill, thereby causing a delay in the project timeline. Antony had to quickly come up with a solution, so he asked another team member, Sarah, to take over the tasks of the ill team member. Consequently, the project could be delivered on time as assured to the stakeholders. Due to Antony's quick thinking and effective leadership, the team was able to complete the project successfully, meeting the deadline and ultimately satisfying the stakeholders.
+                    bold_ans:
+                    - The marketing team had a big project to complete in just two weeks, <span style="background:lightgreen;">and</span> the team leader, Antony, knew that they needed to work efficiently <span style="background:lightgreen;">in order</span> to meet the deadline. Antony knew that they needed to work collaboratively <span style="background:lightgreen;">and</span>, as a result, he not only delegated tasks to each team member, <span style="background:lightgreen;">but also</span> made sure to monitor their progress and provide support when needed. Just a few days before the deadline, one of the team members fell ill, <span style="background:lightgreen;">thereby</span> causing a delay in the project timeline. Antony had to quickly come up with a solution, <span style="background:lightgreen;">so</span> he asked another team member, Sarah, to take over the tasks of the ill team member. Consequently, the project could be delivered on time as assured to the stakeholders. <span style="background:lightgreen;">Due to</span> Antony's quick thinking <span style="background:lightgreen;">and</span> effective leadership, the team was able to complete the project successfully, meeting the deadline and <span style="background:lightgreen;">ultimately</span> satisfying the stakeholders.  
+                    write_here: yes 
+                    compare_ans: true                    
+                    user_ans: []
+                    grammar_checked_ans: []
+                    grammar_check: yes
+                    no_of_sentences: 5
+
+      - title: Speak
+        subtitle: Practice 5
+        tech: "Tech instructions - Grammar check"
+        uniq_id: mm6t2sp4
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        write_here: yes
+        speak_now: yes
+        grammar_check: yes
+        instructions_as_text: |
+          Choose any 1 of the 3 topics given below to speak for 60 seconds. You will have to use at least 5 of the given conjunctions in your speech. You can write below before you speak out.
+        chunks:
+          - content: 
+              - questions:
+                  - question: 
+                      
+                    topics:
+
+                      - topic: Developing and Managing a Personal Brand
+                        topic_words_desc: Conjunctions - and, but also, when, so that, or, before, not only, if, however, because   
+                      - topic: The Benefits and Challenges of Remote Work
+                        topic_words_desc: Conjunctions - and, but, if, although, because, either/or, yet, since, while, even though              
+                      - topic: If I had the super power to help people become 'Leaders'
+                        topic_words_desc: Conjunctions - and, if, for, or, while, whenever, as long as, so, whether, until
+                          
+                    options: []
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    user_selected_topic: ''
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1
+                    no_of_retries: 3
+                    no_of_sentences: 10
+                    no_times_recorded: 0
+                    no_of_words_desc: 5
+                    multi_word_phrases: true
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 2.</b><br>
+        <b>All the best for pronunciation and vocabulary!</b>
+      </p>
+

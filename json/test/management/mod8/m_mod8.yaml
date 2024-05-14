@@ -1,0 +1,39 @@
+mod: Module 8
+uniq_id: mm8
+title: Express yourself Better
+intro_video:
+  url: m8/Fluency_Mod_8.mp4
+  uniq_id: mm8in
+  voiceover: |
+    Expression is an essential component of communicative English. Expression is key to success in many areas of life, including work, education, and social life. When you are able to express yourself effectively, you will be successful in all your endeavours.
+    And how is this possible?
+    • Expression helps you to articulate your thoughts and ideas clearly.
+    • Clear expression of thoughts helps you to connect with your audience.
+    • When you are able to express yourself effectively, you feel more confident in your ability to communicate in English.
+    • Expressing better will make your communication interesting and engaging.
+    Let’s express better and learn, expressing – 
+    • Admiration, surprise, disappointment, hope, doubt
+    • Satisfaction and dissatisfaction, Preference, Pleasure/Displeasure
+    • Requests, Suggestions, Advice and Opinions
+
+chunks:
+  - content:
+
+      <p><b>Topics in this module</b></p>
+       <ol>
+        <li>Expressing - Admiration, surprise, disappointment, hope, doubt</li>
+        <li>Expressing –satisfaction and dissatisfaction, Preference, Pleasure/Displeasure</li>
+        <li>Expressing - Requests, Suggestions, Advice and Opinions</li></ol>
+
+      <p><b>Important points to understand in this module</b></p>
+
+       <ul><li>Importance of expression and words and phrases related to it, in communication</li></ul>
+closing: |
+
+      <p> Thank you.<br>
+          We will now move on to Topic 1 in this module.<br>
+          Happy learning!</p>
+
+
+
+

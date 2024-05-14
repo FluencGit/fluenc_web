@@ -1,0 +1,118 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+
+
+{% block content %}
+
+  <div class="flex space-x-4">
+
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Ticket </h1>
+  </div>
+
+  {% include "org/_non_fld_err.html" with form_non_fld_errors=form.non_field_errors %}
+  <form action="" method="post" novalidate >
+    {% csrf_token %}
+
+    <div class="grid grid-cols-1 md:w-2/3 gap-4 mt-8">
+
+      <fieldset>
+        <legend>Institution Details:</legend>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" >
+          {% include "org/_fld.html" with fld=form.institution %}
+          {% include "org/_fld.html" with fld=form.dept %}
+          {% include "org/_fld.html" with fld=form.inst_adm %}
+          {% include "org/_fld.html" with fld=form.dept_adm %}
+          {% include "org/_fld.html" with fld=form.student %}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Issue Details:</legend>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {% include "org/_fld.html" with fld=form.cat %}
+          {% include "org/_fld.html" with fld=form.issue_summ %}
+          {% include "org/_fld.html" with fld=form.issue_desc %}
+          {% include "org/_fld.html" with fld=form.issue_dt %}
+        </div>
+      </fieldset>
+
+
+      {% if obj %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {% include "org/_fld.html" with fld=form.status %}
+          {% include "org/_fld.html" with fld=form.assigned_to %}
+          {% include "org/_fld.html" with fld=form.comment %}
+        </div>
+
+        <div class="mt-8">
+
+          <p>Updates:</p>
+
+
+          <div class="relative overflow-x-auto shadow-md sm:rounded-lg mt-4">
+            <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+              <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                <tr>
+                  <th class="px-3">Comment</th>
+                  <th class="px-3">Host Admin</th>
+                  <th class="px-3">Institution Admin</th>
+                  <th class="px-3">Dept Admin</th>
+                  <th class="px-3">Student</th>
+                  <th class="px-3">Updated By</th>
+                  <th class="px-3">Created</th>
+                  <th class="px-3">Modified</th>
+                </tr>
+              </thead>
+              <tbody>
+
+                {% for x in comments  %}
+                  <tr>
+
+                    <td class="px-3">{{x.comment}} </td>
+                    <td class="px-3">{{x.host_adm|default_if_none:""}} </td>
+                    <td class="px-3">{{x.inst_adm|default_if_none:""}} </td>
+                    <td class="px-3">{{x.dept_adm|default_if_none:""}} </td>
+                    <td class="px-3">{{x.student|default_if_none:""}} </td>
+                    <td class="px-3">{{x.updated_by}} </td>
+                    <td class="px-3">{{x.created}} </td>
+                    <td class="px-3">{{x.modified}} </td>
+                  </tr>
+                {% endfor %}
+
+              </tbody>
+            </table>
+          </div>
+<!--
+          <hr>
+          {% for x in comments  %}
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+
+              <div>comment: {{x.comment}} </div>
+              <div>host_adm: {{x.host_adm|default_if_none:""}} </div>
+              <div>inst_adm: {{x.inst_adm|default_if_none:""}} </div>
+              <div>dept_adm: {{x.dept_adm|default_if_none:""}} </div>
+              <div>student: {{x.student|default_if_none:""}} </div>
+              <div>updated_by: {{x.updated_by}} </div>
+              <div>created: {{x.created}} </div>
+              <div>modified: {{x.modified}} </div>
+            </div>
+            <hr>
+          {% endfor %} -->
+
+      {% endif %}
+    </div>
+    <div class="flex space-x-4 items-baseline mt-8">
+      <input type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" value="Save">
+      <a href="{{cancel_url}}" class="text-blue-600 visited:text-purple-600">Cancel</a>
+    </div>
+
+  </div>
+
+  </form>
+
+
+
+{% endblock %}

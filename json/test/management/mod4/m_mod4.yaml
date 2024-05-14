@@ -1,0 +1,37 @@
+mod: Module 4
+uniq_id: mm4
+title: Function and Content words
+intro_video:
+  uniq_id: mm4in
+  url: m4/FluenC_Mod_4.mp4
+  voiceover: |
+    In grammar, function words are words that serve a grammatical purpose rather than conveying a particular meaning. These words are essential for constructing sentences and conveying meaning. They are words like A, An, The, For, Because, As and Until.
+    Function words may seem insignificant, but they are essential for constructing clear and grammatically correct sentences
+
+    On the other hand, Content words are important and we have to choose them carefully to ensure that they accurately convey the intended meaning. Using a variety of content words can help make communication more interesting and engaging.
+    They are words like Names of people, places or action words like sing, dance or descriptors like beautiful, intelligent. 
+
+    You have already been introduced to Naming words and will learn more about the rest in this module and the coming ones.
+    Let’s explore,
+      • Naming words and their substitutions
+      • Descriptions or Comparisons
+      • Articles
+
+chunks:
+- content: |
+
+    <p><b>Topics in this module</b></p>
+
+      <ol><li>Naming words and their substitutions</li>
+          <li>Descriptions or Comparisons</li>
+          <li>A, An and The</li></ol>
+
+    <p><b>Important points to understand in this module.</b>
+      <ul><li>The usage of content words and function words in Communicative English</li></ul>
+
+closing : |
+  <p>
+  <b>Thank you.</b> <br>
+  <b>We will now move on to Topic 1 in this module.</b> <br>
+  <b>Happy learning!</b><br>
+  </p>

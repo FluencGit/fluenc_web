@@ -1,0 +1,118 @@
+mod: Module 2
+uniq_id: em2
+topics:
+- uniq_id: em2pv
+  order: 4
+  title: Pronunciation and Vocabulary
+  name: Pronunciation & Vocabulary
+  sections:
+  - uniq_id: em2pvr1
+    title: Pronunciation tip
+    instructions_as_text: Let us understand Syllable Stress
+    type: text-reading
+    chunks:
+    - content: |
+        <ul>
+         <li> While we are learning to express ourselves better, it is really important to learn some new words or get better acquainted with the words that we use often. Keep in mind the journey from Passive to Active vocabulary as we move further.</li>
+         <li> We learn new words and what they mean. Let us also learn how to pronounce them correctly.</li>
+         <li> There are many techniques to learn this.</li>
+         <li> The first is by learning syllable stress.</li></ul>
+        <p><b>But what are syllables?</b></p>
+
+    - tech: |
+        The next part will come in after 10 seconds
+      content: |
+        <ul>
+         <li>Every syllable in a word is one that contains a vowel <b>a</b>, <b>e</b>, <b>i</b>, <b>o</b> and <b>u</b>. Each vowel gives a unique sound to the word and tells us how to pronounce it. The number of vowel sounds in a word equals the number of syllables.</li>
+         <li>To pronounce words correctly we should understand what ‘Syllable stress' means. In English we don't say each syllable with the same force or strength. A stressed syllable has a longer, louder and higher sound than the other syllables in a word. The other syllables are said quietly. This is one of the ways in which we learn correct pronunciation. We will learn more methods in the sessions moving on.</li></ul>
+
+  - uniq_id: em2pvts1
+    title: Pronunciation tip
+    type: audio_bytes
+    chunks:
+      - audio_url: m2/m2pv/EM2PVR1.mp3
+        listen_now: yes
+        voiceover: |
+          <p>Let us learn some simple examples. Listen to the correct pronunciations.
+            <ul><li><b>Ho</b>me = 1 Syllable word</li>
+                <li><b>Co</b>llege = 2 Syllable word</li>
+                <li><b>Ded</b>icate = 3 Syllable word</li>
+                <li>Insti<b>tu</b>tion = 4 Syllable word</li></ul></p>
+
+  - uniq_id: em2pvr2
+    title: Vocabulary Tip
+    instructions_as_text: Picture Dictionaries
+    type: text-reading
+    chunks:
+    - content:
+        - image_url: m2/m2pv/Picture_dictionaries_E.png
+          text: |
+            <p>One of the most engaging ways to learn new words is through pictures. Pictures bring vocabulary words "to life" and provide a visual that can help you remember the vocabulary word. You can "picture" a word in your mind that can help with word recall and overall comprehension.</p>
+  - uniq_id: em2pvq1
+    instructions_as_text: |
+      Now let us see some images and learn what they mean. You will remember these words for a very long time. Before that try to guess the name of these images.
+    type: multiple_choice_q_a
+    title: Vocabulary Tip
+    tech: |
+      Lets display the image and give 4 options for them to choose. After they submit, highlight the correct answer in green and wrong answer in red.
+    capture_q_a: yes
+    chunks:
+      - content:
+          - questions:
+              - question:
+                image_url: m2/m2pv/Lemur_E_M2_PV.png
+                text: <b>Options</b>
+                choices:
+                - Squirrel
+                - Otter
+                - Lemur
+                - Cat
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Lemur
+              - question:
+                image_url: m2/m2pv/Ochre_M_M2_PV.png
+                text: <b>Options</b>
+                choices:
+                - Crimson
+                - Teal
+                - Ochre
+                - Sienna
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Ochre
+  - uniq_id: em2pvd
+    instructions_as_text: |
+      Look at these words below. Let's first learn the meaning and then pronounce them correctly.
+    tech: |
+      Highlight the background of each particular row for 5 seconds when a specific word is being spoken
+    type: dictionary
+    title: Listen
+    chunks:
+      - content:
+          - cards:
+              - word: Communication
+                meaning: A process by which information is exchanged between individuals through a common system of symbols, signs, or behaviour
+                pronun:
+                  audio_url: m2/m2pv/E_M2_PV_Word_1.mp3
+                  text: |
+                    Communi<b>ca</b>tion
+                ex: My communication is my strength.
+
+              - word: Optimising
+                meaning: Process of maximising or minimising a desired outcome through mathematical analysis and modelling.
+                pronun:
+                  audio_url: m2/m2pv/E_M2_PV_Word_2.mp3
+                  text: |
+                    Op<b>ti</b>mising
+                ex: The software engineer spent several weeks optimising the code to improve the application's performance.
+
+              - word: Prototype
+                meaning: Preliminary or initial version of a product, system or device that is used for testing and evaluation before the final product is produced.
+                pronun:
+                  audio_url: m2/m2pv/E_M2_PV_Word_3.mp3
+                  text: |
+                    Pro<b>to</b>type
+                ex: Prototype for the new product is ready.

@@ -1,0 +1,299 @@
+mod: Module 10
+uniq_id: hm10
+topics:
+  - name: Topic 2
+    uniq_id: hm10t2
+    order: 2
+    title: The communication triangle and the 3 V’s
+    video:
+      url: m10/m10t2/M10T2.mp4
+      uniq_id: hm10t2in
+      voiceover: |
+
+        • The communication triangle and the Visual, Verbal and Vocal aspects of communication are two important concepts for effective communication.
+
+        •  The communication triangle refers to the three elements that are involved in any communication: the sender, the receiver, and the message. Effective communication occurs when the message is accurately conveyed and understood by the receiver. 
+
+        • The 3 'V's of communication, on the other hand, refer to the three key elements that make up effective communication: visual, vocal, and verbal. These elements include body language, tone of voice, and the actual words used in the communication. 
+
+        • By focusing on these elements, individuals can improve their communication skills and ensure that their messages are received and understood by others.
+
+    sections:
+      - title: Read
+        uniq_id: hm10t2r1
+        type: text-reading
+        chunks:
+          - instructions_as_text: 
+            content: 
+              - |
+                <b>What is communication?</b>
+              - image_url: m10/m10t2/What_is_communication_.png   
+              - |
+                <br>A two way information sharing process which involves one party sending a message that is easily understood by the receiving party. Effective communication by business professionals, facilitates information sharing between company employees and can substantially contribute to a company's success.
+                <br><i>Definition of Communication</i> – It is a process of influencing someone or others to achieve objective or objectives. This is the most authentic meaning of Communication. This means that every form of communication has 2 main parts – there is always an <i>objective (goal /purpose/ reason) and it includes influence (of some kind).</i>
+
+          - instructions_as_text: 
+            content:
+              - |
+                <b><u>The Communication Triangle</u></b><br>
+              - image_url: m10/m10t2/The_Communication_Triangle.png                              
+              - |
+                These are the three most important aspects of any communication.
+                <ol><li>The most important is the <b>audience</b> - You have to consider the audience, understand your audience which enables you to connect with them, and gives your message more impact.</li>
+                    <li>The second is the <b>message</b> - Think about the context of your message. Make sure that what you say and what your audience understands are the same.</li>
+                    <li>The third is You - The <b>speaker</b> establishes who you are as a person. </li></ol>
+                Consider the purpose of your communication.<br>
+                  Is it to -
+                <ul><li>give information</li>
+                    <li>educate</li>
+                    <li>persuade or appeal</li>
+                    <li>present any idea</li></ul>
+                Once you are clear about these you will be able to communicate well. Let us learn more.
+
+          - instructions_as_text: How do we communicate?
+            content:               
+              - |
+                <br>We communicate through the,<br>
+              - image_url: How_do_we_communiucate.png
+
+              - |
+                <br>These aspects fall under what we call as the<br>
+                <b>three V's of communication (Visual, Vocal, and Verbal).</b><br>
+                
+              - image_url: m10/m10t2/three_Vs_of_communication.png
+ 
+          - content:      
+              - |
+                <b>The three V's and their impact on communication.</b><br>
+                <b><u>Verbal Communication</u></b><br>
+
+              - image_url: m10/m10t2/Verbal_Communication.png
+
+              - |
+                <br><i>Communication is not just about words, words, words</i>. Words are just the first V - Verbal. Words you use in your message or communication account for only 7% of your communication. This does not mean that using the right words is not important. The English language contains hundreds of thousands of words, so it is important to use the right words for the right people. Your communication objective is to select the right words that assist you in communicating your ideas clearly, effectively and vividly. Utilising the right words is an important step in building rapport with your audience. The most persuasive word in the English language is our first name; using a person's name in communication is the most influential thing you can do. The most persuasive phrase is “Thank You”.<br>
+                For example,
+                <ul><li><i>The doctor gave me a <b><u>prescription</u></b> for medicine to lower my <b><u>blood pressure.</u></b></i></li>
+                    <li><i>The <b><u>X-ray</u></b> showed that I have a <b><u>broken bone</u></b> in my leg.</i></li>
+                    <li><i>The nurse injected the <b><u>medicine</u></b> into my <b><u>vein</u></b> with a <b><u>needle.</u></b></i></li>
+                    <li><i>Good morning, everyone. Today we're going to talk about the <b>history of the English language.</b></i></li>
+                    </ul>
+          
+          - content: 
+              - |
+                <b><u>Visual communication</u></b><br>
+              - image_url: m10/m10t2/Visual.jpg
+   
+              - |
+                <br><i>Your body language or Visual Communication - The second V is the most important communication factor when communicating face-to-face.</i> You can use your stance, posture, facial expressions, hand gestures and other movements to your advantage. If your body and verbal contradict, your listener will believe your body language over the words you use. The use of your body language can strengthen your message, weaken it, or even contradict it. There are found factors you can develop that will improve your overall communication style.<br>
+                <ul><li>Your smile - a warm, sincere smile on your face when you begin your face-to-face communication will  get you enthusiasm and attention from people. You cannot receive a smile unless you give a smile first.</li>
+                       <li>The silent nod is another powerful element of body language. Often, the nod of your head will accompany eye contact. When you look at someone for a few seconds while you are speaking, most people will instinctively nod, signalling they are listening to you and possibly that they agree with you.</li>
+                       <li>Eye contact also serves as a means of feedback for the speaker. As you observe your listener and you see them looking down, out a window or away, you know you need to do something to capture their attention. However, if your listener is paying attention to you with eye contact even with occasional smiles, it is a good sign that you are having an effective conversation.</li> 
+                       <li>Your body position is another critical factor in making a great first impression and communicating with your listener. You can communicate sincerity and attention by using an open stance that is demonstrated by outstretched arms or hands, looking up, chest out and feet slightly apart. An open stance is welcoming and conveys trust and acceptance. On the other hand, a closed stance, represented by folded arms, hunches shoulders, legs crossed and head down looking at the following conveys resistance, lack of acceptance and even hostility.</li></ul>
+                Here are some examples,
+                <ul><li><i>Maria used  firm hands and a confident posture while treating the difficult patient and was thereby able to handle him well.</i></li>
+                    <li><i>The pharmacist created a pictorial medication schedule to help the patient remember when to take their pills.</i></li>
+                    <li><i>The nurse placed a comforting hand on the patient's shoulder to provide reassurance before the minor procedure began.</i></li>
+                    <li><i>The patient crossed her arms and avoided eye contact, indicating discomfort or defensiveness while the examination was about to begin.</i></li>
+                    <li><i>The therapist nodded and leaned forward attentively towards his patient, demonstrating active listening and engagement.</i></li>
+                    <li><i>The X-Ray technician used a confident, yet compassionate tone of voice to reassure the patient before the procedure.</i></li>
+                    </ul>
+          - content:
+              - |
+                <b><u>Vocal Communication </u></b><br>
+              - image_url: m10/m10t2/Vocal.jpg
+  
+              - |
+                <br><i>The third V - Vocal communication is how you use your voice.</i> Your voice might even represent your personality to some people. Different factors drive the effective use of your voice when communicating. The following are factors that affect your voice.
+                <ul><li>Inflection is when you raise the tone of your voice, such as going up at the end of a sentence to indicate a question. </li>
+                       <li>Volume is the amount of fullness of your voice and can be increased or decreased by pushing more or less air over your vocal cords.</li>
+                       <li>Clarity is the proper use of pronunciation, articulation and the expression of sounds and are key to a listener's understanding of your message.</li></ul>
+                <i>In fact you have learnt many other aspects of the vocal communication in the Pronunciation sections of each module. You have learnt Rate of speech, Pause, Tone, Pitch, Volume, Intonation, Effect of punctuation.</i>
+                <br>It is used in face-to-face conversations, public speaking, phone calls, and recordings. Vocal communication is essential for human communication, allowing individuals to express themselves, share ideas, and connect with others.
+
+                <br>Here are some examples,
+                 <ul>
+                  <li><i>Dr.Peter paused after listening to the patient's symptoms and it showed that he was taking the matter seriously and was considering the next steps.</i></li>
+                  <li><i>Today, our physiology professor raised the volume of his voice to gain students' attention.</i></li>
+                  <li><i>While explaining diagnostic results, such as a diagnosis or the outcome of a medical test, healthcare professionals need to use an empathetic tone to convey information effectively, and address patients' concern</i></li>
+                  <li><i>Our head nurse, Tara, slows down her rate of speech to ensure that we can fully understand the case details being discussed.</i></li>
+                  <li><i>"Wow, I can't believe you did that!", exclaimed Meha in her high-pitched tone.</i></li>
+                  </ul>
+
+          - instructions_as_text: 
+            content:
+              - |
+                <b>Here are the aspects and importance of each V of communication.</b>             
+              - image_url: Communication_pie_chart.png
+
+
+      - subtitle: Practice 1
+        title: Write
+        uniq_id: hm10t2p1
+        tech: |
+          Tech instructions - Make it dropdown with 3 options for each sentence. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        score: 0
+        chunks:
+          - instructions_as_text: |
+              Identify which of the Three V's of communication each situation illustrates the most
+            content:
+              - questions:
+                  - question: |
+                      1. "It's important that we prioritise our goals and stay focused on achieving them."
+                    is_correct:
+                    ans:
+                      - Verbal
+                    user_ans: []
+                    options:
+                      - Visual
+                      - Verbal
+                      - Vocal
+
+                  - question: |
+                      2. Sara, with a lower pitch and regret in her voice, said to the patient who had been waiting for two hours, "Sorry for the trouble".
+                    is_correct:
+                    ans:
+                      - Vocal
+                    user_ans: []
+                    options:
+                      - Visual
+                      - Verbal
+                      - Vocal
+
+                  - question: |
+                      3. Prajitha leaned  forward, nodding, and maintaining eye contact, in a one-on-one consultation with a patient.
+                    is_correct:
+                    ans:
+                      - Visual
+                    user_ans: []
+                    options:
+                      - Visual
+                      - Verbal
+                      - Vocal
+
+                  - question: |
+                      4. "Let's set up a training session to improve our nursing team's skills and knowledge to get them ready for the new vertical."
+                    is_correct:
+                    ans:
+                      - Verbal
+                    user_ans: []
+                    options:
+                      - Visual
+                      - Verbal
+                      - Vocal
+
+                  - question: |
+                      5. Standing up straight with good posture, a confident smile on her face and using open hand gestures, she said "I know I can assist in this difficult surgery. Just give me the opportunity to show you what I can do."
+                    is_correct:
+                    ans:
+                      - Visual
+                    user_ans: []
+                    options:
+                      - Visual
+                      - Verbal
+                      - Vocal 
+
+                  - question: |
+                      6. In today’s meeting, while communicating with individuals who may not have medical knowledge or expertise, Surbhi slowed down her rate of speech and to ensure that everyone got the message.
+                    is_correct:
+                    ans:
+                      - Vocal
+                    user_ans: []
+                    options:
+                      - Visual
+                      - Verbal
+                      - Vocal
+
+      - title: Listen 
+        subtitle: Practice 2
+        uniq_id: hm10t2lp2
+        type: listen_and_answer_questions
+        capture_q_a: yes
+        score: 0
+        chunks:
+        - instructions_as_text: |
+            Listening to the audio and then we will see how the three V’s put the patient at ease here. Choose the correct ‘V’ after you listen.
+          listen_now: yes
+          audio_url: hm10/hm10t2/HM10_T2_R2.mp3
+          voiceover: |
+             Reshmi is a lab technician working in one of the large and famous diagnostics centres in Bangalore. One day a patient enters the lab and has to give a blood sample. He looks worried. Reshmi approaches the patient with a warm smile and friendly greeting and says,"Hello, how are you doing? How can I assist you today?" She maintains a friendly and welcoming posture and uses open hand gestures to convey helpfulness and approachability. Reshmi also speaks in a clear and engaging tone and uses appropriate pauses to allow the patient  to ask questions or provide feedback, and listens actively to his needs. She also maintains eye contact and asks the patient  "Is this the first time you have come to give a blood sample for a test?". She asks the patient whether he is comfortable and ready to begin. She then shows him to the lab section and helps him onto a chair. Once the patient is ready, she finishes the procedure with minimal fuss and pain to the patient.<br> 
+             The patient is very much impressed by Reshmi’s service,  and provides positive feedback about her approach and behaviour to the manager. 
+          content:
+            - questions:
+              - question: |
+                   1. She maintains a friendly and welcoming posture and uses open hand gestures to convey helpfulness and approachability.<br>
+                   She also maintains eye contact.
+                options:
+                - Visual
+                - Verbal
+                - Vocal
+                user_ans: []
+                is_correct: '' 
+                ans:
+                - Visual
+
+              - question: |
+                   2. Reshmi approaches the patient with a warm smile and friendly greeting and says,"Hello, how are you doing? How can I assist you today?"
+                options:
+                - Visual
+                - Verbal
+                - Vocal
+                user_ans: []
+                is_correct: '' 
+                ans:
+                - Verbal 
+
+              - question: |
+                   3. Reshmi also speaks in a clear and engaging tone and uses appropriate pauses to allow the patient  to ask questions or provide feedback, and listens actively to his needs.
+                options:
+                - Visual
+                - Verbal
+                - Vocal
+                user_ans: []
+                is_correct: '' 
+                ans:
+                - Vocal   
+            
+      - title: Speak 
+        subtitle: Practice 3
+        uniq_id: hm10t2sp3
+        tech: |
+          Tech instructions - Grammar check
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Pick one scenario and speak about it. Make sure that you explain how the speaker used the three V’s in their speech. You can write first and then speak for 60 seconds/10-12 sentences.
+            content:
+              - questions:
+                  - question: |
+                      
+                    topics:
+                      - A teacher giving a lecture to a class
+                      - A politician giving a speech to a crowd
+                      - A receptionist at a hospital speaking with an angry patient attender
+
+                    write_here: yes
+                    speack_now: yes
+                    grammar_check: yes
+
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    user_selected_topic: ''                    
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 10
+                    record_time_limit_in_mins: 1
+
+
+
+    closing:
+      <p>
+        <b>You have successfully completed Topic 2.<br>
+           All the best for Pronunciation and Vocabulary!</b></p>                
+

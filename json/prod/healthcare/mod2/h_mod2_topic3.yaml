@@ -1,0 +1,436 @@
+mod: Module 2
+uniq_id: hm2
+topics:
+- uniq_id: hm2t3
+  order: 3
+  name: Topic 3
+  title: Words as Different Parts of Speech
+  video:
+    url: m2/m2t3/M2T3_V1.mp4
+    code: ''
+    voiceover: |
+      How many of you cook?
+
+      Well even if you don't, we all enjoy eating, don't we?
+      We have our favourite dishes and we know what goes into them, like sugar, vegetables or nuts.
+      Let's take an example of a common dish like fried rice for example. We use various ingredients to make the dish tasty and complete. It could be water, rice, veggies, oil or more. Although we need these, we could still make the dish if we avoid certain ingredients like oil or veggies. We can even replace some ingredients with others like rice with millets. However, we cannot replace salt as it gives taste to the dish. Whatever you add, if there is no salt, the dish cannot be eaten. A tiny pinch of salt even enhances the taste of a sweet dish. All these ingredients, especially salt, play a certain role to make this a whole dish and define its taste.
+      Similarly, in English, each word in a sentence plays a role. They are given names like nouns, pronouns, and adjectives based on their functions.
+
+      The foundation to learning any language lies in using grammar correctly, in order to
+      give the correct message and avoid misunderstandings.
+
+      Did you know that words are divided into these classes called parts of speech according to their grammatical properties?
+      These are called the Parts of Speech.
+      Words belonging to different parts of speech have distinct roles in a sentence: verbs
+      express action, while nouns denote things and adjectives their qualities.
+      The verb is the most important as it gives meaning to sentences much like salt gives taste to a dish.
+      Knowing the role that each word has in a sentence structure clearly helps to understand sentences and also to construct them properly.
+  sections:
+  - uniq_id: hm2t3r1
+    tech: |
+      The below text can take the form of a doodle or animated character that will speak of these steps in conversation boxes one after the other.
+    title: Read
+    type: text-reading
+
+    chunks:
+      - content:
+          - instructions_as_text: |
+              Let's understand the Parts of Speech.
+            cards:
+              - parts_of_speech:
+                  text: Noun
+                  image_url: m2/m2t3/Noun.jpg
+
+                usage: |
+                  <p>It names a person, a place, or a thing that includes all objects that,
+                    <ul><li>we can see, hear, taste, touch, or smell</li>
+                        <li>we can think of, like an idea, but cannot touch or feel.</li></ul></p>
+                ex: |
+                  <ul><li><u>Paris</u> is the capital of <u>France</u>.</li>
+                      <li><u>Freedom</u> is very important.</li></ul>
+              - parts_of_speech:
+                  text: Pronoun
+                  image_url: m2/m2t3/Pronoun.jpg
+
+                usage: |
+                  <p>A pronoun is a part of a speech which functions as a replacement for a noun.</p>
+                ex: |
+                  <ul><li>The largest cake is <u>mine</u>.</li>
+                      <li><u>I</u> am a student.</li></ul>
+              - parts_of_speech:
+                  text: Adjective
+                  image_url: m2/m2t3/Adjective.png
+
+                usage: |
+                  <p>Adjectives are used to describe a noun or a pronoun. They can specify the quality, the size, and the number of nouns or pronouns.</p>
+                ex: |
+                  <ul><li>The designs are <u>beautiful</u>.</li>
+                      <li>I have <u>two</u> dogs.</li></ul>
+              - parts_of_speech:
+                  text: Verb
+                  image_url: m2/m2t3/Verb.jpg
+
+                usage: |
+                  <p>Verb is a word that shows an action (physical or mental) or state of being of the subject in a sentence.</p>
+                ex: |
+                  <ul><li>Ram <u>is</u> a good boy.</li>
+                      <li>Sheena <u>sings</u> melodiously.</li></ul>
+              - parts_of_speech:
+                  text: Adverb
+                  image_url: m2/m2t3/Adverb.jpg
+
+                usage: <p>Adverbs are used to describe verbs.</p>
+                ex: |
+                  <ul><li>Anil talks <u>very fast</u>.</li>
+                      <li>Sudha walked <u>slowly</u> towards the door.</li></ul>
+              - parts_of_speech:
+                  text: Preposition
+                  image_url: m2/m2t3/Prepositions.png
+
+                usage: |
+                  <p>Preposition refers to words that specify a location, direction, place, time or relationship with another person or object.</p>
+                ex: |
+                  <ul><li>Madhav walked <u>towards</u> the house.</li>
+                      <li>She is hiding <u>under</u> the bed.</li></ul>
+              - parts_of_speech:
+                  text: Conjunction
+                  image_url: m2/m2t3/Conjunction.jpg
+
+                usage: <p>The conjunction joins words, phrases, or clauses together.</p>
+                ex: |
+                  <ul><li>He has to start all over again <u>because</u> he didn't follow the professor's instructions.</li>
+                      <li>Sachin always wanted to join the play, <u>but</u> he didn't have the guts to audition.</li></ul>
+
+              - parts_of_speech:
+                  text: Interjection
+                  image_url: m2/m2t3/Interjection.png
+
+                usage: <p>Interjection refers to words which express emotions.</p>
+                ex: |
+                  <ul><li><u>Hey!</u> Enough said and done.</li>
+                      <li><u>Wow!</u> We won.</li></ul>
+
+
+  - uniq_id: hm2t3p1
+    capture_q_a: yes
+    type: multiple_choice_q_a
+    title: Write
+    subtitle: Practice 1
+    tech: they will have 8 below each sentence. Check box or colour coding.
+    instructions_as_text: Identify the parts of speech of the words underlined in the sentences below using the drop down list.  
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: |
+                  1. <u>John</u> went to the hospital for a blood test to check his cholesterol levels.
+                options:
+                - Noun
+                - Pronoun
+                - Verb
+                - Adverb
+                - Adjective
+                - Interjection
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Noun
+              - question: |
+                  2. She asked the nurse for <u>her</u> blood test results and was relieved to hear everything was normal.
+                options:
+                - Noun
+                - Pronoun
+                - Verb
+                - Adverb
+                - Adjective
+                - Interjection
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Pronoun
+              - question: |
+                  3. The doctor will x-ray your foot to <u>see</u> if there are any fractures.
+                options:
+                - Noun
+                - Pronoun
+                - Verb
+                - Adverb
+                - Adjective
+                - Interjection
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Verb
+              - question: |
+                  4. After the surgery, he felt a sharp pain in his shoulder that wouldn't go <u>away.</u>
+                options:
+                - Noun
+                - Pronoun
+                - Verb
+                - Adverb
+                - Adjective
+                - Interjection
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Adverb
+              - question: |
+                  5. She checked her watch <u>nervously</u> as she waited for the doctor to complete her checkup.
+                options:
+                - Noun
+                - Pronoun
+                - Verb
+                - Adverb
+                - Adjective
+                - Interjection
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Adjective
+              - question: |
+                  6. The nurse took his blood pressure <u>before</u> and after the medication was administered.
+                options:
+                - Noun
+                - Pronoun
+                - Verb
+                - Adverb
+                - Adjective
+                - Interjection
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Preposition
+              - question: |
+                  7. He had a fever and a sore throat, <u>so</u> the doctor decided to take his temperature and run some tests.
+                options:
+                - Noun
+                - Pronoun
+                - Verb
+                - Adverb
+                - Adjective
+                - Interjection
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Conjunction
+              - question: |
+                  8. <u>"Ouch!"</u> cried the patient as the doctor pressed down on his abdomen during the checkup.
+                options:
+                - Noun
+                - Pronoun
+                - Verb
+                - Adverb
+                - Adjective
+                - Interjection
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Interjection
+  - uniq_id: hm2t3r2
+    instructions_as_text: Same words as different Parts of speech.
+    type: text-reading
+    title: Read
+    chunks:
+    - content: |
+        <p>As we have already seen, many words in English can have more than one job or role in a sentence. Their name as a Part of speech is decided based on that. And it can be more than one part of speech. For example, "work" can be a verb and a noun and "well" can be an adjective, an adverb and an interjection. Many nouns can act as adjectives as well.</p>
+        <p><b>Work</b>
+                    <ul><li>Noun form – I have some important work.</li>
+                        <li>Verb form – Sheila works through the day.</li></ul></p>
+        <p><b>Well</b>
+          <ul><li>Adjective – You don't look very well.</li>
+              <li>Adverb – The song is sung well.</li>
+              <li>Interjection – Well! This is another feather in your cap.</li></ul></p>
+          <em>To understand the part of speech, answer this question: "What job/role is this word doing in this sentence?"</em>
+
+  - uniq_id: hm2t3wp2
+    title: Write
+    subtitle: Practice 2
+    tech: They will have two options to choose below each sentence. Correct answer is marked in green for your reference.
+    instructions_as_text: Identify the parts of speech of the words in these 8 sentences. Read the sentence, understand the role of the underlined word and select the correct option.
+    type: multiple_choice_q_a
+    capture_q_a: yes
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: |
+                  1. <u>Running</u> is good exercise.
+                options:
+                - Noun
+                - Verb
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Noun
+              - question: |
+                  2. Sunitha  is <u>running</u> very fast.
+                options:
+                - Adverb
+                - Verb
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Verb
+              - question: |
+                  3. The team is <u>creating</u> a new medication for the market.
+                options:
+                - Adjective
+                - Verb
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Verb
+              - question: |
+                  4. I am studying <u>pharmaceutical science.</u>
+                options:
+                - Noun
+                - Verb
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Noun
+              - question: |
+                  5. I am going to <u>fast</u> for 16 hours.
+                options:
+                - Noun
+                - Verb
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Verb
+              - question: |
+                  6. Kaveri drove the car <u>fast.</u>
+                options:
+                - Noun
+                - Adverb
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Adverb
+              - question: |
+                  7. Adithya <u>enjoys</u> playing sports such as tennis and swimming.
+                options:
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Preposition
+              - question: |
+                  8. Do you <u>like</u> working as a health instructor?
+                options:
+                - Adverb
+                - Verb
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Verb
+  - uniq_id: hm2t3lp3
+    capture_q_a: yes
+    title: Listen 
+    subtitle: Practice 3
+    instructions_as_text: |
+      Listen to the story carefully. There are some blanks that will be highlighted as you listen. They will belong to any of the 8 parts of speech. Once you are done listening, choose the correct words from the list below and make sure that the story is complete. This will help you understand the roles/jobs that words play as different parts of speech
+    type: listen_and_fill_in_blanks
+    score: 0
+    chunks:
+      - voiceover: |
+          <p>One day, as I walked into Mrs. Saritha's _____, I heard her  coughing. My heart racing, I rushed to _____ side and asked, "Oh dear, are you alright?" She looked up at me with her warm smile, her eyes _______, and said, "Don't worry, Asha, it's just my ____ cough acting up again." Her reassuring words brought a wave of relief over me, and I couldn't help but let out a sigh. As we sat there chatting, she told me stories about her life that left me in silence and gave me  strength. From that day on, I looked ______ to checking up on Mrs. Saritha and hearing her stories.</p>
+        listen_now: yes
+        audio_url: hm2/hm2t3/HM2_T3_R2.mp3
+
+      - content:
+          - questions:
+            - options:
+              - room              
+              - her
+              - twinkling
+              - old
+              - forward
+              
+              question: |
+                One day, as I walked into Mrs.Saritha's $select$, I heard her coughing. My heart racing, I rushed to $select$ side and asked, "Oh dear, are you alright?" She looked up at me with her warm smile, her eyes $select$, and said, Don't worry, Asha, it's just my $select$ cough acting up again. Her reassuring words brought a wave of relief over me, and I couldn't help but let out a sigh. As we sat there chatting, she told me stories about her life that left me in silence  and gave me strength. From that day on, I looked $select$ to checking up on Mrs. Saritha and hearing her stories.
+              ans:
+              - One day, as I walked into Mrs.Saritha's room, I heard her coughing. My heart racing, I rushed to her side and asked, "Oh dear, are you alright?" She looked up at me with her warm smile, her eyes twinkling, and said, Don't worry, Asha, it's just my old cough acting up again. Her reassuring words brought a wave of relief over me, and I couldn't help but let out a sigh. As we sat there chatting, she told me stories about her life that left me in silence and gave me strength. From that day on, I looked forward to checking up on Mrs. Saritha and hearing her stories.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+                One day, as I walked into Mrs.Saritha's <span style="background:lightgreen;">room</span>, I heard her coughing. My heart racing, I rushed to <span style="background:lightgreen;">her</span> side and asked, "Oh dear, are you alright?" She looked up at me with her warm smile, her eyes <span style="background:lightgreen;">twinkling</span>, and said, Don't worry, Asha, it's just my <span style="background:lightgreen;">old</span> cough acting up again. Her reassuring words brought a wave of relief over me, and I couldn't help but let out a sigh. As we sat there chatting, she told me stories about her life that left me in silence  and gave me  strength. From that day on, I looked <span style="background:lightgreen;">forward</span> to checking up on Mrs. Saritha and hearing her stories.
+  - uniq_id: hm2t3sp4
+    capture_audio: yes
+    title: Speak
+    subtitle: Practice 4
+    tech: |
+      the users will listen to the instructions. Give them time to read and understand the words. Then the buttons can pop up. They can record, listen three times before they finally submit. Grammarly check - backend.
+    instructions_as_text_and_voiceover: |
+
+      You have understood and identified the different parts of speech so far. The list of words contains all 8 parts of speech. Now use at least 10 of the 25 words listed below to create an interesting story of your own. Make sure you understand the role of the word as you use it.
+      You can record and listen three times before you submit. So use it well.
+    type: form_story_using_words
+    chunks:
+      - content:
+          - questions:
+              - question:
+                ans: []
+                user_ans: []
+                user_audio_1_url: ''
+                user_audio_2_url: ''
+                user_audio_3_url: ''
+                user_audio_final_url: ''
+                user_audio_final_to_text: []
+                grammar_checked_ans: []
+                is_correct: ''
+                write_here: yes
+                speak_now: yes
+                grammar_check: yes
+                no_of_words: 10            
+                no_of_retries: 3
+                record_time_limit_in_mins: 1
+                no_times_recorded: 0
+                words:
+                - Park
+                - Children
+                - Playing
+                - Swing
+                - Slide
+                - Seesaw
+                - Laughter
+                - Happiness
+                - Sunshine
+                - Green grass
+                - Trees
+                - Picnic
+                - Blanket
+                - Sandwiches
+                - Chips
+                - Soda
+                - Elderly
+                - Walking
+                - Chatting
+                - Bench
+                - Peaceful
+                - Fresh air
+                - Exercise
+                - Relaxation
+                - Nature
+
+  closing: |
+    <p>
+      <b>You have successfully completed Topic 3.</b><br>
+      <b>All the best for pronunciation and vocabulary!</b><br></p>

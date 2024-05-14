@@ -1,0 +1,385 @@
+mod: Module 7
+uniq_id: mm7
+topics:
+  - name: Topic 1
+    title: Active and Passive Voice
+    order: 1
+    uniq_id: mm7t1
+    video:
+      uniq_id: mm7t1in
+      url: m7/m7t1/M7T1.mp4
+      voiceover: |
+        The voice of a verb tells whether the subject in a sentence performs or receives an
+        action. There are two voices in the English language: Active and Passive.
+        In an active sentence, the subject of the sentence is doing the action, while in a passive sentence, the subject of the sentence is being acted upon.
+
+        The choice between active and passive voice can have a significant impact on communication.
+
+        Using active voice in sentences like "I have changed the event schedule" is better for communicating clearly with your events team. It makes it clear that you are responsible for the change and gives them clear instructions.
+        In passive voice, "The event schedule has been changed" where it seems like you have no control over the events.
+        Active voice is used when the focus is on the person or thing doing the action and creates a more simple and clear sentence structure.
+        Passive voice is often used when the focus of the sentence is on the object or action being done, rather than the person or thing doing the action.
+
+        However, it is generally recommended to use active voice in most cases, as it is more direct and easier to understand.
+
+    sections:
+      - title: Read
+        uniq_id: em7t1r1
+        type: text-reading
+        chunks:
+          - instructions_as_text: Active and Passive voice
+            content: 
+              - image_url: m7/m7t1/Active_voice.jpg
+                text: |
+                  <br><b><u>Active voice</u></b><br>
+                  In sentences written in an active voice, the subject performs the action expressed by the verb; the subject acts. The subject is either ‘being something’ or ‘doing something’. Here the subject-verb relationship is straightforward.<br>
+                  <b><em>For example,</em></b><br>
+                  <em>"Rohan painted the house."<br>
+                  Here, "Rohan" is the subject and "painted" is the verb.</em>
+              - image_url: m7/m7t1/Passive_voice.jpg
+                text: |
+                  <b><u>Passive voice</u></b><br>
+                  In sentences written in passive voice, the subject receives the action expressed by the verb; the subject is acted upon. The subject of the sentence is neither a ‘being something nor a ‘doing something’. One finds it easy to recognize passive voice expressions since the phrase will always include a form of ‘be’, that is, am, is, was were or been.<br>
+                  <b><em>For example,</em></b><br>
+                     <em>"The house was painted by Rohan."<br>
+                  Here, "the house" is the subject and "was painted" is the verb phrase.</em>
+
+          - instructions_as_text: Converting Active Voice and Passive Voice
+            content:
+              - |
+                <p>When converting the active voice into the passive voice or vice versa, there are changes in the tenses and pronouns used in the sentences.</p>
+              - image_url: m7/m7t1/Change_of_Tenses.png
+                text: |
+                  <br><b><u>Change of Tenses</u></b><br>
+                  The table given below shows you how the tenses change when converting the active voice to the passive voice and vice versa.
+              - table:
+                  -
+                    - <b>Tense</b>
+                    - <b>Voice</b>
+                    - <b>Present Tense</b>
+                    - <b>Past Tense</b>
+                    - <b>Future Tense</b>
+                  -
+                    - <b>Simple</b>
+                    - Active
+                    - Raj plays the violin.
+                    - Raj played the violin.
+                    - Raj will play the violin.
+                  -
+                    - <b>Simple</b>
+                    - Passive
+                    - The Violin is played by Raj.
+                    - The Violin was played by Raj.
+                    - The Violin will be played by Raj.
+                  -
+                    - <b>Perfect</b>
+                    - Active
+                    - Raj has played the violin.
+                    - Raj had played the violin.
+                    - Raj will have played the violin.
+                  -
+                    - <b>Perfect</b>
+                    - Passive
+                    - The Violin has been played by Raj.
+                    - The Violin had been played by Raj.
+                    - The Violin will have been played by Raj.
+                  -
+                    - <b>Continuous</b>
+                    - Active
+                    - Raj is playing the violin.
+                    - Raj was playing the violin.
+                    - Raj will be playing the violin.
+                  -
+                    - <b>Continuous</b>
+                    - Passive
+                    - The Violin is being played by Raj.
+                    - The Violin was being played by Raj.
+
+          - instructions_as_text: Converting Active Voice and Passive Voice
+            content:
+              - |
+                <br><b><u>Change of Pronouns</u></b>
+              - table:
+                  -
+                    - <b>Active voice</b>
+                    - <b>Passive voice</b>
+                    - <b>Example</b>
+                  -
+                    - I
+                    - Me
+                    - |
+                      <ul>
+                       <li>Active - <b>I</b> made the cake.</li>
+                       <li>Passive - Cake was made by <b>me</b>.</li></ul>
+                  -
+                    - We
+                    - Us
+                    - |
+                      <ul>
+                       <li>Active - <b>We</b> cancelled the meeting.</li>
+                       <li>Passive - The meeting was cancelled by <b>us</b>.</li></ul>
+                  -
+                    - She
+                    - Her
+                    - |
+                      <ul>
+                       <li>Active - <b>She</b>announced a new initiative..</li>
+                       <li>Passive - A new initiative was announced by <b>her</b>.</li></ul>
+                  -
+                    - He
+                    - Him
+                    - |
+                       <ul>
+                        <li>Active - <b>He</b> achieved the  sales targets for the quarter.</li>
+                        <li>Passive - Sales targets for the quarter were achieved by  <b>him</b>.</li></ul>
+                  -
+                    - They
+                    - Them
+                    - |
+                       <ul>
+                        <li>Active - <b>They</b> are conducting experiments.</li>
+                        <li>Passive - Experiments are being conducted by <b>them</b>.</li></ul>
+
+      - title: Write
+        subtitle: Practice 1              
+        tech: "Tech instructions - Make it dropdown with two options for each sentence. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version. Correct answers are in Green."
+        uniq_id: mm7t1p1
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Identify if the following sentences are active or passive.
+            score: 0
+            total_marks: 0
+            percentage: 0
+            content:
+              - questions:
+
+                  - question: 1. English is being learnt by Latha this year.
+                    options:
+                      - Active
+                      - Passive
+                    ans:
+                      - Passive
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 2. The CEO presented the company's annual report to the shareholders.
+                    options:
+                      - Active
+                      - Passive
+                    ans:
+                      - Active
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 3. The marketing team created a new advertising campaign for the product launch.
+                    options:
+                      - Active
+                      - Passive
+                    ans:
+                      - Active
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 4. The refreshments for the party will be bought by Mira.
+                    options:
+                      - Active
+                      - Passive
+                    ans:
+                      - Passive
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 5. The team completed the project ahead of schedule.
+                    options:
+                      - Active
+                      - Passive
+                    ans:
+                      - Active
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Listen
+        subtitle: Practice 2
+        uniq_id: mm7t1lwp2
+        type: change-voice
+        capture_q_a: yes
+
+        tech: "Tech instructions - After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        chunks:
+          - instructions_as_text: Change the voice of the following sentences.
+            audio_url: mm7/mm7t1/MM7_T1_R2.mp3
+            content:
+              - questions:
+
+                  - question: |
+                      Listen to the following sentence in active voice and convert it to passive voice.
+                      1. The HR department recruited and hired new employees for the organisation.
+                    ans:
+                      - New employees were recruited and hired for the organisation by the HR department.
+                    user_ans: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    grammar_check : yes
+
+                  - question: |
+                      Listen to the following sentence in passive voice and convert it to active voice.
+                      2. The Harry Potter novels were written by J. K. Rowling.
+                    ans:
+                      - J. K. Rowling wrote the Harry Potter novels.                    
+                    user_ans: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    grammar_check : yes
+
+                  - question: |
+                      Listen to the following  sentence in active voice and convert it to passive voice.
+                      3. A new employee wellness program was implemented by the company.
+                    ans:
+                      - The company implemented a new employee wellness program.
+                    user_ans: []
+                    grammar_checked_ans: []                    
+                    is_correct: ''
+                    write_here: yes
+                    grammar_check : yes
+
+                  - question: |
+                      Listen to the following sentence in active voice and convert it to passive voice.
+                      4. The department head attended a conference to learn about new industry trends.
+                    ans:
+                      - A conference was attended by the department head to learn about new industry trends.
+                    user_ans: []
+                    grammar_checked_ans: []                    
+                    is_correct: ''
+                    write_here: yes
+                    grammar_check : yes
+
+                  - question: |
+                      Listen to the following paragraph in passive voice and convert it to active voice.
+                      5. Market research was conducted by the marketing team to identify consumer preferences and behaviours. A new product was developed by them based on their findings. A market strategy was created to promote the product through various channels, including social media and email campaigns.
+                    ans:
+                      - The marketing team conducted market research to identify consumer preferences and behaviours. They developed a new product based on their findings. They created a marketing strategy to promote the product through various channels, including social media and email campaigns.
+                    user_ans: []
+                    grammar_checked_ans: []                    
+                    is_correct: ''
+                    write_here: yes
+                    grammar_check : yes
+
+
+      - title: Speak
+        subtitle: Practice 3.1
+        uniq_id: mm7t1sp3
+        tech: "Tech instructions - Grammar check."
+        type: picture_narration
+        capture_q_a: yes
+        capture_audio: yes
+
+        chunks:
+          - instructions_as_text: |
+              Speak using sentences in both active and passive voice about each of the pictures,  1 and 2. You can write before you speak out the same. You have two examples below the pictures for your reference.
+            score: 0
+            content:
+              - questions:
+                  - question: |
+                      Examples:
+                      Active voice - The boy kicked the ball.
+                      Passive voice - The ball was kicked by the boy.
+                    
+                    image_url: m7/m7t1/boy_kicking_the_ball.jpg   
+                    tech: "Tech - Display image of a boy kicking the ball"
+                    ans: []
+                    user_ans: []                    
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    write_here: yes
+                    speak_now: yes
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+                    grammar_check: yes
+                    no_of_sentences: 2
+      
+      - title: Speak
+        subtitle: Practice 3.2
+        uniq_id: mm7t1sp3a
+        tech: "Tech instructions - Grammar check."
+        type: picture_narration
+        capture_q_a: yes
+        capture_audio: yes
+
+        chunks:
+          - instructions_as_text: |
+              Speak using sentences in both active and passive voice about each of the pictures,  1 and 2. You can write before you speak out the same. You have two examples below the pictures for your reference.
+            score: 0
+            content:
+              - questions:
+                  - question: |
+                      Examples:
+                      Active voice - The branding team conducted the interview.
+                      Passive voice - The interview was conducted by the branding team.
+                    
+                    image_url: m7/m7t1/job_interview.jpg 
+                    tech: "Tech - Display image of scientists experimenting"
+                    ans: []
+                    user_ans: []                   
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    write_here: yes
+                    speak_now: yes
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+                    grammar_check: yes
+                    no_of_sentences: 2
+
+      - title: Speak 
+        subtitle: Practice 4        
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Display the correct version after a few seconds and then enable the speak now button."
+        uniq_id: mm7t1p4        
+        type: read_write_correct_version_speak
+        score: 0
+        chunks:                      
+          - instructions_as_text: The following paragraph contains sentences both in active and passive voice where the sentences are jumbled. Unjumble the paragraph. You can write the sentences in the correct order and then speak the same.
+            content:
+              - questions:
+                  - question: |
+                      She also prepared financial reports and presentations to communicate the results to the stakeholders. The financial analyst analysed the company's financial statements to identify areas of improvement. The recommendations made by her were implemented by the management, resulting in increased profitability and better financial performance. Cost-cutting measures and investment opportunities were recommended by her to the management based on her findings.
+                    ans: 
+                    - The financial analyst analysed the company's financial statements to identify areas of improvement. Cost-cutting measures and investment opportunities were recommended by her to the management based on her findings. She also prepared financial reports and presentations to communicate the results to the stakeholders. The recommendations made by her were implemented by the management, resulting in increased profitability and better financial performance.
+                    bold_ans:
+                    - The financial analyst analysed the company's financial statements to identify areas of improvement. Cost-cutting measures and investment opportunities were recommended by her to the management based on her findings. She also prepared financial reports and presentations to communicate the results to the stakeholders. The recommendations made by her were implemented by the management, resulting in increased profitability and better financial performance.
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    grammar_check: yes
+                    write_here: yes
+                    write_ans_check: true
+                    user_write_ans: []
+                    speak_now: yes
+                    no_of_write_sentences: 5
+                    no_of_sentences: 5
+                    record_time_limit_in_mins: 1
+
+    closing: |
+      <p>
+       <b>You have successfully completed Topic 1.</b><br>
+       <b>All the best for Topic 2!</br></b></p> 
+
+

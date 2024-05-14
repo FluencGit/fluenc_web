@@ -1,0 +1,108 @@
+{% extends "org/base.html" %}
+
+{% load static %}
+
+
+
+{% block content %}
+
+
+
+  <div  class="w-full bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
+    <div class=" p-4 bg-white rounded-lg md:p-8 dark:bg-gray-800"   >
+      <dl class="grid max-w-screen-xl grid-cols-1 md:grid-cols-3 gap-8 p-4 mx-auto text-gray-900 dark:text-white sm:p-8">
+        <div class="flex flex-col items-center justify-center">
+          <dt class="mb-2 text-3xl font-extrabold">{{inst_count}}</dt>
+          <dd class="text-gray-500 dark:text-gray-400">Institutions</dd>
+        </div>
+        <div class="flex flex-col items-center justify-center">
+          <dt class="mb-2 text-3xl font-extrabold">{{dept_count}}</dt>
+          <dd class="text-gray-500 dark:text-gray-400">Departments</dd>
+        </div>
+        <div class="flex flex-col items-center justify-center space-y-4" >
+          <div>
+
+            <dt class="mb-2 text-3xl font-extrabold">{{stu_count}}</dt>
+            <dd class="text-gray-500 dark:text-gray-400">Students</dd>
+          </div>
+          <div class="flex flex-row space-x-4 items-center justify-center">
+
+            <div class="flex flex-col items-center justify-center">
+              <dt class="mb-2 text-3xl font-extrabold">{{pp_stu_count}}</dt>
+              <dd class="text-gray-500 dark:text-gray-400">Paid Students</dd>
+            </div>
+            <div class="flex flex-col items-center justify-center">
+              <dt class="mb-2 text-3xl font-extrabold">{{np_stu_count}}</dt>
+              <dd class="text-gray-500 dark:text-gray-400">Unpaid Students</dd>
+            </div>
+          </div>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <div  class="w-full bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-4">
+    <div class=" p-4 bg-white rounded-lg md:p-8 dark:bg-gray-800"   >
+      <dl class="grid max-w-screen-xl grid-cols-1 md:grid-cols-3 gap-8 p-4 mx-auto text-gray-900 dark:text-white sm:p-8">
+
+        <div class="flex flex-col items-center justify-center">
+          <dt class="mb-2 text-3xl font-extrabold">{{dom_count}}</dt>
+          <dd class="text-gray-500 dark:text-gray-400">Domains</dd>
+        </div>
+
+
+        {% for dom in doms  %}
+          <div class="flex flex-col items-center justify-center">
+            <dt class="mb-2 text-3xl font-extrabold">{{dom.dept__stu_dept__count}}</dt>
+            <dd class="text-gray-500 dark:text-gray-400">Students in {{dom.title}}</dd>
+          </div>
+        {% endfor %}
+
+      </dl>
+    </div>
+  </div>
+
+  <div  class="w-full bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-4">
+    <div class=" p-4 bg-white rounded-lg md:p-8 dark:bg-gray-800"   >
+      <dl class="grid max-w-screen-xl grid-cols-1 md:grid-cols-3 gap-8 p-4 mx-auto text-gray-900 dark:text-white sm:p-8">
+
+        <div class="flex flex-col items-center justify-center">
+
+          <dt class="mb-2 text-3xl font-extrabold">{{act_stu_count}}</dt>
+          <dd class="text-gray-500 dark:text-gray-400">Active students</dd>
+        </div>
+        <div class="flex flex-col items-center justify-center">
+
+          <dt class="mb-2 text-3xl font-extrabold">{{expired_stu_count}}</dt>
+          <dd class="text-gray-500 dark:text-gray-400">Course Expired</dd>
+        </div>
+
+        <div class="flex flex-col items-center justify-center">
+          <dt class="mb-2 text-3xl font-extrabold">{{expiry_in_30days}}</dt>
+          <dd class="text-gray-500 dark:text-gray-400">Students for whom course expiring in next 30 days</dd>
+        </div>
+
+      </dl>
+
+    </div>
+  </div>
+
+
+  <div  class="w-full bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-4">
+    <div class=" p-4 bg-white rounded-lg md:p-8 dark:bg-gray-800"   >
+      <dl class="grid max-w-screen-xl grid-cols-1 md:grid-cols-1 gap-8 p-4 mx-auto text-gray-900 dark:text-white sm:p-8">
+
+        <div class="flex flex-col items-center justify-center">
+
+          <dt class="mb-2 text-3xl font-extrabold">{{revenue|floatformat:"0"}} Rs</dt>
+          <dd class="text-gray-500 dark:text-gray-400">Revenue</dd>
+        </div>
+
+
+      </dl>
+
+    </div>
+  </div>
+
+
+{% endblock content %}

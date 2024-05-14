@@ -1,0 +1,40 @@
+mod: Module 5
+uniq_id: mm5
+title: Action words, types and usage
+intro_video:
+  uniq_id: mm5in
+  url: m5/FluenC_Mod_5.mp4
+  voiceover: |
+    Action words, also known as verbs, are an important part of communication.
+    Usage of action words is important in communication because they can help to make the message more concise and clearer.
+
+    Verbs are used to convey time, an action or a state of being in communication.
+
+    Using action words to indicate time is important because it helps to clarify when an action occurred or will occur, which can be crucial for effective communication. It also helps to avoid confusion and misunderstandings that can arise when the timing of an action is unclear.
+
+    In addition to these benefits, using action words can also help to convey tone and emotion in communication. For example, using strong verbs like "demand" or "insist" can create a more forceful tone, while using gentle verbs like "suggest" or "recommend" can create a more polite and friendly tone.
+
+    In this module we will learn the types of verbs and their usage in communication.
+    • Action, state, linking and helping – verb types
+    • Action words - types and using them
+    • Modals auxiliaries- emoticons of language
+
+chunks:
+  - content: |
+      <p><b>Topics in this module</b><br>
+      <ol><li>Action, state, linking and helping – verb types</li>
+            <li>Action words - types and using them</li>
+            <li>Modals auxiliaries- emoticons of language</li></ol></p>
+
+      <p><b>Important points to understand in this module</b></p>
+
+      <p>
+       <ul>
+        <li>Importance of indicating time in communication – past, present and future</li>
+        <li>Expressing concepts, ideas, and qualities</li></ul></p>
+
+closing: |
+  <p>
+     Thank you.<br>
+     We will now move on to Topic 1 in this module.<br>
+     Happy learning!</p>

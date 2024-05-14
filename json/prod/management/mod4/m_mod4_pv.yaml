@@ -1,0 +1,188 @@
+mod: Module 4
+uniq_id: mm4
+topics:
+  - name: Pronunciation & Vocabulary
+    title: Pronunciation and Vocabulary
+    uniq_id: mm4pv
+    order: 4
+    sections:
+      - uniq_id: mm4pvr1
+        title: Pronunciation tip
+        type: "text-reading"
+        chunks:
+          - instructions_as_text: Rate of speech
+            content: 
+              - |
+                <ul><li>Rate of speech refers to how fast or slow someone talks.</li>
+                    <li>If we speak too fast, it can be hard for people to understand us.</li>
+                    <li>If we speak too slowly, people might get bored or lose interest.</li>
+                    <li>As a speaker, it's important to vary the speed of your speech to keep your audience engaged.</li>
+                    <li>The best rate of speech depends on the situation and audience, but speaking at a pace of around 120-150 words per minute is generally considered effective for informal  situations.</li>
+                    <li>However, a pace of 60 to 75 words is considered effective in formal situations like presentations, meetings and video or audio calls.</li></ul>
+
+          - instructions_as_text : Let's see some guidelines to speeding and slowing down
+            content:
+            - |
+              <br>Finding the right rate of speech, depending on the situations you are in can help ensure clear and effective communication.
+              <ul>
+               <li>Aim for a conversational pace, where you use a mix of fast and slow speeds.</li>
+               <li>You can speak quickly to show excitement, urgency, or strong emotions, and speak slowly to emphasise important points or help the audience understand new ideas.</li></ul>
+               <b>For example,</b>
+              <ol>
+               <li>A news anchor speaking at a moderate pace so that viewers can understand the information being shared easily.</li>
+               <li>A stand-up comedian speaking quickly to keep the audience entertained and engaged.</li>
+               <li>Your professor speaks slowly during a lecture to help students understand complex concepts.</li>
+               <li>A motivational speaker using changes in pace to keep the audience interested and excited.</li>
+               <li>A customer service representative speaks slowly and clearly to ensure that customers can follow instructions and get the help they need.</li></ol></p>
+
+      - uniq_id: hm4pvr2
+        title: Pronunciation tip
+        type: "speaking-on-a-topic"
+        chunks:
+          - instructions_as_text: Know your own rate of speech.
+            tech: |
+              Tech instructions - The voice should be recorded and once 60 seconds is up, it auto stops and the number of words should be calculated and shown. If they speak for less than 60 seconds, prompt them to speak for 60 seconds. Try again option should be available."
+                        
+            content:
+              - questions:
+                  - question: |
+                      <ul><li>Pick a topic you enjoy speaking about.</li>
+                          <li>Speak for a minute about the topic and record it here.</li>
+                          <li>We will count the words and you will know your rate of speech.</li></ul>
+
+                    ans: []
+                    user_ans: []                  
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []                    
+                    speak_now: yes
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    rate_of_speech: 0
+                    speak_stop: true
+                    record_time_limit_in_mins: 1
+
+      - uniq_id: mm4pvr2
+        title: Vocabulary Tip
+        type: assoc-words
+        chunks:
+          - content:
+            - |
+              <ul>
+               <li>Word association is a way to study how people connect words with each other. For example, if someone hears the word "dog," they might associate it with "cat" or "bark."</li>
+               <li>Word association is the way in which our brain connects different words with each other.</li>
+               <li>By knowing how people connect different words, we can choose our words more carefully to make sure we're understood.</li></ul>
+            instructions_as_text: Word association
+            image_url: m4/m4pv/M4_PV_Word_association.png
+
+          - instructions_as_text: Word associations are based on our experiences and memories, and they can vary from person to person. Here are few examples,
+
+            content:
+              - table:
+                  -
+                    - <b>Word</b>
+                    - <b>Word 1</b>
+                    - <b>Word 2</b>
+                    - <b>Word 3</b>
+                  -
+                    - Finance
+                    - Money
+                    - Investment
+                    - Savings
+                  -
+                    - Sales
+                    - Customer
+                    - Marketing
+                    - Target
+                  -
+                    - Happy
+                    - Smile
+                    - Joy
+                    - Laugh
+                  -
+                    - Beach
+                    - Waves
+                    - Shells
+                    - Sand
+
+          - instructions_as_text: Now that you have an idea try to associate the words given below.
+            content:
+              - questions:
+                  - question:
+                    card:
+                      Word: Recruitment
+                      Word_1: HR
+                      Word_2: $blank$
+                      Word_3: $blank$
+
+                    ans: []
+                    user_ans: []
+                    grammar_checked_ans: []
+                    grammar_check: yes
+ 
+                  - question:
+                    card:
+                      Word: Entrepreneurship
+                      Word_1: Business
+                      Word_2: $blank$
+                      Word_3: $blank$
+                      
+                    ans: []
+                    user_ans: []
+                    grammar_checked_ans: []
+                    grammar_check: yes
+
+                  - question:
+                    card:
+                      Word: Mathematics
+                      Word_1: Numbers
+                      Word_2: $blank$
+                      Word_3: $blank$
+
+                    ans: []
+                    user_ans: []
+                    grammar_checked_ans: []
+                    grammar_check: yes
+
+      - uniq_id: mm4pvd
+        instructions_as_text: |
+          Look at these words below. Let's first learn the meaning and then pronounce them correctly.
+        tech: |
+          Tech - Highlight the background of each particular row for 5 seconds when a specific word is being spoken."
+
+        type: vocab
+        title: Listen
+
+        listen_now: yes
+        audio_url: 
+        chunks:
+          - content:
+              - cards: 
+
+                  - word: Empower
+                    meaning: Give someone the authority, power, or ability to do something.
+                    pronun:
+                      audio_url: m4/m4pv/M_M4_PV_Word_2.mp3
+                      text: <b>Em</b>power
+                      
+                    ex: The organisation works to empower women in rural communities.
+
+                  - word: Analysis
+                    meaning: Process of breaking down a complex idea or concept into smaller, more manageable parts in order to understand it better.
+                    pronun:
+                      audio_url: m4/m4pv/M_M4_PV_Word_1.mp3
+                      text: <b>Anal</b>ysis
+
+                    ex: Data analysis helps to improve business profitability.
+
+                  - word: Resource
+                    meaning: A source of supply, support, or aid, especially one that can be readily drawn upon when needed.
+                    pronun:
+                      audio_url: m4/m4pv/M_M4_PV_Word_3.mp3
+                      text: Re<b>source</b>
+                      
+                    ex: Our company has a vast pool of human resources.
+

@@ -1,0 +1,75 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+
+{% block content %}
+
+  <div class="flex space-x-4">
+
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white"> Change Host admin password </h1>
+  </div>
+
+  {% include "org/_non_fld_err.html" with form_non_fld_errors=form.non_field_errors %}
+
+
+
+  <form action="" method="post" novalidate>
+    {% csrf_token %}
+
+
+    <div class="grid grid-cols-1 gap-y-4 mt-8">
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+
+        <div><span class="font-semibold">Full Name : </span>{{adm.full_name}}</div>
+        <div><span class="font-semibold">Emp Id : </span>{{adm.emp_id}}</div>
+        <div><span class="font-semibold">Position : </span>{{adm.position}}</div>
+        <div><span class="font-semibold">Email : </span>{{adm.email}}</div>
+        <div><span class="font-semibold">Ph : </span>{{adm.ph}}</div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+        <div><span class="font-semibold">Group: </span>{{adm.grp2}}</div>
+        <div><span class="font-semibold">User: </span>{{adm.user}}</div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+        <div><span class="font-semibold">Aadhaar: </span>{{adm.aadhaar|default_if_none:""}}</div>
+        <div><span class="font-semibold">Pan No: </span>{{adm.pan_no|default_if_none:""}}</div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div><span class="font-semibold">Address:</span>
+          {{adm.line1|default_if_none:""}}
+          {{adm.line2|default_if_none:""}}
+          {{adm.city|default_if_none:""}}
+          {{adm.state_prov|default_if_none:""}}
+          {{adm.country|default_if_none:""}}
+          {{adm.pincode|default_if_none:""}}</div>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:w-2/3 gap-4 mt-8">
+
+
+
+      <fieldset>
+        <legend>Credentials:</legend>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          {% include "org/_fld.html" with fld=form.password %}
+          {% include "org/_fld.html" with fld=form.confirm_password %}
+        </div>
+      </fieldset>
+
+    </div>
+
+    <div class="flex space-x-4 items-baseline mt-8">
+
+      <input type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" value="Save">
+      <a href="{{cancel_url}}" class="text-blue-600 visited:text-purple-600">Cancel</a>
+    </div>
+
+  </form>
+
+{% endblock %}

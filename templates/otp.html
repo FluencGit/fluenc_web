@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <body  >
+    <div  >
+      <h2> We have sent an OTP to your registered email address. Please confirm the OTP to continue.</h2>
+      <form method="POST" action=" {% url 'check_otp' %} " > {% csrf_token %}
+        {% if messages %}
+
+          {% for message in messages %}
+            {% if message.tags == "error" %}
+
+              <div >
+                {{ message }}
+              </div>
+            {% else %}
+              <div >
+                {{ message }}
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+        <h2> <span class="font-semibold"> Enter email address</span></h2>
+        <input type="email" name="email" required>
+        <h2><span class="font-semibold"> Enter OTP</span></h2>
+        <input type="text" name="secret" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" required>
+        </br>
+        </br>
+        <button type="submit"  >Submit</button>
+      </form>
+    </div>
+  </body>
+</html>

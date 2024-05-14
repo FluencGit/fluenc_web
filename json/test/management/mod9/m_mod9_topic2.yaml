@@ -1,0 +1,666 @@
+mod: Module 9
+uniq_id: mm9
+topics:
+  - name: Topic 2
+    uniq_id: mm9t2
+    order: 2    
+    title: The art of questioning 
+    video:
+      url: m9/m9t2/M9T2.mp4
+      uniq_id: mm9t2in
+      voiceover: |
+        • The art of questioning is the skill of asking effective and thought-provoking questions that help to stimulate conversation, encourage critical thinking, and facilitate learning. 
+        • It involves asking questions that are open-ended, non-judgmental, and designed to prompt deeper reflection and discussion. 
+        • The art of questioning is important in a variety of fields, including education, business, coaching, and leadership.
+        • It helps to build stronger relationships by promoting empathy, understanding, and active listening. 
+        So, what is a question? 
+        A question is a request for information. In written English a question should always end with a question mark (?). 
+        Asking questions is an excellent way to start conversation/initiate communication because it shows other people that you're paying attention and are interested in their response.
+
+        There are three types of questions
+        • Open ended questions
+        • Closed questions
+        • Question tags
+
+        Let's learn about them in detail
+    sections:
+      - title: Read
+        
+        uniq_id: mm9t2r1
+        type: text-reading
+        chunks:
+          - instructions_as_text: Let us learn about different types of questions.
+            content:
+              - image_url: m9/m9t2/Open_Ended_Questions.png 
+                text: |
+                  <br><b><u>Open Ended Questions</u></b><br>
+                  Open-ended questions allow the speaker to express themselves and keep the conversation going.<br>  
+                  These questions cannot be answered with a simple yes or no.<br>
+                  <b>Examples:</b>
+                   <ul>
+                    <li>How did you feel about that?</li>  
+                    <li>What happened next?</li>  
+                    <li>What could you try to do to fix this?</li></ul>
+                  <b>They help us,</b>  
+                   <ul>
+                    <li>Get clarification </li> 
+                    <li>Affirm understanding </li> 
+                    <li>Gain knowledge </li> 
+                    <li>Stimulate thinking </li>
+                    <li>To bring the speaker to focus</li> 
+                    <li>To probe </li> 
+                    <li>Distract </li> 
+                    <li>Evaluate</li></ul>
+                  Open-ended questions leave space for description or opinion, and are more useful in getting information. They are often called ‘Wh questions'.<br>
+                  There are eight ‘Wh questions' – what, when, where, which, who, whom, whose and why and to this list we add how as they are all used to get particular kinds of information.<br>                  
+          
+          - instructions_as_text: Reasons to use ‘Wh questions' with examples
+            content:
+              - table: 
+                  - 
+                    - <b>Wh Question</b>
+                    - <b>Reason to use</b>
+                    - <b>Examples</b>
+                  - 
+
+                    - <br>What
+                    - <br>To ask for information about something.
+                    - |
+                      <ul><li>What time is it?</li> 
+                          <li>What is your company’s turnover?</li></ul>
+                  - 
+
+                    - <br>When
+                    - <br>To ask about the time that something happened or will happen.
+                    -  |
+                       <ul><li>When are you going home?</li>  
+                           <li>When is the next meeting?</li></ul>
+                  -
+
+                    - <br>Where
+                    - <br>To ask questions about place or position.
+                    - |
+                      <ul><li> Where do you live?</li>  
+                          <li>Where is the risk analysis report ?</li></ul>
+
+                  - 
+                    - <br>Which
+                    - <br>When you have a choice about a limited number of things.
+                    - |
+                      <ul><li> Which dress will you wear?</li>  
+                          <li> Which is your system?</li></ul>
+                  -
+                    - <br>Who or Whom
+                    - <br>To ask about someone's identity.
+                    - |
+                      <ul><li> Who do you like?</li>  
+                          <li> Who is our next client?</li></ul>
+                  -
+                    - <br>Whose
+                    - <br>To ask about possession.
+                    - |
+                      <ul><li> Whose book is this? </li> 
+                          <li> Whose mobile is that?</li></ul>
+                  -
+                    - <br>Why
+                    - <br>To ask for a reason, cause or purpose for something.
+                    - |
+                       <ul><li> Why didn't you pay the bills?</li>
+                           <li> Why is this website hanging?</li></ul>
+                  -
+                    - <br>How
+                    - <br>To ask about the way in which something is/was done. 
+                    - |
+                      <ul><li> How long was the film?</li>  
+                          <li> How is the new business plan?</li></ul>
+          - content:
+              - image_url: m9/m9t2/closed_questions.png  
+                text: |
+                  <b><u>Closed Questions</u></b><br>
+                  While open-ended questions are those which require more thought and more than a simple one-word answer, closed-ended questions are those which can be answered by a simple "yes" or "no".<br>
+                  <b>Examples:</b>
+                   <ul>
+                    <li> Are you feeling better today?</li>
+                    <li> Is that your final answer?</li> 
+                    <li> Should I call her and sort things out?</li></ul>
+                  <b>Advantages of closed questions: </b> 
+                   <ul>
+                    <li> Easy and quick to answer</li>  
+                    <li> Response choice can clarify the question text for the respondent</li>  
+                    <li> Improves consistency of responses</li>  
+                    <li> Easy to compare with other respondents or questionnaires</li>  
+                    <li> Easier, quick, and less costly to analyse</li></ul>
+                  <b>Disadvantages of closed questions:</b>
+                   <ul>
+                    <li>May not have the exact answer the respondent wants to give</li>  
+                    <li>Can put ideas into respondents' minds </li> 
+                    <li>Respondents may select answers most similar to true response, even though it is different</li>  
+                    <li>Many options may confuse the respondent </li> 
+                    <li>Respondents with no opinion may answer anyway  </li>
+                    <li>Does not give information about whether or not the respondent actually understood the question being asked</li></ul>
+
+          - content: |
+              <b><u>Question Tags</u></b>
+               <ul>
+                <li>Tag questions are used frequently in conversation to encourage agreement or to verify a statement. </li>
+                <li>Remember that the subject in the main clause and the tag question must refer to the same person or thing. The tag question is separated from the main clause by a comma.</li>
+                <li>Avoid using a negative in both the main clauses and the tag question. If the statement is positive the tag is negative and if the statement is negative the tag has to be positive.</li></ul> 
+              <b>Examples:</b>
+               <ul>
+                <li>The mail is late, isn't it?</li>  
+                <li>It isn't far from the university, is it?</li>
+                <li>He played very well, didn't he? </li></ul>
+            
+      - title: Write 
+        subtitle: Practise 1
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        tech: |
+          Tech - Make it as choose the right answer with the 3 options given below. Correct answers are in green.
+           - Open Ended Questions
+           - Closed Questions
+           - Tag Questions
+
+        uniq_id: mm9t2rp1  
+        score: 0
+        chunks:
+          - instructions_as_text: |
+              Identify if the questions are open ended questions or closed questions or question tags. Choose the right option.                     
+            content:
+              - questions:
+                  - question: 1. Did you complete yesterday's assignment?
+                    ans:
+                      - Closed Questions
+                    user_ans: []
+                    options:
+                      - Open Ended Questions
+                      - Closed Questions
+                      - Tag Questions
+
+                  - question: 2. Where did you buy this phone?
+                    ans:
+                      - Open Ended Questions
+                    user_ans: []
+                    options:
+                      - Open Ended Questions
+                      - Closed Questions
+                      - Tag Questions
+                  - question: 3. Did you meet the head of the department?
+                    ans:
+                      - Closed Questions
+                    user_ans: []
+                    options:
+                      - Open Ended Questions
+                      - Closed Questions
+                      - Tag Questions
+
+                  - question: 4. He played very well, didn't he?
+                    ans:
+                      - Tag Questions
+                    user_ans: []
+                    options:
+                      - Open Ended Questions
+                      - Closed Questions
+                      - Tag Questions
+                  - question: 5. Why did you choose to study business analytics?
+                    ans:
+                      - Open Ended Questions
+                    user_ans: []
+                    options:
+                      - Open Ended Questions
+                      - Closed Questions
+                      - Tag Questions
+
+                  - question: 6. Today's lunch was great. wasn't it?
+                    ans:
+                      - Tag Questions
+                    user_ans: []
+                    options:
+                      - Open Ended Questions
+                      - Closed Questions
+                      - Tag Questions
+
+                  - question: 7. Should I call Sarita and sort things out about the placements?
+                    ans:
+                      - Closed Questions
+                    user_ans: []
+                    options:
+                      - Open Ended Questions
+                      - Closed Questions
+                      - Tag Questions
+                  - question: 8. I don't think James is our class topper, isn't he?
+                    ans:
+                      - Tag Questions
+                    user_ans: []
+                    options:
+                      - Open Ended Questions
+                      - Closed Questions
+                      - Tag Questions
+                  - question: 9. What are your thoughts about the new project?
+                    ans:
+                      - Open Ended Questions
+                    user_ans: []
+                    options:
+                      - Open Ended Questions
+                      - Closed Questions
+                      - Tag Questions
+                  - question: 10. How did you learn to speak English fluently?
+                    ans:
+                      - Open Ended Questions
+                    user_ans: []
+                    options:
+                      - Open Ended Questions
+                      - Closed Questions
+                      - Tag Questions
+
+      - title: Write 
+        subtitle: Practise 2
+        tech: |
+          Tech - We can show the results immediately by highlighting in green if the answer is right and highlighting in red if wrong.
+        uniq_id: mm9t2wp2  
+        type: q_ans_drop_down
+        capture_q_a: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Select the right question tags.
+            content:
+              - questions:
+                  - question: 1. He did his internship in Tally Solutions, $select$?
+                    ans:
+                    - He did his internship in Tally Solutions, "didn't he"?
+                    bold_ans:
+                    - He did his internship in Tally Solutions, <span style="background:lightgreen;">didn't he</span>?  
+                    user_ans: []
+                    options:
+                      - isn't he
+                      - didn't he
+
+                  - question: 2. Raj didn't attend the call, $select$?
+                    ans:
+                    - Raj didn't attend the call, "did he"?
+                    bold_ans:  
+                    - Raj didn't attend the call, <span style="background:lightgreen;">did he</span>?  
+                    user_ans: []
+                    options:
+                      - did he
+                      - didn't he
+
+                  - question: 3. Our professor is on leave today, $select$?
+                    ans:
+                    - Our professor is on leave today, "isn't he"?
+                    bold_ans:
+                    - Our professor is on leave today, <span style="background:lightgreen;">isn't he</span>?
+                    user_ans: []
+                    options:
+                      - isn't he
+                      - is it
+                  - question: 4. The accounting sheet looks complicated, $select$?
+                    ans:
+                    - The accounting sheet looks complicated, "doesn't it"?
+                    bold_ans: 
+                    - The accounting sheet looks complicated, <span style="background:lightgreen;">doesn't it</span>? 
+                    user_ans: []
+                    options:
+                      - didn't it
+                      - doesn't it
+
+                  - question: 5. You didn't complete your project right, $select$?
+                    ans:
+                    - You didn't complete your project right, "did you"?
+                    bold_ans:
+                    - You didn't complete your project right, <span style="background:lightgreen;">did you</span>?  
+                    user_ans: []
+                    options:
+                      - did you
+                      - didn't you
+
+      - title: Write
+        subtitle: Practice 3
+        uniq_id: mm9t2p3
+        type: q_ans_drop_down
+        capture_q_a: yes
+        tech: |
+          Tech - Users can drag and drop the wh questions.
+        score: 0
+        instructions_as_text: Select the correct ‘wh’ questions words to complete the sentences.
+        chunks:          
+          - content:              
+              - questions:
+                  - question: 1. $select$ do you want to work in our company?
+                    ans: 
+                    - Why do you want to work in our company?
+                    bold_ans:
+                    - <span style="background:lightgreen;">Why</span> do you want to work in our company?
+                    user_ans: []
+                    is_correct: ""
+                    options: 
+                      - What   
+                      - When   
+                      - Where   
+                      - Which   
+                      - Whom   
+                      - Whose   
+                      - Why   
+                      - How
+                  - question: 2. $select$ is going on in your mind right now?
+                    ans:
+                    - What is going on in your mind right now?
+                    bold_ans:
+                    - <span style="background:lightgreen;">What</span> is going on in your mind right now?
+                    user_ans: []
+                    is_correct: ""
+                    options: 
+                      - What   
+                      - When   
+                      - Where   
+                      - Which   
+                      - Whom   
+                      - Whose   
+                      - Why   
+                      - How
+                  - question: 3. $select$ are you feeling today?
+                    ans:
+                    - How are you feeling today?
+                    bold_ans:
+                    - <span style="background:lightgreen;">How</span> are you feeling today?  
+                    user_ans: []
+                    is_correct: ""
+                    options: 
+                      - What   
+                      - When   
+                      - Where   
+                      - Which   
+                      - Whom   
+                      - Whose   
+                      - Why   
+                      - How
+                  - question: 4. $select$ is your office located?
+                    ans:
+                    - Where is your office located?
+                    bold_ans:
+                    - <span style="background:lightgreen;">Where</span> is your office located?
+                    user_ans: []
+                    is_correct: ""
+                    options: 
+                      - What   
+                      - When   
+                      - Where   
+                      - Which   
+                      - Whom   
+                      - Whose   
+                      - Why   
+                      - How
+                  - question: 5. $select$ is the next seminar happening? Is it tomorrow?
+                    ans:
+                    - When is the next seminar happening? Is it tomorrow?
+                    bold_ans:
+                    - <span style="background:lightgreen;">When</span> is the next seminar happening? Is it tomorrow?
+                    user_ans: []
+                    is_correct: ""
+                    options: 
+                      - What   
+                      - When   
+                      - Where   
+                      - Which   
+                      - Whom   
+                      - Whose   
+                      - Why   
+                      - How
+                  - question: 6. $select$ were you talking to?
+                    ans:
+                    - Whom were you talking to?
+                    bold_ans:
+                    - <span style="background:lightgreen;">Whom</span> were you talking to?
+                    user_ans: []
+                    is_correct: ""
+                    options: 
+                      - What   
+                      - When   
+                      - Where   
+                      - Which   
+                      - Whom   
+                      - Whose   
+                      - Why   
+                      - How
+                  - question: 7. $select$ player won the trophy? 
+                    ans:
+                    - Which player won the trophy?
+                    bold_ans:
+                    - <span style="background:lightgreen;">Which</span> player won the trophy?  
+                    user_ans: []
+                    is_correct: ""
+                    options: 
+                      - What   
+                      - When   
+                      - Where   
+                      - Which   
+                      - Whom   
+                      - Whose   
+                      - Why   
+                      - How
+                  - question: 8. $select$ bag is lying here?
+                    ans:
+                    - Whose bag is lying here?
+                    bold_ans:
+                    - <span style="background:lightgreen;">Whose</span> bag is lying here?
+                    user_ans: []
+                    is_correct: ""
+                    options: 
+                      - What   
+                      - When   
+                      - Where   
+                      - Which   
+                      - Whom   
+                      - Whose   
+                      - Why   
+                      - How
+
+      - title: Listen and Speak
+        subtitle: Practice 4
+        uniq_id: mm9t2lsp4
+        type: speaking-on-a-topic
+        tech: |
+          Tech – Give them a space to write before they speak. Allow 3 to 4 practices before final submission. Any grammatical errors will be highlighted and it will remain there in red for a few seconds. Then it will auto correct and the correct version will pop up.                
+        capture_q_a: yes
+        score: 0
+        chunks:
+         
+          - instructions_as_text : Frame questions based on the following situations and speak out
+            audio_url: mm9/mm9t2/MM9_T2_R2_-_1.mp3 
+            listen_now: yes            
+            content:
+              - questions:
+                  - question: |
+                      1. You are meeting your neighbour in a shop accidentally. What is the first question that you will ask him/her?
+                 
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []                   
+                    no_of_retries: 3
+                    no_times_recorded: 0 
+                    speak_now: yes
+                    write_here: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1  
+      
+      - title: Listen and Speak
+        subtitle: Practice 4
+        uniq_id: mm9t2lsp4a
+        type: speaking-on-a-topic
+        tech: |
+          Tech – Give them a space to write before they speak. Allow 3 to 4 practices before final submission. Any grammatical errors will be highlighted and it will remain there in red for a few seconds. Then it will auto correct and the correct version will pop up.                
+        capture_q_a: yes
+        score: 0
+        chunks:
+         
+          - instructions_as_text : Frame questions based on the following situations and speak out
+            audio_url: mm9/mm9t2/MM9_T2_R2_-_2.mp3
+            listen_now: yes                              
+            content:
+              - questions:
+                  - question: |
+                      2. Your friend is back to college after a family trip to Leh Ladakh. You saw some beautiful pictures he shared on instagram. What are the two questions that you will ask him/her?                  
+
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []                   
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    write_here: yes
+                    speack_now: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1
+          
+      - title: Listen and Speak
+        subtitle: Practice 4
+        uniq_id: mm9t2lsp4b
+        type: speaking-on-a-topic
+        tech: |
+          Tech – Give them a space to write before they speak. Allow 3 to 4 practices before final submission. Any grammatical errors will be highlighted and it will remain there in red for a few seconds. Then it will auto correct and the correct version will pop up.                
+        capture_q_a: yes
+        score: 0
+        chunks:
+         
+          - instructions_as_text : Frame questions based on the following situations and speak out
+            audio_url: mm9/mm9t2/MM9_T2_R2_-_3.mp3 
+            listen_now: yes                         
+            content:
+              - questions:
+                  - question: |
+                      3. Your college principal is a great man with good intentions. He has been providing free seats for poor students in your college. You are given a chance to interview him. What are the three questions that you will ask him/her? 
+                
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []                   
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    write_here: yes
+                    speack_now: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1
+
+      - title: Speak
+        subtitle: Practice 5.1
+        uniq_id: mm9t2p5 
+        tech: "Tech instructions - Grammar check."
+        type: picture_narration
+        capture_q_a: yes
+        capture_audio: yes
+
+        chunks:
+          - instructions_as_text: |
+              Frame two questions each, for the topics below. Use the images displayed as reference. You can write first and then speak out.         
+            score: 0        
+            content:
+              - questions:
+                  - question: |
+                      <b>1. Sales Report</b>
+                  
+                    image_url: m9/m9t2/Sales_Report_management.jpg              
+
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    write_here: yes
+                    speak_now: yes
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+                    grammar_check: yes
+                    no_of_sentences: 2
+      
+      - title: Speak
+        subtitle: Practice 5.2
+        uniq_id: mm9t2p5a 
+        tech: "Tech instructions - Grammar check."
+        type: picture_narration
+        capture_q_a: yes
+        capture_audio: yes
+
+        chunks:
+          - instructions_as_text: |
+              Frame two questions each, for the topics below. Use the images displayed as reference. You can write first and then speak out.         
+            score: 0        
+            content:
+              - questions:
+                  - question: |
+                        <b>2. Strategic planning</b>
+
+                    image_url: m9/m9t2/Strategic_planning_management.jpg
+                    
+                    ans: []
+                    user_ans: []                   
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    write_here: yes
+                    speak_now: yes
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+                    grammar_check: yes
+                    no_of_sentences: 2
+
+      - title: Speak
+        subtitle: Practice 5.3
+        uniq_id: mm9t2p5b 
+        tech: "Tech instructions - Grammar check."
+        type: picture_narration
+        capture_q_a: yes
+        capture_audio: yes
+        chunks:
+          - instructions_as_text: |
+              Frame two questions each, for the topics below. Use the images displayed as reference. You can write first and then speak out.         
+            score: 0        
+            content:
+              - questions:
+                  - question: |
+                      <b>3. Marketing</b>
+
+                    image_url: m9/m9t2/Marketing_management.png              
+
+                    ans: []
+                    user_ans: []                   
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    write_here: yes
+                    speak_now: yes
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+                    grammar_check: yes
+                    no_of_sentences: 2                               
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 2.</b><br>
+        <b>All the best for Topic 3!</b>
+      </p>              
+

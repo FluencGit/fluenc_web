@@ -1,0 +1,50 @@
+{% extends "org/base.html" %}
+{% block content %}
+  <div class="flex flex-row-reverse">
+
+    <a class="text-blue-600 visited:text-purple-600" href="{% url 'detail_institution' pk=inst_obj.id %}">Back</a>
+  </div>
+  {% include "org/_stu_tabs.html" with stu=student inst=inst_obj %}
+
+  <div class="grid grid-cols-1 gap-y-4 mt-4">
+
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4">
+      <div><span class="font-semibold">Institution:</span> {{inst_obj.title}}</div>
+      <div><span class="font-semibold">Id:</span> {{inst_obj.uniq_id}}</div>
+      <div><span class="font-semibold">Dept: </span>{{student.dept.title}} </div>
+      <div><span class="font-semibold">Domain: </span>{{student.dept.domain.title}} </div>
+    </div>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4">
+      <div><span class="font-semibold">Name: </span>{{student.full_name|default_if_none:""}}</div>
+      <div><span class="font-semibold">Id: </span>{{student.id}}</div>
+      <div><span class="font-semibold">Rollno: </span>{{student.roll_no|default_if_none:""}}</div>
+
+    </div>
+  </div>
+  <h5 class="mt-4">Module Progress:</h5>
+
+  <div class="relative overflow-x-auto shadow-md sm:rounded-lg"><table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+    <tr>
+      <th class="px-3">Module Unique Id</th>
+      <th class="px-3">Topic Unique Id</th>
+      <th class="px-3">Value</th>
+      <th class="px-3">Score</th>
+      <th class="px-3">Rwscore</th>
+      <th class="px-3">Lsscore</th>
+
+    </tr>
+    {% for prog in student.mod_topic_progs  %}
+      <tr>
+        <td class="px-3">{{prog.mod_uniq_id}}</td>
+        <td class="px-3">{{prog.topic_uniq_id}}</td>
+        <td class="px-3">{{prog.value}}</td>
+        <td class="px-3">{{prog.score}}</td>
+        <td class="px-3">{{prog.rwscore}}</td>
+        <td class="px-3">{{prog.lsscore}}</td>
+      </tr>
+    {% endfor %}
+  </table></div>
+{% endblock content %}

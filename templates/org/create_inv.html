@@ -1,0 +1,94 @@
+{% extends "org/base.html" %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block content %}
+
+  {% if inst_obj %}
+
+    {% include "org/_inst_tabs.html" with inst=inst_obj %}
+  {% endif %}
+
+  <div class="flex space-x-4">
+
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Student Onboarding </h1>
+  </div>
+
+  {% include "org/_non_fld_err.html" with form_non_fld_errors=form.non_field_errors %}
+
+  {% if stu_errors %}
+    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400 mt-4" role="alert">
+
+      <ul>
+
+        {% for row,err in stu_errors  %}
+          <li>{{row|default_if_none:""}} - {{err}}</li>
+
+        {% endfor %}
+      </ul>
+    </div>
+
+  {% endif %}
+  <form action="" method="post" novalidate enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="grid grid-cols-1 md:w-2/3 gap-4 mt-8">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+
+        {% include "org/_fld.html" with fld=form.title %}
+
+        {% include "org/_fld.html" with fld=form.dt %}
+        {% include "org/_fld.html" with fld=form.contract %}
+        {% include "org/_fld.html" with fld=form.proforma_inv %}
+        {% include "org/_fld.html" with fld=form.dept %}
+        {% include "org/_fld.html" with fld=form.stu_csv_file %}
+        {% include "org/_fld.html" with fld=form.invoice_num %}
+        {% include "org/_fld.html" with fld=form.invoice_dt %}
+        {% include "org/_fld.html" with fld=form.payment_mode %}
+        {% include "org/_fld.html" with fld=form.txn_id %}
+        {% include "org/_fld.html" with fld=form.amount %}
+        {% include "org/_fld.html" with fld=form.is_part_payment %}
+        {% include "org/_fld.html" with fld=form.remarks %}
+        {# {% include "org/_fld.html" with fld=form.tax_invs %} #}
+        {% include "org/_fld.html" with fld=form.status2 %}
+
+
+
+      </div>
+
+      {{ formset.management_form }}
+      <div class="grid grid-cols-1 md:grid-cols-1 gap-4">
+
+        <table>
+          <thead>
+
+            <tr>
+              <th>Tax Invoice</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+
+            {% for frm in formset  %}
+              <tr>
+                <td>{{frm}}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+      </div>
+
+      <div class="flex space-x-4 items-baseline">
+
+        <input type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" value="Save">
+        <a href="{{cancel_url}}" class="text-blue-600 visited:text-purple-600">Cancel</a>
+      </div>
+
+    </div>
+
+  </form>
+
+{% endblock %}

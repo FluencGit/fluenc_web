@@ -1,0 +1,85 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+
+{% block content %}
+
+  <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Assign / Reassign / Close Ticket</h1>
+
+  <div class="grid grid-cols-1 gap-y-4 mt-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div><span class="font-semibold">Issue Summ: </span>{{obj.issue_summ}}</div>
+      <div><span class="font-semibold">Issue Desc: </span>{{obj.issue_desc}}</div>
+      <div><span class="font-semibold">Issue Dt: </span>{{obj.issue_dt}}</div>
+      <div><span class="font-semibold">Assigned To: </span>{{obj.assigned_to|default_if_none:""}}</div>
+      <div><span class="font-semibold">Status: </span>{{obj.status}}</div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+
+      <div><span class="font-semibold">Institution: </span>{{obj.institution|default_if_none:""}}</div>
+      <div><span class="font-semibold">Dept: </span>{{obj.dept|default_if_none:""}}</div>
+      <div><span class="font-semibold">Student: </span>{{obj.student|default_if_none:""}}</div>
+      <div><span class="font-semibold">Inst Adm: </span>{{obj.inst_adm|default_if_none:""}}</div>
+      <div><span class="font-semibold">Dept Adm: </span>{{obj.dept_adm|default_if_none:""}}</div>
+      <div><span class="font-semibold">Student: </span>{{obj.student|default_if_none:""}}</div>
+
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      <div><span class="font-semibold">Logged By: </span>{{obj.logged_by|default_if_none:""}}</div>
+      <div><span class="font-semibold">Updated By: </span>{{obj.updated_by|default_if_none:""}}</div>
+    </div>
+
+  </div>
+
+  <div class="mt-8">
+
+    <p>Updates:</p>
+    <hr>
+    {% for x in comments  %}
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+
+        <div>comment: {{x.comment}} </div>
+        <div>host_adm: {{x.host_adm|default_if_none:""}} </div>
+        <div>inst_adm: {{x.inst_adm|default_if_none:""}} </div>
+        <div>dept_adm: {{x.dept_adm|default_if_none:""}} </div>
+        <div>student: {{x.student|default_if_none:""}} </div>
+        <div>updated_by: {{x.updated_by}} </div>
+        <div>created: {{x.created}} </div>
+        <div>modified: {{x.modified}} </div>
+      </div>
+      <hr>
+    {% endfor %}
+  </div>
+
+  <form action="" method="post" novalidate>
+    {% csrf_token %}
+
+    <div class="grid grid-cols-1 md:w-2/3 gap-4 mt-8">
+
+      <div class="grid grid-cols-1  gap-4">
+
+
+
+
+        {% for hidden in form.hidden_fields %}
+          {{ hidden }}
+        {% endfor %}
+{# Include the visible fields #}
+        {% for field in form.visible_fields %}
+          {% include "org/_fld.html" with fld=field %}
+        {% endfor %}
+
+      </div>
+
+
+      <div class="flex space-x-4 items-baseline mt-8">
+        <input type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" value="Save">
+        <a href="{{cancel_url}}" class="text-blue-600 visited:text-purple-600">Cancel</a>
+      </div>
+
+    </div>
+  </form>
+
+{% endblock content %}

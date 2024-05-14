@@ -1,0 +1,129 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+{% block css %}
+  <style>
+    .cont {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+  </style>
+{% endblock css %}
+{% block content %}
+
+  <div class="flex space-x-4">
+
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Sales contact</h1>
+  </div>
+  {% include "org/_non_fld_err.html" with form_non_fld_errors=form.non_field_errors %}
+
+  <form action="" method="post" novalidate x-data="{ sales_typ : '{{form.sales_type.value}}' }">
+    {% csrf_token %}
+
+
+    <div class="grid grid-cols-1 gap-y-4 md:w-2/3 mt-8">
+
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 gap-y-4">
+        <div>
+          <label for="id_sales_type">Sales type:</label>
+          <select x-model="sales_typ" name="sales_type" id="id_sales_type" class="h-10 border mt-1 rounded px-4 w-full bg-gray-50">
+            <option {% if not form.sales_type.value %} selected {% endif %} value="">-----------</option>
+
+            <option {% if form.sales_type.value == "internal" %} selected {% endif %} value="internal">Internal</option>
+            <option {% if form.sales_type.value == "external" %} selected {% endif %} value="external">External</option>
+
+          </select>
+          {{form.sales_type.errors}}
+        </div>
+      </div>
+
+
+      {% include "org/_fld.html" with fld=form.full_name %}
+
+      <fieldset>
+        <legend>Contact:</legend>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 gap-y-4">
+
+          {% include "org/_fld.html" with fld=form.email %}
+          {% include "org/_fld.html" with fld=form.ph %}
+        </div>
+      </fieldset>
+    {# {% include "org/_fld.html" with fld=form.sales_type %} #}
+
+
+
+
+  <!-- <span x-text="sales_typ"></span> -->
+
+
+      <div x-show="sales_typ === 'internal'">
+
+        <fieldset>
+          <legend>Internal Sales Person:</legend>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 gap-y-4">
+            {% include "org/_fld.html" with fld=form.internal_emp %}
+          </div>
+        </fieldset>
+      </div>
+
+      <div x-show="sales_typ === 'external'">
+
+        <fieldset>
+          <legend>External Sales Person:</legend>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 gap-y-4">
+
+
+            {% include "org/_fld.html" with fld=form.company_name %}
+            {% include "org/_fld.html" with fld=form.sales_id %}
+          </div>
+
+          <fieldset>
+            <legend>Address:</legend>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 gap-y-4">
+
+              {% include "org/_fld.html" with fld=form.line1 %}
+              {% include "org/_fld.html" with fld=form.line2 %}
+              {% include "org/_fld.html" with fld=form.city %}
+              {% include "org/_fld.html" with fld=form.state_prov %}
+              {% include "org/_fld.html" with fld=form.country %}
+              {% include "org/_fld.html" with fld=form.pincode %}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Statutory Info:</legend>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 gap-y-4">
+
+              {% include "org/_fld.html" with fld=form.pan_no %}
+              {% include "org/_fld.html" with fld=form.gst_no %}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Credentials:</legend>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 gap-y-4">
+
+              {% include "org/_fld.html" with fld=form.password %}
+              {% include "org/_fld.html" with fld=form.confirm_password %}
+            </div>
+          </fieldset>
+        </fieldset>
+      </div>
+
+      <div class="flex space-x-4 items-baseline mt-8">
+
+        <input type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" value="Save">
+        <a href="{{cancel_url}}" class="text-blue-600 visited:text-purple-600">Cancel</a>
+      </div>
+    </div>
+
+  </form>
+
+{% endblock %}

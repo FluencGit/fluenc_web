@@ -1,0 +1,38 @@
+mod: Module 3
+uniq_id: hm3
+title: Foundation to Functional English - Introduction to functional grammar
+intro_video:
+  uniq_id: hm3in
+  url: m3/FluenC_Mod_3.mp4
+  voiceover: |
+
+    The base of a multi storied building is its strong foundation.
+
+    Similarly, the base of an excellent English speaker is functional grammar.
+    Functional English provides the base for effective communication and a good understanding of reading, writing, listening and speaking.
+
+    To support this, it is very important to understand and apply the aspects of Spoken English in everyday conversation. To begin this, we must learn the key points of situational grammar so that we communicate what we want to say without any grammatical errors. We have already started the journey to gain a strong hold over functional or situational grammar with learning the parts of speech.
+
+    In this module we will further explore this with,
+    a. Statements, Questions, Commands/Requests and Exclamations
+    b. Naming words and Types
+    c. Naming words, Number and Gender
+
+chunks:
+- content: |
+
+    <p><b>Topics in this module</b></p>
+
+    <p><ul><li>Statements, Questions, Commands/Requests and Exclamations</li>
+              <li>Naming words and Types</li>
+              <li>Naming words, Number and Gender</li></ul></p>
+
+    <p><b>Important points to understand in this module</b></p>
+      <ul><li>Functional or situational grammar and how to use it in spoken language.</li></ul>
+
+closing : |
+  
+    <p>
+     <b>We will now move on to Topic 1 in this module.<br>
+        Happy learning!</b>
+    </p>

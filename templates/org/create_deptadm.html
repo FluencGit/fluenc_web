@@ -1,0 +1,50 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+
+{% block content %}
+
+  <div class="flex space-x-4">
+
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white"> {% if adm %} Update {% else %} New {% endif %} Department Admin </h1>
+  </div>
+
+  <div class="flex space-x-4 mt-4">
+    <div>Institution: <a class="text-blue-600 visited:text-purple-600" href="{% url 'detail_institution' pk=inst %}">{{inst_obj.title}}</a></div>
+    <div>Id: {{inst_obj.uniq_id}}</div>
+
+    <div>Dept: {{dept_obj.title}}</div>
+  </div>
+
+  {% include "org/_non_fld_err.html" with form_non_fld_errors=form.non_field_errors %}
+
+  <form action="" method="post" novalidate>
+    {% csrf_token %}
+    <div class="grid grid-cols-1 md:w-2/3 gap-4 mt-8">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+
+
+
+        {% for hidden in form.hidden_fields %}
+          {{ hidden }}
+        {% endfor %}
+{# Include the visible fields #}
+        {% for field in form.visible_fields %}
+          {% include "org/_fld.html" with fld=field %}
+        {% endfor %}
+
+      </div>
+
+      <div class="flex space-x-4 items-baseline">
+
+        <input type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" value="Save">
+        <a href="{{cancel_url}}" class="text-blue-600 visited:text-purple-600">Cancel</a>
+      </div>
+
+    </div>
+
+  </form>
+
+{% endblock %}

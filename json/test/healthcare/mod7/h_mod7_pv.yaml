@@ -1,0 +1,181 @@
+mod: Module 7
+uniq_id: hm7
+topics:
+  - title: Pronunciation and Vocabulary
+    name: Pronunciation & Vocabulary    
+    uniq_id: hm7pv
+    order: 4
+    sections:
+      - title: Pronunciation tip  
+        uniq_id: hm7pvr1
+        type: text-reading
+        instructions_as_text: Words and their sounds
+        chunks:          
+          - content: |
+              <br><b>Have you ever wondered why we write the word  as "island" but pronounce it as 'iland'</b>
+              <br>Is it because of the presence of silent letter 's'.<br> 
+              In fact, about sixty percent of English words contain a silent letter. Silent letters are letters in words that are not pronounced when the word is spoken. They are letters that are present in the written form of the word but have no corresponding sound in the spoken form. Silent letters are an interesting and often confusing aspect of English spelling and pronunciation. There are also many words in English that are spelled the same but have different pronunciations depending on the context where it is used. On the other hand, there are also words that have different spellings but with the same pronunciation. Let's understand more about these words in detail.
+          
+          - content: |
+              <br><b>Examples</b>
+              <br><b>Silent letters</b>
+               <ul>
+                <li>'k' in 'knight</li>
+                <li>'w' in 'wrist'</li>
+                <li>'b' in 'doubt'</li></ul>
+
+              <b>Same word different pronunciation</b>
+               <ul>
+                <li>I <b>live</b> in Bangalore - 'live' acts as a verb</li>
+                <li>I went to a <b>live</b> concert - 'live' acts as an adjective</li></ul>
+              The word 'live' in the above sentences has the same spelling but has different meaning and pronunciation.
+              <br><b>Different words same pronunciation</b>
+               <ul>
+                <li>I need a <b>break</b> from my hectic work schedule</li> 
+                <li>Make sure to apply the <b>brake</b> slowly and steadily to avoid skidding.</li></ul>
+              The words 'break' and 'brake' in the above sentences sound the same, but they have different meanings and different spellings.
+
+      - title: Vocabulary Tip
+        uniq_id: hm7pvr2
+        type: assoc-words-ans
+        capture_q_a: yes        
+        chunks:          
+          - content: 
+            - |
+              <b>Homonyms and Homophones</b>
+              <br><b>Homonyms</b> are words with the same pronunciation and same spellings but different meanings.
+              <br><b>Examples:</b>
+              <br>Bat - mammal<br>
+                 Bat - cricket bat<br>
+
+              Book - to book ticket<br>
+              Book - a book that we can read<br>
+
+              Rock - rock band<br>
+              Rock - big stones<br>
+              <b>Homophones</b> are words that have the same pronunciation but different meanings and different spellings.<br>
+              <b>Examples:</b><br>
+              <br>Coarse - a coarse powder<br>
+                 Course - enrolling in a course<br>
+
+              Flour - wheat flour<br>
+              Flower - blooming flower<br>
+
+              Grate - to grate cheese<br>
+              Great - a great opportunity
+                        
+          - instructions_as_text: Find the homophone word 2 with the help of synonyms.
+            content: 
+                             
+              - questions:
+                  - question:
+                    card:
+       
+                      1_Synonym: Asking for information
+                      Homophone-word-1: What
+                      2_Synonym: Unit of power
+                      Homophone-word-2: $blank$
+                    ans:
+                    - Watt
+                    user_ans: []
+                    is_correct: ''
+                    
+                  - question:
+                    card:  
+                      1_Synonym: Sweet at end of meal
+                      Homophone-word-1: Dessert
+                      2_Synonym: Dry region
+                      Homophone-word-2: $blank$
+                    ans:
+                    - Desert
+                    user_ans: []
+                    is_correct: ''
+                
+                  - question:
+                    card:
+                      1_Synonym: Money
+                      Homophone-word-1: Cash
+                      2_Synonym: Temporary storage area 
+                      Homophone-word-2: $blank$
+                    ans:
+                    - Cache
+                    user_ans: []
+                    is_correct: ''
+                  
+                  - question:
+                    card:
+                      1_Synonym: Smell or Aroma
+                      Homophone-word-1: Scent
+                      2_Synonym: Unit of currency
+                      Homophone-word-2: $blank$
+                    ans:
+                    - Cent
+                    user_ans: []
+                    is_correct: ''
+                  
+                  - question:
+                    card:
+                      1_Synonym: Food made from grains
+                      Homophone-word-1: Cereal
+                      2_Synonym: Occuring in sequence
+                      Homophone-word-2: $blank$
+                    ans:
+                    - Serial
+                    user_ans: []
+                    is_correct: ''
+                  
+                  - question:
+                    card:
+                      1_Synonym: Alloy of iron
+                      Homophone-word-1: Steel
+                      2_Synonym: Take without permission
+                      Homophone-word-2: $blank$
+                    ans:
+                    - Steal
+                    user_ans: []
+                    is_correct: ''
+
+                  - question:
+                    card:
+                      1_Synonym: To exchange goods for money
+                      Homophone-word-1: Sell
+                      2_Synonym: Basic unit of battery
+                      Homophone-word-2: $blank$
+                    ans:
+                    - Cell
+                    user_ans: []
+                    is_correct: ''
+
+      - instructions_as_text: |
+           Look at these words below. Let's first learn the meaning and then pronounce them correctly.
+        tech: |
+          "Tech - Highlight the background of each particular row for 5 seconds when a specific word is being spoken."
+        uniq_id: hm7pvd
+        type: dictionary
+        listen_now: yes
+        title: Listen
+
+        chunks:
+          - content:
+              - cards: 
+                                                         
+                  - word: Oncology 
+                    meaning: the study and treatment of tumours.
+                    pronun:
+                      audio_url: m7/m7pv/H_M7_PV_Word_1.mp3
+                      text: On<b>co</b>logy 
+                    ex: The oncologist prescribed chemotherapy to treat the patient's cancer.
+                
+                  - word: Trauma
+                    meaning: physical injury to a body part
+                    pronun:
+                      audio_url: m7/m7pv/H_M7_PV_Word_2.mp3
+                      text: <b>Tra</b>uma
+                    ex: The trauma to the liver was high due to the accident.
+                
+                  - word: Paediatrician 
+                    meaning: the doctor of medicine dealing with children and their diseases.
+                    pronun:
+                      audio_url: m7/m7pv/H_M7_PV_Word_3.mp3
+                      text: Paedia<b>tri</b>cian 
+                    ex: The paediatrician recommended a vaccination schedule for the newborn baby to protect against certain illnesses.

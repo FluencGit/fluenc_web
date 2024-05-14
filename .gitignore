@@ -1,0 +1,7 @@
+*.pyc
+staticfiles/
+mediafiles/
+tmp*
+.ropeproject*
+*.zip
+fluenc_web/.env*

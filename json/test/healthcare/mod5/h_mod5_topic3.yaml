@@ -1,0 +1,440 @@
+mod: Module 5
+uniq_id: hm5
+topics:
+  - name: Topic 3 
+    title: Modals and Modifying words
+    uniq_id: hm5t3
+    order: 3    
+    video:
+      uniq_id: hm5t3in
+      url: m5/m5t3/M5T3.mp4
+      voiceover: |
+        Shall we talk about modal verbs?
+        Did you know that the word 'can' is a modal verb?
+
+        But what are these modals?
+
+        Modal verbs are one of the most important sections of English grammar. When a speaker is speaking about possibility and probability, or making requests, making offers or asking for permissions they use modal verbs.
+
+        The modal verbs are actually different from the normal verbs, that is because modal verbs are not used separately. They do not reflect a certain action or state and are always used along with other action words. They also do not have tenses like Action verbs. They are the Emoticons of language.
+
+        Modal verbs are not main verbs but are helping verbs that indicate various levels of concepts like certainty, possibility, duty.
+        Modal verbs have only one form. They do not change for person or tense.
+        Modal verbs cannot be used alone, without a main verb in a sentence, except in short answers:
+        For example-
+        • "Can you see him?"
+        • " Yes, I can."
+        • "Should I call him?"
+        • "No, you shouldn't.
+
+    sections:
+      - title: Read
+        uniq_id: hm5t3r1
+
+        type: text-reading
+
+        chunks:
+          - instructions_as_text: |
+              Modals - The Emoticons of language
+              Let us look at them in detail
+              Use of Can, Could, May and Might
+            content:
+              - cards:
+                  - expression:
+                      image_url: m5/m5t3/Ability.jpg
+                      text: Ability or capacity
+                      modal: Can
+                    ex: |
+                      <ul><li><b>Can</b> you read French?</li>
+                          <li>I <b>can</b> feel my heartbeat.increasing during exercise.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Possibility.jpg
+                      text: |
+                        Possibility of an action or event.( May is usually used to refer to a less likely possibility than Can)
+                      modal: Can, May
+                    ex: |
+                      <ul><li><b>Can</b> this be true?</li>
+                          <li>You <b>may</b> experience some mild discomfort after the procedure.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/A_wish.jpg
+                      text: A wish
+                      modal: May
+                    ex: |
+                      <ul><li><b>May</b> you live happily.</li>
+                          <li><b>May</b> you have a speedy recovery from your surgery.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Could_might.jpg
+                      text: Past equivalents of Can and May
+                      modal: Could, Might
+                    ex: |
+                      <ul><li>I <b>could</b> swim across the lake when I was young.</li>
+                          <li>If you don’t take your medication as prescribed,you <b>might</b> experience some side effects.</li></ul>
+
+                  - expression:
+                      image_url:
+                      text: Less positive versions of Can and May
+                      modal: Could, Might
+                    ex: |
+                      <ul><li>It <b>might</b> rain tonight.</li>
+                          <li>I <b>could</b> attend the seminar on AI.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/permission.jpg
+                      text: Permission, to make a request
+                      modal: Could
+                    ex: |
+                      <ul><li><b>Could</b> you pass me the water jug?</li>
+                          <li><b>Could</b> you please fill out the medical form before your appointment?.</li></ul>
+
+      - title: Read
+        uniq_id: hm5t3r2
+
+        type: text-reading
+
+        chunks:
+          - instructions_as_text: |
+              Use of Shall, Will, Would, Should, Ought to and Must
+            content:
+              - cards:
+                  - expression:
+                      image_url: m5/m5t3/simple_future.jpg
+                      text: The simple future
+                      modal: Will, Shall
+                    ex: |
+                      <ul><li>When <b>shall</b> we see you again?</li>
+                          <li>We <b>will</b> have him shifted to the general ward tomorrow.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Questions_in_the_first-person.jpg
+                      text: Questions in the first-person
+                      modal: Shall
+                    ex: |
+                      <ul><li><b>Shall</b> I open the window?</li>
+                          <li><b>Shall</b> I coordinate with the health insurance  team?</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Making_suggestions.png
+                      text: |
+                        Making suggestions,
+                        Making an offer
+                        Asking for advice
+                      modal: Shall
+                    ex: |
+                      <ul><li><b>Shall</b> we go out for dinner tonight?</li>
+                          <li>We <b>shall</b> perform a physical examination to determine the cause of your symptoms.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Willingness_promise.png
+                      text: Willingness, promise, determination, threat, and refusal
+                      modal: Will
+                    ex: |
+                      <ul><li>I <b>will</b> lend you the money tomorrow.</li>
+                          <li>I <b>will</b> take my medicine every day to control my diabetes and stay healthy.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Past_equivalents_of_Shall_and_Will.png
+                      text: Past equivalents of Shall and Will
+                      modal: Would, Should
+                    ex: |
+                      <ul><li>You <b>should</b> keep your promise.</li>
+                          <li>As a safety precaution, we <b>would</b> always follow guidelines during fire accidents.</li></ul>
+                  - expression:
+                      image_url: m5/m5t3/Advice.png
+                      text: Advice, Make recommendations, Duty
+                      modal: Should, Ought to
+                    ex: |
+                      <ul><li>I feel you <b>should</b> think twice.</li>
+                          <li>You <b>ought to</b> consider the safety regulations when designing a new product.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Obligation.jpg
+                      text: Obligation, Necessity
+                      modal: Ought to, Need to
+                    ex: |
+                      <ul><li>You <b>ought to</b> follow the rules.</li>
+                          <li>We <b>need to</b> take your temperature to check if you have a fever.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Urgency_or_importance_in_a_situation.jpg
+                      text: |
+                        Urgency or importance in a situation,
+                        Strong obligation or necessity
+                      modal: Must
+                    ex: |
+                      <ul><li>You <b>must</b> be responsible.</li>
+                          <li>You <b>must</b> rest and drink plenty of fluids to recover from the flu.</li></ul>
+
+      - title: Write
+        subtitle: Practice 1
+        tech: "Tech instructions - Grammar check"
+        uniq_id: hm5t3p1
+        type: form_sentence_using_modal
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Form sentences using these Modals.
+            content:
+              - questions:
+
+                  - question: Can
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: May
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: Might
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: Shall
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: Will
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: Should
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: Must
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+      - title: Listen
+        instructions_as_text: Modifying words
+        uniq_id: hm5t3r3
+        type: audio_bytes
+        chunks:
+          - voiceover: |
+              <p>Modifying words or Adverbs play an important role in communication as they modify verbs, adjectives, and other adverbs to provide additional information about the action or state being described.</p>
+              <ul><li><i>For example, consider the following sentence without an adverb:</i></li>
+                  <li><b><i>"She walked to the store."</i></b></li>
+                  <li>This sentence is grammatically correct and conveys the basic information that she walked to the store. However, it doesn't provide any additional details about how she walked, how long it took, or how she felt while walking.</li>
+              
+                  <li><i>Now, consider the following sentences with adverbs:</i></li>
+                  <li><b><i>"She briskly walked to the store in just ten minutes, feeling energised."</i></b></li>
+                  <li>These adverbs add more details about the action and provide a clearer picture of what happened. The word "briskly" modifies the verb "walked" to indicate the pace of the action, "just" modifies the time frame to provide a more specific detail, and "energised" modifies the feeling to indicate her emotional state during the action.</li></ul>
+
+            audio_url: hm5/hm5t3/HM5_T3_R2.mp3
+            listen_now: yes
+
+      - title: Read
+        uniq_id: hm5t3r4
+        type: text-reading
+        chunks:
+
+          - instructions_as_text: Let us understand them better
+            content: |
+              <p><b><u>Modifying words</u></b><br>
+              Adverbs are one of the four major word classes, along with nouns, verbs and adjectives. We use<br> adverbs to add more information about a verb, an adjective or another adverb. They are usually<br> words ending in <b>ly.</b></p>
+              <p>Here are some examples.
+               <ul>
+                <li>Please move it <b>carefully.</b></li>
+                <li>Sheela swims <b>well.</b></li>
+                <li>Rehan runs <b>fast.</b></li>
+                <li>I haven't met her <b>recently.</b></li></ul></p>
+
+          - content: 
+              - |
+                <p><b><u>Adverbs: meanings and functions</u></b></p>
+                <p>Adverbs have many different meanings and functions. They are especially important for indicating<br> the time, manner, place, degree and frequency of something.</p>
+
+              - table:
+                  -
+                    - Time
+                    - <b>Soon</b>, a nurse will check your blood pressure before giving your medications.
+                  -
+                    - Manner
+                    - The blood was drawn <b>painlessly</b> by the nurse.
+                  -
+                    - Place
+                    - The restaurant is <b>nearby</b>.
+                  -
+                    - Degree
+                    - The accuracy of the measurement decreased <b>marginally</b>.
+                  -
+                    - Frequency
+                    - We conduct safety inspections <b>periodically</b>.
+
+
+      - title: Write
+        subtitle: Practice 2
+        uniq_id: hm5t3wp2
+        tech: "Tech instructions – Users will drag and drop the words into the blanks. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+
+        type: q_ans_drop_down
+        capture_q_a: yes
+
+        score: 0
+
+        chunks:
+          - instructions_as_text: Choose an appropriate adverb from the list below.
+              
+            content:
+              - questions:
+
+                  - question: 1. Safety inspections are $select$ performed regularly at the hospitals.
+                    options:
+                      - always
+                      - never
+                      - usually
+                      - once
+                      - often
+                    ans:
+                      - Safety inspections are usually performed regularly  at the hospitals.
+                    bold_ans:
+                      - Safety inspections are <span style="background:lightgreen;">usually</span> performed regularly  at the hospitals.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 2. This new technology has $select$ been used in our medical camps before.
+                    options:
+                      - always
+                      - never
+                      - usually
+                      - once
+                      - often
+                    ans:
+                      - This new technology has never been used in our medical camps  before.
+                    bold_ans:
+                      - This new technology has <span style="background:lightgreen;">never</span> been used in our medical camps  before.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 3. I have been to the medical camp just $select$.
+                    options:
+                      - always
+                      - never
+                      - usually
+                      - once
+                      - often
+                    ans:
+                      - I have been to the medical camp just once.
+                    bold_ans:
+                      - I have been to the medical camp just <span style="background:lightgreen;">once</span>.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 4. We $select$ seek to optimize performance and efficiency in our hospital systems.
+                    options:
+                      - always
+                      - never
+                      - usually
+                      - once
+                      - often
+                    ans:
+                      - We always seek to optimize performance and efficiency in our hospital systems.
+                    bold_ans:
+                      - We <span style="background:lightgreen;">always</span> seek to optimize performance and efficiency in our hospital systems.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 5. My grandparents live in Coimbatore. I visit them $select$ .
+                    options:
+                      - always
+                      - never
+                      - usually
+                      - once
+                      - often
+                    ans:
+                      - My grandparents live in Coimbatore. I visit them often .
+                    bold_ans:
+                      - My grandparents live in Coimbatore. I visit them <span style="background:lightgreen;">often</span> .
+                    user_ans: []
+                    is_correct: ''
+
+      - uniq_id: hm5t3lp3
+        title: Listen
+        subtitle: Practice 3
+        tech: "Tech instructions - Grammar check"
+        type: audio_bytes
+
+        chunks:
+          - audio_url: hm5/hm5t3/HM5_T3_R3.mp3
+            instructions_as_text: |
+              Can you do anything creative? 
+              For example, can you sing, dance, play a musical instrument, paint, draw, or write poetry?
+              You might become famous tomorrow.
+              Listen to this audio byte about how I became famous and then you can speak about how you are going to develop your skills to become famous like me.
+            listen_now: yes
+
+            voiceover: |
+              Hi, I am Maya, and I am passionate about medical research. I <b>can</b> analyze complex medical data with ease, and I <b>used to</b> always dream of making a difference in the world by discovering new treatments for diseases. My parents have said that I <b>was</b> always fascinated by medical books even as a child. Once, I participated in an international medical research competition, and I felt a strong urge that I <b>must</b> win the competition. I knew that I <b>had to</b> use my knowledge and creativity to develop a breakthrough treatment for cancer. I <b>ought to</b> carefully conduct experiments and refine my research, making sure it was optimized for maximum effectiveness. During the competition, my findings showed promising results, impressing the judges and the audience alike. My hard work paid off, and I received widespread research performed exceptionally well, showcasing its potential. My recognition in the medical community. I <b>must</b> express my gratitude to my mentors and colleagues who always supported me.
+
+      - uniq_id: hm5t3sp4
+        title: Speak
+        subtitle: Practice 4
+        tech: "Tech instructions - Grammar check"
+
+        type: form_story_using_words
+        chunks:
+        - instructions_as_text: |
+            Express some of your abilities and capacities using the below mentioned Modals. Write down first in the space provided  in about 10-12 sentences and then you can speak the same. 
+
+          content:
+   
+            - questions:
+                - question: 
+                  words:
+                    - Can
+                    - Could
+                    - May
+                    - Might
+                    - Shall
+                    - Will
+                    - Would
+                    - Should
+                    - Ought to
+                    - Must
+
+                  ans: []
+                  user_ans: []
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  is_correct: '' 
+                  write_here: yes
+                  speak_now: yes
+                  grammar_check: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  no_of_sentences: 10
+                  record_time_limit_in_mins: 1
+          
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 3.<br>
+           All the best for Pronunciation and Vocabulary!</b></p>
+
+
+

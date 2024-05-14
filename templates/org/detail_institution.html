@@ -1,0 +1,117 @@
+{% extends "org/base.html" %}
+{% block content %}
+
+  <section>
+
+
+
+    {% include "org/_inst_tabs.html" %}
+
+    <div class="grid grid-cols-1 gap-y-4">
+
+
+
+      <div class="grid grid-cols-1 md:grid-cols-3">
+        <div><span class="font-semibold">Title:</span> {{inst.title}}</div>
+        <div><span class="font-semibold">Id:</span> {{inst.uniq_id}}</div>
+        <div><span class="font-semibold">Status:</span>
+
+          {% if inst.status == "new" %}
+
+            <span class="bg-red-100 text-red-800 text-md font-medium me-2 px-2.5 py-0.5 rounded dark:bg-red-900 dark:text-red-300">{{inst.status}}</span>
+          {% endif %}
+          {% if inst.status == "fin_approved" %}
+
+            <span class="bg-yellow-100 text-yellow-800 text-md font-medium me-2 px-2.5 py-0.5 rounded dark:bg-yellow-900 dark:text-yellow-300">{{inst.status}}</span>
+          {% endif %}
+          {% if inst.status == "onboarded" %}
+
+            <span class="bg-green-100 text-green-800 text-md font-medium me-2 px-2.5 py-0.5 rounded dark:bg-green-900 dark:text-green-300">{{inst.status}}</span>
+          {% endif %}
+          {% if inst.status == "deactivated" %}
+
+            <span class="bg-pink-100 text-pink-800 text-sm font-medium me-2 px-2.5 py-0.5 rounded dark:bg-pink-900 dark:text-pink-300">{{inst.status}}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3">
+        <div>
+          <span class="font-semibold">Logo: </span>
+          {% if inst.logo %}
+
+            <img src="{{inst.logo.url}}" alt="" width="100">
+          {% endif %}
+
+        </div>
+
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3"> <span><span class="font-semibold">Address:</span>
+        {{inst.line1|default_if_none:""}} {{inst.line2|default_if_none:""}} {{inst.area|default_if_none:""}} {{inst.city|default_if_none:""}} {{inst.state_prov|default_if_none:""}} {{inst.pincode|default_if_none:""}}</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3">
+
+        <div><span class="font-semibold">Pan No.: </span>{{inst.pan_no|default_if_none:""}}</div>
+        <div><span class="font-semibold">Gst No.: </span>{{inst.gst_no|default_if_none:""}}</div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3">
+        <div><span class="font-semibold">Contact:</span> {{inst.contact|default_if_none:""}}</div>
+        <div><span class="font-semibold">Email:</span> {{inst.email|default_if_none:""}}</div>
+        <div><span class="font-semibold">Ph:</span> {{inst.ph|default_if_none:""}}</div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3">
+        <div><span class="font-semibold">Domains:</span>
+          {% for dom in inst.domains.all %}
+            {{dom.title|default_if_none:""}},
+          {% endfor %}
+        </div>
+      <!-- <div><span class="font-semibold">Paid:</span> {{inst.paid_ind|default_if_none:""}}</div> -->
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3">
+        <div><span class="font-semibold">Total number of students:</span> {{stu_count}}</div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3">
+        <div><span class="font-semibold">Sales:</span> {{inst.sales|default_if_none:""}}</div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3">
+        <div><span class="font-semibold">Contract: </span>
+
+          {% if inst.contract %}
+            <a class="text-blue-600 visited:text-purple-600" href="{{inst.contract.url}}"> View Contract</a>
+          {% endif %}
+
+        </div>
+        <div><span class="font-semibold">Proforma Invoice:</span>
+
+          {% if inst.proforma_inv %}
+            <a class="text-blue-600 visited:text-purple-600" href="{{inst.proforma_inv.url}}"> View Proforma Invoice</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+<!--
+  <section>
+    <h5>Pricing</h5>
+    <div>Price: {{pricing.price}}</div>
+    <div>Discount: {{pricing.disc_perc}}</div>
+    <div>Intra State Taxes:
+
+      {% for tx  in pricing.intra_st_taxes.all%}
+        {{tx}},
+      {% endfor %}
+    </div>
+    <div>Inter State Taxes:
+
+      {% for tx in pricing.inter_st_taxes.all  %}
+        {{tx}},
+      {% endfor %}
+    </div>
+  </section>
+-->
+
+{% endblock content %}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+  </head>
+  <body >
+    {% if messages %}
+
+      {% for message in messages %}
+        {% if message.tags == "error" %}
+
+          <div  >
+            <h1 >  {{ message }} </h1>
+          </div>
+        {% else %}
+          <div >
+            <h1 >  {{ message }} </h1>
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+
+    <h1 > Welcome Back!!</h1>
+    <h2 > Login to continue</h2>
+    <div  >
+
+      </br>
+      </br>
+      <form method="POST" > {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit"  >Submit</button>
+        <p><b> Create an account? </b><a href="{% url 'register' %}">Register here</a>.</p>
+      </div>
+    </form>
+  </body>
+</html>

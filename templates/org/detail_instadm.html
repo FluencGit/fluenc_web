@@ -1,0 +1,37 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+
+{% block content %}
+  {% if inst_obj %}
+
+    {% include "org/_inst_tabs.html" with inst=inst_obj %}
+  {% endif %}
+
+
+  <div class="flex items-baseline place-content-between">
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Institution Admin Detail</h1>
+    <a href="{{cancel_url}}" class="text-blue-600 visited:text-purple-600">Back</a>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 mt-4">
+    <div>Institution: <a class="text-blue-600 visited:text-purple-600" href="{% url 'detail_institution' pk=inst %}">{{inst_obj.title}}</a></div>
+    <div>Id: {{inst_obj.uniq_id}}</div>
+
+  </div>
+
+  <div class="grid grid-cols-1 gap-y-4 mt-8">
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+
+      <div><span class="font-semibold">Full Name : </span>{{adm.full_name}}</div>
+      <div><span class="font-semibold">Position : </span>{{adm.position}}</div>
+      <div><span class="font-semibold">Email : </span>{{adm.email}}</div>
+      <div><span class="font-semibold">Ph : </span>{{adm.ph}}</div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      <div><span class="font-semibold">User: </span>{{adm.user}}</div>
+    </div>
+  </div>
+{% endblock content %}

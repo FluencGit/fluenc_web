@@ -1,0 +1,174 @@
+mod: Module 5
+uniq_id: em5
+topics:
+  - name: Pronunciation & Vocabulary
+    title: Pronunciation and Vocabulary
+    uniq_id: em5pv
+    order: 4
+    sections:
+      - title: Pronunciation tip
+        uniq_id: em5pvr1
+        instructions_as_text: Pitch and Volume of a speech
+        type: text-reading
+        chunks:
+          - content: |
+              <br>Let us understand Pitch and Volume of a speech by understanding the differences between them.              
+               <ul>
+                <li>Pitch refers to the high or low sound of your voice, while volume refers to how loud or soft you speak.</li>
+                <li>By changing your pitch and volume, you can highlight specific words, express various emotions, and make your speech more interesting.</li>
+                <li>Pitch is determined by how quickly or slowly your vocal cords vibrate, while volume is affected by the size of the sound waves you create.</li>
+                <li>It can affect the impact of your message and the way it is perceived by others.</li>
+                <li>Loud sounds have larger sound waves and are typically associated with strong emotions or emphasis, while soft sounds have smaller sound waves and may suggest calmness or<br> subtlety.</li>
+                <li>The volume of your speech can be adjusted to suit the situation, convey the appropriate tone, and maintain the listener's interest.</li></ul>
+
+                
+      - title: Pronunciation tip
+        uniq_id: em5pvr2
+        type: audio_bytes
+        chunks:
+
+          - instructions_as_text: Lets see some example for pitch and volume of a sentence and the outcome of it
+            audio_url: em5/em5pv/EM5_PVR1.mp3
+            listen_now: yes
+            voiceover: |
+              <ul>
+               <li>High pitch - "Saritha spoke in a high voice to show how excited she was about her upcoming trip to Paris."</li>
+               <li>Low Pitch - "Salman lowered his voice to sound more powerful and in control while he was giving his presentation."</li>
+               <li>Low Volume - "Prema spoke very quietly so that only her friend could hear her secret."</li>
+               <li>High Volume - "When he saw the fire spreading, he yelled at the top of his lungs so that everyone could hear and evacuate the building immediately."</li>
+               <li>Increased volume - "She talked in a flat voice but got louder to make sure everyone understood the urgency of the situation."</li></ul>
+
+      - title: Vocabulary Tip
+        uniq_id: em5pvr3
+        instructions_as_text: Context Cues
+
+        type: text-reading
+        capture_q_a: yes
+        chunks:
+          - content: |
+              <br>Context clues are hints found within a sentence, paragraph, or passage that a reader can use to<br> understand the meanings of new or unfamiliar words. By paying attention to these clues, we can<br> understand what the speaker means even if we don't know every word they use.
+
+              <br>They can be in form of,
+               <ul>
+                <li><u>Definition</u> - The word may be defined in the sentence.<br>
+                       Example: The speaker's words were <b>intelligible,</b> easy to understand, and crisp.<br>
+                       The word "intelligible" is defined here as "easy to understand".</li>
+
+                <li><u>Example</u> - There may be an example of the unknown word in the sentence or paragraph.<br>
+                       Example: <b>Celestial</b> bodies, including the sun, moon, and stars, have fascinated<br> man through the centuries. <br>
+                       Here the meaning of the word "celestial" is easy to understand with the help of examples of "sun, moon and stars". </li>
+
+                <li><u>Synonym</u> - There may be a clue word that means the same in the sentence or paragraph<br>
+                      Example: The mountain pass was a <b>tortuous</b> road, winding and twisting like a<br> snake around the mountainside.<br>
+                      The word "tortuous" means "winding and twisting." </li>
+
+                <li><u>Antonym</u> - There may be an opposite word that means the same in the sentence or<br> paragraph to help the reader<br>
+                      Example: When the light brightens, the pupils of the eyes contract; however, when it grows darker, they <b>dilate.</b><br>
+                      Here the word "Dilate" means the opposite of "contract."</li>
+               </ul>
+
+
+      - title: Vocabulary Tip
+        uniq_id: em5pvr4
+
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        chunks:
+
+          - instructions_as_text: Choose the synonym of the underlined words
+            content:
+              - questions:
+
+                  - question: |
+                      1. If you don't <u>curtail</u> your spending, you'll be broke in no time at all!
+                      Which word is the synonym of 'curtail'?
+                    options:
+                      - Follow
+                      - Buy
+                      - Reduce
+                    ans:
+                      - Reduce
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                      2. No word must ever leak out about this military action! It has to be a <u>clandestine</u> operation in order to succeed.
+                      Which word is the synonym of 'clandestine'?
+                    options:
+                      - Secret
+                      - Family
+                      - Useful
+                    ans:
+                      - Secret
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                      3. The chicken was not very tasty. It was very <u>bland</u> and definitely needed some seasoning.
+                    options:
+
+                      - Tasty
+                      - Tasteless
+                      - Spicy
+                    ans:
+                      - Tasteless
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                      4. Since it was dark, we used a flashlight to <u>illuminate</u> the room.
+                    options:
+                      - Darken
+                      - Brighten
+                      - Close
+                    ans:
+                      - Brighten
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                      5. The noise in the cricket stadium <u>escalated</u> when India won the match.
+                    options:
+
+                      - Increased
+                      - Decreased
+                      - Lessened
+
+                    ans:
+                      - Increased
+                    user_ans: []
+                    is_correct: ''
+
+      - instructions_as_text: |
+          Look at these words below. Let's first learn the meaning and then pronounce them correctly.
+        tech: "Tech - Highlight the background of each particular row for 5 seconds when a specific word is being spoken."
+
+        uniq_id: em5pvd
+
+        listen_now: yes
+        type: dictionary
+        title: Listen
+
+        chunks:
+          - content:
+              - cards:
+                  - word: Robust
+                    meaning: System or an object that is sturdy, reliable, and able to withstand difficult conditions.
+                    pronun:
+                      audio_url: m5/m5pv/E_M5_PV_Word1.mp3
+                      text: <b>Ro</b>bust
+                    ex: The robust construction of the bridge ensures it can withstand high winds and heavy traffic.
+
+                  - word: Function
+                    meaning: The purpose or role that something has or is intended to have. It means to work or operate in a particular way.
+                    pronun:
+                      audio_url: m5/m5pv/E_M5_PV_Word2.mp3
+                      text: <b>Func</b>tion
+                    ex: The new software program is designed to function more efficiently than the previous version.
+
+                  - word: Maintenance
+                    meaning: It refers to the process of preserving, protecting, and keeping something in good condition.
+                    pronun:
+                      audio_url: m5/m5pv/E_M5_PV_Word3.mp3
+                      text: Main<b>te</b>nance
+                    ex: Regular maintenance is essential for keeping a car running smoothly.

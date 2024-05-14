@@ -1,0 +1,289 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+
+    <script defer src="{% static 'alpine.min.js' %}"></script>
+    <script defer src="{% static 'htmx.min.js' %}"></script>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.3.4/dist/css/datepicker.min.css">
+
+  </head>
+  <body>
+
+    <nav class="fixed top-0 z-50 w-full bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+      <div class="px-3 py-3 lg:px-5 lg:pl-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center justify-start rtl:justify-end">
+            <button data-drawer-target="logo-sidebar" data-drawer-toggle="logo-sidebar" aria-controls="logo-sidebar" type="button" class="inline-flex items-center p-2 text-sm text-gray-500 rounded-lg sm:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
+              <span class="sr-only">Open sidebar</span>
+              <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path clip-rule="evenodd" fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z"></path>
+              </svg>
+            </button>
+            <img src="{% static 'Fluenc Logo - Transparent.png' %}" class="h-8 me-3" alt="Logo" />
+
+          </div>
+          <div class="flex items-center">
+            <div class="flex items-center ms-3">
+
+              <div class="px-4">
+                {% if request.user.is_authenticated %}
+                  <p class="text-sm text-gray-900 dark:text-white" role="none">
+                    {{request.user.email}}
+                  </p>
+                  <p class="text-sm font-medium text-gray-900 truncate dark:text-gray-300" role="none">
+                    {% if request.user.groups %}
+                      {{request.user.groups.first|default_if_none:""}}
+                    {% endif %}
+                  </p>
+                  </div>
+
+                {% endif %}
+              </div>
+              <div>
+                <button type="button" class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600" aria-expanded="false" data-dropdown-toggle="dropdown-user">
+                  <span class="sr-only">Open user menu</span>
+                  <div class="relative w-8 h-8 overflow-hidden bg-gray-100 rounded-full dark:bg-gray-600">
+                    <svg class="absolute w-10 h-10 text-gray-400 -left-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>
+                  </div>
+                </button>
+              </div>
+              <div class="z-50 hidden my-4 text-base list-none bg-white divide-y divide-gray-100 rounded shadow dark:bg-gray-700 dark:divide-gray-600" id="dropdown-user">
+                <div class="px-4 py-3" role="none">
+
+                  {% if request.user.is_authenticated %}
+                  <!--
+                    <p class="text-sm text-gray-900 dark:text-white" role="none">
+                      {{request.user}}
+                    </p>
+                    <p class="text-sm font-medium text-gray-900 truncate dark:text-gray-300" role="none">
+                      {{request.user.email}}
+                    </p>
+                    </div> -->
+                    <ul class="py-1" role="none">
+
+                      <li>
+                        <a href="{% url 'logout' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Sign out</a>
+                      </li>
+                    </ul>
+                  {% else %}
+                  {% endif %}
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <aside id="logo-sidebar" class="fixed top-0 left-0 z-40 w-64 h-screen pt-20 transition-transform -translate-x-full bg-white border-r border-gray-200 sm:translate-x-0 dark:bg-gray-800 dark:border-gray-700 " aria-label="Sidebar">
+        <div class="h-full px-3 pb-4 overflow-y-auto bg-white dark:bg-gray-800">
+
+          <ul class="space-y-2 font-medium">
+
+            {% if perms.org.view_dashboard %}
+
+              <li class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"><a href="{% url 'home' %}">Dashboard</a></li>
+            {% endif %}
+
+            {% if perms.org.view_suadmchangenotify %}
+
+              <li class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"><a href="{% url 'list_suadm_notifications' %}">Notifications
+
+                {% if request.notify_count > 0 %}
+                  <span class="bg-yellow-100 text-yellow-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-yellow-900 dark:text-yellow-300">{{request.notify_count}}</span>
+                {% endif %}
+
+
+              </a></li>
+            {% endif %}
+
+            {% if perms.org.view_institution %}
+
+              <li class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"><a href="{% url 'list_institution' %}">Institutions</a></li>
+            {% endif %}
+
+            {% if perms.org.view_institution %}
+
+              <li class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"><a href="{% url 'stu_mas_report' %}">Reports</a></li>
+            {% endif %}
+
+            <li>
+              <button type="button" class="flex items-center w-full p-2 text-base text-gray-900 transition duration-75 rounded-lg group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700" aria-controls="master_setup" data-collapse-toggle="master_setup">
+
+                <span class="flex-1 text-left rtl:text-right whitespace-nowrap">Master Setup</span>
+                <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+                </svg>
+              </button>
+              <ul id="master_setup" class="hidden py-2 space-y-2">
+
+                {% if perms.hostorg.view_hostadm %}
+
+                  <li class="flex items-center w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"><a href="{% url 'list_hostadm' %}">Host Admin</a></li>
+                {% endif %}
+
+                {% if perms.hostorg.view_sales %}
+
+                  <li class="flex items-center w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"><a href="{% url 'list_sales' %}">Sales contact</a></li>
+                {% endif %}
+                {% if perms.org.view_pricing %}
+
+                  <li class="flex items-center w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"><a href="{% url 'update_pricing' %}">Pricing</a></li>
+                {% endif %}
+                {% if perms.hostorg.view_taxclass %}
+
+                  <li class="flex items-center w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"><a href="{% url 'list_taxclass' %}">Tax class</a></li>
+                {% endif %}
+                {% comment %}
+                  
+                 {% if perms.hostorg.view_gst %}
+
+                  <li class="flex items-center w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"><a href="{% url 'list_gst' %}">Gst</a></li>
+                {% endif %}
+                {% endcomment %}
+
+                {% if perms.org.add_courseduration or perms.org.change_courseduration %}
+                  <li class="flex items-center w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"><a href="{% url 'update_coursedur' %}">Course Duration</a></li>
+
+                {% endif %}
+                {% if perms.org.add_passpercent or perms.org.change_passpercent%}
+                  <li class="flex items-center w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"><a href="{% url 'update_passpercent' %}">Pass Percentage</a></li>
+
+                {% endif %}
+
+              </ul>
+            </li>
+
+            {% if perms.ops.view_ticket %}
+              <li class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"><a href="{% url 'list_ticket' %}">Ticket</a></li>
+
+            {% endif %}
+
+            <li>
+              <button type="button" class="flex items-center w-full p-2 text-base text-gray-900 transition duration-75 rounded-lg group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700" aria-controls="manage_content" data-collapse-toggle="manage_content">
+
+                <span class="flex-1 text-left rtl:text-right whitespace-nowrap">Manage Content</span>
+                <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+                </svg>
+              </button>
+              <ul id="manage_content" class="hidden py-2 space-y-2">
+
+                <!--
+
+                {% if perms.module.add_modtmpl %}
+                  <li class="flex items-center w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"><a href="{% url 'import_mod' %}">Upload Content(yaml)</a></li>
+
+                {% endif %}
+-->
+                {% if perms.module.view_modulemedia %}
+                  <li class="flex items-center w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"><a href="{% url 'list_media' %}">Media</a></li>
+
+                {% endif %}
+                {% if perms.module.view_modtmpl %}
+                  <li class="flex items-center w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"><a href="{% url 'list_mod' %}">Content (yaml files)</a></li>
+
+                {% endif %}
+                {% if perms.module.view_modtmplupload %}
+                  <li class="flex items-center w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"><a href="{% url 'list_modtmplupload' %}">Upload Content (yaml files)</a></li>
+
+                {% endif %}
+              </ul>
+            </li>
+
+            {% if perms.notification.add_usernotification %}
+
+
+              <li class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"><a href="{% url 'send_notification' %}">App Notification</a></li>
+            {% endif %}
+
+          </ul>
+
+        </div>
+      </aside>
+
+      <div class="p-4 sm:ml-64">
+
+        <div class="p-4 mt-14">
+
+
+
+          {% if messages %}
+            <ul class="messages">
+              {% for message in messages %}
+                <li
+                  {% if message.tags == "info" %} class="p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400"{% endif %}
+
+                  {% if message.tags == "debug" %} class="p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400"{% endif %}
+
+                  {% if message.tags == "success" %} class="p-4 mb-4 text-sm text-green-800 rounded-lg bg-green-50 dark:bg-gray-800 dark:text-green-400"{% endif %}
+
+                  {% if message.tags == "warning" %} class="p-4 mb-4 text-sm text-yellow-800 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-300"{% endif %}
+
+                  {% if message.tags == "error" %} class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"{% endif %}
+
+                >{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+<!--
+Level Constant  Tag
+DEBUG   debug
+INFO  info
+SUCCESS   success
+WARNING   warning
+ERROR   error
+-->
+          {% block content %}
+
+          {% endblock content %}
+
+          <p class="my-10 text-sm text-center text-gray-500">
+            &copy; 2023 Fluenc. All rights reserved.
+          </p>
+        </div>
+      </div>
+
+
+      <script  src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.js"></script>
+
+
+      <script src="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.3.4/dist/js/datepicker-full.min.js"></script>
+
+      <script>
+
+        function ready(callback){
+        // in case the document is already rendered
+          if (document.readyState!='loading') callback();
+        // modern browsers
+          else if (document.addEventListener) document.addEventListener('DOMContentLoaded', callback);
+        // IE <= 8
+          else document.attachEvent('onreadystatechange', function(){
+            if (document.readyState=='complete') callback();
+          });
+        }
+
+        ready(function(){
+          document.querySelectorAll('[datepicker]').forEach(function (datepickerEl) {
+            new Datepicker(datepickerEl, {format : 'dd-mm-yyyy'});
+
+          });
+
+
+        });
+      </script>
+
+
+      {% block script %}
+
+      {% endblock script %}
+    </body>
+  </html>

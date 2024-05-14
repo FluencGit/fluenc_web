@@ -1,0 +1,131 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+
+{% block content %}
+
+
+  <div class="flex space-x-4">
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Ticket</h1>
+    {% if perms.ops.add_ticket %}
+
+      <a class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" href="{% url 'create_ticket'  %}">New Ticket</a>
+    {% endif %}
+
+
+  </div>
+
+  <div class="flex space-x-4">
+    <form action="" method="get" novalidate>
+      {% csrf_token %}
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+        {{filter.form.as_div}}
+      </div>
+
+      <input type="submit" value='Search' class="focus:outline-none text-white bg-yellow-400 hover:bg-yellow-500 focus:ring-4 focus:ring-yellow-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:focus:ring-yellow-900">
+
+    </form>
+
+  </div>
+
+  <div class="relative overflow-x-auto shadow-md sm:rounded-lg mt-4"><table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+    <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+      <tr>
+        <th class="px-3">Issue id</th>
+        <th class="px-3">Issue summary</th>
+        <th class="px-3">Category</th>
+        <th class="px-3">Status</th>
+        <th class="px-3">Issue date</th>
+        <th class="px-3">Issue description</th>
+        <th class="px-3">Institution</th>
+        <th class="px-3">Dept</th>
+        <th class="px-3">Institution admin</th>
+        <th class="px-3">Dept admin</th>
+        <th class="px-3">Student</th>
+        <th class="px-3">Assigned to</th>
+        <th class="px-3">Logged by</th>
+      </tr>
+    </thead>
+    {% for obj in page_obj %}
+
+      <tr>
+        <td class="px-3">{{obj.id}}
+
+          {% if perms.ops.view_ticket %}
+
+
+            | <a class="text-blue-600 visited:text-purple-600" href="{% url 'detail_ticket' pk=obj.id %}">Detail</a>
+          {% endif %}
+          {% if perms.ops.change_ticket %}
+
+            | <a class="text-blue-600 visited:text-purple-600" href="{% url 'update_ticket' pk=obj.id %}">Update</a>
+          {% endif %}
+
+
+        </td>
+        <td class="px-3">{{obj.issue_summ|default_if_none:""}}</td>
+        <td class="px-3">{{obj.cat|default_if_none:""}}</td>
+        <td class="px-3">
+
+
+          {% if obj.status == "new" %}
+
+            <span class="bg-red-100 text-red-800 text-sm font-medium me-2 px-2.5 py-0.5 rounded dark:bg-red-900 dark:text-red-300">{{obj.status}}</span>
+          {% endif %}
+          {% if obj.status == "assigned" or obj.status == "reassigned"  %}
+
+            <span class="bg-blue-100 text-blue-800 text-sm font-medium me-2 px-2.5 py-0.5 rounded dark:bg-blue-900 dark:text-blue-300">{{obj.status}}</span>
+
+          {% endif %}
+          {% if obj.status == "wip"   %}
+
+            <span class="bg-yellow-100 text-yellow-800 text-sm font-medium me-2 px-2.5 py-0.5 rounded dark:bg-yellow-900 dark:text-yellow-300">{{obj.status}}</span>
+          {% endif %}
+          {% if obj.status == "fixed"   %}
+
+            <span class="bg-yellow-100 text-yellow-800 text-sm font-medium me-2 px-2.5 py-0.5 rounded dark:bg-yellow-900 dark:text-yellow-300">{{obj.status}}</span>
+          {% endif %}
+          {% if obj.status == "closed" %}
+
+            <span class="bg-green-100 text-green-800 text-sm font-medium me-2 px-2.5 py-0.5 rounded dark:bg-green-900 dark:text-green-300">{{obj.status}}</span>
+          {% endif %}
+          {% if obj.status == "cancelled" %}
+
+            <span class="bg-gray-100 text-gray-800 text-sm font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-gray-300">{{obj.status}}</span>
+          {% endif %}
+        </td>
+        <td class="px-3">{{obj.issue_dt|date:'d-m-Y'}}</td>
+        <td class="px-3">{{obj.issue_desc|default_if_none:""}}</td>
+        <td class="px-3">{{obj.institution|default_if_none:""}}</td>
+        <td class="px-3">{{obj.dept|default_if_none:""}}</td>
+        <td class="px-3">{{obj.inst_adm|default_if_none:""}}</td>
+        <td class="px-3">{{obj.dept_adm|default_if_none:""}}</td>
+        <td class="px-3">{{obj.student|default_if_none:""}}</td>
+        <td class="px-3">{{obj.assigned_to|default_if_none:""}}</td>
+        <td class="px-3">{{obj.logged_by}}</td>
+
+      </tr>
+
+    {% endfor %}
+
+  </table></div>
+  <div class="pagination">
+    <span class="step-links">
+      {% if page_obj.has_previous %}
+        <a class="text-blue-600 visited:text-purple-600" href="?page=1">&laquo; first</a>
+        <a class="text-blue-600 visited:text-purple-600" href="?page={{ page_obj.previous_page_number }}">previous</a>
+      {% endif %}
+
+      <span class="current">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+      </span>
+
+      {% if page_obj.has_next %}
+        <a class="text-blue-600 visited:text-purple-600" href="?page={{ page_obj.next_page_number }}">next</a>
+        <a class="text-blue-600 visited:text-purple-600" href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+      {% endif %}
+    </span>
+  </div>
+{% endblock %}

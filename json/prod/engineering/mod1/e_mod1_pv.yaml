@@ -1,0 +1,105 @@
+mod: Module 1
+topics:
+- uniq_id: em1pv
+  order: 4
+  title: Pronunciation and Vocabulary
+  name: Pronunciation & Vocabulary
+  sections:
+  - uniq_id: em1pvr1
+    title: Pronunciation tip
+    type: text-reading
+    chunks:
+    - instructions_as_text: Accent vs Pronunciation
+      content: |
+        <ul>
+         <li>The Oxford dictionary defines accent as 'a distinct and unique way of pronouncing words in a language, especially one associated with a particular country, area, or social class.'</li>
+         <li>Pronunciation is the way we pronounce each syllable of a word, and the syllable we stress on.</li>
+         <li>Accent is the language rhythm and melody, which sets apart regional variations of the same language, like British English, Indian English, American English and Australian English.</li>
+         <li>To have a neutral accent, we need to simply pronounce words in English correctly with no or less mother tongue influence or regional accent influence.</li>
+         <li>It is much more important to focus on pronunciation as each word in English is meant to be pronounced in a certain way.</li></ul>
+
+  - uniq_id: em1pvr2
+    type: text-reading
+    title: Pronunciation tip
+
+    chunks:
+      - instructions_as_text: Try pronouncing these words.
+        content:
+          - table:
+              -
+                - Communication
+                - Skills
+              -
+                - Programming
+                - Solution
+              -
+                - Dictionary
+                - Designing
+
+          - |
+            <b>Now let's listen to the correct pronunciation.</b>
+
+          - audio_url: m1/m1pv/EM1PVR1_-_words.mp3
+            listen_now: yes
+            voiceover: |
+              Communication
+              Skills
+              Programming
+              Solution
+              Dictionary
+              Designing
+
+
+    tech: |
+      Pop up the voice recordings of the words after giving 30 seconds for them to read through the words.
+
+  - uniq_id: em1pvr3
+    type: text-reading
+    title: Vocabulary Tip
+    image_url: ''
+    chunks:
+    - instructions_as_text: The vocabulary model
+      content:
+        - image_url: m1/m1pv/PV_Vocabulary_model.png
+
+        - |
+          <ul>
+           <li>Vocabulary is the total number of words one knows in a particular language.</li>
+           <li>There are some words that we understand but hesitate to use, that is your passive vocabulary. We are comfortable in using other words while speaking, that is your active vocabulary.</li>
+           <li>The greater number of words in your active vocabulary, the better you are able to express yourself in any Language and this applies to English too!</li>
+           <li>Study The Vocabulary model and use it well to increase your active vocabulary.</li></ul>
+
+  - uniq_id: em1pvd
+    tech: |
+      Highlight the background of each particular row for 5 seconds when a specific word is being spoken.
+    type: dictionary
+    title: Listen
+    chunks:
+      - instructions_as_text: |
+          Look at these words below. Let's first learn the meaning and then pronounce them correctly.
+        content:
+          - cards:
+              - word: Language
+                meaning: A system of communication used by humans to convey meaning, feelings, and ideas
+                pronun:
+                  audio_url: m1/m1pv/E_M1_PV_Word_1.mp3
+                  text: |
+                    <b>lang</b>uage
+                ex: English is a foreign language.
+              - word: Quality
+                meaning: It refers to the standard or level of something as measured against other things of a similar kind; it can also refer to the degree of excellence of something.
+                pronun:
+                  audio_url: m1/m1pv/E_M1_PV_Word_2.mp3
+                  text: |
+                    <b>Qual</b>ity
+                ex: The quality of the customer service was excellent at the jewellery shop.
+              - word: Algorithm
+                meaning: Set of instructions or a step-by-step procedure for solving a problem or accomplishing a task
+                pronun:
+                  audio_url: m1/m1pv/E_M1_PV_Word_3.mp3
+                  text: |
+                    <b>al</b>gorithm
+                ex: Ram is good at algorithms and problem solving.
+
+
+

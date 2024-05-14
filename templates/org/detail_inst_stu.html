@@ -1,0 +1,109 @@
+{% extends "org/base.html" %}
+{% block content %}
+
+  <section>
+
+    {% include "org/_inst_tabs.html" %}
+
+    <div class="grid grid-cols-1 gap-y-4">
+
+      <div class="grid grid-cols-1 md:grid-cols-3">
+        <div><span class="font-semibold">Title:</span> {{inst.title}}</div>
+        <div><span class="font-semibold">Id:</span> {{inst.uniq_id}}</div>
+        <div><span class="font-semibold">Status:</span> {{inst.status}}</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="mt-4">
+    <div class="flex space-x-4">
+      <form action="" method="get">
+        {% csrf_token %}
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {{filter.form.as_div}}
+        </div>
+
+        <input type="submit" class="focus:outline-none text-white bg-yellow-400 hover:bg-yellow-500 focus:ring-4 focus:ring-yellow-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:focus:ring-yellow-900" value="Search">
+      </form>
+    </div>
+
+    <h5>Students</h5>
+
+    <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+      <table class="text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+
+          <tr>
+
+            <th class="px-3">Name</th>
+            <th class="px-3">Email</th>
+            <th class="px-3">Ph</th>
+            <th class="px-3">Gender</th>
+            <th class="px-3">Roll No.</th>
+            <th class="px-3">Dept</th>
+            <th class="px-3">Paid ?</th>
+            <th class="px-3">Course Start</th>
+            <th class="px-3">Course End</th>
+            <th class="px-3">Registered ?</th>
+            <th class="px-3">Started Course ?</th>
+          </tr>
+        </thead>
+        {% for stu in page_obj  %}
+          <tr>
+            <td class="px-3">
+              <a class="text-blue-600 visited:text-purple-600" href="{% url 'detail_student' pk=stu.id inst=inst.id %}"> {{stu.full_name}}</a>
+            </td>
+            <td class="px-3">{{stu.email}}</td>
+            <td class="px-3">{{stu.ph}}</td>
+            <td class="px-3">{{stu.gender}}</td>
+            <td class="px-3">{{stu.roll_no}}</td>
+            <td class="px-3">{{stu.dept}}</td>
+            <td class="px-3">{{stu.paid_ind|default_if_none:""}}</td>
+
+            <td class="px-3">{{stu.start_dt|date:'d-m-Y'}}</td>
+            <td class="px-3">{{stu.end_dt|date:'d-m-Y'}}</td>
+
+            <td class="px-3">
+
+              {% if stu.user_id %}
+                Yes
+              {% else %}
+                No
+              {% endif %}
+            </td>
+            <td class="px-3">
+              {% if stu.mod_topic_progs__count %}
+                Yes
+
+              {% else %}
+                No
+              {% endif %}
+            </td>
+
+          </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <div class="pagination mt-4">
+      <span class="step-links">
+        {% if page_obj.has_previous %}
+          <a class="text-blue-600 visited:text-purple-600" href="?page=1">&laquo; first</a>
+          <a class="text-blue-600 visited:text-purple-600" href="?page={{ page_obj.previous_page_number }}">previous</a>
+        {% endif %}
+
+        <span class="current">
+          Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+        </span>
+
+        {% if page_obj.has_next %}
+          <a class="text-blue-600 visited:text-purple-600" href="?page={{ page_obj.next_page_number }}">next</a>
+          <a class="text-blue-600 visited:text-purple-600" href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+        {% endif %}
+      </span>
+    </div>
+
+  </section>
+{% endblock content %}

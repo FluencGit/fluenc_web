@@ -1,0 +1,69 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+
+{% block content %}
+
+  <div class="flex space-x-4">
+
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Approve Module Upload (yaml files)</h1>
+
+  </div>
+
+
+  <div class="flex space-x-4 mt-4">
+    <form action="" method="post">
+      {% csrf_token %}
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {{form.as_div}}
+      </div>
+
+
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+        <div>Description: {{upload.description}}</div>
+        <div>
+          Status:
+          {% if upload.status == "new" %}
+
+            <span class="bg-red-100 text-red-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-red-900 dark:text-red-300">{{upload.status}}</span>
+          {% elif upload.status == "approved" %}
+            <span class="bg-green-100 text-green-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-green-900 dark:text-green-300">{{upload.status}}</span>
+
+          {% endif %}
+
+
+        </div>
+      </div>
+
+      <div class="relative overflow-x-auto mt-4">
+        <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+
+            <tr>
+              <th>Yaml File</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for f in upload_files  %}
+              <tr>
+                <td><a class="text-blue-600 visited:text-purple-600" href="{{f.file.url}}"><span>{{f.file.name}}</span></a></td>
+              </tr>
+            {% endfor %}
+
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex space-x-4 items-baseline mt-8">
+        <input type="submit" class="focus:outline-none text-white bg-yellow-400 hover:bg-yellow-500 focus:ring-4 focus:ring-yellow-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:focus:ring-yellow-900" value="Approve">
+
+        <a class="text-blue-600 visited:text-purple-600" href="{% url 'list_modtmplupload' %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+
+{% endblock %}

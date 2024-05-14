@@ -1,0 +1,45 @@
+mod: Module 9
+uniq_id: em9
+title: Listening and the Art of Questioning
+intro_video:
+  uniq_id: em9in
+  url: m9/Fluency_Mod_9.mp4
+  voiceover: |
+
+    Communication begins with listening. 
+    Questioning and listening are essential components of effective communication. They play an important role in conversation and making sure that everyone involved in the communication is on the same page.
+    • Asking questions means that you can clarify any doubts or gaps. Answering questions makes sure that your audience understands your message correctly.
+    • Active listening demonstrates that you care and value what others say, and this helps gain trust and build rapport. You are also able to understand better.
+    • Questions also encourage the other person to explain more and provide additional information. This encourages a more detailed discussion.
+    • When you actively listen to the other person and ask questions in a timely manner, you can resolve conflicts and avoid misunderstandings.
+    • We can conclude that questioning and listening are critical to effective communication. By practicing them, you can improve your communication skills and build stronger relationships.
+    We will now proceed to learn more about,
+    1. The art of questioning 
+    2. Listening skills
+    3. Reporting in communication
+
+
+chunks:
+ - content: |
+ 
+      <p><b>Topics in this module</b></p>
+
+      <ol>
+       <li> The art of questioning - Open ended questions, Closed questions, Question tags</li>
+       <li> Listening skills and familiar expressions for listeners</li>
+       <li> Reporting in communication</li></ol>
+
+
+      <p><b>Important points to understand in this module</b></p>
+       <ul>
+        <li> Importance and impact of questioning and active listening in communication </li></ul>
+
+ - closing: |
+        <p>Thank you.<br>
+           We will now move on to Topic 1 in this module.<br>
+           Happy learning!</p>
+
+
+
+
+

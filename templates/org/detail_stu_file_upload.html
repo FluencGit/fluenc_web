@@ -1,0 +1,56 @@
+{% extends "org/base.html" %}
+{% block content %}
+  <div class="flex flex-row-reverse">
+
+    <a class="text-blue-600 visited:text-purple-600" href="{% url 'detail_institution' pk=inst_obj.id %}">Back</a>
+  </div>
+  {% include "org/_stu_tabs.html" with stu=student inst=inst_obj %}
+
+  <div class="grid grid-cols-1 gap-y-4 mt-4">
+
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4">
+      <div><span class="font-semibold">Institution:</span> {{inst_obj.title}}</div>
+      <div><span class="font-semibold">Id:</span> {{inst_obj.uniq_id}}</div>
+      <div><span class="font-semibold">Dept: </span>{{student.dept.title}} </div>
+      <div><span class="font-semibold">Domain: </span>{{student.dept.domain.title}} </div>
+    </div>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4">
+      <div><span class="font-semibold">Name: </span>{{student.full_name|default_if_none:""}}</div>
+      <div><span class="font-semibold">Id: </span>{{student.id}}</div>
+      <div><span class="font-semibold">Rollno: </span>{{student.roll_no|default_if_none:""}}</div>
+
+    </div>
+  </div>
+  <h5 class="mt-4">File Uploads:</h5>
+  <div class="relative overflow-x-auto shadow-md sm:rounded-lg"><table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+    <tr>
+
+      <th class="px-3">Module Unique Id</th>
+      <th class="px-3">Topic Unique Id</th>
+      <th class="px-3">Section Unique Id</th>
+      <th class="px-3">Audio</th>
+      <th class="px-3">Size</th>
+      <th class="px-3">Sequence</th>
+      <th class="px-3">Created</th>
+      <th class="px-3">Modified</th>
+
+    </tr>
+    {% for file in student.file_uploads  %}
+      <tr>
+
+        <td class="px-3">{{file.mod_uniq_id}}</td>
+        <td class="px-3">{{file.topic_uniq_id}}</td>
+        <td class="px-3">{{file.section_uniq_id|default_if_none:""}}</td>
+        <td class="px-3"><a class="text-blue-600 visited:text-purple-600" href="{{file.audio.url}}">{{file.audio}}</a></td>
+        <td class="px-3">{{file.audio.size|filesizeformat}}</td>
+        <td class="px-3">{{file.seq}}</td>
+        <td class="px-3">{{file.created}}</td>
+        <td class="px-3">{{file.modified}}</td>
+
+      </tr>
+    {% endfor %}
+  </table></div>
+{% endblock content %}

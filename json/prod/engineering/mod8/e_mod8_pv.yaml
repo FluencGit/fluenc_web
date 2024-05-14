@@ -1,0 +1,190 @@
+mod: Module 8
+uniq_id: em8
+topics:
+  - title: Pronunciation and Vocabulary
+    name: Pronunciation & Vocabulary
+    uniq_id: em8pv
+    order: 4    
+    sections:
+      - title: Pronunciation tip
+        uniq_id: em8pvr1
+        type: text-reading
+
+        instructions_as_text: Effect of pause in speech
+        chunks:
+          - content: |
+
+              <p>Pauses in speech are more important than we think. It can have a variety of effects, depending on the context and the intention of the speaker. While unnecessary pause may sound like you are hesitating to speak, it has many positives too.</p>
+              <p><b>Let us look at when we should use pauses,</b></p>
+              <p><u>Pause for emphasis:</u> Pausing before or after speaking an important word will increase the significance. This is very effective when combined with changes in pitch, tone, or volume.</p>
+              <p><u>Pause for questions or understanding:</u> A brief pause will allow the listener to process and understand what has just been said and ask questions for clarity, before continuing on to the next point.</p>
+              <p><u>Pause for effect:</u> Pauses can be used to create a sense of suspense or anticipation. This can be particularly effective in storytelling or public speaking to engage.</p>
+              <p><b>When should we avoid pauses,</b></p>
+              <p><u>Confusion:</u> A pause without reason can indicate indecision or uncertainty on the part of the speaker. This can be interpreted in different ways by listeners, depending on the context and tone of the speaker's voice.</p>
+              <p><u>Nervousness:</u> Pauses can be seen as a sign of nervousness or discomfort. In some cases, they may indicate that the speaker is struggling to find the right words or is feeling overwhelmed by the situation.</p>
+              <p>Overall, pauses can be a powerful tool for communication, but it's important to use them thoughtfully and intentionally in order to achieve the desired effect.</p>
+ 
+      - title: Vocabulary Tip
+        uniq_id: em8pvr2
+        type: text-reading
+        capture_q_a: yes
+        instructions_as_text: Feeling and expression words
+        chunks:
+          - content:
+              - |
+                <br>We have already been learning about expression words and how to use them. Let us look at a few common tones or emotions and the words we can use while expressing them.
+              - table:
+                  -
+                    - <b>Expression words</b>
+                    - <b>Mild</b>
+                    - <b>Moderate</b>
+                    - <b>Extreme</b>
+                  -
+                    - Happy
+                    - Content
+                    - Delighted
+                    - Overjoyed
+                  -
+                    - Impatient
+                    - Restless
+                    - Frustrated
+                    - Agitated
+                  -
+                    - Enthusiastic 
+                    - Intrigued
+                    - Eager
+                    - Passionate
+                  -
+                    - Serious
+                    - Thoughtful
+                    - Pressing
+                    - Critical
+                  -
+                    - Flippant
+                    - Casual
+                    - Irrelevant
+                    - Disrespectful
+                  -
+                    - Threatening
+                    - Intimidating
+                    - Aggressive
+                    - Dangerous
+                  -
+                    - Pessimistic
+                    - Doubtful
+                    - Gloomy
+                    - Hopeless
+                  -
+                    - Optimistic
+                    - Hopeful
+                    - Promising
+                    - Idealistic
+                  -
+                    - Curious
+                    - Interested
+                    - Probing
+                    - Obsessive
+                  -
+                    - Fear
+                    - Uneasy
+                    - Scared
+                    - Terrified
+                  -
+                    - Anger
+                    - Annoyed
+                    - Mad
+                    - Enraged
+                  -
+                    - Humour
+                    - Funny
+                    - Witty
+                    - Hilarious
+                  -
+                    - Guilt
+                    - Regretful
+                    - Ashamed
+                    - Devastated
+      
+      - title: Vocabulary Tip        
+        tech: |
+          Tech – Provide space for users to write the sentences. Do grammar check
+        instructions_as_text: Now that you have learnt expressions, frame some sentences using the expression words given below.        
+        uniq_id: em8pvr3
+        type: form_sentence_using_expression
+        capture_q_a: yes        
+        chunks:
+          - content:
+              - questions:
+                  - question: Hopeful 
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes                     
+
+                  - question: Casual
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes                     
+
+                  - question: Delighted
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes                    
+
+                  - question: Serious
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes 
+                    
+                  - question: Hilarious
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes 
+                    
+
+      - instructions_as_text: |
+          Look at these words below. Let's first learn the meaning and then pronounce them correctly.
+        uniq_id: em8pvd
+        type: dictionary
+        title: Listen
+        tech: |
+          Tech - Highlight the background of each particular row for 5 seconds when a specific word is being spoken.
+
+        listen_now: yes
+        chunks:
+          - content:
+              - cards:
+
+
+                  - word: Equipment
+                    meaning: It refers to the tools that are used to perform a task or accomplish a specific goal. It can be anything from large machinery used in manufacturing to smaller tools used in a laboratory or office setting.
+                    pronun:
+                      audio_url: m8/m8pv/E_M8_PV_Word_1.mp3
+                      text: E<b>quip</b>ment
+                    ex: Our company is investing in new equipment to improve the efficiency of our operations. 
+
+                
+                  - word: Simulation
+                    meaning: It refers to the imitation of a real-world process or system using a model or a computer program.
+                    pronun:
+                      audio_url: m8/m8pv/E_M8_PV_Word_2.mp3
+                      text: Simu<b>la</b>tion
+                    ex: The engineers ran a simulation to test the performance of the new car design before building a physical prototype.
+
+                
+                  - word: Sustainability
+                    meaning: Sustainability refers to the ability to maintain or improve environmental, social, and economic well-being without compromising the needs of future generations.
+                    pronun:
+                      audio_url: m8/m8pv/E_M8_PV_Word_3.mp3
+                      text: Sustaina<b>bil</b>ity
+                    ex: The company's sustainability initiatives include reducing its carbon footprint, investing in renewable energy, and promoting social responsibility.
+

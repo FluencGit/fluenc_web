@@ -1,0 +1,98 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+
+{% block content %}
+
+  <div class="flex space-x-4">
+
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Institutions</h1>
+
+    {% if perms.org.add_institution %}
+
+      <a class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" href="{% url 'onboard_institution' %}">New Institution</a>
+    {% endif %}
+
+  </div>
+
+
+  <div class="flex space-x-4">
+    <form action="" method="get">
+      {% csrf_token %}
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {{filter.form.as_div}}
+      </div>
+
+      <input type="submit" class="focus:outline-none text-white bg-yellow-400 hover:bg-yellow-500 focus:ring-4 focus:ring-yellow-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:focus:ring-yellow-900" value="Search">
+    </form>
+  </div>
+
+
+  <div class="relative overflow-x-auto">
+    <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+      <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+
+        <tr>
+          <th scope="col" class="px-6 py-3">Title</th>
+          <th scope="col" class="px-6 py-3">Id</th>
+          <th scope="col" class="px-6 py-3">Status</th>
+        </tr>
+
+      </thead>
+      {% for inst in page_obj %}
+
+        <tr>
+          <td class="px-3"><a class="text-blue-600 visited:text-purple-600" href="{% url 'detail_institution' pk=inst.id %}">{{inst.title}}</a></td>
+          <td class="px-3">
+
+
+            {{inst.uniq_id}}
+
+          </td>
+          <td class="px-3">
+            {% if inst.status == "new" %}
+
+              <span class="bg-red-100 text-red-800 text-sm font-medium me-2 px-2.5 py-0.5 rounded dark:bg-red-900 dark:text-red-300">{{inst.status}}</span>
+            {% endif %}
+            {% if inst.status == "fin_approved" %}
+
+              <span class="bg-yellow-100 text-yellow-800 text-sm font-medium me-2 px-2.5 py-0.5 rounded dark:bg-yellow-900 dark:text-yellow-300">{{inst.status}}</span>
+            {% endif %}
+            {% if inst.status == "onboarded" %}
+
+              <span class="bg-green-100 text-green-800 text-sm font-medium me-2 px-2.5 py-0.5 rounded dark:bg-green-900 dark:text-green-300">{{inst.status}}</span>
+            {% endif %}
+            {% if inst.status == "deactivated" %}
+
+              <span class="bg-pink-100 text-pink-800 text-sm font-medium me-2 px-2.5 py-0.5 rounded dark:bg-pink-900 dark:text-pink-300">{{inst.status}}</span>
+            {% endif %}
+
+
+          </td>
+        </tr>
+
+      {% endfor %}
+
+    </table>
+  </div>
+
+  <div class="pagination mt-4">
+    <span class="step-links">
+      {% if page_obj.has_previous %}
+        <a class="text-blue-600 visited:text-purple-600" href="?page=1">&laquo; first</a>
+        <a class="text-blue-600 visited:text-purple-600" href="?page={{ page_obj.previous_page_number }}">previous</a>
+      {% endif %}
+
+      <span class="current">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+      </span>
+
+      {% if page_obj.has_next %}
+        <a class="text-blue-600 visited:text-purple-600" href="?page={{ page_obj.next_page_number }}">next</a>
+        <a class="text-blue-600 visited:text-purple-600" href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+      {% endif %}
+    </span>
+  </div>
+
+{% endblock %}

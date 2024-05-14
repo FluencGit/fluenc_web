@@ -1,0 +1,291 @@
+mod: Module 1
+topics:
+- uniq_id: hm1t2
+  order: 2
+  name: Topic 2
+  title: Introduce yourself with confidence
+  video:
+    uniq_id: hm1t2in
+    url: m1/m1t2/M1T2_1.mp4
+    code: IN HM1T1VR1
+    voiceover: |
+      We all know the famous expression "Don't judge a book by its cover", but we also know that most of us do so.
+      It is important that we make a good first impression — especially as first impressions can often be very hard to change.
+      First impressions have a big impact on how others perceive you, so how you introduce yourself to others is extremely important as you don't get a second chance to make a first impression.
+      An introductory speech should be brief enough that you could introduce yourself and tell someone about your goals or interests.
+
+      So, how do we go about this?
+      Consider your words carefully when you prepare a speech introducing yourself.
+      Introducing oneself is not always easy,  because here you are totally on your own and the other person is a stranger to you.
+      Starting a discussion without a proper introduction, is a first step that should never be overlooked.
+      The first rule of introduction is "Never ask for the other person's introduction without giving yours first."
+
+      And how can you introduce yourself to the other person?
+      It's simple, keep in mind this triangle, the intent – that is why you introduce yourself, the audience – who are you introducing yourself to and finally the outcome – what do you expect from this introduction.
+      For example, you are attending an interview. Your intent is to give the best first impression of yourself, the audience is the person interviewing you and the outcome is to get the job.
+      So, you introduce yourself by saying, "Hello' I am Sheila. I am a big fan of the work done by your organisation. I am thrilled to be given an opportunity to interview with you" and set the ball rolling.
+      Prepare a self-introduction that is clear, interesting, and well delivered, to start a conversation with someone you don't know. What you say about yourself shouldn't take longer than 10-20 seconds. Although practising your introduction might seem silly and artificial, it will help you make an introduction that sounds natural, confident and effortless.
+      To achieve this, keep these basic points in mind-
+      • Capture the listener's attention
+      • Share information, ideas, or opinions
+      • Give the important details
+      • Make your information memorable
+      • If you are attending a discussion, meeting someone for the first time or attending an interview, be yourself, but short and direct.
+      • Don't try to sell yourself, your products or your service.
+      • Your introduction should express a little about who you are and some of your style and personality.
+
+  sections:
+  - uniq_id: hm1t2r1
+    tech: The below text can take the form of a doodle or animated character that will speak of these steps in conversation boxes one after the other.
+    title: Read
+    type: text-reading
+    chunks:
+    - instructions_as_text: |
+        Steps To Prepare "A Great Self-Introduction"
+      content:
+        - image_url: m1/m1t2/Steps_To_Prepare_A_Great_Self-Introduction.jpg
+        - |
+          <ul><li>Make an outline of your introduction</li>
+                    <li>Start with a smile on your face & give details about Name, and where you live after an appropriate greeting</li>
+                    <li>Talk about your strengths and weakness</li>
+                    <li>Mention your educational qualifications only if relevant</li>
+                    <li>You can mention a person who inspires you a lot</li>
+                    <li>Talk about how you explore your interests</li>
+                    <li>Speak about any additional skills</li>
+                    <li>Mention hobbies or outside interests</li>
+                    <li>Highlight your skills and expertise</li>
+                    <li>Make sure that you stand out from the rest</li>
+                    <li>Use simple and short sentences</li>
+                    <li>Speak in the present tense</li>
+                    <li>Speak neither too fast nor too slowly</li>
+                    <li>Finally thank the person who is listening to you</li></ul>
+    - instructions_as_text: Here are some common sentences to be used in self-introductions. Read them aloud.
+      content:
+        - image_url: m1/m1t2/Here_are_some_common_sentences_to_be_used_in_self-introductions._Read_them_aloud..jpg
+          text: |
+            <ol><li>Hello, it's nice to meet you.</li>
+                        <li>My name is Ali.</li>
+                        <li>I am 18 years old.</li>
+                        <li>I am from Chennai.</li>
+                        <li>I live in Bangalore now as a student.</li>
+                        <li>I am a B Pharmacy student.</li>
+                        <li>I am pursuing a degree in B pharmacy and am in 2nd year.</li>
+                        <li>I study in KLE college of Pharmacy.</li>
+                        <li>I enjoy working out in the Gym.</li>
+                        <li> One of my hobbies is  travelling.</li></ol>
+
+  - uniq_id: hm1t2p1
+    tech: Provide space for users to complete the sentences. Grammar check after completion
+    title: Write
+    subtitle: Practice 1
+    type: fill_in_blanks
+    score: 0
+    chunks:
+      - instructions_as_text: |
+          You have read the sentences, so it's time to start working on your own self-introduction. Let's begin with substitutions. Read the sentences that come up and based on the previous section, complete them with substitutions introducing yourself.
+        content:
+          - questions:
+              - question: 1. My name is $blank$
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                is_correct: ''
+                grammar_check: yes
+
+              - question: 2. Nice to meet you; I'm $blank$
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                is_correct: ''
+                grammar_check: yes
+
+              - question: 3. I am from $blank$.
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                is_correct: ''
+                grammar_check: yes
+
+              - question: 4. I live in $blank$ now.
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                is_correct: ''
+                grammar_check: yes
+
+              - question: 5. I am a/an $blank$ student.
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                is_correct: ''
+                grammar_check: yes
+
+              - question: 6. I study in $blank$ college in  $blank$ year.
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                is_correct: ''
+                grammar_check: yes
+
+              - question: 7. One of my hobbies is $blank$.
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                is_correct: ''
+                grammar_check: yes
+
+              - question: 8. I enjoy $blank$.
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                is_correct: ''
+                grammar_check: yes
+
+              - question: 9. I am learning to  $blank$.
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                is_correct: ''
+                grammar_check: yes
+
+              - question: 10. I am pursuing a degree in $blank$ and am in $blank$ year.
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                is_correct: ''
+                grammar_check: yes
+
+  - uniq_id: hm1t2p2
+    title: Read
+    subtitle: Practice 2
+    type: text-reading
+    instructions_as_text: Read the two Self-introduction samples below, to understand how to create yours.
+    chunks:
+    - content:
+
+      - image_url: m1/m1t2/Read_the_two_Self-introduction_samples_below_to_understand_how_to_create_yours._2.jpg
+        text: |
+          <br>
+          1. Hello, my name is Sameer. I have recently completed my nursing degree and I am very interested in finding a job at a hospital. Throughout my education, I gained extensive knowledge in the field of nursing, including anatomy and physiology, pharmacology, and patient care. I am confident that my skills and knowledge will make me a valuable asset to any hospital. I am excited to begin my career in nursing and contribute to the well-being of patients in a clinical setting.
+    - content:
+
+      - image_url: m1/m1t2/Read_the_two_Self-introduction_samples_below_to_understand_how_to_create_yours._1.jpg
+        text: |
+          <br>
+          2. Hi, I'm Leela, a healthcare professional with a degree in hospital management and extensive experience in the industry. I'm passionate about improving patient care and skilled in healthcare, software and technology. I'm seeking a job at a hospital or a healthcare agency where I can utilize my expertise to make a meaningful impact.
+
+  - uniq_id: hm1t2wp3
+    title: Write
+    subtitle: Practice 3
+    tech: |
+      Tech – after this the section where they type ten sentences should come up. It can say – Write here. Once they finish writing ten sentences they can click on the done button, which will get enabled only once they have written the ten sentences. If the sentences are pending, it can get highlighted so they know that it's missing and a small popup can say – Complete to move to the next section. We can give them a review using Grammarly and then go to the next section. The sentences they have written can be visible to them in a small popup box if needed.
+
+    type: form_sentences
+    score: 0
+    chunks:
+      - instructions_as_text: Now that we have understood the importance of First impression and Self introduction, it is time to prepare an outstanding one of yourself. Before you go ahead and speak out, make a list of the sentences based on the examples above and write the same here. Start with writing down 8 to 10 sentences about yourself. Use the words listed below to come up with the sentences.
+        content:
+          - questions:
+              - question: |
+                  
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                is_correct: ''
+                no_of_sentences: 8
+                write_here: yes
+                grammar_check: yes
+                words:
+                - Background
+                - Information
+                - Profession
+                - Experience
+                - Skills
+                - Qualifications
+                - Career
+                - Passion
+                - Dedication
+                - Motivation
+                - Commitment
+                - Excited
+                - Physician
+                - Therapist
+                - Specialist
+                - Surgeon
+                - Medicine
+                - Anatomy
+                - Physiology
+                - Pharmacology
+                - Public health
+                - Telemedicine
+                - Consultant 
+                - Images
+                - Nursing
+  - uniq_id: hm1t2lp4
+    title: Listen
+    subtitle: Practice 4
+    type: listen_now
+    instructions_as_text: You are ready to speak out about that great self- introduction that you have created. Why don't we listen to a few great introductions before we begin speaking.
+    chunks:
+      - listen_now: yes
+        title: Conversation 1
+        audio_url: hm1/hm1t2/HM1_T2_R2.mp3
+        voiceover: |
+          <p>Hello everyone, my name is Shreya and I'm thrilled to be starting my first year in B Pharmacy here at this college. I've always been interested in the healthcare field, and I'm excited to learn more about the science behind medications and their effects on the human body.</p>
+          <p>Although I know that this program will be challenging, I'm ready to put in the hard work and dedication required to succeed. I look forward to getting to know all of you, learning from our professors, and collaborating on exciting projects throughout the year.</p>
+          <p>Thank you for having me, and I can't wait to see what the future holds for all of us in this program.</p>
+      - title: Conversation 2
+        audio_url: hm1/hm1t2/HM1_T2_R3.mp3
+        listen_now: yes
+        voiceover: |
+          <p>Good morning, my name is Pooja and I'm excited to be interviewing for the position of lab technician here at the hospital. I have several years of experience in this role and I am passionate about providing accurate and timely results that can aid in patient diagnosis and treatment.</p>
+          <p>Throughout my career, I have gained extensive knowledge in various laboratory techniques, including phlebotomy, microscopy, and specimen analysis. I have also developed strong communication skills, as I regularly collaborate with physicians and other healthcare professionals to ensure that the results of our tests are communicated effectively.</p>
+          <p>I'm excited about the opportunity to join this hospital's team and contribute to its mission of providing high-quality care to patients. Thank you for considering my application and I look forward to discussing my qualifications further.</p>
+
+  - uniq_id: hm1t2sp5
+    title: Speak
+    subtitle: Practice 5
+    type: speak_now
+    tech: Expert introduction will pop up. It is not mandatory
+    speak_now: yes
+    chunks:
+    - type: listen_now
+      listen_now: yes
+      instructions_as_text_and_voiceover: |
+        You have made a list of sentences and have written them down. You have listened to some great samples as well. Now it's time to create the best self-introduction of yourself. You can click on the button that says 'Expert Introduction' to listen to a sample before you begin. This will give you a template for your own self-introduction.
+      instructions_as_text: Expert Introduction
+      audio_url: hm1/hm1t2/HM1_T2_R5.mp3
+      voiceover: |
+        Hi, my name is Rajendran and I am a B Pharmacy student studying at KGI. I currently reside in BTM layout with my family, which consists of my parents and me.I have always been interested in the healthcare industry and the role that medicine  plays in improving people's lives. After completing my pre-university education, I researched various options and realized that pursuing a career in pharmacy would be the perfect way to combine my interests in science and healthcare.I chose to study at KGI because of its excellent reputation for providing quality education in the field of pharmacy. So far, I have found the program to be very challenging but rewarding at the same time. I am looking forward to gaining more knowledge and practical experience as I progress through the course.Thank you for taking the time to learn a little bit about me, and I hope to connect with other like-minded individuals as I continue my journey in the pharmacy field.
+
+    - type: speak_now
+      instructions_as_text:
+      tech: |
+        Record button will be enabled. We can set a time limit of max three mins for the recording. Once they start, the done/submit button can come up or get enabled. After that a listen to your Self-introduction button should come up and we can give them grammar  feedback and 2 more chances to re-record. Then the final submits and moves to the next section.
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>Use the space below to write down your self-introduction for your reference. Speak out whatever you have written as your self-introduction. Make sure that you use the sentences that you have prepared with the words given in the previous section.</b>
+              ans: []
+              user_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []
+              is_correct: ''
+              write_here: yes
+              speak_now: yes
+              grammar_check: yes
+              record_time_limit_in_mins: 1              
+              no_of_sentences: 8
+              no_of_retries: 3
+              no_times_recorded: 0
+
+
+  closing: |
+    <p><b>You have successfully completed Topic 2.</b></p>
+    <p><b>All the best for Topic 3!</b></p>
+

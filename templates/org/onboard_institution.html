@@ -1,0 +1,143 @@
+{% extends "org/base.html" %}
+{% load static %}
+{% load widget_tweaks %}
+
+
+
+{% block content %}
+  {% if inst %}
+
+    {% include "org/_inst_tabs.html" %}
+  {% endif %}
+
+  <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">
+
+    {% if inst %}
+      Update / Approve Institution
+    {% else %}
+
+      Onboard Institution
+    {% endif %}
+
+  </h1>
+
+
+  <form action="" method="post" novalidate="novalidate" enctype="multipart/form-data">
+    {% csrf_token %}
+
+
+
+    <div class="grid grid-cols-1 md:w-2/3 gap-4 mt-8">
+
+      <fieldset>{% include "org/_fld.html" with fld=form.title %}</fieldset>
+
+      <fieldset>{% include "org/_fld.html" with fld=form.status2 %}</fieldset>
+
+      <fieldset class="">
+        <legend class="text-xl font-medium">Address</legend>
+
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          {% include "org/_fld.html" with fld=form.line1 %}
+          {% include "org/_fld.html" with fld=form.line2 %}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          {% include "org/_fld.html" with fld=form.area %}
+          {% include "org/_fld.html" with fld=form.area_code %}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {% include "org/_fld.html" with fld=form.city %}
+          {% include "org/_fld.html" with fld=form.city_code %}
+
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {% include "org/_fld.html" with fld=form.state_prov %}
+          {% include "org/_fld.html" with fld=form.pincode %}
+        </div>
+
+      </fieldset>
+
+
+      <fieldset>
+        <legend class="text-xl font-medium">Statutory Details</legend>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          {% include "org/_fld.html" with fld=form.pan_no %}
+          {% include "org/_fld.html" with fld=form.gst_no %}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="text-xl font-medium">Contact Details</legend>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          {% include "org/_fld.html" with fld=form.contact %}
+          {% include "org/_fld.html" with fld=form.email %}
+          {% include "org/_fld.html" with fld=form.ph %}
+        </div>
+      </fieldset>
+
+      <fieldset>{% include "org/_fld.html" with fld=form.logo %}</fieldset>
+
+      <fieldset>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {% include "org/_fld.html" with fld=form.domains %}
+          {% include "org/_fld.html" with fld=form.paid_ind %}
+
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="text-xl font-medium">Sales</legend>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {% include "org/_fld.html" with fld=form.sales %}
+
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="text-xl font-medium">Contract Details</legend>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {% include "org/_fld.html" with fld=form.contract %}
+          {% include "org/_fld.html" with fld=form.proforma_inv %}
+
+        </div>
+      </fieldset>
+    </div>
+
+{# {{form.as_div}} #}
+
+
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white mt-8">Departments</h1>
+    <div class="grid grid-cols-1 md:w-2/3 gap-y-4 ">
+
+      {{ formset.management_form }}
+
+      {% for frm in formset %}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-2"> {{frm.as_div}}
+
+
+        </div >
+
+      {% endfor %}
+    </div>
+
+    <div class="flex space-x-4 mt-8 items-baseline">
+      <div><input type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" value="Submit" ></div>
+      <div>
+
+        {% if inst %}
+          <a class="text-blue-600 visited:text-purple-600" href="{% url 'detail_institution' pk=inst.id %}">Cancel</a>
+        {% else %}
+
+          <a class="text-blue-600 visited:text-purple-600" href="{% url 'list_institution' %}">Cancel</a>
+        {% endif %}
+      </div>
+
+    </div>
+  </form>
+
+
+{% endblock content %}

@@ -1,0 +1,222 @@
+mod: Module 6
+uniq_id: mm6
+topics:
+  - title: Pronunciation and Vocabulary
+    name: Pronunciation & Vocabulary
+    uniq_id: mm6pv
+    order: 4    
+    sections:
+      - title: Pronunciation tip
+        uniq_id: mm6pvr1
+        type: "text-reading"
+        chunks:
+          - instructions_as_text: Intonation/Word stress
+            content: 
+              - |
+                We have understood the importance of syllable stress in pronouncing words correctly.<br>
+                Let's understand word stress.
+                <br>Think about the following sentence
+                 <ul>
+                   <li>Meet me at 9pm on the corner of 5th and 6th Streets on Saturday.</li>
+                   <li>Which words would you stress?</li>                            
+                 
+                   <li>Meet me at <b><u>9</u>pm</b> on the <b><u>corner</u></b> of <b><u>5th</u></b> and <b><u>6th</u></b> Streets on <b><u>Saturday.</u></b></li></ul>
+                There are two different kinds of words in a sentence.
+                 <ul>
+                   <li><b>Content</b> words are the words that carry meaning. They are often verbs, nouns, adjectives or adverbs. We normally stress content words because they are the most important. Without them the sentence has no meaning.</li>                 
+                   <li><b>Function</b> words carry no meaning and instead are mostly grammar rules. They are not as important as content words and we don't stress them. They are words like pronouns, articles and prepositions.</li></ul>
+      - title: Pronunciation tip
+        uniq_id: mm6pvr2
+        type: "text-reading"
+        chunks:
+          - instructions_as_text: Shifting stress
+            audio_url: mm6/mm6pv/MM6_PVR1.mp3
+            content:
+              - |
+                <br>Sometimes changing the stress can change the meaning of a sentence.<br>
+                For example,<br>
+                <i>I didn't say he stole the money.</i>
+                <br>What word did you stress in this sentence?<br>
+                Now, let's observe how the stressed word changes the meaning for the same sentence.
+
+              - table:
+                  -
+                    - <b>Sentence with stressed word</b>
+                    - <b>Meaning indicated</b>
+                  -
+                    - <b>I</b> didn't say he stole the money.
+                    - Someone else said that he stole the money, not me.
+                  -
+                    - I <b>didn't</b> say he stole the money
+                    - That's not true at all; someone has accused me of saying it.
+                  -
+                    - I didn't <b>say</b> he stole the money.
+                    - I only suggested the possibility.
+                  -
+                    - I didn't say <b>he</b> stole the money.
+                    - I think someone else took the money.
+                  -
+                    - I didn't say he <b>stole</b> the money.
+                    - Maybe he just borrowed it.
+                  -
+                    - I didn't say he stole <b>the</b> money.
+                    - He may have stolen some other money.
+                  -
+                    - I didn't say he stole the <b>money.</b>
+                    - He may have stolen something else but not the money.
+
+              - |
+                <p><b>This is called shifting stress or Intonation.</b></p>
+
+      - title: Vocabulary Tip
+        uniq_id: mm6pvr3
+        type: text-reading
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Collocations
+            content: 
+              -
+                <p>Collocations are words that go together naturally in English. Collocations are essential for making your English sound fluent and natural. Learning collocations to improve your vocabulary is a great idea.</p>
+
+                <p>Collocations are frequently used together in a language to form a common expression or phrase. These word combinations often have a specific meaning that is different from the actual meaning of the individual words.</p>
+
+                <p>For example, "strong coffee" is a common collocation in English, as the adjective "strong" is often used to describe the taste or aroma of coffee.</p>
+
+                Here are few examples,
+                 <ul>
+                  <li> big decision</li>
+                  <li>fast food</li>
+                  <li>great fun</li>
+                  <li>large amount</li>
+                  <li>strong feeling</li>
+                  <li>heavy rain</li>
+                  <li>draw conclusions</li>
+                  <li>safety standards</li>
+                  <li>user interface</li>
+                  <li>software development</li></ul>
+             
+                <p>In each of these cases, the words are commonly used together to convey a specific meaning or idea.</p>
+      - title: Vocabulary Tip
+        uniq_id: mm6pvr4
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        chunks:
+          - tech: |
+              Tech - correct answers are in green They will be able to click on the answer. Correct in green wrong in red
+            instructions_as_text: |
+              Complete the following collocations by choosing the right words.
+            score: 0
+            content:
+              - questions:
+                  - question: 1. Make
+                    ans:
+                      - over
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    grammar_check: yes
+                    options:
+
+                      - assurance
+                      - chat
+                      - metrics
+                      - design
+                      - over
+
+                  - question: 2. Quick
+                    ans:
+                      - chat
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    grammar_check: yes
+                    options:
+
+                      - assurance
+                      - chat
+                      - metrics
+                      - design
+                      - over
+
+                  - question: 3. Quality
+                    ans:
+                      - assurance
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    grammar_check: yes
+                    options:
+
+                      - assurance
+                      - chat
+                      - metrics
+                      - design
+                      - over
+
+                  - question: 4. Performance
+                    ans:
+                      - metrics
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    grammar_check: yes
+                    options:
+
+                      - assurance
+                      - chat
+                      - metrics
+                      - design
+                      - over
+
+                  - question: 5. Financial
+                    ans:
+                      - planning
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    grammar_check: yes
+                    options:
+
+                      - assurance
+                      - chat
+                      - metrics
+                      - planning
+                      - over
+
+
+      - instructions_as_text: |
+          Look at these words below. Let's first learn the meaning and then pronounce them correctly.
+        uniq_id: mm6pvd
+        tech: |
+          Tech - Highlight the background of each particular row for 5 seconds when a specific word is being spoken.
+        type: dictionary
+        title: Listen
+
+        audio_url:
+        listen_now: yes
+        chunks:
+          - content:
+              - cards:
+
+                  - word: Concern
+                    meaning: Refers to a feeling of worry or unease about something or someone.
+                    pronun:
+                      audio_url: m6/m6pv/M_M6_PV_Word_1.mp3
+                      text: Con<b>cern</b>
+                    ex: My concern is that we won't be able to finish the project on time.
+                
+                  - word: Standards
+                    meaning: It refers to a set of guidelines or criteria used to measure or evaluate the quality, performance, or safety of a product, service, or system.
+                    pronun:
+                      audio_url: m6/m6pv/M_M6_PV_Word_3.mp3
+                      text: <b>Stan</b>dards
+                    ex: Our company follows high standards for quality control.
+              
+                  - word: Mathematics
+                    meaning: A branch of knowledge that deals with numbers, quantities, and shapes, and their relationships, operations, and properties
+                    pronun:
+                      audio_url: m6/m6pv/M_M6_PV_Word_2.mp3
+                      text: Mathe<b>mat</b>ics
+                    ex: Mr. Paul is my mathematics professor.
+
+        

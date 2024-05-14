@@ -1,0 +1,49 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+{% block content %}
+
+
+  <div class="flex items-baseline place-content-between">
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Sales contact Detail</h1>
+    <a href="{{cancel_url}}" class="text-blue-600 visited:text-purple-600">Back</a>
+  </div>
+
+
+  <div class="grid grid-cols-1 gap-y-4 mt-8">
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+
+      <div><span class="font-semibold">Full Name: </span>{{obj.full_name}}</div>
+      <div><span class="font-semibold">Ph: </span>{{obj.ph|default_if_none:""}}</div>
+      <div><span class="font-semibold">Email: </span>{{obj.email|default_if_none:""}}</div>
+      <div><span class="font-semibold">Sale Type: </span>{{obj.sales_type|default_if_none:""}}</div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      <div><span class="font-semibold">Internal Emp: </span>{{obj.internal_emp|default_if_none:""}} </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      <div><span class="font-semibold">Sales Id: </span>{{obj.sales_id|default_if_none:""}}</div>
+      <div><span class="font-semibold">Company Name: </span>{{obj.company_name|default_if_none:""}}</div>
+
+      <div><span class="font-semibold">Address: </span>
+        {{obj.line1|default_if_none:""}}
+        {{obj.line2|default_if_none:""}}
+        {{obj.city|default_if_none:""}}
+
+        {{obj.state_prov|default_if_none:""}}
+        {{obj.country|default_if_none:""}}
+        {{obj.pincode|default_if_none:""}}
+
+      </div>
+      <div><span class="font-semibold">Pan:</span> {{obj.pan_no|default_if_none:""}}</div>
+      <div><span class="font-semibold">GST:</span> {{obj.gst_no|default_if_none:""}}</div>
+      <div><span class="font-semibold">External User: </span>{{obj.external_user|default_if_none:""}}</div>
+    </div>
+
+  </div>
+{% endblock content %}

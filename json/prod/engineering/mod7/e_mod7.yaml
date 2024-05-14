@@ -1,0 +1,37 @@
+mod: Module 7
+title: Effective Conversation
+uniq_id: em7
+intro_video:
+  url: m7/Fluency_Mod_7.mp4
+  uniq_id: em7in
+  voiceover: |
+    We have been learning to lessen grammar and pronunciation errors. They form the base of correct speech. Now we move on to some other equally important skills.
+    Listening carefully and responding thoughtfully, shows that we value the other person and their ideas.
+    Therefore, Conversation skills are essential for building strong relationships, resolving conflicts, networking, and personal growth.
+    Listening actively, asking questions, sharing experiences and staying focused are some ways in which we can hone these skills.
+    It's a valuable skill set to have, both personally and professionally.
+    Let us begin the journey to become better conversationalists and explore,
+    a. Active and passive voice
+    b. Conversation ladder and Conversation starters, Interrupting conversations
+    c. Keeping conversations going and Bringing conversations to end- closing conversations
+
+chunks:
+  - content: |
+              <p><b>Topics in this module</b></p>
+               <ol>
+                <li>Active and passive voice</li>
+                <li>Conversation ladder and Conversation starters, Interrupting conversations</li>
+                <li>Keeping conversations going and Bringing conversations to end- closing conversations</li></ol>
+
+                <b>Important points to understand in this module</b>
+               <ul>
+                <li><b>Importance of being a great conversationalist</b></li></ul>
+
+  -  closing:  |
+                <p>Thank you.<br>
+                 We will now move on to Topic 1 in this module.<br>
+                 Happy learning!</p>
+
+
+      
+

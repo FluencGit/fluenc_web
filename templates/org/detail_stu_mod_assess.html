@@ -1,0 +1,228 @@
+{% extends "org/base.html" %}
+{% load util %}
+{% block content %}
+  <div class="flex flex-row-reverse">
+
+    <a class="text-blue-600 visited:text-purple-600" href="{% url 'detail_institution' pk=inst_obj.id %}">Back</a>
+  </div>
+  {% include "org/_stu_tabs.html" with stu=student inst=inst_obj %}
+
+  <div class="grid grid-cols-1 gap-y-4 mt-4">
+
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
+      <div><span class="font-semibold">Institution:</span> {{inst_obj.title}}</div>
+      <div><span class="font-semibold">Id:</span> {{inst_obj.uniq_id}}</div>
+      <div><span class="font-semibold">Dept: </span>{{student.dept.title}} </div>
+      <div><span class="font-semibold">Domain: </span>{{student.dept.domain.title}} </div>
+    </div>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
+      <div><span class="font-semibold">Name: </span>{{student.full_name|default_if_none:""}}</div>
+      <div><span class="font-semibold">Id: </span>{{student.id}}</div>
+      <div><span class="font-semibold">Rollno: </span>{{student.roll_no|default_if_none:""}}</div>
+
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
+      <div><span class="font-semibold">Final Assessment Unique Id: </span>{{fas_mod_uniq_id|default_if_none:""}}</div>
+      <div><span class="font-semibold">Final Assessment Score: </span>{{fas_score|default_if_none:""}}</div>
+
+    </div>
+
+
+  </div>
+  <h5 class="mt-2 font-semibold">Module Assessments:</h5>
+
+  {% for m_assess in student.mod_assess  %}
+
+    <div class="w-full p-4 bg-white border border-gray-200 rounded-lg shadow sm:p-8 dark:bg-gray-800 dark:border-gray-700 mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
+
+        <div><span class="font-medium">Uniq Id</span>: <span class="font-semibold">{{m_assess.uniq_id}}</span></div>
+        <div><span class="font-medium">Assess Uniq Id</span>: <span class="font-semibold">{{m_assess.assess_uniq_id}}</span></div>
+        <div><span class="font-medium">Answer</span>: {{m_assess.answer|default_if_none:""}}</div>
+        <div><span class="font-medium">Is Correct</span>: {{m_assess.is_correct|yesno}}
+
+        </div>
+        <div><span class="font-medium">Score</span>: {{m_assess.score}}</div>
+        <div><span class="font-medium">Percentage</span>: {{m_assess.percentage}}</div>
+      </div>
+      <hr>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
+
+        <div><span class="font-medium">Title</span>: {{m_assess.assess.title}} </div>
+        <div><span class="font-medium">Retaken</span>: {{m_assess.assess.retaken|yesno}} </div>
+        <div><span class="font-medium">Uniq Id</span>: {{m_assess.assess.uniq_id}} </div>
+        <div><span class="font-medium">Total Mark</span>: {{m_assess.assess.totalMark}}</div>
+        <div><span class="font-medium">Assignment</span>: {{m_assess.assess.assignment|yesno}}</div>
+        <div><span class="font-medium">Already taken</span>: {{m_assess.assess.alreadytaken|yesno}}</div>
+        <div><span class="font-medium">Pass Weightage</span>: {{m_assess.assess.pass_weightage}}</div>
+      </div>
+
+      <hr>
+
+      {% for sec in m_assess.assess.sections  %}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
+          {% if sec.meta %}
+
+            <div><span class="font-medium">Meta</span>: {{sec.meta}}</div>
+          {% endif %}
+
+          <div><span class="font-medium">Tech</span>: {{sec.tech}}</div>
+          <div><span class="font-medium">Type</span>: {{sec.type}}</div>
+          <div><span class="font-medium">Title</span>: {{sec.title}}</div>
+
+          {% if sec.audio_url %}
+            <div><span class="font-medium">Audio Url</span>: {{sec.audio_url}}</div>
+            <div><span class="font-medium">Voiceover</span>: {{sec.voiceover}}</div>
+            <div><span class="font-medium">Listen Now</span>: {{sec.listen_now}}</div>
+
+          {% endif %}
+
+
+          <div><span class="font-medium">Uniq Id</span>: {{sec.uniq_id}}</div>
+          <div><span class="font-medium">Passvalue</span>: {{sec.passvalue}}</div>
+          <div><span class="font-medium">Capture Q &amp; A</span>: {{sec.capture_q_a}}</div>
+          <div><span class="font-medium">Alreadytaken</span>: {{sec.alreadytaken}}</div>
+          <div><span class="font-medium">Score Obtained</span>: {{sec.score_obtained}}</div>
+          <div><span class="font-medium">Score Weightage</span>: {{sec.score_weightage}}</div>
+        </div>
+
+        <div>
+          {% for chunk in sec.chunks  %}
+
+            <div>Instructions As Text: <span class="font-semibold">{{chunk.instructions_as_text|default_if_none:""|safe}}</span></div>
+
+            {% for content in chunk.content  %}
+
+              {% for q in content.questions  %}
+
+                <div class="mb-6">
+
+                  <div >
+                    {% if q.question %}
+                      <div class="font-semibold">{{q.question|safe}}</div>
+                    {% endif %}
+
+                    <div>
+
+                      {% if q.options %}
+                        <ul class="list-disc">
+                          {% for opt in q.options  %}
+                            <li>{{opt}}</li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 mt-2">
+                      <div><span class="font-semibold">User Ans</span>:
+                        {% if q.user_ans|get_type == "str" %}
+                          {{q.user_ans}}
+                        {% else %}
+
+                          {% if q.user_ans_fmt %}
+                            {{q.user_ans_fmt}}
+
+                          {% else %}
+
+                            <ul class="list-disc">
+
+                              {% for ans in q.user_ans  %}
+                                <li>{{ans}}</li>
+                              {% endfor %}
+                            </ul>
+                          {% endif %}
+
+                        {% endif %}
+                      </div>
+                      <div><span class="font-medium">Ans:</span>
+                        <ul>
+
+                          {% for ans in q.ans %}
+                            <li>{{ans}}</li>
+                          {% endfor %}
+                        </ul>
+                      </div>
+                      <div>  <span class="font-semibold">Grammar Checked Ans:</span>
+                        {% autoescape off %}
+                          {{q.grammar_checked_ans}}
+                        {% endautoescape %}
+                      </div>
+                      <div><span class="font-semibold">Is Correct</span>:
+
+                        {% if q.is_correct %}
+
+                          <span class="bg-green-100 text-green-800">{{q.is_correct|yesno}}</span>
+                        {% else %}
+
+                          <span class="bg-red-100 text-red-800">{{q.is_correct|yesno}}</span>
+                        {% endif %}
+
+                      </div>
+                    </div>
+
+
+                  </div>
+
+
+                  <div class="grid grid-cols-1 md:grid-cols-4 gap-y-4 mt-2">
+
+                    <div><span class="font-medium">Multiple Ans</span>: {{q.multiple_ans|yesno}}</div>
+                    <div><span class="font-medium">Speak Now</span>: {{q.speak_now|yesno}}</div>
+                    <div><span class="font-medium">Write Here</span>: {{q.write_here|yesno}}</div>
+                    <div><span class="font-medium">Grammar Check</span>: {{q.grammar_check|yesno}}</div>
+                    <div><span class="font-medium">No Of Retries</span>: {{q.no_of_retries}}</div>
+                    {% if q.errorPercentage %}
+
+                      <div><span class="font-medium">Error Percentage</span>: {{q.errorPercentage|floatformat:0}}%</div>
+                    {% endif %}
+                    <div><span class="font-medium">No Of Sentences</span>: {{q.no_of_sentences}}</div>
+                    {% if q.user_audio_1_url %}
+
+                      <div><span class="font-medium">User Audio 1 Url</span>: {{q.user_audio_1_url}}</div>
+                    {% endif %}
+                    {% if q.user_audio_2_url %}
+
+                      <div><span class="font-medium">User Audio 2 Url</span>: {{q.user_audio_2_url}}</div>
+                    {% endif %}
+                    {% if q.user_audio_3_url %}
+
+                      <div><span class="font-medium">User Audio 3 Url</span>: {{q.user_audio_3_url}}</div>
+                    {% endif %}
+                    {% if q.user_audio_final_url %}
+                      <div>User Audio Final Url:
+
+                        <a class="text-blue-600 visited:text-purple-600" href="{{q.user_audio_final_url}}">click for audio</a>
+                      </div>
+                    {% endif %}
+
+                    <div><span class="font-medium">No Times Recorded</span>: {{q.no_times_recorded}}</div>
+                    <div><span class="font-medium">Record Time Limit In Mins</span>: {{q.record_time_limit_in_mins}}</div>
+
+
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 mt-2">
+
+                    <div><span class="font-medium">User Audio Final To Text</span>: {{q.user_audio_final_to_text}}
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            {% endfor %}
+
+
+            <hr>
+          {% endfor %}
+        </div>
+        <hr>
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+
+
+{% endblock content %}

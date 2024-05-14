@@ -1,0 +1,447 @@
+mod: Module 4
+uniq_id: hm4
+topics:
+  - name: Topic 1
+    uniq_id: hm4t1
+    order: 1  
+    title: Naming words and their substitutions
+    video:
+      uniq_id: hm4t1in
+      url: m4/m4t1/M4T1.mp4
+      voiceover: |
+        Let me tell you a short story about a person named 'John'.
+        John woke up in the morning. John went to the store. John bought some bread. John paid for the bread. John came back home and John ate the bread.
+
+        Don't you feel the word John is very repetitive?
+        Here is where we need to use a substitute word for John. A pronoun is a substitute for the noun. A pronoun is a word used in the place of a noun to avoid repetition and it makes the sentence sound less repetitive.
+
+        There are many types of pronouns which are important in their own way, and each serves a specific purpose in communication. However, personal pronouns are generally considered the most important type of pronouns; they  indicate the gender, number, and person of the subject or object. They help us to communicate more effectively by avoiding repetitive use of nouns. Personal pronouns can also be used to show respect and sensitivity towards individuals' gender identities and cultural backgrounds.
+        Overall, pronouns are an important tool for effective and efficient communication in English, allowing speakers and writers to convey meaning clearly and concisely.
+
+    sections:
+      - uniq_id: hm4t1r1
+        title: Read
+        tech:
+        type: text-reading
+
+        instructions_as_text: Personal pronouns and classifications
+        chunks:
+          - content:
+              - |
+                <br>Pronouns are an essential part of communication, and they play a significant role in how we express ourselves and interact with others.                
+                <ul><li>Personal pronouns refer to specific people or things and indicate the person's role in the conversation. Personal pronouns can be categorised into three persons: first person, second person, and third person.</li>
+                    <li>The use of personal pronouns can help to establish a connection between the speaker and the audience, and can help to convey the tone and intent of the message being conveyed. For example, the use of first-person pronouns like "I" or "we" can create a sense of intimacy and personal connection, while the use of third-person pronouns like "he" or "she" can create a more formal tone.</li>
+                    <li>Overall, while all types of pronouns are important in communication, personal pronouns are the most crucial as they convey essential information about the people or things being referred to, and they help us to communicate more effectively and respectfully.</li></ul>
+
+          - content:
+              - image_url: m4/m4t1/First_person.png
+                text: |
+                  <ul><li>First person pronouns refer to the speaker or writer, such as <i>"I,"</i> <i>"we,"</i> and <i>"us."</i></ul>
+
+              - image_url: m4/m4t1/You_second_person.jpg
+                text: |
+                  <ul><li>Second person pronouns refer to the person or people being spoken to, such as <i>"you, your."</i></ul>
+
+              - image_url: m4/m4t1/Third_person_1.jpg
+                text: |
+                  <ul><li>Third person pronouns refer to someone or something being spoken about, such as <i>"he,"</i> <i>"she,"</i> <i>"it,"</i> <i>"they,"</i> and <i>"them."</i></ul>
+              - |
+                <ul><li>It's important to use the correct pronouns for individuals and to be respectful of their gender identity. For example, some individuals may prefer to use gender-neutral pronouns such as "they" or "them" instead of traditional binary pronouns like "he" or "she."</li></ul>
+                <b>Examples:</b>               
+                <ul>
+                 <li>Veda is my friend. I enjoy her company.</li>
+                 <li>Prince is a dog. He is very friendly.</li>
+                 <li>Sid is a student. This book belongs to him</li></ul>
+
+          - content:
+              - |
+                <br><b><u>Person and Pronouns</u></b><br>
+                Now let us dig deeper and understand Singular, Plural and Subject and Object pronouns. Observe the table below.
+
+              - table:
+                  -
+                    - ""
+                    - <b>Person</b>
+                    - <b>Personal Pronoun</b>
+                    - <b>Personal Pronoun</b>
+                  -
+                    - ""
+                    - ""
+                    - <b>Subject</b>
+                    - <b>Object</b>
+                  -
+                    - <b>Singular</b>
+                    - 1st
+                    - i
+                    - me
+                  -
+                    - <b>Singular</b>
+                    - 2nd 
+                    - you
+                    - you
+                  -
+                    - <b>Singular</b>
+                    - 3rd
+                    - he, she, it
+                    - him, her, it
+                  -
+                    - <b>Plural</b>
+                    - 1st
+                    - we
+                    - us
+                  -
+                    - <b>Plural</b>
+                    - 2nd 
+                    - you
+                    - you
+                  -
+                    - <b>Plural</b>
+                    - 3rd
+                    - they
+                    - them
+
+      - uniq_id: hm4t1r2
+        instructions_as_text: We will now learn more about the other types of pronouns
+        type: text-reading
+        title: Read
+
+        chunks:
+          - content: 
+              - |
+                <br><b><u>Reflexive pronouns:</u></b><br>
+                  These are used instead of an object pronoun when the object is the same person or thing as the subject. This is by adding self or selves to personal pronouns from them. The subject is the doer and receiver of the action<br>
+                  Myself, yourself, themselves, ourself, ourselves, himself and herself<br>
+                  <b>Examples:</b>
+                  <ul>
+                   <li>I cut myself while shaving.</li>
+                   <li>They built the house themselves.</li>
+                   <li>We tested the product ourselves.</li></ul>
+                
+          - content: 
+              - |
+                <br><b><u>Demonstrative Pronouns:</u></b><br>
+                  They refer to the nouns for which they are used. These are used for things near or closely connected to the subject, or for things further away.<br>
+                  <b>Examples:</b>
+                  <ul><li>This is my pen and that is yours.</li>
+                      <li>This is the same book, which I read sometime back.</li>
+                      <li>Did you complete that water storage project?</li></ul>
+
+          - content: 
+              - |
+                <br><b><u>Interrogative Pronouns</u></b><br>
+                  They are used in questions – who, which, whose<br>
+                  <b>Examples:</b>
+                    <ul><li>Who is the thief?</li>
+                        <li> Which dish do you prefer?</li>
+                        <li> Whose design was selected?</li></ul>
+
+          - content: 
+              - |
+                <br><b><u>Relative Pronouns</u></b><br>
+                  They refer to nouns mentioned before them.<br>
+                  <b>Examples:</b>
+                  <ul><li>He is the boy who danced at the party.</li>
+                      <li> This is the bungalow, which my uncle has bought.</li>
+                      <li> This is our CEO, who has just returned from our head office in the USA.</li></ul>
+              
+          - content: 
+              - |
+                <br><b><u>Indefinite Pronouns</u></b><br>
+                  These do not have any definite nouns. These are used to talk about people/things in a very general way, especially because we can't or do not want to identify them.<br>
+                  They are like someone, anybody, something, somebody, everybody<br>
+                  <b>Examples:</b>
+                  <ul><li>Everyone is coming to the party.</li>
+                      <li> Each of us will participate.</li>
+                      <li> Someone was interested in resolving the technical issue.</li></ul>
+
+      - uniq_id: hm4t1p1
+        title: Write
+        subtitle: Practice 1
+        tech: Tech instructions – The users should be able to drag the green box or highlight the correct answer in green. After completing all 6, correct ones remain in green and the wrong ones turn red.  Correct answers are in green.
+
+        type: multiple_choice_q_a
+        capture_q_a: yes
+
+        instructions_as_text: You will see six sentences below. Identify the pronoun or the naming word substitute in the sentence by choosing the right word.
+        score: 0
+
+        chunks:
+          - content:
+              - questions:
+
+                  - question: 1. Ramu himself / myself went to the medical store.
+                    ans:
+                      - himself
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - himself
+                      - myself
+                  - question: 2. She / Her was waiting at the hospital entrance.
+                    ans:
+                      - She
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - She
+                      - Her
+                  - question: 3. We spoke to him / his at the medical camp.
+                    ans:
+                      - him
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - him
+                      - his
+                  - question: 4. Talk to they / them before making a decision.
+                    ans:
+                      - them
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - they
+                      - them
+                  - question: 5. Can I / me  get the test reports before Monday afternoon?
+                    ans:
+                      - Can I
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Can I
+                      - me
+                  - question: 6. Whose / whom medical record book is this?
+                    ans:
+                      - Whose
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Whose
+                      - Whom
+
+      - uniq_id: hm4t1wp2
+        title: Write
+        subtitle: Practice 2
+        tech: Tech instructions – The users should be able to drag and drop the answers to fill in the blank spaces. After final submission, correct answers can be highlighted in green and wrong answers can be highlighted in red.
+        instructions_as_text: |
+            The sentences below don’t have pronouns. Choose the correct one from the list and click on it to save.
+          
+        type: q_ans_drop_down
+
+        capture_q_a: yes
+
+        chunks:
+          - content:
+
+              - questions:
+
+                  - question: 1. $select$ in the hospital told me that she had injured herself while playing basketball.
+                    ans:
+                      - Somebody in the hospital told me that she had injured herself while playing basketball.
+                    bold_ans:
+                      - <span style="background:lightgreen;">Somebody</span> in the hospital told me that she had injured herself while playing basketball.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Somebody
+                      - whose
+                      - herself
+                      - She 
+                      - me 
+                      - them
+                      - Those
+                      - Which
+
+                  - question: 2. The nurse assured $select$ that the medication would help relieve their pain.
+                    ans:
+                      - The nurse assured them that the medication would help relieve their pain.
+                    bold_ans:
+                      - The nurse assured <span style="background:lightgreen;">them</span> that the medication would help relieve their pain.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Somebody
+                      - whose
+                      - herself
+                      - She 
+                      - me 
+                      - them
+                      - Those
+                      - Which
+
+                  - question: 3. $select$ with diabetes need to monitor their blood sugar levels regularly.
+                    ans:
+                      - Those with diabetes need to monitor their blood sugar levels regularly.
+                    bold_ans:
+                      - <span style="background:lightgreen;">Those</span> with diabetes need to monitor their blood sugar levels regularly.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Somebody
+                      - whose
+                      - herself
+                      - She 
+                      - me 
+                      - them
+                      - Those
+                      - Which   
+                  - question: 4. $select$ medicine has to be taken twice in a day?
+                    ans:
+                      - Which medicine has to be taken twice in a day?
+                    bold_ans:
+                      - <span style="background:lightgreen;">Which</span> medicine has to be taken twice in a day?
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Somebody
+                      - whose
+                      - herself
+                      - She 
+                      - me 
+                      - them
+                      - Those
+                      - Which
+
+                  - question: 5. The therapist recommended a treatment plan for $select$ to manage my anxiety.
+                    ans:
+                      - The therapist recommended a treatment plan for me to manage my anxiety.
+                    bold_ans:
+                      - The therapist recommended a treatment plan for <span style="background:lightgreen;">me</span> to manage my anxiety.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Somebody
+                      - whose
+                      - herself
+                      - She 
+                      - me 
+                      - them
+                      - Those
+                      - Which
+
+                  - question: 6. The nurse told $select$ to take a break after a long shift at the hospital.
+                    ans:
+                      - The nurse told herself to take a break after a long shift at the hospital.
+                    bold_ans:
+                      - The nurse told <span style="background:lightgreen;">herself</span> to take a break after a long shift at the hospital.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Somebody
+                      - whose
+                      - herself
+                      - She 
+                      - me 
+                      - them
+                      - Those
+                      - Which
+
+                  - question: 7. The patient, $select$ condition was critical, was rushed to the emergency room.
+                    ans:
+                      - The patient, whose condition was critical, was rushed to the emergency room.
+                    bold_ans:
+                      - The patient, <span style="background:lightgreen;">whose</span> condition was critical, was rushed to the emergency room.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Somebody
+                      - whose
+                      - herself
+                      - She 
+                      - me 
+                      - them
+                      - Those
+                      - Which
+
+                  - question: 8. $select$ went to the dentist to fill the cavity of her tooth.
+                    ans:
+                      - She went to the dentist to fill the cavity of her tooth.
+                    bold_ans:
+                      - <span style="background:lightgreen;">She</span> went to the dentist to fill the cavity of her tooth.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Somebody
+                      - whose
+                      - herself
+                      - She 
+                      - me 
+                      - them
+                      - Those
+                      - Which
+
+      - uniq_id: hm4t1lp3
+        type: listen-write-correct-version
+        title: Listen
+        subtitle: Practice 3
+        tech: Tech instructions – Check if the answers are correct after they write and submit. Highlight the mistakes in red for a few seconds and then display the correct version.
+        score: 0
+        compare_sentence: yes
+        chunks:
+          - instructions_as_text: |
+              Listen to the passage. They do not have pronouns. The nouns are repeated.
+              Does it sound correct?
+              It doesn't, right.
+              Add the appropriate pronouns and write the corrected version below.
+            listen_now: yes
+            audio_url: hm4/hm4t1/HM4_T1_R2.mp3
+            voiceover: |
+              <p>Sarah was always fascinated by how the human body worked and how diseases were diagnosed and treated. Sarah was determined to make a positive impact on Sarah's  community through Sarah's work in medicine. Sarah studied medical science in college and graduated with top grades. Sarah's first job was at a well-known hospital that specialized in treating heart conditions. Throughout Sarah’s career, Sarah made significant contributions to various medical projects, from researching cancer treatments to implementing new surgical techniques. Sarah actively mentored and inspired other aspiring medical professionals, encouraging them to pursue their dreams in the medical field. Sarah's expertise and dedication were highly valued, and Sarah's work made a real difference in the lives of many patients. Sarah continued to push boundaries and remained a passionate advocate for advancing medical knowledge and improving patient care.</p>
+
+            content:
+             - questions:
+                - question: |
+                    Sarah was always fascinated by how the human body worked and how diseases were diagnosed and treated. $blank$ was determined to make a positive impact on $blank$ community through her work in medicine. Sarah studied medical science in college and graduated with top grades. $blank$ first job was at a well-known hospital that specialized in treating heart conditions. Throughout $blank$ career, Sarah made significant contributions to various medical projects, from researching cancer treatments to implementing new surgical techniques. $blank$ actively mentored and inspired other aspiring medical professionals, encouraging them to pursue their dreams in the medical field. Sarah's expertise and dedication were highly valued, and $blank$ work made a real difference in the lives of $blank$ patients. $blank$ continued to push boundaries and remained a passionate advocate for advancing medical knowledge and improving patient care.
+                  ans: |
+                    Sarah was always fascinated by how the human body worked and how diseases were diagnosed and treated. She was determined to make a positive impact on her community through her work in medicine. Sarah studied medical science in college and graduated with top grades. Her first job was at a well-known hospital that specialized in treating heart conditions. Throughout her career, Sarah made significant contributions to various medical projects, from researching cancer treatments to implementing new surgical techniques. She actively mentored and inspired other aspiring medical professionals, encouraging them to pursue their dreams in the medical field. Sarah's expertise and dedication were highly valued, and her work made a real difference in the lives of many patients. She continued to push boundaries and remained a passionate advocate for advancing medical knowledge and improving patient care.
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans: |
+                    Sarah was always fascinated by how the human body worked and how diseases were diagnosed and treated. <span style="background:lightgreen;">She</span> was determined to make a positive impact on <span style="background:lightgreen;">her</span> community through her work in medicine. Sarah studied medical science in college and graduated with top grades. <span style="background:lightgreen;">Her</span> first job was at a well-known hospital that specialized in treating heart conditions. Throughout <span style="background:lightgreen;">her</span> career, Sarah made significant contributions to various medical projects, from researching cancer treatments to implementing new surgical techniques. <span style="background:lightgreen;">She</span> actively mentored and inspired other aspiring medical professionals, encouraging them to pursue their dreams in the medical field. Sarah's expertise and dedication were highly valued, and <span style="background:lightgreen;">her</span> work made a real difference in the lives of <span style="background:lightgreen;">many</span> patients. <span style="background:lightgreen;">She</span> continued to push boundaries and remained a passionate advocate for advancing medical knowledge and improving patient care.
+
+      - uniq_id: hm4t1sp4
+        title: Speak
+        subtitle: Practice 4
+        tech: Tech instructions – The users will read, write the correct version and then speak. Check if the answers are correct after they write and submit. Highlight the mistakes in red. Enable the speak  now button after they correct all the grammar mistakes.
+        type: read-write-correct-version-speak
+        score: 0
+        chunks:
+          - instructions_as_text: |
+                The pronouns used in the following passage are wrong. Read carefully, and change to appropriate pronouns, write the corrected version below and speak out.               
+        
+            content:              
+              - question_passage: |
+                   I studied English in my first school, but I don't remember something from there. We had one teacher who always brought music tapes and she played it for we to learn the words. I think they were her favourite songs, but in our class some one really understood the words. She put us in groups to discuss the songs, but anyone talked about something  different in his groups and someone was trying to practise English. I only remember the words of one song that went like that: 'You can't always get what you want, but if you try sometimes, you get what you need.' That were interesting words, and obviously, I did learn something from those teacher.                
+              - instructions_as_text: |
+                   You can write the corrected version below and then speak out.
+
+              - questions:
+                - question: |
+                     I studied English in my first school, but I don't remember $blank$ from there. We had one teacher who always brought music tapes and she played it for $blank$ to learn the words. I think they were her favourite songs, but in our class $blank$ really understood the words. She put us in groups to discuss the songs, but $blank$ talked about something  different in $blank$ groups and $blank$ was trying to practise English. I only remember the words of one song that went like $blank$ : 'You can't always get what you want, but if you try sometimes, you get what you need.' $blank$ were interesting words, and obviously, I did learn something from $blank$ teacher.
+                 
+                  tech: corrected version
+
+                  ans: |
+                     I studied English in my first school, but I don't remember anything from there. We had one teacher who always brought music tapes and she played it for us to learn the words. I think they were her favourite songs, but in our class none really understood the words. She put us in groups to discuss the songs, but everyone talked about something  different in their groups and none was trying to practise English. I only remember the words of one song that went like this : 'You can't always get what you want, but if you try sometimes, you get what you need.' Those were interesting words, and obviously, I did learn something from that teacher.
+                  bold_ans: |
+                     I studied English in my first school, but I don't remember <span style="background:lightgreen;">anything</span> from there. We had one teacher who always brought music tapes and she played it for <span style="background:lightgreen;">us</span> to learn the words. I think they were her favourite songs, but in our class <span style="background:lightgreen;">none</span> really understood the words. She put us in groups to discuss the songs, but <span style="background:lightgreen;">everyone</span> talked about something  different in <span style="background:lightgreen;">their</span> groups and <span style="background:lightgreen;">none</span> was trying to practise English. I only remember the words of one song that went like <span style="background:lightgreen;">this</span> : ‘You can't always get what you want, but if you try sometimes, you get what you need.' <span style="background:lightgreen;">Those</span> were interesting words, and obviously, I did learn something from <span style="background:lightgreen;">that</span> teacher.
+                 
+                  user_ans: []                  
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  write_ans_check: true
+                  user_write_ans: []
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  grammar_check: yes
+                  record_time_limit_in_mins: 1
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 1.</b><br>
+        <b>All the best for Topic 2!</b></p>

@@ -1,0 +1,155 @@
+{% extends "org/base.html" %}
+
+{% block content %}
+
+<!--
+  <div class="flex items-baseline place-content-between">
+
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Student Details for {{student.full_name}}</h1>
+    <a class="text-blue-600 visited:text-purple-600" href="{% url 'detail_institution' pk=inst_obj.id %}">Back</a>
+  </div>
+-->
+  <div class="flex flex-row-reverse">
+
+    <a class="text-blue-600 visited:text-purple-600" href="{% url 'detail_institution' pk=inst_obj.id %}">Back</a>
+  </div>
+  {% include "org/_stu_tabs.html" with stu=student inst=inst_obj %}
+
+  <div class="grid grid-cols-1 gap-y-4 mt-4">
+
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4">
+      <div><span class="font-semibold">Institution:</span> {{inst_obj.title}}</div>
+      <div><span class="font-semibold">Id:</span> {{inst_obj.uniq_id}}</div>
+      <div><span class="font-semibold">Dept: </span>{{student.dept.title}} </div>
+      <div><span class="font-semibold">Domain: </span>{{student.dept.domain.title}} </div>
+    </div>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4">
+      <div><span class="font-semibold">Name: </span>{{student.full_name|default_if_none:""}}</div>
+      <div><span class="font-semibold">Id: </span>{{student.id}}</div>
+      <div><span class="font-semibold">Rollno: </span>{{student.roll_no|default_if_none:""}}</div>
+
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4">
+
+      <div><span class="font-semibold">Gender: </span>{{student.gender|default_if_none:""}}</div>
+      <div><span class="font-semibold">Age range: </span>{{student.age_range|default_if_none:""}}</div>
+      <div><span class="font-semibold">Year of study: </span>{{student.year_of_study|default_if_none:""}}</div>
+      <div><span class="font-semibold">Email: </span>{{student.email|default_if_none:""}}</div>
+      <div><span class="font-semibold">Ph: </span>{{student.ph|default_if_none:""}}</div>
+      <div><span class="font-semibold">Agreed to terms: </span>{{student.agreed_to_terms|default_if_none:""|yesno}}</div>
+      <div><span class="font-semibold">Paid Indicator: </span>{{student.paid_ind|default_if_none:""}}</div>
+
+
+    </div>
+  </div>
+<!--
+  <h5>Orders:</h5>
+  <ul>
+    {% for order in student.orders  %}
+
+      <li><h6>Order Amount:</h6>
+        <div class="flex space-x-4">
+
+          <div>dt: {{order.dt|date:'r'}}</div>
+          <div>price: {{order.price|default_if_none:""}}</div>
+          <div>disc_perc: {{order.disc_perc|default_if_none:""}}</div>
+          <div>disc_amt: {{order.disc_amt|default_if_none:""}}</div>
+          <div>tax: {{order.tax|default_if_none:""}}</div>
+          <div>final_price: {{order.final_price|default_if_none:""}}</div>
+        </div>
+
+        <h6>Contact:</h6>
+
+        <div class="flex space-x-4">
+
+          <div>full_name: {{order.full_name|default_if_none:""}}</div>
+          <div>email: {{order.email|default_if_none:""}}</div>
+          <div>ph: {{order.ph|default_if_none:""}}</div>
+        </div>
+
+        <div class="flex space-x-4">
+
+          <div>Billing Address: {{order.blg_line1|default_if_none:""}}
+            {{order.blg_line2|default_if_none:""}}
+            {{order.blg_city|default_if_none:""}}
+            {{order.blg_state_prov|default_if_none:""}}
+            {{order.blg_pincode|default_if_none:""}}
+          </div>
+        </div>
+
+        <div class="flex space-x-4">
+          <div>Shipping Address: {{order.shp_line1|default_if_none:""}}
+            {{order.shp_line2|default_if_none:""}}
+            {{order.shp_city|default_if_none:""}}
+            {{order.shp_state_prov|default_if_none:""}}
+            {{order.shp_pincode|default_if_none:""}}
+          </div>
+        </div>
+
+        <h6>Payment Gateway details:</h6>
+
+        <div class="flex space-x-4">
+
+          <div>txn_id: {{order.txn_id|default_if_none:""}}</div>
+          <div>pg_order_id: {{order.pg_order_id|default_if_none:""}}</div>
+          <div>pg_order_state: {{order.pg_order_state|default_if_none:""}}</div>
+          <div>pg_payment_state: {{order.pg_payment_state|default_if_none:""}}</div>
+          <div>razorpay_order_id: {{order.razorpay_order_id|default_if_none:""}}</div>
+          <div>razorpay_payment_id: {{order.razorpay_payment_id|default_if_none:""}}</div>
+          <div>razorpay_signature: {{order.razorpay_signature|default_if_none:""}}</div>
+          <div>razorpay_payment_err: {{order.razorpay_payment_err|default_if_none:""}}</div>
+          <div>pg_order_resp: {{order.pg_order_resp|default_if_none:""}}</div>
+          <div>pg_order_err_resp: {{order.pg_order_err_resp|default_if_none:""}}</div>
+
+        </div>
+
+        <h6>Tax Split:</h6>
+        <ul>
+
+          {% for split in order.tax_split  %}
+            <li>{{split.taxclass}} -- {{split.tax}}</li>
+          {% endfor %}
+        </ul></li>
+    {% endfor %}
+  </ul>
+-->
+
+
+  <!--
+  <h5>Module Progress:</h5>
+  <div class="relative overflow-x-auto shadow-md sm:rounded-lg"><table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+    <tr>
+      <th class="px-3">Mod_Uniq_Id</th>
+      <th class="px-3">Topic_Uniq_Id</th>
+      <th class="px-3">Section_Uniq_Id</th>
+      <th class="px-3">Enter_Ts</th>
+      <th class="px-3">Exit_Ts</th>
+      <th class="px-3">Duration</th>
+      <th class="px-3">Percentage</th>
+
+    </tr>
+
+    {% for mod_prog in student.mod_progs  %}
+      <tr>
+
+        <td class="px-3">{{mod_prog.mod_uniq_id}}</td>
+        <td class="px-3">{{mod_prog.topic_uniq_id}}</td>
+        <td class="px-3">{{mod_prog.section_uniq_id}}</td>
+        <td class="px-3">{{mod_prog.enter_ts}}</td>
+        <td class="px-3">{{mod_prog.exit_ts}}</td>
+        <td class="px-3">{{mod_prog.duration}}</td>
+        <td class="px-3">{{mod_prog.percentage}}</td>
+      </tr>
+    {% endfor %}
+  </table></div>
+-->
+
+
+
+   {# 'orders': [], 'file_uploads': [], 'mod_progs': [], 'mod_assess': [], 'topic_assess': [] #}
+
+{% endblock content %}

@@ -1,0 +1,44 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+{% block content %}
+
+
+  <div class="flex items-baseline place-content-between">
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Host Admin Detail</h1>
+    <a href="{{cancel_url}}" class="text-blue-600 visited:text-purple-600 ">Back</a>
+  </div>
+
+  <div class="grid grid-cols-1 gap-y-4 mt-8">
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+
+      <div><span class="font-semibold">Full Name : </span>{{adm.full_name}}</div>
+      <div><span class="font-semibold">Emp Id : </span>{{adm.emp_id}}</div>
+      <div><span class="font-semibold">Position : </span>{{adm.position}}</div>
+      <div><span class="font-semibold">Email : </span>{{adm.email}}</div>
+      <div><span class="font-semibold">Ph : </span>{{adm.ph}}</div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      <div><span class="font-semibold">Group: </span>{{adm.grp2}}</div>
+      <div><span class="font-semibold">User: </span>{{adm.user}}</div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      <div><span class="font-semibold">Aadhaar: </span>{{adm.aadhaar|default_if_none:""}}</div>
+      <div><span class="font-semibold">Pan No: </span>{{adm.pan_no|default_if_none:""}}</div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div><span class="font-semibold">Address:</span>
+        {{adm.line1|default_if_none:""}}
+        {{adm.line2|default_if_none:""}}
+        {{adm.city|default_if_none:""}}
+        {{adm.state_prov|default_if_none:""}}
+        {{adm.country|default_if_none:""}}
+        {{adm.pincode|default_if_none:""}}</div>
+    </div>
+  </div>
+
+{% endblock content %}

@@ -1,0 +1,49 @@
+mod: Module 2
+uniq_id: mm2
+title: Ingredients of English language
+intro_video:
+  uniq_id: mm2in
+  url: m2/FluenC_Mod_2.mp4
+  voiceover: |
+    We have now understood the importance of confidence in communication. Let us break it down further in this module and study.
+
+    Any language has three basic ingredients or components
+    Grammar
+    Vocabulary
+    Tone
+
+    Grammatically correct language facilitates understanding both in spoken and written language. It speaks of important subjects such as, parts of speech, articles, tenses and subject verb agreement.
+    An extensive vocabulary assists better expression, both in spoken and written language.
+
+    Daily vocabulary exercises include learning new words every day, and using them to articulate better.
+
+    Tone or the vocal aspect of language speaks of, just not what you say but how you say it.
+    For a linguist a TONE is the quality of sound. But in general terms Tone, is an attitude toward a subject or an audience. Tone is generally conveyed through the choice of words, intonation or the viewpoint of the speaker on a particular subject.
+
+    To understand this better, let's study these three topics.
+
+    -   Verbal communication
+    -   Story of English and English vs other languages- Sentence syntax
+    -   Words as different parts of speech
+
+
+chunks:
+- content: |
+
+    <p><b>Topics in this module</b></p>
+
+    <ul><li>Verbal communication</li>
+        <li>Story of English and English vs other languages- Sentence syntax</li>
+        <li>Words as different parts of speech</li></ul>
+
+    <p><b>Important points to understand in this module. Three basic ingredients or components of Language</b>
+      <ul><li>Grammar</li>
+          <li>Vocabulary</li>
+          <li>Tone</li></ul></p>
+
+closing : |
+  <p>
+  <b>Thank you.</b> <br>
+  <b>We will now move on to Topic 1 in this module.</b> <br>
+  <b>Happy learning!</b><br>
+  </p>

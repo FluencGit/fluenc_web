@@ -1,0 +1,9394 @@
+from django.forms import modelformset_factory
+from django.utils.text import slugify
+import django_filters
+from django.core.paginator import Paginator
+from django.db.models import Avg, Sum, Count
+from django.db.models import OuterRef, Subquery
+from django.db.models.functions import JSONObject
+from django.forms import inlineformset_factory
+from django.core.exceptions import PermissionDenied
+from django.core.files.uploadedfile import InMemoryUploadedFile
+from django_fsm import TransitionNotAllowed
+import pdfkit
+from rest_framework.renderers import BaseRenderer
+from rest_framework.decorators import action
+
+import collections
+import csv
+import decimal
+import io
+import json
+import string
+import urllib.parse
+import uuid
+from datetime import datetime, timedelta
+import re
+import ffmpeg
+import numpy as np
+import razorpay
+import requests
+import soundfile as sf
+import whisper
+from django import forms
+from django.conf import settings
+from django.contrib import messages
+from django.contrib.auth import get_user_model
+from django.contrib.auth.decorators import (
+    login_required,
+    permission_required,
+    user_passes_test,
+)
+from django.contrib.auth.models import Group
+from django.core.serializers import serialize
+from django.db import transaction
+from django.db.models import Q
+from django.forms.models import model_to_dict
+from django.http import HttpResponse, HttpResponseRedirect, JsonResponse, Http404
+from django.shortcuts import render, reverse, get_object_or_404
+from django.utils import timezone
+from django_readers import pairs, qs, specs
+from pydub import AudioSegment
+from rest_framework import status
+from rest_framework.decorators import (
+    api_view,
+    parser_classes,
+    permission_classes,
+    renderer_classes,
+)
+from rest_framework.parsers import FormParser, MultiPartParser
+from rest_framework.permissions import AllowAny, DjangoModelPermissions
+from rest_framework.response import Response
+
+from hostorg.models import (
+    StateProv,
+    Taxclass,
+    TermsAndCond,
+    HostAdm,
+    Sales,
+    Gst,
+    Manual,
+)
+from module.models import Industry
+
+from .forms import DeptFormset, CreateInstForm, UpdateInstForm, DeptMdlForm
+from .models import (
+    CourseDuration,
+    PassPercent,
+    Dept,
+    DeptAdm,
+    Institution,
+    InstModMap,
+    MainAdm,
+    Order,
+    OrderTaxLine,
+    Pricing,
+    Student,
+    StuFileUpload,
+    StuModAssess,
+    StuModMap,
+    StuModTopicProg,
+    StuModProg,
+    StuTopicAssess,
+    # Payment,
+    InvoiceApproval,
+    InvApprovalDoc,
+    CertTmpl,
+    StuOnboardStatus,
+    SuAdmChangeNotify,
+    ChangeNotify,
+)
+from .serializers import (
+    InstitutionSerializer,
+    NewStuModAssessSerializer,
+    NewStuModProgSerializer,
+    NewStuTopicAssessSerializer,
+    NewStuModTopicProgSerializer,
+    PlaceOrderSerializer,
+    # PricingSerializer,
+    StudentRegAltSerializer,
+    StudentRegSerializer,
+    StudentSerializer,
+    StuFileUploadSerializer,
+    StuNewFileUploadSerializer,
+    StuModAssessSerializer,
+    StuModProgSerializer,
+    StuModTopicProgSerializer,
+    StuTopicAssessSerializer,
+    TermsSerializer,
+    UpdatePaymentErrSerializer,
+    UpdatePaymentSerializer,
+    ManualSerializer,
+    CourseSummSerializer,
+)
+
+from drfpasswordless.models import CallbackToken
+
+CUST_USER = get_user_model()
+
+import logging
+
+logger = logging.getLogger(__name__)
+
+from fluenc_web.utils import get_inst_by_role
+
+
+class InvalidStatusTransition(Exception):
+    pass
+
+
+class NotEnoughPermission(Exception):
+    pass
+
+
+class StuOnboardError(Exception):
+    pass
+
+
+class NoEditAllowedError(Exception):
+    pass
+
+
+class MultipleFileInput(forms.ClearableFileInput):
+    allow_multiple_selected = True
+
+
+class MultipleFileField(forms.FileField):
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("widget", MultipleFileInput())
+        super().__init__(*args, **kwargs)
+
+    def clean(self, data, initial=None):
+        single_file_clean = super().clean
+        if isinstance(data, (list, tuple)):
+            result = [single_file_clean(d, initial) for d in data]
+        else:
+            result = single_file_clean(data, initial)
+        return result
+
+
+# used
+@api_view(["GET"])
+def manual_detail(request):
+    qs = Manual.objects.all()
+
+    if not qs:
+        return Response(status=status.HTTP_404_NOT_FOUND)
+
+    serializer = ManualSerializer(qs.first())
+    return Response(serializer.data)
+
+
+# used
+@api_view(["GET"])
+def course_summ(request):
+    qs = Manual.objects.all()
+
+    if not qs:
+        return Response(status=status.HTTP_404_NOT_FOUND)
+
+    serializer = CourseSummSerializer(qs.first())
+    return Response(serializer.data)
+
+
+# used
+@api_view(["GET", "POST"])
+def stumodtopicprog_list(request):
+    """
+    List all code snippets, or create a new snippet.
+    """
+
+    # from request.user -> student
+    # group check
+    student = Student.objects.get(user=request.user)
+
+    if request.method == "GET":
+        # only latest rec needed here
+        # progs = StuModProg.objects.latest('created')
+        progs = StuModTopicProg.objects.filter(student=student).order_by("-created")
+        serializer = StuModTopicProgSerializer(progs, many=True)
+        return Response(serializer.data)
+
+    elif request.method == "POST":
+        # created, modified will not be passed
+        serializer = NewStuModTopicProgSerializer(data=request.data)
+        if serializer.is_valid():
+            # serializer.save()
+
+            stu = {"student": student}
+            stu.update(serializer.validated_data)
+
+            StuModTopicProg.objects.get_or_create(**stu)
+            # StuModProg.objects.get_or_create(**serializer.validated_data)
+
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+# used
+@api_view(["GET", "POST"])
+def stumodprog_list(request):
+    """
+    List all code snippets, or create a new snippet.
+    """
+
+    # from request.user -> student
+    # group check
+    student = Student.objects.get(user=request.user)
+
+    if request.method == "GET":
+        # only latest rec needed here
+        # progs = StuModProg.objects.latest('created')
+        progs = StuModProg.objects.filter(student=student).order_by("-created")
+        serializer = StuModProgSerializer(progs, many=True)
+        return Response(serializer.data)
+
+    elif request.method == "POST":
+        # created, modified will not be passed
+        serializer = NewStuModProgSerializer(data=request.data)
+        if serializer.is_valid():
+            # serializer.save()
+
+            with transaction.atomic():
+                logger.debug(serializer.validated_data)
+
+                stu = {"student": student}
+                stu.update(serializer.validated_data)
+
+                StuModProg.objects.get_or_create(**stu)
+                # StuModProg.objects.get_or_create(**serializer.validated_data)
+
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+# used
+# track student assessment
+# mod assess
+@api_view(["GET", "POST"])
+def stumodassess_list(request):
+    """
+    List all code snippets, or create a new snippet.
+    """
+    student = Student.objects.get(user=request.user)
+    # from request.user -> student
+
+    if request.method == "GET":
+        # only latest rec needed here
+        # progs = StuModProg.objects.latest('created')
+        uniq_id = request.GET["uniq_id"]
+        assess_uniq_id = request.GET["assess_uniq_id"]
+        progs = StuModAssess.objects.filter(
+            student=student, uniq_id=uniq_id, assess_uniq_id=assess_uniq_id
+        ).order_by("-created")
+        serializer = StuModAssessSerializer(progs, many=True)
+        return Response(serializer.data)
+
+    elif request.method == "POST":
+        # created, modified will not be passed
+        serializer = NewStuModAssessSerializer(data=request.data)
+        if serializer.is_valid():
+            # serializer.save()
+
+            with transaction.atomic():
+                logger.debug(serializer.validated_data)
+                uniq_id = serializer.validated_data["uniq_id"]
+                assess_uniq_id = serializer.validated_data["assess_uniq_id"]
+                # student = serializer.validated_data["student"]
+                StuModAssess.objects.get_or_create(
+                    uniq_id=uniq_id,
+                    assess_uniq_id=assess_uniq_id,
+                    student=student,
+                    defaults={
+                        "assess": serializer.validated_data["assess"],
+                        "score": serializer.validated_data["score"],
+                        "percentage": serializer.validated_data["percentage"],
+                    },
+                )
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+# used
+@api_view(["GET"])
+def stumodassess(request):
+    """
+    List all code snippets, or create a new snippet.
+    """
+    student = Student.objects.get(user=request.user)
+    # from request.user -> student
+
+    if request.method == "GET":
+        # only latest rec needed here
+        # progs = StuModProg.objects.latest('created')
+        uniq_id = request.query_params["uniq_id"]
+        progs = StuModAssess.objects.filter(student=student, uniq_id=uniq_id).order_by(
+            "-created"
+        )
+        serializer = StuModAssessSerializer(progs, many=True)
+        return Response(serializer.data)
+
+
+# used
+# topic assess/practice
+@api_view(["GET", "POST"])
+def stutopicassess_list(request):
+    # from request.user -> student
+
+    student = Student.objects.get(user=request.user)
+
+    if request.method == "GET":
+        # only latest rec needed here
+        # progs = StuModProg.objects.latest('created')
+        mod_uniq_id = request.GET["mod_uniq_id"]
+        topic_uniq_id = request.GET["topic_uniq_id"]
+        progs = StuTopicAssess.objects.filter(
+            student=student, mod_uniq_id=mod_uniq_id, topic_uniq_id=topic_uniq_id
+        ).order_by("-created")
+        serializer = StuTopicAssessSerializer(progs, many=True)
+        return Response(serializer.data)
+
+    elif request.method == "POST":
+        # created, modified will not be passed
+        serializer = NewStuTopicAssessSerializer(data=request.data)
+        if serializer.is_valid():
+            # serializer.save()
+
+            with transaction.atomic():
+                logger.debug(serializer.validated_data)
+
+                mod_uniq_id = serializer.validated_data["mod_uniq_id"]
+                topic_uniq_id = serializer.validated_data["topic_uniq_id"]
+                # student = serializer.validated_data["student"]
+
+                StuTopicAssess.objects.get_or_create(
+                    mod_uniq_id=mod_uniq_id,
+                    topic_uniq_id=topic_uniq_id,
+                    student=student,
+                    defaults={
+                        "assess": serializer.validated_data["assess"],
+                        "score": serializer.validated_data["score"],
+                        "percentage": serializer.validated_data["percentage"],
+                    },
+                )
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+def get_pass_percent(inst):
+    """
+    Retrieves the pass percentage for a given institution.
+
+    This function takes an 'inst' parameter representing the institution and retrieves the pass percentage
+    associated with it. If no pass percentage is found for the given institution, it falls back to the pass
+    percentage set for all institutions (institution=None).
+
+    :param inst: The institution for which the pass percentage is to be retrieved.
+    :type inst: object
+    :return: The pass percentage for the specified institution.
+    :rtype: float
+    :raises AssertionError: If no pass percentage is found for the institution or if the pass percentage is empty or zero.
+    """
+
+    pp = 0
+    pp_qs = PassPercent.objects.filter(Q(institution=None) | Q(institution=inst))
+
+    pp_recs = list(pp_qs)
+    assert pp_recs, "Please setup Pass Percentage!"
+
+    recs = list(filter(lambda x: x.institution is not None, pp_recs))
+    if recs:
+        pp = recs[0].percent
+        assert pp, "pass percent cant be empty/None/zero"
+    else:
+        recs = list(filter(lambda x: x.institution is None, pp_recs))
+
+        assert recs, "Please setup Pass Percentage!"
+        if recs:
+            pp = recs[0].percent
+            assert pp, "pass percent cant be empty/None/zero"
+
+    return pp
+
+
+# student detail
+
+
+# used
+@api_view(["GET", "PUT"])
+def student_detail(request):
+    # looks like we need to pass inst id as well
+
+    # print(request.user)
+    student = None
+
+    try:
+        student = Student.objects.select_related("institution").get(user=request.user)
+    except Student.DoesNotExist:
+        return Response(status=status.HTTP_404_NOT_FOUND)
+
+    if request.method == "GET":
+        pass_percent = get_pass_percent(student.institution)
+
+        serializer = StudentSerializer(student, context={"pass_percent": pass_percent})
+        return Response(serializer.data)
+    elif request.method == "PUT":
+        serializer = StudentSerializer(student, data=request.data)
+        if serializer.is_valid():
+            with transaction.atomic():
+                serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    return Response(serializer.data)
+
+
+# used
+@api_view(["POST"])
+def student_convertaudiototext(request):
+    path = request.POST["path"].strip()
+    # print(path)
+    filename = request.POST["filename"].strip()
+    # print(filename)
+
+    audio_file_path = f"/tmp/{filename}.ogg"
+
+    try:
+        r = requests.get(path)
+        with open(audio_file_path, "wb") as f:
+            f.write(r.content)
+
+    except Exception as e:
+        logger.exception(
+            f"error saving uploaded audio file on server -{audio_file_path}"
+        )
+        # need to return a error response to client
+        raise e
+
+    result = None
+
+    try:
+        # print("Writing")
+        speech = whisper.load_model("base")
+        whisp = speech.transcribe(audio_file_path, fp16=False)
+        result = whisp["text"]
+
+        if isEnglish(result):
+            regex = r"(\.{1,5})"
+            result = re.sub(regex, ".", result)
+            result = result
+        else:
+            result = ""
+        logger.debug(result)
+    except Exception as e:
+        logger.exception(f"error transcribing speech to text.")
+        # need to return a error response to client
+        raise e
+
+    return Response(result)
+
+
+def isEnglish(s):
+    return s.isascii()
+
+
+# obsolete
+@api_view(["POST"])
+def student_convertvideototext(request):
+    path = request.POST["path"].strip()
+    # print(path)
+    filename = request.POST["filename"].strip()
+    # print(filename)
+
+    audio_file_path = f"/tmp/{filename}.mp4"
+    try:
+        r = requests.get(path)
+        with open(audio_file_path, "wb") as f:
+            f.write(r.content)
+    except Exception as e:
+        logger.exception(
+            f"error saving uploaded audio file on server -{audio_file_path}"
+        )
+        # need to return a error response to client
+        raise e
+
+    result = None
+
+    try:
+        # print("Writing")
+        speech = whisper.load_model("base")
+        whisp = speech.transcribe(audio_file_path, fp16=False)
+        result = whisp["text"]
+        if isEnglish(result):
+            result = result
+        else:
+            result = ""
+        logger.debug(result)
+    except Exception as e:
+        logger.exception(f"error transcribing speech to text.")
+        # need to return a error response to client
+        raise e
+
+    return Response(result)
+
+
+# used
+@api_view(["GET"])
+@permission_classes((AllowAny,))
+def institute(request):
+    institute = Institution.objects.filter(status="onboarded")
+    querydata = []
+    for i in institute:
+        data = {}
+        data["id"] = i.id
+        data["title"] = i.title
+        data["line1"] = i.line1
+        data["line2"] = i.line2
+        data["area"] = i.area
+        data["area_code"] = i.area_code
+        data["city"] = i.city
+        data["city_code"] = i.city_code
+        data["pincode"] = i.pincode
+        state = StateProv.objects.get(id=i.state_prov_id)
+        if state:
+            data["state_code"] = state.code
+            data["state_title"] = state.title
+            data["state_id"] = state.id
+        data["email"] = i.email
+        data["contact"] = i.contact
+        data["ph"] = i.ph
+
+        querydata.append(data)
+    json_object = json.dumps(querydata, indent=4)
+    return HttpResponse(json_object, content_type="application/json")
+
+
+# used
+@api_view(["GET"])
+@permission_classes((AllowAny,))
+def domain(request):
+    industry = Industry.objects.all()
+    querydata = []
+    for i in industry:
+        data = {}
+        data["id"] = i.id
+        data["title"] = i.title
+        querydata.append(data)
+    json_object = json.dumps(querydata, indent=4)
+    return HttpResponse(json_object, content_type="application/json")
+
+
+# used
+@api_view(["GET"])
+@permission_classes((AllowAny,))
+def department(request):
+    id = request.query_params["id"]
+    dept = Dept.objects.filter(institution_id=id, institution__status="onboarded")
+    querydata = []
+    for i in dept:
+        data = {}
+        data["id"] = i.id
+        data["title"] = i.title
+        querydata.append(data)
+    json_object = json.dumps(querydata, indent=4)
+    return HttpResponse(json_object, content_type="application/json")
+
+
+# used
+# students get into system in 2 ways
+# either thru student onboarding -- set of students and invoice info will get into system
+#      -- approval flow
+#             -- new  -- only students info available
+#             -- fin_approved (finance) -- students + invoice info available
+#             -- approved (super admin) -- paid flat set + course duration set at this point
+#      -- register user
+#             -- login info set + student details update ( gender, year of study, ) + device info(sim id, brand etc)  + agree to terms
+#
+# either thru razor pay
+#       -- on demand student
+#             -- student info -- student
+#             -- login info (auth user) + inactive ( 1st api call)
+
+
+#             -- paid + course duration (after payment in razor pay) + active (  razor pay update api call)
+#
+
+
+# used
+# registered student -- via student onbarding
+@api_view(["GET"])
+@permission_classes((AllowAny,))
+def getregisteredstudentinfo(request):
+    institutionid = request.query_params["institutionid"]
+    rollno = request.query_params["rollno"]
+    ph = request.query_params["phone"]
+    # logger.info(str(institutionid))
+    # logger.info(str(rollno))
+    # logger.info(str(ph))
+    try:
+        inst = Institution.objects.get(uniq_id=institutionid, status="onboarded")
+    except Institution.DoesNotExist:
+        inst = None
+    try:
+        if inst is None:
+            data = {}
+            data[
+                "error"
+            ] = "Please Provide Correct Institution ID to Proceed,Please Contact Fluenc Administrator"
+            json_object = json.dumps(data, indent=4)
+            return HttpResponse(json_object, content_type="application/json")
+        logger.info("Id is " + str(inst.id))
+        stu = Student.objects.select_related("stu_onboard").get(
+            institution_id=inst.id, roll_no=rollno
+        )
+
+        # check student is via student onboarding
+        if stu.stu_onboard:
+            if stu.stu_onboard.status == "onboarded":
+                pass
+            else:
+                stu = None
+
+    except Student.DoesNotExist:
+        stu = None
+    if stu is None:
+        data = {}
+        data[
+            "error"
+        ] = "Registered User Information Missing,Please Contact Fluenc Administrator"
+
+        json_object = json.dumps(data, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+    else:
+        if "+91" in ph:
+            ph = ph
+        else:
+            ph = "+91" + ph
+
+        if ph != stu.ph:
+            data = {}
+            data[
+                "error"
+            ] = "Registered Mobile Nos Missing,Please Contact Fluenc Administrator"
+
+            json_object = json.dumps(data, indent=4)
+            return HttpResponse(json_object, content_type="application/json")
+
+        data = {}
+        data["id"] = stu.id
+        data["full_name"] = stu.full_name
+        data["email"] = stu.email
+        data["ph"] = stu.ph
+        data["gender"] = stu.gender
+        data["age_range"] = stu.age_range
+        data["rollno"] = stu.roll_no
+        data["institution"] = stu.institution.id
+        data["department"] = stu.dept.id
+        data["agreed_to_terms"] = stu.agreed_to_terms
+        data["year_of_study"] = stu.year_of_study
+        data["paid_ind"] = stu.paid_ind
+        data["app_deviceid"] = stu.app_deviceid
+        data["institution_id"] = inst.id
+        data["is_intro_video"] = stu.is_intro_video
+        json_object = json.dumps(data, indent=4)
+
+        return HttpResponse(json_object, content_type="application/json")
+
+
+# terminology -- registered user --
+# used -- via razor pay
+@api_view(["GET"])
+@permission_classes((AllowAny,))
+def getunregisteredstudentinfo(request):
+    institutionid = request.query_params["institutionid"]
+    rollno = request.query_params["rollno"]
+    ph = request.query_params["phone"]
+    # logger.info(str(institutionid))
+    # logger.info(str(rollno))
+    # logger.info(str(ph))
+    try:
+        industry = Institution.objects.get(uniq_id=institutionid, status="onboarded")
+    except Institution.DoesNotExist:
+        industry = None
+    try:
+        if industry is None:
+            data = {}
+            data[
+                "error"
+            ] = "Please Provide Correct Institution ID to Proceed,Please Contact Fluenc Administrator"
+            json_object = json.dumps(data, indent=4)
+            return HttpResponse(json_object, content_type="application/json")
+
+        studentcount = Student.objects.filter(
+            institution_id=industry.id, roll_no=rollno
+        ).count()
+
+        if studentcount > 0:
+            obj = {}
+            obj[
+                "error"
+            ] = "You are a registered user/Your Roll Number Already Exist,Please Contact Fluenc Administrator."
+            json_object = json.dumps(obj, indent=4)
+            return HttpResponse(json_object, content_type="application/json")
+
+        # TODO: enforce phno unique constraint
+        studentphcount = Student.objects.filter(ph=ph).count()
+
+        if studentphcount > 0:
+            obj = {}
+            obj[
+                "error"
+            ] = "You are a registered user/Your Phone Number Already Exist,Please Contact Fluenc Administrator."
+            json_object = json.dumps(obj, indent=4)
+            return HttpResponse(json_object, content_type="application/json")
+
+        logger.info("Id is " + str(industry.id))
+        stu = Student.objects.get(institution_id=industry.id, roll_no=rollno, ph=ph)
+    except Student.DoesNotExist:
+        stu = None
+    if stu is None:
+        data = {}
+        data["full_name"] = ""
+        data["email"] = ""
+        data["ph"] = ""
+        data["gender"] = ""
+        data["age_range"] = ""
+        data["rollno"] = ""
+        data["institution"] = ""
+        data["department"] = ""
+        data["agreed_to_terms"] = ""
+        data["paid_ind"] = "np"
+        data["year_of_study"] = ""
+        data["is_intro_video"] = ""
+        data["institution_id"] = industry.id
+        json_object = json.dumps(data, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+    else:
+        data = {}
+        data["error"] = "You are a Registered user, log in through Registered user"
+        json_object = json.dumps(data, indent=4)
+
+        return HttpResponse(json_object, content_type="application/json")
+
+
+# used
+# permission required
+@api_view(["GET"])
+@permission_classes((AllowAny,))
+def getstudentinfo(request):
+    collegeid = request.query_params["collegeid"]
+    rollno = request.query_params["rollno"]
+    try:
+        stu = Student.objects.get(institution=collegeid, roll_no=rollno)
+    except Student.DoesNotExist:
+        stu = None
+    if stu is None:
+        data = {}
+        data["full_name"] = ""
+        data["email"] = ""
+        data["ph"] = ""
+        data["gender"] = ""
+        data["age_range"] = ""
+        data["rollno"] = ""
+        data["institution"] = ""
+        data["department"] = ""
+        data["agreed_to_terms"] = ""
+        data["paid_ind"] = "np"
+        data["year_of_study"] = ""
+        data["app_deviceid"] = ""
+        data["is_intro_video"] = ""
+        json_object = json.dumps(data, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+    else:
+        data = {}
+        data["id"] = stu.id
+        data["full_name"] = stu.full_name
+        data["email"] = stu.email
+        data["ph"] = stu.ph
+        data["gender"] = stu.gender
+        data["age_range"] = stu.age_range
+        data["rollno"] = stu.roll_no
+        data["institution"] = stu.institution.id
+        data["department"] = stu.dept.id
+        data["agreed_to_terms"] = stu.agreed_to_terms
+        data["year_of_study"] = stu.year_of_study
+        data["paid_ind"] = stu.paid_ind
+        data["app_deviceid"] = stu.app_deviceid
+        data["is_intro_video"] = stu.is_intro_video
+
+        json_object = json.dumps(data, indent=4)
+
+        return HttpResponse(json_object, content_type="application/json")
+
+
+# used
+@api_view(["POST", "PUT"])
+@permission_classes((AllowAny,))
+def insertstudentinfo(request):
+    collegeid = request.data.get("collegeid")
+    rollno = request.data.get("rollno")
+    agreed_to_terms = request.data.get("agreed_to_terms")
+    gender = request.data.get("gender")
+    year_of_study = request.data.get("year_of_study")
+
+    # logger.debug(str(collegeid))
+    # logger.debug(str(rollno))
+    # logger.debug(str(agreed_to_terms))
+    # logger.debug(str(gender))
+
+    stu = None
+
+    studentappdevicid = Student.objects.filter(
+        app_deviceid=request.data.get("app_deviceid")
+    ).count()
+
+    if studentappdevicid > 0:
+        obj = {}
+        obj["status"] = "You are a Registered user, log in through Registered user"
+        json_object = json.dumps(obj, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+
+    # unique constraint for email
+    studentcount = Student.objects.filter(email=request.data.get("email")).count()
+
+    if studentcount > 0:
+        obj = {}
+        obj["status"] = "You are a Registered user, log in through Registered user"
+        json_object = json.dumps(obj, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+
+    stucount = Student.objects.filter(institution=collegeid, roll_no=rollno).count()
+
+    if stucount > 0:
+        obj = {}
+        obj["status"] = "You are a Registered user, log in through Registered user"
+        json_object = json.dumps(obj, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+
+    if not agreed_to_terms:
+        obj = {}
+        obj[
+            "status"
+        ] = "User needs to agree to terms and conditions to proceed further."
+        json_object = json.dumps(obj, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+
+    student_grp = Group.objects.get(name="student")
+    stu_user = None
+    user_status = "Exist"
+
+    try:
+        stu_user = CUST_USER.objects.get(mobile=request.data.get("ph"))
+    except CUST_USER.DoesNotExist:
+        user_status = "New"
+
+    logger.debug("Status" + user_status)
+
+    if user_status == "New":
+        stu_user = CUST_USER.objects.create_user(
+            request.data.get("email"),
+            email=request.data.get("email"),
+            password="2GksoWN3",
+            is_active=True,
+            phone_number=request.data.get("ph"),
+        )
+        # add user to student group
+        stu_user.is_active = True
+        stu_user.save()
+        stu_user.groups.add(student_grp)
+
+        # we shd be updating course dur only after payment
+        # inst = Institution.objects.get(id=collegeid)
+        # dur = get_course_duration(inst)
+        # today = datetime.now().date()
+        # end_dt = today + timedelta(days=dur)
+        # duration_in_days = dur
+        # today = datetime.now().date()
+        # end_dt = today + timedelta(days=90)
+        # duration_in_days = 90
+
+        if gender == "":
+            logger.debug("Student Saving ")
+            stu = Student.objects.create(
+                institution_id=collegeid,
+                roll_no=rollno,
+                dept_id=request.data.get("dept"),
+                full_name=request.data.get("full_name"),
+                ph=request.data.get("ph"),
+                email=request.data.get("email"),
+                year_of_study=year_of_study,
+                age_range=request.data.get("age_range"),
+                agreed_to_terms=agreed_to_terms,
+                app_deviceid=request.data.get("app_deviceid"),
+                os_name=request.data.get("os_name"),
+                os_version=request.data.get("os_version"),
+                model_num=request.data.get("model_num"),
+                brand_name=request.data.get("brand_name"),
+                playerid=request.data.get("playerid"),
+                is_sim_verified=request.data.get("is_sim_verified"),
+                user_id=stu_user.id,
+                start_dt=None,
+                end_dt=None,
+                duration_in_days=0,
+            )
+
+        else:
+            logger.debug("Student Saving ")
+            stu = Student.objects.create(
+                institution_id=collegeid,
+                roll_no=rollno,
+                dept_id=request.data.get("dept"),
+                full_name=request.data.get("full_name"),
+                ph=request.data.get("ph"),
+                email=request.data.get("email"),
+                gender=request.data.get("gender"),
+                year_of_study=year_of_study,
+                age_range=request.data.get("age_range"),
+                agreed_to_terms=agreed_to_terms,
+                app_deviceid=request.data.get("app_deviceid"),
+                os_name=request.data.get("os_name"),
+                os_version=request.data.get("os_version"),
+                model_num=request.data.get("model_num"),
+                brand_name=request.data.get("brand_name"),
+                playerid=request.data.get("playerid"),
+                is_sim_verified=request.data.get("is_sim_verified"),
+                user_id=stu_user.id,
+                start_dt=None,
+                end_dt=None,
+                duration_in_days=0,
+            )
+
+        logger.debug(stu)
+        # stu.save()
+        obj = {}
+        obj["status"] = "User Created successfully"
+        json_object = json.dumps(obj, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+
+    else:
+        obj = {}
+        obj["status"] = "User Already Exist"
+        json_object = json.dumps(obj, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+
+
+# used -- login required
+@api_view(["POST", "PUT"])
+@permission_classes((AllowAny,))
+def updateintrovideo(request):
+    collegeid = request.data.get("collegeid")
+    rollno = request.data.get("rollno")
+    # logger.debug(str(collegeid))
+    # logger.debug(str(rollno))
+    stu = None
+    stu_status = "Exist"
+    try:
+        stu = Student.objects.get(institution_id=collegeid, roll_no=rollno)
+    except Student.DoesNotExist:
+        stu_status = "DoesNotExist"
+
+    if stu_status == "Exist":
+        stu.is_intro_video = True
+        stu.save()
+        obj = {}
+        obj["status"] = "Intro Video Updated successfully"
+        json_object = json.dumps(obj, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+    else:
+        obj = {}
+        obj["status"] = "Intro Video Update Failed"
+        json_object = json.dumps(obj, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+
+
+# used -- via onboarding
+@api_view(["POST", "PUT"])
+@permission_classes((AllowAny,))
+def updatestudentinfo(request):
+    collegeid = request.data.get("collegeid")
+    rollno = request.data.get("rollno")
+    agreed_to_terms = request.data.get("agreed_to_terms")
+    paid_ind = request.data.get("paid_ind")
+
+    # logger.debug(str(collegeid))
+    # logger.debug(str(rollno))
+    # logger.debug(str(agreed_to_terms))
+    stu = None
+    paid_status = "pp"
+
+    studentappdevicid = Student.objects.filter(
+        app_deviceid=request.data.get("app_deviceid"), paid_ind=paid_status
+    ).count()
+
+    if studentappdevicid > 0:
+        obj = {}
+        obj["status"] = "You are a registered user, log in through registered user"
+        json_object = json.dumps(obj, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+
+    if not agreed_to_terms:
+        obj = {}
+        obj[
+            "status"
+        ] = "User needs to agree to terms and conditions to proceed further."
+        json_object = json.dumps(obj, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+
+    # not required ?
+    if paid_ind == "pp":
+        obj = {}
+        obj["status"] = "User Already Paid and Registered"
+        json_object = json.dumps(obj, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+
+    stu_status = "Exist"
+    try:
+        stu = Student.objects.get(institution_id=collegeid, roll_no=rollno)
+    except Student.DoesNotExist:
+        stu_status = "DoesNotExist"
+
+    if stu_status == "Exist":
+        student_grp = Group.objects.get(name="student")
+        stu_user = None
+        try:
+            stu_user = CUST_USER.objects.get(mobile=request.data.get("ph"))
+
+        except CUST_USER.DoesNotExist:
+            # print(e)
+            stu_user = CUST_USER.objects.create_user(
+                request.data.get("email"),
+                email=request.data.get("email"),
+                password="2GksoWN3",
+                is_active=True,
+                phone_number=request.data.get("ph"),
+            )
+            # add user to student group
+            stu_user.groups.add(student_grp)
+
+        stu_user.is_active = True
+        stu_user.save()
+        stu.user = stu_user
+        stu.full_name = request.data.get("full_name")
+        stu.agreed_to_terms = True
+        stu.gender = request.data.get("gender")
+        stu.year_of_study = request.data.get("year_of_study")
+        stu.app_deviceid = request.data.get("app_deviceid")
+        stu.os_name = request.data.get("os_name")
+        stu.os_version = request.data.get("os_version")
+        stu.model_num = request.data.get("model_num")
+        stu.brand_name = request.data.get("brand_name")
+        stu.playerid = request.data.get("playerid")
+        stu.is_sim_verified = request.data.get("is_sim_verified")
+
+        # for reg users, course duration is already set in student onboarding , so this is not required
+        # today = datetime.now().date()
+        # end_dt = today + timedelta(days=90)
+        # duration_in_days = 90
+        # stu.start_dt = today
+        # stu.end_dt = end_dt
+        # stu.duration_in_days = duration_in_days
+
+        stu.save()
+        logger.debug("Student Updating !!!!!")
+        obj = {}
+        obj["status"] = "Student Updated successfully"
+        json_object = json.dumps(obj, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+    else:
+        obj = {}
+        obj["status"] = "Student Does Not Exist"
+        json_object = json.dumps(obj, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+
+
+# used
+@api_view(["GET"])
+@permission_classes((AllowAny,))
+def getpricing(request):
+    id = request.query_params["id"]
+    logger.debug("id!!!!!!!!!!!" + id)
+    try:
+        pricing = Pricing.objects.filter(institution_id=id)
+        logger.debug("Pricing!!!!!!!!!!!" + str(pricing))
+    except Pricing.DoesNotExist:
+        pricing = None
+    if pricing is None:
+        data = {}
+        json_object = json.dumps(data, indent=4)
+        return HttpResponse(
+            "Invalid Value, Pass Correct Institution ID",
+            content_type="application/json",
+        )
+    else:
+        data = {}
+        for p in pricing:
+            data["id"] = p.id
+
+            disc_amt = p.price * p.disc_perc / decimal.Decimal(100)
+            disc_price = p.price - disc_amt
+
+            intra_st_tax_splits = []
+            total_tax = decimal.Decimal(0)
+            for taxclass in p.intra_st_taxes.all():
+                tax_amt = disc_price * taxclass.perc / decimal.Decimal(100)
+                total_tax += tax_amt
+                intra_st_tax_splits.append(
+                    {
+                        "title": taxclass.title,
+                        "perc": taxclass.perc,
+                        "tax": tax_amt,
+                        "id": taxclass.id,
+                    }
+                )
+
+            inter_st_tax_splits = []
+            for taxclass in p.inter_st_taxes.all():
+                tax_amt = disc_price * taxclass.perc / decimal.Decimal(100)
+                inter_st_tax_splits.append(
+                    {
+                        "title": taxclass.title,
+                        "perc": taxclass.perc,
+                        "tax": tax_amt,
+                        "id": taxclass.id,
+                    }
+                )
+
+            final_price = disc_price + total_tax
+
+            data["price"] = str(p.price)
+            data["disc_perc"] = str(p.disc_perc)
+            data["disc_amt"] = str(disc_amt)
+            data["tax"] = str(total_tax)
+            data["final_price"] = str(final_price)
+            data["intra_st_taxes"] = str(intra_st_tax_splits)
+            data["inter_st_taxes"] = str(inter_st_tax_splits)
+            data["institution"] = p.institution_id
+            data["department"] = p.dept_id
+        json_object = json.dumps(data, indent=4)
+        return HttpResponse(json_object, content_type="application/json")
+
+
+# used -- after payment -- need to remove-- move to updatepaymentserializer
+@api_view(["PUT"])
+def activateuser(request):
+    email = request.data.get("email")
+    stu_user = CUST_USER.objects.get(email=email)
+    student = Student.objects.get(user=request.user)
+    # paid ind and course duration shd be set on payment
+    student.paid_ind = "pp"
+    student.save()
+    stu_user.is_active = True
+    stu_user.save()
+    obj = {}
+    obj["status"] = "User is Activated"
+    json_object = json.dumps(obj, indent=4)
+    return HttpResponse(json_object, content_type="application/json")
+
+
+# used
+#   /terms/ -- get
+@api_view(["GET"])
+@permission_classes((AllowAny,))
+def terms(request):
+    terms = None
+
+    try:
+        terms = TermsAndCond.objects.latest("start")
+    except TermsAndCond.DoesNotExist:
+        return Response(status=status.HTTP_404_NOT_FOUND)
+
+    serializer = TermsSerializer(terms)
+    return Response(serializer.data)
+
+
+# used
+@api_view(["GET", "POST"])
+@parser_classes([FormParser, MultiPartParser])
+def student_audio_list(request):
+    #   upload audio file using normal django post
+
+    student = Student.objects.get(user=request.user)
+
+    if request.method == "GET":
+        file_uploads = StuFileUpload.objects.filter(student=student)
+        serializer = StuFileUploadSerializer(file_uploads, many=True)
+        return Response(serializer.data)
+    elif request.method == "POST":
+        serializer = StuNewFileUploadSerializer(data=request.data)
+        if serializer.is_valid():
+            with transaction.atomic():
+                file_data = serializer.validated_data.pop("file_data")
+                file_upload = StuFileUpload(
+                    student=student, **serializer.validated_data
+                )
+                file_upload.upload_audio_file(file_data)
+                #
+                new_serializer = StuFileUploadSerializer(file_upload)
+                return Response(new_serializer.data, status=status.HTTP_201_CREATED)
+        else:
+            logger.error(serializer.errors)
+
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+# ??
+@api_view(["GET"])
+@permission_classes((AllowAny,))
+def college_depts(request, pk):
+    college = Institution.objects.get(uniq_id=pk)
+    depts = Dept.objects.filter(institution=college).order_by("title")
+
+    resp = {
+        "college": pk,
+        "depts": [{"id": dept.id, "title": dept.title} for dept in depts],
+    }
+
+    return Response(resp)
+
+
+# obsolete
+@api_view(["GET"])
+# @permission_classes((AllowAny,))
+def pricing_detail(request):
+    """
+    Retrieve, update or delete a code snippet.
+    """
+    try:
+        pricing = Pricing.objects.latest("start")
+    except Pricing.DoesNotExist:
+        return Response(status=status.HTTP_404_NOT_FOUND)
+
+    if request.method == "GET":
+        serializer = PricingSerializer(pricing)
+        return Response(serializer.data)
+
+
+# obsolete
+@api_view(["POST"])
+@permission_classes((AllowAny,))
+def student_reg(request):
+    """
+    register student/ signup -- get/post
+    /stureg/?college=&roll_no=
+    normal flow
+        paid
+        agree to terms
+    alternate flow
+       if not paid or student rec does not exist--
+       create student
+       create user
+        associate dept
+        place order -- payment gateway integration
+        agree to terms
+    """
+
+    serializer = StudentRegSerializer(data=request.data)
+    if serializer.is_valid():
+        logger.debug(serializer.data)
+        serializer.save()
+
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+# obsolete
+@api_view(["POST"])
+@permission_classes((AllowAny,))
+def student_reg_alt(request):
+    """
+    register student/ signup -- get/post
+    /stureg/?college=&roll_no=
+    normal flow
+        paid
+        agree to terms
+    alternate flow
+       if not paid or student rec does not exist--
+       create student
+       create user
+        associate dept
+        place order -- payment gateway integration
+        agree to terms
+    """
+
+    serializer = StudentRegAltSerializer(data=request.data)
+    if serializer.is_valid():
+        logger.debug(serializer.data)
+        serializer.save()
+
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+# razorpay_client = razorpay.Client(
+#    auth=("rzp_test_iCJAfrR9xaD5oz", "Zn4pdpAzlssKQHXg98oTtfrz")
+# )
+
+# razor pay integration *********
+# key_id    key_secret
+key_id = settings.RAZORPAY_KEYID
+key_secret = settings.RAZORPAY_KEYSECRET
+
+razorpay_client = razorpay.Client(auth=(key_id, key_secret))
+razorpay_client.set_app_details({"title": "Fluenc", "version": "1.0"})
+
+
+# used
+@api_view(["POST"])
+def place_order(request):
+    """
+    register student/ signup -- get/post
+    /stureg/?college=&roll_no=
+    normal flow
+        paid
+        agree to terms
+    alternate flow
+        if not paid or student rec does not exist--
+        create student
+        create user
+        associate dept
+        place order -- payment gateway integration
+        agree to terms
+
+    import razorpay
+    client = razorpay.Client(auth=("YOUR_ID", "YOUR_SECRET"))
+
+    client.order.create({
+      "amount": 50000,
+      "currency": "INR",
+      "receipt": "receipt#1",
+      "notes": {
+        "key1": "value3",
+        "key2": "value2"
+      }
+    })
+    razorpay order api responses:
+    success resp:
+    {
+      "id": "order_EKwxwAgItmmXdp",
+      "entity": "order",
+      "amount": 50000,
+      "amount_paid": 0,
+      "amount_due": 50000,
+      "currency": "INR",
+      "receipt": "receipt#1",
+      "offer_id": null,
+      "status": "created",
+      "attempts": 0,
+      "notes": [],
+      "created_at": 1582628071
+    }
+    error resp:
+    {
+      "error": {
+        "code": "BAD_REQUEST_ERROR",
+        "description": "The amount must be atleast INR 1.00",
+        "source": "business",
+        "step": "payment_initiation",
+        "reason": "input_validation_failed",
+        "metadata": {},
+        "field": "amount"
+      }
+    }
+
+    """
+    student = Student.objects.get(user=request.user)
+
+    # print("data", request.data)
+
+    serializer = PlaceOrderSerializer(data=request.data)
+    if serializer.is_valid():
+        try:
+            # print("val data", serializer.validated_data)
+            txn_id = uuid.uuid1()
+
+            logger.debug(type(serializer.validated_data["final_price"]))
+
+            data = {
+                "amount": int(
+                    serializer.validated_data["final_price"] * decimal.Decimal(100)
+                ),
+                "currency": "INR",
+                "receipt": str(txn_id),
+            }
+            resp = razorpay_client.order.create(data=data)
+
+            logger.debug(resp)
+            pg_order_resp = None
+            pg_order_err_resp = None
+
+            if resp.get("error"):
+                pg_order_err_resp = resp
+                logger.error(resp)
+                # raise Exception("error calling razorpay order api")
+                return Response("error calling razorpay order api", status=500)
+            else:
+                pg_order_resp = resp
+                serializer.save(
+                    student=student,
+                    txn_id=txn_id,
+                    pg_order_resp=pg_order_resp,
+                    pg_order_err_resp=pg_order_err_resp,
+                    pg_order_id=pg_order_resp["id"],
+                    pg_order_state=pg_order_resp["status"],
+                )
+                # print(serializer.data)
+
+                return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+        except Exception as e:
+            logger.exception("error saving order.")
+            raise e
+
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+# used
+@api_view(["GET"])
+# @permission_classes([AllowAny])
+def get_order_amount(request):
+    """
+    List all code snippets, or create a new snippet.
+    """
+
+    if request.method == "GET":
+        pricing = Pricing.objects.latest("start")
+
+        disc_amt = pricing.price * pricing.disc_perc / decimal.Decimal(100)
+        disc_price = pricing.price - disc_amt
+
+        intra_st_tax_splits = []
+        total_tax = decimal.Decimal(0)
+        for taxclass in pricing.intra_st_taxes.all():
+            tax_amt = disc_price * taxclass.perc / decimal.Decimal(100)
+            total_tax += tax_amt
+            intra_st_tax_splits.append(
+                {"title": taxclass.title, "perc": taxclass.perc, "tax": tax_amt}
+            )
+
+        inter_st_tax_splits = []
+        for taxclass in pricing.inter_st_taxes.all():
+            tax_amt = disc_price * taxclass.perc / decimal.Decimal(100)
+            inter_st_tax_splits.append(
+                {"title": taxclass.title, "perc": taxclass.perc, "tax": tax_amt}
+            )
+
+        final_price = disc_price + total_tax
+
+        resp = {
+            "price": pricing.price,
+            "disc_perc": pricing.disc_perc,
+            "disc_amt": disc_amt,
+            "tax": total_tax,
+            "final_price": final_price,
+            "intra_st_taxes": intra_st_tax_splits,
+            "inter_st_taxes": inter_st_tax_splits,
+        }
+
+        return Response(resp)
+
+
+# used
+# upd payment status
+@api_view(["POST"])
+def update_payment_details(request):
+    """
+    client.utility.verify_payment_signature({
+       'razorpay_order_id': razorpay_order_id,
+       'razorpay_payment_id': razorpay_payment_id,
+       'razorpay_signature': razorpay_signature
+       })
+    """
+    student = Student.objects.get(user=request.user)
+
+    serializer = UpdatePaymentSerializer(data=request.data)
+    if serializer.is_valid():
+        if razorpay_client.utility.verify_payment_signature(request.data):
+            inst = Institution.objects.get(id=student.institution_id)
+            dur = get_course_duration(inst)
+
+            # today = datetime.now().date()
+            # end_dt = today + timedelta(days=dur)
+            # duration_in_days = dur
+
+            serializer.save(student=student, duration_in_days=dur)
+
+            # print(serializer.data)
+
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        else:
+            return Response(
+                "Payment Signature did not match", status=status.HTTP_400_BAD_REQUEST
+            )
+
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+# used
+
+
+@api_view(["POST"])
+def update_payment_err(request):
+    student = Student.objects.get(user=request.user)
+
+    serializer = UpdatePaymentErrSerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save(student=student)
+
+        # print(serializer.data)
+
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+# admin code *******************************
+# view code
+@permission_required("org.add_institution", raise_exception=True)
+@login_required
+def onboard_institution(request):
+    # print(request.POST)
+    dom_trig = request.POST.get("dom_trigger")
+    if request.method == "POST":
+        form = CreateInstForm(request.POST, request.FILES)
+        form.is_valid()
+        formset = DeptFormset(
+            request.POST, form_kwargs={"sel_doms": form.cleaned_data.get("domains")}
+        )
+
+        # print(form.errors)
+        # print(formset.errors)
+        if not dom_trig and form.is_valid() and formset.is_valid():
+            # print("data is valid")
+            with transaction.atomic():
+                cd_copy = d_copy(form.cleaned_data, ["domains"])
+
+                contract = cd_copy.pop("contract")
+                proforma_inv = cd_copy.pop("proforma_inv")
+
+                dept_formset = [frm for frm in formset if frm.cleaned_data.get("title")]
+                inst = Institution(**cd_copy).onboard(
+                    dept_formset,
+                    domains=form.cleaned_data.get("domains", []),
+                    contract=contract,
+                    proforma_inv=proforma_inv,
+                )
+
+            messages.success(request, "Institution created successfully.")
+
+            return HttpResponseRedirect(reverse("list_institution"))
+    else:
+        form = CreateInstForm()
+        formset = DeptFormset(form_kwargs={"sel_doms": []})
+    context = {"form": form, "formset": formset}
+    return render(request, "org/onboard_institution.html", context)
+
+
+class InstFilter(django_filters.FilterSet):
+    title = django_filters.CharFilter(lookup_expr="icontains")
+    uniq_id = django_filters.CharFilter(
+        lookup_expr="icontains", label="Unique Id contains"
+    )
+
+    class Meta:
+        model = Institution
+        fields = ["title", "uniq_id"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for fld in self.form.fields:
+            if isinstance(self.form.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.form.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            elif isinstance(self.form.fields[fld].widget, forms.widgets.RadioSelect):
+                pass
+            else:
+                self.form.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def list_institution(request):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+
+    qs = Institution.objects.all()
+    if limit_inst:
+        qs = qs.filter(id__in=inst_ids)
+
+    # filter
+    f = InstFilter(request.GET, queryset=qs)
+
+    # pagination
+    paginator = Paginator(f.qs, 10)  # Show 10 contacts per page.
+
+    page_number = request.GET.get("page")
+    page_obj = paginator.get_page(page_number)
+    # return render(request, "list.html", {"page_obj": page_obj})
+
+    context = {"page_obj": page_obj, "filter": f}
+    return render(request, "org/list_institution.html", context)
+
+
+@permission_required("org.delete_institution", raise_exception=True)
+@login_required
+def delete_institution(request, pk):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(pk) in inst_ids):
+        raise PermissionDenied
+
+    inst = Institution.objects.get(pk=pk)
+
+    if request.method == "POST":
+        try:
+            # inst.delete()
+            # messages.success(request, "Institution deleted successfully.")
+            return HttpResponseRedirect(reverse("list_institution"))
+
+        except Exception as e:
+            messages.error(request, "Error deleting Institution")
+            logger.exception("Error deleting Institution")
+    else:
+        pass
+
+    context = {"inst": inst}
+    return render(request, "org/delete_institution.html", context)
+
+
+@permission_required("org.change_institution", raise_exception=True)
+@login_required
+def update_institution(request, pk):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(pk) in inst_ids):
+        raise PermissionDenied
+
+    inst = get_object_or_404(Institution, pk=pk)
+    DeptInlineFormSet = inlineformset_factory(
+        Institution,
+        Dept,
+        fields=["title", "description", "domain"],
+        extra=3,
+        form=DeptMdlForm,
+    )
+
+    dom_trig = request.POST.get("dom_trigger")
+
+    if request.method == "POST":
+        form = UpdateInstForm(request.POST, request.FILES, instance=inst)
+
+        form.is_valid()
+
+        # formset = DeptFormset(request.POST)
+        formset = DeptInlineFormSet(
+            request.POST,
+            instance=inst,
+            form_kwargs={"sel_doms": form.cleaned_data.get("domains")},
+        )
+        # print(form.errors)
+        # print(formset.errors)
+        if not dom_trig and form.is_valid() and formset.is_valid():
+            # print("data is valid")
+            try:
+                with transaction.atomic():
+                    # cd_copy = d_copy(form.cleaned_data, ["domains"])
+
+                    status2 = form.cleaned_data.pop("status2")
+                    obj = form.save(commit=False)
+                    if inst.status != status2:
+                        if status2 == "new":
+                            raise InvalidStatusTransition()
+                        # elif status2 == "fin_approved":
+                        #     if (
+                        #         request.user.groups.filter(name="finance").exists()
+                        #         or request.user.is_superuser
+                        #     ):
+                        #         obj.inst_finapprove()
+                        #     else:
+                        #         raise NotEnoughPermission()
+                        elif status2 == "onboarded":
+                            if (
+                                request.user.groups.filter(name="super_admin").exists()
+                                or request.user.is_superuser
+                            ):
+                                obj.inst_onboard()
+                            else:
+                                raise NotEnoughPermission()
+                        elif status2 == "deactivated":
+                            if (
+                                request.user.groups.filter(name="super_admin").exists()
+                                or request.user.is_superuser
+                            ):
+                                obj.deactivate_inst()
+                            else:
+                                raise NotEnoughPermission()
+                    obj.save()
+                    obj.domains.set(form.cleaned_data.get("domains"))
+                    formset.save()
+
+                messages.success(request, "Institution updated successfully.")
+
+                return HttpResponseRedirect(
+                    reverse("detail_institution", kwargs={"pk": inst.id})
+                )
+            except NotEnoughPermission:
+                # raise e
+                messages.error(
+                    request, "Not enough permission for this status change !"
+                )
+            except InvalidStatusTransition:
+                # raise e
+                messages.error(request, "Invalid Status Transition !")
+            except TransitionNotAllowed:
+                # raise e
+                messages.error(request, "Invalid Status Transition !")
+        else:
+            logger.error(form.errors)
+            logger.error(formset.errors)
+    else:
+        form = UpdateInstForm(instance=inst, initial={"status2": inst.status})
+
+        # formset = DeptFormset()
+        formset = DeptInlineFormSet(
+            instance=inst, form_kwargs={"sel_doms": inst.domains.all()}
+        )
+
+    context = {
+        "form": form,
+        "formset": formset,
+        "inst": inst,
+        "curr_tab": "update_institution",
+    }
+    return render(request, "org/onboard_institution.html", context)
+
+
+def is_finance(user):
+    return user.groups.filter(name="finance").exists() or user.is_superuser
+
+
+def is_super_admin(user):
+    return user.groups.filter(name="super_admin").exists() or user.is_superuser
+
+
+# update payment details
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def detail_stu_file_upload(request, pk, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+    spec = [
+        "id",
+        "full_name",
+        "email",
+        "ph",
+        "gender",
+        "age_range",
+        "year_of_study",
+        "roll_no",
+        {
+            "dept": ["title", "paid_ind", {"domain": ["title"]}],
+        },
+        "agreed_to_terms",
+        "paid_ind",
+        # {
+        #     "orders": [
+        #         "dt",
+        #         "price",
+        #         "disc_perc",
+        #         "disc_amt",
+        #         "tax",
+        #         "final_price",
+        #         "full_name",
+        #         "email",
+        #         "ph",
+        #         "blg_line1",
+        #         "blg_line2",
+        #         "blg_city",
+        #         "blg_state_prov",
+        #         "blg_pincode",
+        #         "shp_line1",
+        #         "shp_line2",
+        #         "shp_city",
+        #         "shp_state_prov",
+        #         "shp_pincode",
+        #         "txn_id",
+        #         "pg_order_id",
+        #         "pg_order_state",
+        #         "pg_payment_state",
+        #         "razorpay_order_id",
+        #         "razorpay_payment_id",
+        #         "razorpay_signature",
+        #         "razorpay_payment_err",
+        #         "pg_order_resp",
+        #         "pg_order_err_resp",
+        #         {"tax_split": ["taxclass", "tax"]},
+        #     ]
+        # },
+        {
+            "file_uploads": [
+                pairs.order_by("-created", "mod_uniq_id", "topic_uniq_id"),
+                "audio",
+                "seq",
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "section_uniq_id",
+                "created",
+                "modified",
+            ]
+        },
+        # {
+        #     "mod_progs": [
+        #         "mod_uniq_id",
+        #         "topic_uniq_id",
+        #         "section_uniq_id",
+        #         "enter_ts",
+        #         "exit_ts",
+        #         "duration",
+        #         "percentage",
+        #     ]
+        # },
+        {
+            "mod_topic_progs": [
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "value",
+                "score",
+                "rwscore",
+                "lsscore",
+            ]
+        },
+        {
+            "mod_assess": [
+                "uniq_id",
+                "assess_uniq_id",
+                "answer",
+                "is_correct",
+                "assess",
+                "score",
+                "percentage",
+            ]
+        },
+        {
+            "topic_assess": [
+                "answer",
+                "is_correct",
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "assess",
+                "score",
+                "percentage",
+            ]
+        },
+    ]
+
+    prepare, project = specs.process(spec)
+    queryset = prepare(Student.objects.filter(pk=pk))
+    resp = {"students": [project(stu) for stu in queryset]}
+
+    student = None
+    students = resp.get("students", [])
+    if students:
+        student = students[0]
+
+    context = {
+        "student": student,
+        "inst_obj": inst_obj,
+        "curr_tab": "detail_stu_file_upload",
+    }
+    return render(request, "org/detail_stu_file_upload.html", context)
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def detail_stu_mod_prog(request, pk, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+    spec = [
+        "id",
+        "full_name",
+        "email",
+        "ph",
+        "gender",
+        "age_range",
+        "year_of_study",
+        "roll_no",
+        {
+            "dept": ["title", "paid_ind", {"domain": ["title"]}],
+        },
+        "agreed_to_terms",
+        "paid_ind",
+        # {
+        #     "orders": [
+        #         "dt",
+        #         "price",
+        #         "disc_perc",
+        #         "disc_amt",
+        #         "tax",
+        #         "final_price",
+        #         "full_name",
+        #         "email",
+        #         "ph",
+        #         "blg_line1",
+        #         "blg_line2",
+        #         "blg_city",
+        #         "blg_state_prov",
+        #         "blg_pincode",
+        #         "shp_line1",
+        #         "shp_line2",
+        #         "shp_city",
+        #         "shp_state_prov",
+        #         "shp_pincode",
+        #         "txn_id",
+        #         "pg_order_id",
+        #         "pg_order_state",
+        #         "pg_payment_state",
+        #         "razorpay_order_id",
+        #         "razorpay_payment_id",
+        #         "razorpay_signature",
+        #         "razorpay_payment_err",
+        #         "pg_order_resp",
+        #         "pg_order_err_resp",
+        #         {"tax_split": ["taxclass", "tax"]},
+        #     ]
+        # },
+        {
+            "file_uploads": [
+                "audio",
+                "seq",
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "section_uniq_id",
+                "created",
+                "modified",
+            ]
+        },
+        # {
+        #     "mod_progs": [
+        #         "mod_uniq_id",
+        #         "topic_uniq_id",
+        #         "section_uniq_id",
+        #         "enter_ts",
+        #         "exit_ts",
+        #         "duration",
+        #         "percentage",
+        #     ]
+        # },
+        {
+            "mod_topic_progs": [
+                pairs.order_by("-created", "mod_uniq_id", "topic_uniq_id"),
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "value",
+                "score",
+                "rwscore",
+                "lsscore",
+            ]
+        },
+        {
+            "mod_assess": [
+                "uniq_id",
+                "assess_uniq_id",
+                "answer",
+                "is_correct",
+                "assess",
+                "score",
+                "percentage",
+            ]
+        },
+        {
+            "topic_assess": [
+                "answer",
+                "is_correct",
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "assess",
+                "score",
+                "percentage",
+            ]
+        },
+    ]
+
+    prepare, project = specs.process(spec)
+    queryset = prepare(Student.objects.filter(pk=pk))
+    resp = {"students": [project(stu) for stu in queryset]}
+
+    student = None
+    students = resp.get("students", [])
+    if students:
+        student = students[0]
+
+    context = {
+        "student": student,
+        "inst_obj": inst_obj,
+        "curr_tab": "detail_stu_mod_prog",
+    }
+    return render(request, "org/detail_stu_mod_prog.html", context)
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def detail_stu_topic_prog(request, pk, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+    spec = [
+        "id",
+        "full_name",
+        "email",
+        "ph",
+        "gender",
+        "age_range",
+        "year_of_study",
+        "roll_no",
+        {
+            "dept": ["title", "paid_ind", {"domain": ["title"]}],
+        },
+        "agreed_to_terms",
+        "paid_ind",
+        # {
+        #     "orders": [
+        #         "dt",
+        #         "price",
+        #         "disc_perc",
+        #         "disc_amt",
+        #         "tax",
+        #         "final_price",
+        #         "full_name",
+        #         "email",
+        #         "ph",
+        #         "blg_line1",
+        #         "blg_line2",
+        #         "blg_city",
+        #         "blg_state_prov",
+        #         "blg_pincode",
+        #         "shp_line1",
+        #         "shp_line2",
+        #         "shp_city",
+        #         "shp_state_prov",
+        #         "shp_pincode",
+        #         "txn_id",
+        #         "pg_order_id",
+        #         "pg_order_state",
+        #         "pg_payment_state",
+        #         "razorpay_order_id",
+        #         "razorpay_payment_id",
+        #         "razorpay_signature",
+        #         "razorpay_payment_err",
+        #         "pg_order_resp",
+        #         "pg_order_err_resp",
+        #         {"tax_split": ["taxclass", "tax"]},
+        #     ]
+        # },
+        {
+            "file_uploads": [
+                "audio",
+                "seq",
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "section_uniq_id",
+                "created",
+                "modified",
+            ]
+        },
+        # {
+        #     "mod_progs": [
+        #         "mod_uniq_id",
+        #         "topic_uniq_id",
+        #         "section_uniq_id",
+        #         "enter_ts",
+        #         "exit_ts",
+        #         "duration",
+        #         "percentage",
+        #     ]
+        # },
+        {
+            "mod_topic_progs": [
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "value",
+                "score",
+                "rwscore",
+                "lsscore",
+            ]
+        },
+        {
+            "mod_assess": [
+                "uniq_id",
+                "assess_uniq_id",
+                "answer",
+                "is_correct",
+                "assess",
+                "score",
+                "percentage",
+            ]
+        },
+        {
+            "topic_assess": [
+                "answer",
+                "is_correct",
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "assess",
+                "score",
+                "percentage",
+            ]
+        },
+    ]
+
+    prepare, project = specs.process(spec)
+    queryset = prepare(Student.objects.filter(pk=pk))
+    resp = {"students": [project(stu) for stu in queryset]}
+
+    student = None
+    students = resp.get("students", [])
+    if students:
+        student = students[0]
+
+    context = {
+        "student": student,
+        "inst_obj": inst_obj,
+        "curr_tab": "detail_stu_topic_prog",
+    }
+    return render(request, "org/detail_stu_topic_prog.html", context)
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def detail_stu_mod_assess(request, pk, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+    spec = [
+        "id",
+        "full_name",
+        "email",
+        "ph",
+        "gender",
+        "age_range",
+        "year_of_study",
+        "roll_no",
+        {
+            "dept": ["title", "paid_ind", {"domain": ["title"]}],
+        },
+        "agreed_to_terms",
+        "paid_ind",
+        # {
+        #     "orders": [
+        #         "dt",
+        #         "price",
+        #         "disc_perc",
+        #         "disc_amt",
+        #         "tax",
+        #         "final_price",
+        #         "full_name",
+        #         "email",
+        #         "ph",
+        #         "blg_line1",
+        #         "blg_line2",
+        #         "blg_city",
+        #         "blg_state_prov",
+        #         "blg_pincode",
+        #         "shp_line1",
+        #         "shp_line2",
+        #         "shp_city",
+        #         "shp_state_prov",
+        #         "shp_pincode",
+        #         "txn_id",
+        #         "pg_order_id",
+        #         "pg_order_state",
+        #         "pg_payment_state",
+        #         "razorpay_order_id",
+        #         "razorpay_payment_id",
+        #         "razorpay_signature",
+        #         "razorpay_payment_err",
+        #         "pg_order_resp",
+        #         "pg_order_err_resp",
+        #         {"tax_split": ["taxclass", "tax"]},
+        #     ]
+        # },
+        {
+            "file_uploads": [
+                "audio",
+                "seq",
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "section_uniq_id",
+                "created",
+                "modified",
+            ]
+        },
+        # {
+        #     "mod_progs": [
+        #         "mod_uniq_id",
+        #         "topic_uniq_id",
+        #         "section_uniq_id",
+        #         "enter_ts",
+        #         "exit_ts",
+        #         "duration",
+        #         "percentage",
+        #     ]
+        # },
+        {
+            "mod_topic_progs": [
+                pairs.filter(mod_uniq_id__endswith="fas"),
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "value",
+                "score",
+                "rwscore",
+                "lsscore",
+            ]
+        },
+        {
+            "mod_assess": [
+                pairs.order_by("uniq_id"),
+                "uniq_id",
+                "assess_uniq_id",
+                "answer",
+                "is_correct",
+                "assess",
+                "score",
+                "percentage",
+            ]
+        },
+        {
+            "topic_assess": [
+                "answer",
+                "is_correct",
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "assess",
+                "score",
+                "percentage",
+            ]
+        },
+    ]
+
+    prepare, project = specs.process(spec)
+    queryset = prepare(Student.objects.filter(pk=pk))
+    resp = {"students": [project(stu) for stu in queryset]}
+
+    fas_score = 0
+
+    student = None
+    students = resp.get("students", [])
+    if students:
+        student = students[0]
+
+        # fas score
+        fas_mod_uniq_id = ""
+        fas_score = 0
+        fas = None
+        fas_progs = student.get("mod_topic_progs", [])
+        if fas_progs:
+            fas = fas_progs[0]
+
+            fas_score = fas.get("score", 0)
+            fas_mod_uniq_id = fas.get("mod_uniq_id")
+
+        for ass in student.get("mod_assess", []):
+            if ass.get("assess"):
+                for sec in ass.get("assess").get("sections", []):
+                    for chunk in sec.get("chunks", []):
+                        for cont in chunk.get("content", []):
+                            for q in cont.get("questions", []):
+                                if q.get("user_ans"):
+                                    if type(q.get("user_ans")) == list:
+                                        if type(q.get("user_ans")[0]) == str:
+                                            user_ans_fmt = " ".join(
+                                                q.get("user_ans", [])
+                                            )
+                                        elif type(q.get("user_ans")[0]) == dict:
+                                            user_ans_fmt = ""
+
+                                            for part in q.get("user_ans"):
+                                                if "value" in part:
+                                                    if "highlighted" in part:
+                                                        user_ans_fmt += "{} ".format(
+                                                            part.get("value", "")
+                                                        )
+
+                                                    else:
+                                                        user_ans_fmt += "<span class='bg-yellow-500 text-red-500'>{}</span>".format(
+                                                            part.get("value", "")
+                                                        )
+                                        q["user_ans_fmt"] = user_ans_fmt
+
+    context = {
+        "student": student,
+        "fas_score": fas_score,
+        "fas_mod_uniq_id": fas_mod_uniq_id,
+        # "mod_assess": mod_assess,
+        "inst_obj": inst_obj,
+        "curr_tab": "detail_stu_mod_assess",
+    }
+    return render(request, "org/detail_stu_mod_assess.html", context)
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def detail_stu_topic_assess(request, pk, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+    spec = [
+        "id",
+        "full_name",
+        "email",
+        "ph",
+        "gender",
+        "age_range",
+        "year_of_study",
+        "roll_no",
+        {
+            "dept": ["title", "paid_ind", {"domain": ["title"]}],
+        },
+        "agreed_to_terms",
+        "paid_ind",
+        # {
+        #     "orders": [
+        #         "dt",
+        #         "price",
+        #         "disc_perc",
+        #         "disc_amt",
+        #         "tax",
+        #         "final_price",
+        #         "full_name",
+        #         "email",
+        #         "ph",
+        #         "blg_line1",
+        #         "blg_line2",
+        #         "blg_city",
+        #         "blg_state_prov",
+        #         "blg_pincode",
+        #         "shp_line1",
+        #         "shp_line2",
+        #         "shp_city",
+        #         "shp_state_prov",
+        #         "shp_pincode",
+        #         "txn_id",
+        #         "pg_order_id",
+        #         "pg_order_state",
+        #         "pg_payment_state",
+        #         "razorpay_order_id",
+        #         "razorpay_payment_id",
+        #         "razorpay_signature",
+        #         "razorpay_payment_err",
+        #         "pg_order_resp",
+        #         "pg_order_err_resp",
+        #         {"tax_split": ["taxclass", "tax"]},
+        #     ]
+        # },
+        {
+            "file_uploads": [
+                "audio",
+                "seq",
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "section_uniq_id",
+                "created",
+                "modified",
+            ]
+        },
+        # {
+        #     "mod_progs": [
+        #         "mod_uniq_id",
+        #         "topic_uniq_id",
+        #         "section_uniq_id",
+        #         "enter_ts",
+        #         "exit_ts",
+        #         "duration",
+        #         "percentage",
+        #     ]
+        # },
+        {
+            "mod_topic_progs": [
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "value",
+                "score",
+                "rwscore",
+                "lsscore",
+            ]
+        },
+        {
+            "mod_assess": [
+                "uniq_id",
+                "assess_uniq_id",
+                "answer",
+                "is_correct",
+                "assess",
+                "score",
+                "percentage",
+            ]
+        },
+        {
+            "topic_assess": [
+                "answer",
+                "is_correct",
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "assess",
+                "score",
+                "percentage",
+            ]
+        },
+    ]
+
+    prepare, project = specs.process(spec)
+    queryset = prepare(Student.objects.filter(pk=pk))
+    resp = {"students": [project(stu) for stu in queryset]}
+
+    student = None
+    students = resp.get("students", [])
+    if students:
+        student = students[0]
+
+    context = {
+        "student": student,
+        "inst_obj": inst_obj,
+        "curr_tab": "detail_stu_topic_assess",
+    }
+    return render(request, "org/detail_stu_topic_assess.html", context)
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def stu_detail(request, pk, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+    spec = [
+        "id",
+        "full_name",
+        "email",
+        "ph",
+        "gender",
+        "age_range",
+        "year_of_study",
+        "roll_no",
+        {
+            "dept": ["title", "paid_ind", {"domain": ["title"]}],
+        },
+        "agreed_to_terms",
+        "paid_ind",
+        # {
+        #     "orders": [
+        #         "dt",
+        #         "price",
+        #         "disc_perc",
+        #         "disc_amt",
+        #         "tax",
+        #         "final_price",
+        #         "full_name",
+        #         "email",
+        #         "ph",
+        #         "blg_line1",
+        #         "blg_line2",
+        #         "blg_city",
+        #         "blg_state_prov",
+        #         "blg_pincode",
+        #         "shp_line1",
+        #         "shp_line2",
+        #         "shp_city",
+        #         "shp_state_prov",
+        #         "shp_pincode",
+        #         "txn_id",
+        #         "pg_order_id",
+        #         "pg_order_state",
+        #         "pg_payment_state",
+        #         "razorpay_order_id",
+        #         "razorpay_payment_id",
+        #         "razorpay_signature",
+        #         "razorpay_payment_err",
+        #         "pg_order_resp",
+        #         "pg_order_err_resp",
+        #         {"tax_split": ["taxclass", "tax"]},
+        #     ]
+        # },
+        {
+            "file_uploads": [
+                "audio",
+                "seq",
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "section_uniq_id",
+                "created",
+                "modified",
+            ]
+        },
+        # {
+        #     "mod_progs": [
+        #         "mod_uniq_id",
+        #         "topic_uniq_id",
+        #         "section_uniq_id",
+        #         "enter_ts",
+        #         "exit_ts",
+        #         "duration",
+        #         "percentage",
+        #     ]
+        # },
+        {
+            "mod_topic_progs": [
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "value",
+                "score",
+                "rwscore",
+                "lsscore",
+            ]
+        },
+        {
+            "mod_assess": [
+                "uniq_id",
+                "assess_uniq_id",
+                "answer",
+                "is_correct",
+                "assess",
+                "score",
+                "percentage",
+            ]
+        },
+        {
+            "topic_assess": [
+                "answer",
+                "is_correct",
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "assess",
+                "score",
+                "percentage",
+            ]
+        },
+    ]
+
+    prepare, project = specs.process(spec)
+    queryset = prepare(Student.objects.filter(pk=pk))
+    resp = {"students": [project(stu) for stu in queryset]}
+
+    student = None
+    students = resp.get("students", [])
+    if students:
+        student = students[0]
+
+    context = {"student": student, "inst_obj": inst_obj, "curr_tab": "detail_student"}
+    return render(request, "org/detail_student.html", context)
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def detail_inst_dept(request, pk):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(pk) in inst_ids):
+        raise PermissionDenied
+
+    spec = [
+        "title",
+        "slug",
+        "description",
+        "line1",
+        "line2",
+        "area",
+        "area_code",
+        "city",
+        "city_code",
+        {
+            "state_prov": ["title", "code"],
+        },
+        "pincode",
+        "pan_no",
+        "gst_no",
+        "contact",
+        "email",
+        "ph",
+        "logo",
+        {
+            "domains": [
+                "title",
+            ],
+        },
+        "uniq_id",
+        "paid_ind",
+        "created",
+        "modified",
+        {
+            "students": [
+                "id",
+                "full_name",
+                "email",
+                "ph",
+                "gender",
+                "age_range",
+                "year_of_study",
+                "roll_no",
+                {
+                    "dept": ["title", "paid_ind", {"domain": ["title"]}],
+                },
+                "agreed_to_terms",
+                "paid_ind",
+            ]
+        },
+        {
+            "depts": [
+                "id",
+                "title",
+                "slug",
+                "description",
+                "paid_ind",
+                {"domain": ["title"]},
+                {
+                    "dept_pricing": [
+                        "id",
+                        "price",
+                        "disc_perc",
+                        {"intra_st_taxes": ["title", "perc"]},
+                        {"inter_st_taxes": ["title", "perc"]},
+                    ]
+                },
+            ]
+        },
+        {
+            "inst_pricing": [
+                pairs.filter(institution__isnull=False, dept__isnull=True),
+                "id",
+                "price",
+                "disc_perc",
+                {"intra_st_taxes": ["title", "perc"]},
+                {"inter_st_taxes": ["title", "perc"]},
+            ]
+        },
+    ]
+    prepare, project = specs.process(spec)
+    queryset = prepare(Institution.objects.filter(pk=pk))
+    resp = {"insts": [project(inst) for inst in queryset]}
+
+    # pricing ***
+    spec2 = [
+        "id",
+        "price",
+        "disc_perc",
+        {"intra_st_taxes": ["title", "perc"]},
+        {"inter_st_taxes": ["title", "perc"]},
+    ]
+
+    prepare2, project2 = specs.process(spec2)
+    qs2 = prepare2(Pricing.objects.filter(institution=None))
+    resp.update({"pricing": [project2(p) for p in qs2]})
+
+    logger.debug(resp)
+
+    # return render(
+    #     "book_list.html",
+    #     {"books": [project(book) for book in queryset]},
+    # )
+
+    inst = Institution.objects.get(pk=pk)
+
+    pricing_qs = Pricing.objects.filter(Q(institution=inst) | Q(institution=None))
+
+    pricing = None
+    if pricing_qs:
+        tmp_qs = list(
+            filter(lambda x: x.institution is not None and x.dept is None, pricing_qs)
+        )
+        if not tmp_qs:
+            tmp_qs = list(filter(lambda x: x.institution is None, pricing_qs))
+        if tmp_qs:
+            pricing = tmp_qs[0]
+
+    dept_pricings = []
+    if pricing:
+        dept_pricings = [p for p in pricing_qs if p.id != pricing.id]
+    else:
+        dept_pricings = [p for p in pricing_qs]
+    dept_pricing_dict = {p.dept_id: p for p in dept_pricings}
+
+    depts = Dept.objects.annotate(num_students=Count("stu_dept")).filter(institution=pk)
+
+    # owner check
+    if limit_dept:
+        depts = depts.filter(id__in=dept_ids)
+
+    dept_tup = []
+    for d in depts:
+        d_price = dept_pricing_dict.get(d.id)
+        dept_tup.append((d, d_price))
+
+    students = Student.objects.filter(institution=inst)
+    # owner check
+    if limit_dept:
+        students = students.filter(dept_id__in=dept_ids)
+
+    context = {
+        "curr_tab": "detail_inst_dept",
+        "stu_count": students.count(),
+        "inst": inst,
+        "students": students,
+        "dept_tup": dept_tup,
+        "pricing": pricing,
+    }
+    return render(request, "org/detail_inst_dept.html", context)
+
+
+class StuFilter(django_filters.FilterSet):
+    full_name = django_filters.CharFilter(lookup_expr="icontains")
+    roll_no = django_filters.CharFilter(lookup_expr="icontains")
+
+    class Meta:
+        model = Student
+        fields = ["full_name", "roll_no"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for fld in self.form.fields:
+            if isinstance(self.form.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.form.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            elif isinstance(self.form.fields[fld].widget, forms.widgets.RadioSelect):
+                pass
+            else:
+                self.form.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def detail_inst_stu(request, pk):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(pk) in inst_ids):
+        raise PermissionDenied
+
+    spec = [
+        "title",
+        "slug",
+        "description",
+        "line1",
+        "line2",
+        "area",
+        "area_code",
+        "city",
+        "city_code",
+        {
+            "state_prov": ["title", "code"],
+        },
+        "pincode",
+        "pan_no",
+        "gst_no",
+        "contact",
+        "email",
+        "ph",
+        "logo",
+        {
+            "domains": [
+                "title",
+            ],
+        },
+        "uniq_id",
+        "paid_ind",
+        "created",
+        "modified",
+        {
+            "students": [
+                "id",
+                "full_name",
+                "email",
+                "ph",
+                "gender",
+                "age_range",
+                "year_of_study",
+                "roll_no",
+                {
+                    "dept": ["title", "paid_ind", {"domain": ["title"]}],
+                },
+                "agreed_to_terms",
+                "paid_ind",
+                "user_id",
+                {"prog_count": pairs.count("mod_topic_progs")},
+            ]
+        },
+        {
+            "depts": [
+                "id",
+                "title",
+                "slug",
+                "description",
+                "paid_ind",
+                {"domain": ["title"]},
+                {
+                    "dept_pricing": [
+                        "id",
+                        "price",
+                        "disc_perc",
+                        {"intra_st_taxes": ["title", "perc"]},
+                        {"inter_st_taxes": ["title", "perc"]},
+                    ]
+                },
+            ]
+        },
+        {
+            "inst_pricing": [
+                pairs.filter(institution__isnull=False, dept__isnull=True),
+                "id",
+                "price",
+                "disc_perc",
+                {"intra_st_taxes": ["title", "perc"]},
+                {"inter_st_taxes": ["title", "perc"]},
+            ]
+        },
+    ]
+    prepare, project = specs.process(spec)
+    queryset = prepare(Institution.objects.filter(pk=pk))
+    resp = {"insts": [project(inst) for inst in queryset]}
+
+    # pricing ***
+    spec2 = [
+        "id",
+        "price",
+        "disc_perc",
+        {"intra_st_taxes": ["title", "perc"]},
+        {"inter_st_taxes": ["title", "perc"]},
+    ]
+
+    prepare2, project2 = specs.process(spec2)
+    qs2 = prepare2(Pricing.objects.filter(institution=None))
+    resp.update({"pricing": [project2(p) for p in qs2]})
+
+    # return render(
+    #     "book_list.html",
+    #     {"books": [project(book) for book in queryset]},
+    # )
+
+    inst = Institution.objects.get(pk=pk)
+
+    pricing_qs = Pricing.objects.filter(Q(institution=inst) | Q(institution=None))
+
+    pricing = None
+    if pricing_qs:
+        tmp_qs = list(
+            filter(lambda x: x.institution is not None and x.dept is None, pricing_qs)
+        )
+        if not tmp_qs:
+            tmp_qs = list(filter(lambda x: x.institution is None, pricing_qs))
+        if tmp_qs:
+            pricing = tmp_qs[0]
+
+    dept_pricings = []
+    if pricing:
+        dept_pricings = [p for p in pricing_qs if p.id != pricing.id]
+    else:
+        dept_pricings = [p for p in pricing_qs]
+    dept_pricing_dict = {p.dept_id: p for p in dept_pricings}
+    depts = Dept.objects.annotate(num_students=Count("stu_dept")).filter(institution=pk)
+
+    if limit_dept:
+        depts = depts.filter(id__in=dept_ids)
+
+    dept_tup = []
+    for d in depts:
+        d_price = dept_pricing_dict.get(d.id)
+        dept_tup.append((d, d_price))
+
+    #
+    students = Student.objects.filter(institution=inst)
+    if limit_dept:
+        students = students.filter(dept_id__in=dept_ids)
+
+    students = students.annotate(Count("mod_topic_progs"))
+
+    # filter
+    f = StuFilter(request.GET, queryset=students)
+
+    # pagination
+    paginator = Paginator(f.qs, 10)  # Show 10 contacts per page.
+
+    page_number = request.GET.get("page")
+    page_obj = paginator.get_page(page_number)
+    # return render(request, "list.html", {"page_obj": page_obj})
+
+    # context = {"page_obj": page_obj, "filter": f}
+
+    context = {
+        "curr_tab": "detail_inst_stu",
+        "stu_count": students.count(),
+        "inst": inst,
+        "students": students,
+        "dept_tup": dept_tup,
+        "pricing": pricing,
+        "page_obj": page_obj,
+        "filter": f,
+    }
+    return render(request, "org/detail_inst_stu.html", context)
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def detail_institution(request, pk):
+    # print(dir(settings))
+    # print(settings.PASSWORDLESS_AUTH)
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(pk) in inst_ids):
+        raise PermissionDenied
+
+    spec = [
+        "title",
+        "slug",
+        "description",
+        "line1",
+        "line2",
+        "area",
+        "area_code",
+        "city",
+        "city_code",
+        {
+            "state_prov": ["title", "code"],
+        },
+        "pincode",
+        "pan_no",
+        "gst_no",
+        "contact",
+        "email",
+        "ph",
+        "logo",
+        {
+            "domains": [
+                "title",
+            ],
+        },
+        "uniq_id",
+        "paid_ind",
+        "created",
+        "modified",
+        {
+            "students": [
+                "id",
+                "full_name",
+                "email",
+                "ph",
+                "gender",
+                "age_range",
+                "year_of_study",
+                "roll_no",
+                {
+                    "dept": ["title", "paid_ind", {"domain": ["title"]}],
+                },
+                "agreed_to_terms",
+                "paid_ind",
+            ]
+        },
+        {
+            "depts": [
+                "id",
+                "title",
+                "slug",
+                "description",
+                "paid_ind",
+                {"domain": ["title"]},
+                {
+                    "dept_pricing": [
+                        "id",
+                        "price",
+                        "disc_perc",
+                        {"intra_st_taxes": ["title", "perc"]},
+                        {"inter_st_taxes": ["title", "perc"]},
+                    ]
+                },
+            ]
+        },
+        {
+            "inst_pricing": [
+                pairs.filter(institution__isnull=False, dept__isnull=True),
+                "id",
+                "price",
+                "disc_perc",
+                {"intra_st_taxes": ["title", "perc"]},
+                {"inter_st_taxes": ["title", "perc"]},
+            ]
+        },
+    ]
+    prepare, project = specs.process(spec)
+    queryset = prepare(Institution.objects.filter(pk=pk))
+    resp = {"insts": [project(inst) for inst in queryset]}
+
+    # pricing ***
+    spec2 = [
+        "id",
+        "price",
+        "disc_perc",
+        {"intra_st_taxes": ["title", "perc"]},
+        {"inter_st_taxes": ["title", "perc"]},
+    ]
+
+    prepare2, project2 = specs.process(spec2)
+    qs2 = prepare2(Pricing.objects.filter(institution=None))
+    resp.update({"pricing": [project2(p) for p in qs2]})
+
+    logger.debug(resp)
+
+    inst = Institution.objects.get(pk=pk)
+
+    pricing_qs = Pricing.objects.filter(Q(institution=inst) | Q(institution=None))
+
+    pricing = None
+    if pricing_qs:
+        tmp_qs = list(
+            filter(lambda x: x.institution is not None and x.dept is None, pricing_qs)
+        )
+        if not tmp_qs:
+            tmp_qs = list(filter(lambda x: x.institution is None, pricing_qs))
+        if tmp_qs:
+            pricing = tmp_qs[0]
+
+    dept_pricings = []
+    if pricing:
+        dept_pricings = [p for p in pricing_qs if p.id != pricing.id]
+    else:
+        dept_pricings = [p for p in pricing_qs]
+    dept_pricing_dict = {p.dept_id: p for p in dept_pricings}
+    depts = Dept.objects.annotate(num_students=Count("stu_dept")).filter(institution=pk)
+    if limit_dept:
+        depts = depts.filter(id__in=dept_ids)
+
+    dept_tup = []
+    for d in depts:
+        d_price = dept_pricing_dict.get(d.id)
+        dept_tup.append((d, d_price))
+
+    students = Student.objects.filter(institution=inst)
+    if limit_dept:
+        students = students.filter(dept_id__in=dept_ids)
+    context = {
+        "curr_tab": "detail_institution",
+        "stu_count": students.count(),
+        "inst": inst,
+        "students": students,
+        "dept_tup": dept_tup,
+        "pricing": pricing,
+    }
+    return render(request, "org/detail_institution.html", context)
+
+
+class StudentForm(forms.ModelForm):
+    class Meta:
+        model = Student
+        fields = (
+            "full_name",
+            "email",
+            "ph",
+            "gender",
+            "age_range",
+            "year_of_study",
+            "roll_no",
+            # "institution",
+            "dept",
+            "agreed_to_terms",
+            "paid_ind",
+            "start_dt",
+        )
+
+    def clean_ph(self):
+        ph = self.cleaned_data["ph"]
+
+        ph_pat = re.compile(r"(\d{10})|(\+91\d{10})|(\+91\s{1}\d{10})")
+        if not ph_pat.fullmatch(ph):
+            raise forms.ValidationError(
+                "Invalid Phone number. Valid Phone number formats are- xxxxxxxxxx, +91xxxxxxxxxx, +91 xxxxxxxxxx, where x is any digit."
+            )
+
+        # assuming india phone nums only
+        if ph:
+            ph = ph.strip()
+            if len(ph) <= 10 and not ph.startswith("+91"):
+                ph = "+91{}".format(ph)
+            elif ph.startswith("+91"):
+                # skip if country code already present
+                pass
+
+        return ph
+
+    def clean_start_dt(self):
+        start_dt = self.cleaned_data["start_dt"]
+
+        logger.debug("start dt: %s", start_dt)
+
+        return start_dt
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        all_flds = (
+            "full_name",
+            "email",
+            "ph",
+            "gender",
+            "age_range",
+            "year_of_study",
+            "roll_no",
+            # "institution",
+            "dept",
+            "agreed_to_terms",
+            "paid_ind",
+            "start_dt",
+        )
+
+        req_flds = [
+            "full_name",
+            "email",
+            "ph",
+            "gender",
+            # "age_range",
+            # "year_of_study",
+            "roll_no",
+            # "institution",
+            # "dept",
+            # "agreed_to_terms",
+            # "paid_ind",
+            # "start_dt",
+        ]
+
+        for fld in all_flds:
+            if fld in req_flds:
+                self.fields[fld].required = True
+            else:
+                self.fields[fld].required = False
+
+        self.fields["start_dt"].input_formats = ["%d-%m-%Y"]
+
+        self.fields["gender"].error_messages[
+            "invalid_choice"
+        ] = "Select a valid choice. valid choices- 'm','f','o'"
+        self.fields["age_range"].error_messages[
+            "invalid_choice"
+        ] = "Select a valid choice. valid choices- '11-15', '16-20', '21-25', '26-30', '31-35', '36-40', '40+'"
+
+        self.fields["start_dt"].error_messages[
+            "invalid"
+        ] = "Enter a valid date in format dd-mm-yyyy"
+
+
+def get_course_duration(inst):
+    dur = 0
+    dur_qs = CourseDuration.objects.filter(Q(institution=None) | Q(institution=inst))
+
+    dur_recs = list(dur_qs)
+    assert dur_recs, "Please setup Course Duration!"
+
+    recs = list(filter(lambda x: x.institution is not None, dur_recs))
+    if recs:
+        dur = recs[0].duration_in_days
+        assert dur, "duration cant be empty/None/zero"
+    else:
+        recs = list(filter(lambda x: x.institution is None, dur_recs))
+
+        assert recs, "Please setup Course Duration!"
+        if recs:
+            dur = recs[0].duration_in_days
+            assert dur, "duration cant be empty/None/zero"
+
+    return dur
+
+
+def is_staff_user(user):
+    return user.is_staff
+
+
+@permission_required("org.view_deptadm", raise_exception=True)
+@login_required
+def list_deptadm(request, dept, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    if limit_dept and not (int(dept) in dept_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+    dept_obj = Dept.objects.get(pk=dept, institution=inst_obj)
+
+    mainadms = DeptAdm.objects.filter(dept=dept_obj)
+    context = {
+        "inst": inst,
+        "dept": dept,
+        "inst_obj": inst_obj,
+        "dept_obj": dept_obj,
+        "mainadms": mainadms,
+    }
+    return render(request, "org/list_deptadm.html", context)
+
+
+class MainAdmCreateForm(forms.Form):
+    full_name = forms.CharField(max_length=100, required=True)
+    position = forms.CharField(max_length=100, required=False)
+    email = forms.EmailField(
+        max_length=255, required=True, help_text="Please use email as your login user."
+    )
+    ph = forms.CharField(max_length=15, required=False)
+
+    password = forms.CharField(max_length=32, widget=forms.PasswordInput, required=True)
+    confirm_password = forms.CharField(
+        max_length=32, widget=forms.PasswordInput, required=True
+    )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        password = cleaned_data.get("password")
+        confirm_password = cleaned_data.get("confirm_password")
+
+        if password != confirm_password:
+            # Only do something if both fields are valid so far.
+            raise forms.ValidationError(
+                "Password and Confirm password are not matching."
+            )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+
+class MainAdmUpdateForm(forms.Form):
+    full_name = forms.CharField(max_length=100, required=True)
+    position = forms.CharField(max_length=100, required=False)
+    email = forms.EmailField(
+        max_length=255, required=True, help_text="Please use email as your login user."
+    )
+    ph = forms.CharField(max_length=15, required=False)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+
+class AdmChangePwdForm(forms.Form):
+    password = forms.CharField(max_length=32, widget=forms.PasswordInput, required=True)
+    confirm_password = forms.CharField(
+        max_length=32, widget=forms.PasswordInput, required=True
+    )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        password = cleaned_data.get("password")
+        confirm_password = cleaned_data.get("confirm_password")
+
+        if password != confirm_password:
+            # Only do something if both fields are valid so far.
+            raise forms.ValidationError(
+                "Password and Confirm password are not matching."
+            )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+
+@permission_required("org.add_deptadm", raise_exception=True)
+@permission_required("org.change_deptadm", raise_exception=True)
+@login_required
+def create_deptadm(request, dept, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    if limit_dept and not (int(dept) in dept_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+    dept_obj = Dept.objects.get(pk=dept, institution=inst_obj)
+
+    if request.method == "POST":
+        form = MainAdmCreateForm(request.POST)
+        if form.is_valid():
+            try:
+                cd_copy = d_copy(form.cleaned_data, ["password", "confirm_password"])
+                DeptAdm(**cd_copy, dept=dept_obj).create(
+                    form.cleaned_data["password"], form.cleaned_data["confirm_password"]
+                )
+
+                messages.success(request, "Department admin created successfully.")
+                return HttpResponseRedirect(
+                    reverse("list_deptadm", kwargs={"inst": inst, "dept": dept})
+                )
+            except Exception as e:
+                logger.exception("Error creating department admin.")
+                messages.error(request, f"Error creating department admin -{e}")
+
+        else:
+            logger.debug(form.errors)
+    else:
+        form = MainAdmCreateForm()
+    context = {
+        "dept": dept,
+        "inst": inst,
+        "inst_obj": inst_obj,
+        "dept_obj": dept_obj,
+        "form": form,
+        "cancel_url": reverse("list_deptadm", kwargs={"inst": inst, "dept": dept}),
+    }
+    return render(request, "org/create_deptadm.html", context)
+
+
+@permission_required("org.view_deptadm", raise_exception=True)
+@login_required
+def detail_deptadm(request, dept, inst, pk):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    if limit_dept and not (int(dept) in dept_ids):
+        raise PermissionDenied
+    inst_obj = Institution.objects.get(pk=inst)
+    dept_obj = Dept.objects.get(pk=dept, institution=inst_obj)
+
+    adm = DeptAdm.objects.get(pk=pk, dept=dept_obj)
+    context = {
+        "dept": dept,
+        "inst": inst,
+        "inst_obj": inst_obj,
+        "dept_obj": dept_obj,
+        "pk": pk,
+        "adm": adm,
+        "cancel_url": reverse("list_deptadm", kwargs={"inst": inst, "dept": dept}),
+    }
+    return render(request, "org/detail_deptadm.html", context)
+
+
+@permission_required("org.delete_deptadm", raise_exception=True)
+@login_required
+def delete_deptadm(request, dept, inst, pk):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    if limit_dept and not (int(dept) in dept_ids):
+        raise PermissionDenied
+    inst_obj = Institution.objects.get(pk=inst)
+    dept_obj = Dept.objects.get(pk=dept, institution=inst_obj)
+
+    adm = DeptAdm.objects.get(pk=pk, dept=dept_obj)
+    if request.method == "POST":
+        try:
+            adm.delete_adm()
+            messages.success(request, "Department admin deleted successfully.")
+            return HttpResponseRedirect(
+                reverse("list_deptadm", kwargs={"inst": inst, "dept": dept})
+            )
+        except Exception as e:
+            logger.exception("Error deleting department admin")
+            messages.error(request, f"Error deleting department admin - {e}")
+
+    context = {
+        "dept": dept,
+        "inst": inst,
+        "inst_obj": inst_obj,
+        "dept_obj": dept_obj,
+        "pk": pk,
+        "adm": adm,
+        "cancel_url": reverse("list_deptadm", kwargs={"inst": inst, "dept": dept}),
+    }
+    return render(request, "org/delete_deptadm.html", context)
+
+
+@permission_required("org.add_deptadm", raise_exception=True)
+@permission_required("org.change_deptadm", raise_exception=True)
+@login_required
+def update_deptadm(request, dept, inst, pk):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    if limit_dept and not (int(dept) in dept_ids):
+        raise PermissionDenied
+    inst_obj = Institution.objects.get(pk=inst)
+
+    dept_obj = Dept.objects.get(pk=dept, institution=inst_obj)
+
+    adm = DeptAdm.objects.get(pk=pk, dept=dept_obj)
+    adm_dict = m_to_d(adm)
+    logger.debug(adm_dict)
+    if request.method == "POST":
+        form = MainAdmUpdateForm(request.POST)
+        if form.is_valid():
+            # MainAdm(**form.cleaned_data).update()
+            adm.update(**form.cleaned_data)
+
+            messages.success(request, "Department admin updated successfully.")
+            return HttpResponseRedirect(
+                reverse("list_deptadm", kwargs={"inst": inst, "dept": dept})
+            )
+        else:
+            logger.debug(form.errors)
+    else:
+        form = MainAdmUpdateForm(initial=adm_dict)
+
+    context = {
+        "dept": dept,
+        "inst": inst,
+        "inst_obj": inst_obj,
+        "dept_obj": dept_obj,
+        "pk": pk,
+        "adm": adm,
+        "form": form,
+        "cancel_url": reverse("list_deptadm", kwargs={"inst": inst, "dept": dept}),
+    }
+    return render(request, "org/create_deptadm.html", context)
+
+
+@permission_required("org.add_deptadm", raise_exception=True)
+@permission_required("org.change_deptadm", raise_exception=True)
+@login_required
+def changepwd_deptadm(request, dept, inst, pk):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    if limit_dept and not (int(dept) in dept_ids):
+        raise PermissionDenied
+    inst_obj = Institution.objects.get(pk=inst)
+
+    dept_obj = Dept.objects.get(pk=dept, institution=inst_obj)
+
+    adm = DeptAdm.objects.get(pk=pk, dept=dept_obj)
+    adm_dict = m_to_d(adm)
+    logger.debug(adm_dict)
+    if request.method == "POST":
+        form = AdmChangePwdForm(request.POST)
+        if form.is_valid():
+            try:
+                adm.change_pwd(**form.cleaned_data)
+
+                messages.success(
+                    request, "Department admin password has been changed successfully."
+                )
+                return HttpResponseRedirect(
+                    reverse("list_deptadm", kwargs={"inst": inst, "dept": dept})
+                )
+            except Exception as e:
+                logger.exception("Error changing password.")
+                messages.error(request, f"Error changing password - {e}")
+        else:
+            logger.debug(form.errors)
+    else:
+        form = AdmChangePwdForm(initial=adm_dict)
+
+    context = {
+        "dept": dept,
+        "inst": inst,
+        "inst_obj": inst_obj,
+        "dept_obj": dept_obj,
+        "pk": pk,
+        "adm": adm,
+        "form": form,
+        "cancel_url": reverse("list_deptadm", kwargs={"inst": inst, "dept": dept}),
+    }
+    return render(request, "org/change_pwd.html", context)
+
+
+# institution admin **********
+@permission_required("org.view_mainadm", raise_exception=True)
+@login_required
+def list_instadm(request, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+    mainadms = MainAdm.objects.filter(institution=inst_obj)
+    context = {
+        "inst": inst,
+        "inst_obj": inst_obj,
+        "mainadms": mainadms,
+        "curr_tab": "list_instadm",
+    }
+    return render(request, "org/list_instadm.html", context)
+
+
+@permission_required("org.add_mainadm", raise_exception=True)
+@permission_required("org.change_mainadm", raise_exception=True)
+@login_required
+def create_instadm(request, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+
+    if request.method == "POST":
+        form = MainAdmCreateForm(request.POST)
+        if form.is_valid():
+            try:
+                cd_copy = d_copy(form.cleaned_data, ["password", "confirm_password"])
+                MainAdm(**cd_copy, institution=inst_obj).create(
+                    form.cleaned_data["password"], form.cleaned_data["confirm_password"]
+                )
+
+                messages.success(request, "Institution admin created successfully.")
+                return HttpResponseRedirect(
+                    reverse("list_instadm", kwargs={"inst": inst})
+                )
+            except Exception as e:
+                logger.exception("Error creating institution admin.")
+                messages.error(request, f"Error creating institution admin -{e}")
+
+        else:
+            logger.debug(form.errors)
+    else:
+        form = MainAdmCreateForm()
+    context = {
+        "inst": inst,
+        "inst_obj": inst_obj,
+        "form": form,
+        "cancel_url": reverse("list_instadm", kwargs={"inst": inst}),
+    }
+    return render(request, "org/create_instadm.html", context)
+
+
+@permission_required("org.view_mainadm", raise_exception=True)
+@login_required
+def detail_instadm(request, inst, pk):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+
+    adm = MainAdm.objects.get(pk=pk, institution=inst_obj)
+    context = {
+        "inst": inst,
+        "inst_obj": inst_obj,
+        "pk": pk,
+        "adm": adm,
+        "cancel_url": reverse("list_instadm", kwargs={"inst": inst}),
+    }
+    return render(request, "org/detail_instadm.html", context)
+
+
+@permission_required("org.delete_mainadm", raise_exception=True)
+@login_required
+def delete_instadm(request, inst, pk):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+
+    adm = MainAdm.objects.get(pk=pk, institution=inst_obj)
+    if request.method == "POST":
+        try:
+            adm.delete_adm()
+            messages.success(request, "Institution admin deleted successfully.")
+            return HttpResponseRedirect(reverse("list_instadm", kwargs={"inst": inst}))
+        except Exception as e:
+            logger.exception("Error deleting institution admin")
+            messages.error(request, f"Error deleting institution admin - {e}")
+
+    context = {
+        "inst": inst,
+        "inst_obj": inst_obj,
+        "pk": pk,
+        "adm": adm,
+        "cancel_url": reverse("list_instadm", kwargs={"inst": inst}),
+    }
+    return render(request, "org/delete_instadm.html", context)
+
+
+@permission_required("org.add_mainadm", raise_exception=True)
+@permission_required("org.change_mainadm", raise_exception=True)
+@login_required
+def update_instadm(request, inst, pk):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+
+    adm = MainAdm.objects.get(pk=pk, institution=inst_obj)
+    adm_dict = m_to_d(adm)
+    logger.debug(adm_dict)
+    if request.method == "POST":
+        form = MainAdmUpdateForm(request.POST)
+        if form.is_valid():
+            # MainAdm(**form.cleaned_data).update()
+            adm.update(**form.cleaned_data)
+
+            messages.success(request, "Institution admin updated successfully.")
+            return HttpResponseRedirect(reverse("list_instadm", kwargs={"inst": inst}))
+        else:
+            logger.debug(form.errors)
+    else:
+        form = MainAdmUpdateForm(initial=adm_dict)
+
+    context = {
+        "inst": inst,
+        "inst_obj": inst_obj,
+        "pk": pk,
+        "adm": adm,
+        "form": form,
+        "cancel_url": reverse("list_instadm", kwargs={"inst": inst}),
+    }
+    return render(request, "org/create_instadm.html", context)
+
+
+@permission_required("org.add_mainadm", raise_exception=True)
+@permission_required("org.change_mainadm", raise_exception=True)
+@login_required
+def changepwd_instadm(request, inst, pk):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+
+    adm = MainAdm.objects.get(pk=pk, institution=inst_obj)
+    adm_dict = m_to_d(adm)
+    logger.debug(adm_dict)
+    if request.method == "POST":
+        form = AdmChangePwdForm(request.POST)
+        if form.is_valid():
+            try:
+                adm.change_pwd(**form.cleaned_data)
+
+                messages.success(
+                    request, "Institution admin password has been changed successfully."
+                )
+                return HttpResponseRedirect(
+                    reverse("list_instadm", kwargs={"inst": inst})
+                )
+            except Exception as e:
+                logger.exception("Error changing password.")
+                messages.error(request, f"Error changing password - {e}")
+        else:
+            logger.debug(form.errors)
+    else:
+        form = AdmChangePwdForm(initial=adm_dict)
+
+    context = {
+        "inst": inst,
+        "inst_obj": inst_obj,
+        "pk": pk,
+        "adm": adm,
+        "form": form,
+        "cancel_url": reverse("list_instadm", kwargs={"inst": inst}),
+    }
+    return render(request, "org/change_pwd.html", context)
+
+
+# host admin ********************
+
+
+@permission_required("hostorg.view_hostadm", raise_exception=True)
+@login_required
+def list_hostadm(request):
+    mainadms = HostAdm.objects.all()
+    context = {"mainadms": mainadms}
+    return render(request, "org/list_hostadm.html", context)
+
+
+class HostAdmCreateForm(forms.Form):
+    full_name = forms.CharField(max_length=100, required=True)
+    # grp = forms.ChoiceField(
+    #     choices=[
+    #         ("sales", "sales"),
+    #         ("ops", "ops"),
+    #         ("content_admin", "content_admin"),
+    #         ("super_admin", "super_admin"),
+    #     ],
+    #     required=False,
+    # )
+
+    grp2 = forms.ModelChoiceField(
+        label="Role",
+        queryset=Group.objects.exclude(
+            name__in=["sales_external", "main_admin", "dept_admin", "student"]
+        ),
+        required=True,
+    )
+    position = forms.CharField(max_length=100, required=False)
+    email = forms.EmailField(
+        max_length=255, required=True, help_text="Please use email as your login user."
+    )
+    ph = forms.CharField(max_length=15, required=False)
+
+    emp_id = forms.CharField(max_length=50, required=False)
+    # identity
+    aadhaar = forms.CharField(max_length=50, required=False)
+    pan_no = forms.CharField(max_length=50, required=False)
+    # address
+    line1 = forms.CharField(max_length=255, required=False)
+    line2 = forms.CharField(max_length=255, required=False)
+    city = forms.CharField(max_length=255, required=False)
+    state_prov = forms.ModelChoiceField(StateProv.objects.all(), required=False)
+    country = forms.CharField(max_length=100, required=False)
+    pincode = forms.CharField(max_length=10, required=False)
+
+    password = forms.CharField(max_length=32, widget=forms.PasswordInput, required=True)
+    confirm_password = forms.CharField(
+        max_length=32, widget=forms.PasswordInput, required=True
+    )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        password = cleaned_data.get("password")
+        confirm_password = cleaned_data.get("confirm_password")
+
+        if password != confirm_password:
+            # Only do something if both fields are valid so far.
+            raise forms.ValidationError(
+                "Password and Confirm password are not matching."
+            )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+
+class HostAdmUpdateForm(forms.Form):
+    full_name = forms.CharField(max_length=100, required=True)
+    # grp = forms.ChoiceField(
+    #     choices=[
+    #         ("sales", "sales"),
+    #         ("ops", "ops"),
+    #         ("content_admin", "content_admin"),
+    #         ("super_admin", "super_admin"),
+    #     ],
+    #     required=False,
+    # )
+
+    grp2 = forms.ModelChoiceField(
+        label="Role",
+        queryset=Group.objects.exclude(
+            name__in=["sales_external", "main_admin", "dept_admin", "student"]
+        ),
+        required=True,
+    )
+    position = forms.CharField(max_length=100, required=False)
+    email = forms.EmailField(
+        max_length=255, required=True, help_text="Please use email as your login user."
+    )
+    ph = forms.CharField(max_length=15, required=False)
+
+    emp_id = forms.CharField(max_length=50, required=False)
+    # identity
+    aadhaar = forms.CharField(max_length=50, required=False)
+    pan_no = forms.CharField(max_length=50, required=False)
+    # address
+    line1 = forms.CharField(max_length=255, required=False)
+    line2 = forms.CharField(max_length=255, required=False)
+    city = forms.CharField(max_length=255, required=False)
+    state_prov = forms.ModelChoiceField(StateProv.objects.all(), required=False)
+    country = forms.CharField(max_length=100, required=False)
+    pincode = forms.CharField(max_length=10, required=False)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+
+# class MainAdmUpdateForm(forms.Form):
+#     full_name = forms.CharField(max_length=100, required=True)
+#     position = forms.CharField(max_length=100, required=False)
+#     email = forms.EmailField(max_length=255, required=True)
+#     ph = forms.CharField(max_length=15, required=False)
+
+
+# class AdmChangePwdForm(forms.Form):
+#     password = forms.CharField(max_length=32, widget=forms.PasswordInput, required=True)
+#     confirm_password = forms.CharField(
+#         max_length=32, widget=forms.PasswordInput, required=True
+#     )
+
+#     def clean(self):
+#         cleaned_data = super().clean()
+#         password = cleaned_data.get("password")
+#         confirm_password = cleaned_data.get("confirm_password")
+
+#         if password != confirm_password:
+#             # Only do something if both fields are valid so far.
+#             raise forms.ValidationError(
+#                 "Password and Confirm password are not matching."
+#             )
+
+
+@permission_required("hostorg.add_hostadm", raise_exception=True)
+@permission_required("hostorg.change_hostadm", raise_exception=True)
+@login_required
+def create_hostadm(request):
+    if request.method == "POST":
+        form = HostAdmCreateForm(request.POST)
+        if form.is_valid():
+            try:
+                cd_copy = d_copy(form.cleaned_data, ["password", "confirm_password"])
+                HostAdm(**cd_copy).create(
+                    form.cleaned_data["password"], form.cleaned_data["confirm_password"]
+                )
+
+                messages.success(request, "Host admin created successfully.")
+                return HttpResponseRedirect(reverse("list_hostadm"))
+            except Exception as e:
+                logger.exception("Error creating host admin.")
+                messages.error(request, f"Error creating host admin -{e}")
+
+        else:
+            logger.debug(form.errors)
+    else:
+        form = HostAdmCreateForm()
+    context = {
+        "form": form,
+        "cancel_url": reverse("list_hostadm"),
+    }
+    return render(request, "org/create_hostadm.html", context)
+
+
+@permission_required("hostorg.view_hostadm", raise_exception=True)
+@login_required
+def detail_hostadm(request, pk):
+    adm = HostAdm.objects.get(pk=pk)
+    context = {
+        "pk": pk,
+        "adm": adm,
+        "cancel_url": reverse("list_hostadm"),
+    }
+    return render(request, "org/detail_hostadm.html", context)
+
+
+@permission_required("hostorg.delete_hostadm", raise_exception=True)
+@login_required
+def delete_hostadm(request, pk):
+    adm = HostAdm.objects.get(pk=pk)
+    if request.method == "POST":
+        try:
+            adm.delete_adm()
+            messages.success(request, "Host admin deleted successfully.")
+            return HttpResponseRedirect(reverse("list_hostadm"))
+        except Exception as e:
+            logger.exception("Error deleting host admin")
+            messages.error(request, f"Error deleting host admin - {e}")
+
+    context = {
+        "pk": pk,
+        "adm": adm,
+        "cancel_url": reverse("list_hostadm"),
+    }
+    return render(request, "org/delete_hostadm.html", context)
+
+
+@permission_required("hostorg.add_hostadm", raise_exception=True)
+@permission_required("hostorg.change_hostadm", raise_exception=True)
+@login_required
+def update_hostadm(request, pk):
+    adm = HostAdm.objects.get(pk=pk)
+    adm_dict = m_to_d(adm)
+    logger.debug(adm_dict)
+    if request.method == "POST":
+        form = HostAdmUpdateForm(request.POST)
+        if form.is_valid():
+            # MainAdm(**form.cleaned_data).update()
+            adm.update(**form.cleaned_data)
+
+            messages.success(request, "Host admin updated successfully.")
+            return HttpResponseRedirect(reverse("list_hostadm"))
+        else:
+            logger.debug(form.errors)
+    else:
+        adm_dict["grp2"] = adm_dict.get("grp2_id")
+        adm_dict["state_prov"] = adm_dict.get("state_prov_id")
+        form = HostAdmUpdateForm(initial=adm_dict)
+
+    context = {
+        "pk": pk,
+        "adm": adm,
+        "form": form,
+        "cancel_url": reverse("list_hostadm"),
+    }
+    return render(request, "org/create_hostadm.html", context)
+
+
+@permission_required("hostorg.add_hostadm", raise_exception=True)
+@permission_required("hostorg.change_hostadm", raise_exception=True)
+@login_required
+def changepwd_hostadm(request, pk):
+    adm = HostAdm.objects.get(pk=pk)
+    adm_dict = m_to_d(adm)
+    logger.debug(adm_dict)
+    if request.method == "POST":
+        form = AdmChangePwdForm(request.POST)
+        if form.is_valid():
+            try:
+                adm.change_pwd(**form.cleaned_data)
+
+                messages.success(
+                    request, "Host admin password has been changed successfully."
+                )
+                return HttpResponseRedirect(reverse("list_hostadm"))
+            except Exception as e:
+                logger.exception("Error changing password.")
+                messages.error(request, f"Error changing password - {e}")
+        else:
+            logger.debug(form.errors)
+    else:
+        form = AdmChangePwdForm(initial=adm_dict)
+
+    context = {
+        "pk": pk,
+        "adm": adm,
+        "form": form,
+        "cancel_url": reverse("list_hostadm"),
+    }
+    return render(request, "org/update_hostadm.html", context)
+
+
+# pricing related ****
+
+
+class PricingForm(forms.Form):
+    price = forms.DecimalField()
+    disc_perc = forms.DecimalField(label="Discount Percent")
+    intra_st_taxes = forms.ModelMultipleChoiceField(
+        queryset=Taxclass.objects.all(), label="Intra State Taxes"
+    )
+    inter_st_taxes = forms.ModelMultipleChoiceField(
+        queryset=Taxclass.objects.all(), label="Inter State Taxes"
+    )
+    price_incl_gst = forms.DecimalField(required=False)
+    id = forms.IntegerField(required=False, widget=forms.HiddenInput())
+    created = forms.DateTimeField(required=False, widget=forms.HiddenInput())
+    modified = forms.DateTimeField(required=False, widget=forms.HiddenInput())
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields["price_incl_gst"].widget.attrs.update({"readonly": ""})
+
+        self.fields["price"].widget.attrs.update(
+            {
+                "hx-trigger": "change",
+                "hx-post": ".",
+                "hx-select": "#id_content",
+                "hx-target": "#id_content",
+            }
+        )
+        self.fields["disc_perc"].widget.attrs.update(
+            {
+                "hx-trigger": "change",
+                "hx-post": ".",
+                "hx-select": "#id_content",
+                "hx-target": "#id_content",
+            }
+        )
+        self.fields["intra_st_taxes"].widget.attrs.update(
+            {
+                "hx-trigger": "change",
+                "hx-post": ".",
+                "hx-select": "#id_content",
+                "hx-target": "#id_content",
+            }
+        )
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        #
+        price = cleaned_data.get("price", decimal.Decimal(0))
+        disc_perc = cleaned_data.get("disc_perc", decimal.Decimal(0))
+        intra_st_taxes = cleaned_data.get("intra_st_taxes", [])
+        print(intra_st_taxes)
+
+        p = price - (price * disc_perc / decimal.Decimal(100))
+        gst = decimal.Decimal(0)
+        for tax in intra_st_taxes:
+            gst += p * tax.perc / decimal.Decimal(100)
+        p_incl_gst = round(p + gst)
+
+        print(p_incl_gst)
+
+        #
+        cleaned_data["price_incl_gst"] = p_incl_gst
+
+        return cleaned_data
+
+
+def m_to_d(m, excl_addn=[]):
+    # print("__dict__", m.__dict__)
+    excl = ["_state"] + excl_addn
+    return {k: v for k, v in m.__dict__.items() if k not in excl}
+
+
+def d_copy(d, excl_flds=[]):
+    d_copy = d.copy()
+    if excl_flds:
+        for fld in excl_flds:
+            del d_copy[fld]
+
+    return d_copy
+
+
+@permission_required("org.add_pricing", raise_exception=True)
+@permission_required("org.change_pricing", raise_exception=True)
+@login_required
+def update_pricing(request):
+    pricing = None
+    pricing_qs = Pricing.objects.filter(institution=None)
+    if pricing_qs:
+        pricing = pricing_qs.first()
+
+    init_data = {}
+
+    if request.method == "POST":
+        form = PricingForm(request.POST)
+        if request.META.get("HTTP_HX_REQUEST"):
+            form.is_valid()
+            form = PricingForm(form.cleaned_data)
+        else:
+            # print(form.errors)
+            # print(formset.errors)
+            if form.is_valid():
+                with transaction.atomic():
+                    cd_copy = d_copy(
+                        form.cleaned_data, ["intra_st_taxes", "inter_st_taxes"]
+                    )
+
+                    cd_copy.pop("price_incl_gst")
+
+                    instance = Pricing(**cd_copy).setup(
+                        form.cleaned_data.get("intra_st_taxes", []),
+                        form.cleaned_data.get("inter_st_taxes", []),
+                    )
+                    # instance.save()
+                    # instance.intra_st_taxes.set(form.cleaned_data.get("intra_st_taxes", []))
+                    # instance.inter_st_taxes.set(form.cleaned_data.get("inter_st_taxes", []))
+
+                    messages.success(request, "Pricing has been setup successfully.")
+
+                return HttpResponseRedirect(reverse("home"))
+    else:
+        init_data = {}
+        if pricing:
+            init_data = m_to_d(pricing)
+            init_data["intra_st_taxes"] = pricing.intra_st_taxes.all()
+            init_data["inter_st_taxes"] = pricing.inter_st_taxes.all()
+            init_data["price_incl_gst"] = pricing.get_price_incl_gst()
+
+        form = PricingForm(initial=init_data)
+
+    context = {
+        "pricing_p": pricing,
+        # "pricing_p": init_data,
+        "form": form,
+    }
+    return render(request, "org/update_pricing.html", context)
+
+
+@permission_required("org.add_pricing", raise_exception=True)
+@permission_required("org.change_pricing", raise_exception=True)
+@login_required
+def update_inst_pricing(request, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+    pricing_qs = (
+        Pricing.objects.prefetch_related("intra_st_taxes")
+        .prefetch_related("inter_st_taxes")
+        .filter(Q(institution=inst_obj) | Q(institution=None))
+    )
+    pricing = None
+    pricing_p = None
+    pricing_i = None
+    if pricing_qs:
+        # inst level pricing
+        tmp_qs = list(filter(lambda x: x.institution is not None, pricing_qs))
+        if tmp_qs:
+            # pricing = tmp_qs[0]
+            pricing_i = tmp_qs[0]
+
+        # platform level pricing
+        tmp_qs = list(filter(lambda x: x.institution is None, pricing_qs))
+        if tmp_qs:
+            # pricing = tmp_qs[0]
+            pricing_p = tmp_qs[0]
+
+        # if overriden at inst level
+        if pricing_i:
+            pricing = pricing_i
+        elif pricing_p:
+            # else use platform level
+            pricing = pricing_p
+
+        # if not tmp_qs:
+        #     tmp_qs = list(filter(lambda x: x.institution is None, pricing_qs))
+        #     if tmp_qs:
+        #         pricing = tmp_qs[0]
+        #         pricing_p = tmp_qs[0]
+        # else:
+        #     pricing = tmp_qs[0]
+        #     pricing_i = tmp_qs[0]
+
+    if request.method == "POST":
+        form = PricingForm(request.POST)
+
+        if request.META.get("HTTP_HX_REQUEST"):
+            form.is_valid()
+            form = PricingForm(form.cleaned_data)
+        else:
+            # print(form.errors)
+            # print(formset.errors)
+            if form.is_valid():
+                with transaction.atomic():
+                    cd_copy = d_copy(
+                        form.cleaned_data, ["intra_st_taxes", "inter_st_taxes"]
+                    )
+                    cd_copy.pop("price_incl_gst")
+                    instance = Pricing(**cd_copy, institution=inst_obj).setup(
+                        form.cleaned_data.get("intra_st_taxes", []),
+                        form.cleaned_data.get("inter_st_taxes", []),
+                    )
+
+                    # instance = Pricing(**cd_copy)
+                    # instance.institution = inst_obj
+                    # instance.save()
+                    # instance.intra_st_taxes.set(form.cleaned_data.get("intra_st_taxes", []))
+                    # instance.inter_st_taxes.set(form.cleaned_data.get("inter_st_taxes", []))
+
+                    messages.success(request, "Pricing has been setup successfully.")
+
+                return HttpResponseRedirect(
+                    reverse("detail_institution", kwargs={"pk": inst_obj.id})
+                )
+            else:
+                logger.debug(form.errors)
+    else:
+        init_data = {}
+        if pricing:
+            excl_flds = []
+            if not pricing.institution:
+                excl_flds = ["id"]
+            init_data = m_to_d(pricing, excl_flds)
+            init_data["intra_st_taxes"] = pricing.intra_st_taxes.all()
+            init_data["inter_st_taxes"] = pricing.inter_st_taxes.all()
+            init_data["price_incl_gst"] = pricing.get_price_incl_gst()
+        form = PricingForm(initial=init_data)
+
+    context = {
+        "pricing": pricing,
+        "pricing_i": pricing_i,
+        "pricing_p": pricing_p,
+        "inst_obj": inst_obj,
+        "form": form,
+        "curr_tab": "update_inst_pricing",
+    }
+
+    return render(request, "org/update_pricing.html", context)
+
+
+@permission_required("org.add_pricing", raise_exception=True)
+@permission_required("org.change_pricing", raise_exception=True)
+@login_required
+def update_dept_pricing(request, inst, dept):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+    if limit_dept and not (int(dept) in dept_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+    dept_obj = Dept.objects.get(pk=dept, institution=inst)
+
+    pricing_qs = Pricing.objects.filter(
+        Q(institution=inst_obj, dept=None)
+        | Q(institution=None)
+        | Q(institution=inst_obj, dept=dept_obj)
+    )
+
+    pricing = None
+    pricing_p = None
+    pricing_i = None
+    pricing_d = None
+
+    if pricing_qs:
+        tmp_qs = list(
+            filter(
+                lambda x: x.institution is not None and x.dept is not None, pricing_qs
+            )
+        )
+        if tmp_qs:
+            pricing_d = tmp_qs[0]
+
+        # if not tmp_qs:
+        tmp_qs = list(
+            filter(lambda x: x.institution is not None and x.dept is None, pricing_qs)
+        )
+        if tmp_qs:
+            pricing_i = tmp_qs[0]
+
+        # if not tmp_qs:
+        tmp_qs = list(
+            filter(lambda x: x.institution is None and x.dept is None, pricing_qs)
+        )
+
+        if tmp_qs:
+            pricing_p = tmp_qs[0]
+
+        if pricing_d:
+            pricing = pricing_d
+        elif pricing_i:
+            pricing = pricing_i
+        elif pricing_p:
+            pricing = pricing_p
+
+    if request.method == "POST":
+        form = PricingForm(request.POST)
+
+        if request.META.get("HTTP_HX_REQUEST"):
+            form.is_valid()
+            form = PricingForm(form.cleaned_data)
+        else:
+            # print(form.errors)
+            # print(formset.errors)
+            if form.is_valid():
+                with transaction.atomic():
+                    cd_copy = d_copy(
+                        form.cleaned_data, ["intra_st_taxes", "inter_st_taxes"]
+                    )
+                    cd_copy.pop("price_incl_gst")
+                    instance = Pricing(
+                        **cd_copy, institution=inst_obj, dept=dept_obj
+                    ).setup(
+                        form.cleaned_data.get("intra_st_taxes", []),
+                        form.cleaned_data.get("inter_st_taxes", []),
+                    )
+
+                    # instance = Pricing(**cd_copy)
+                    # instance.institution = inst_obj
+                    # instance.dept = dept_obj
+                    # instance.save()
+                    # instance.intra_st_taxes.set(form.cleaned_data.get("intra_st_taxes", []))
+                    # instance.inter_st_taxes.set(form.cleaned_data.get("inter_st_taxes", []))
+
+                messages.success(request, "Pricing has been setup successfully.")
+
+                return HttpResponseRedirect(
+                    reverse("detail_institution", kwargs={"pk": inst_obj.id})
+                )
+    else:
+        init_data = {}
+        if pricing:
+            excl_flds = []
+            if pricing.institution is None or (
+                pricing.institution is not None and pricing.dept is None
+            ):
+                excl_flds = ["id"]
+            init_data = m_to_d(pricing, excl_flds)
+            init_data["intra_st_taxes"] = pricing.intra_st_taxes.all()
+            init_data["inter_st_taxes"] = pricing.inter_st_taxes.all()
+            init_data["price_incl_gst"] = pricing.get_price_incl_gst()
+
+        form = PricingForm(initial=init_data)
+
+    context = {
+        "pricing": pricing,
+        "pricing_d": pricing_d,
+        "pricing_i": pricing_i,
+        "pricing_p": pricing_p,
+        "inst_obj": inst_obj,
+        "dept_obj": dept_obj,
+        "form": form,
+    }
+    return render(request, "org/update_pricing.html", context)
+
+
+def send_sms_with_callback_token(user, mobile_token, **kwargs):
+    today = datetime.now().date()
+
+    try:
+        stu = Student.objects.get(
+            user=user
+        )  # , start_dt__lte=today, end_dt__gte=today)
+    except Student.DoesNotExist:
+        # raise e
+        logger.error("No Student associated with this user - %s.", user.mobile)
+        # logger.error("no valid course is present for the user - %s", user.mobile)
+        # return False
+        raise Exception("no_student_assoc")
+
+    mobile_no = ""
+    if user.mobile.startswith("+91") and len(user.mobile) == 13:
+        mobile_no = user.mobile[3:]
+    elif user.mobile.startswith("91") and len(user.mobile) == 12:
+        mobile_no = user.mobile[2:]
+    else:
+        mobile_no = user.mobile
+
+    assert mobile_no
+
+    app_hash = settings.APP_HASH
+
+    api_url = settings.SMS_API_URL
+    params = {
+        "username": settings.SMS_API_USERNAME,
+        "apikey": settings.SMS_API_KEY,
+        "sender": settings.SMS_API_SENDER,
+        "TemplateID": settings.SMS_API_TMPLID,
+        "apirequest": "Text",
+        "mobile": mobile_no,  # user.mobile.replace("+", ""),
+        # "message": f"Use this code to log in: {mobile_token}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
+        "message": f"Your OTP for logging in to FluenC App is {mobile_token}. Valid for the next 10 min. Do not share with anyone. {app_hash}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
+        "route": "TRANS",
+        "format": "JSON",
+    }
+
+    enc_params = urllib.parse.urlencode(params)
+
+    logger.debug(enc_params)
+
+    try:
+        r = requests.get(f"{api_url}?{enc_params}")
+
+        logger.debug("json response --%s", r.json())
+
+        json_resp = r.json()
+
+        # {"status":"success","message-id":["7263-635-b7d8-b1c1"],"message":"SMS Sent Successfully"}
+        if json_resp.get("status") == "success":
+            return True
+        elif r.text:
+            logger.error("json response --%s", r.json())
+            return False
+
+    except Exception as e:
+        # raise e
+        logger.exception("error while sending sms.")
+        return False
+    return False
+
+
+# course duration ***********
+
+
+class CourseDurationForm(forms.Form):
+    duration_in_days = forms.IntegerField(required=True)
+
+    def clean_duration_in_days(self):
+        dur = self.cleaned_data["duration_in_days"]
+        if dur <= 0:
+            raise forms.ValidationError("Duration should be > 0.")
+
+        return dur
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+
+@permission_required("org.add_courseduration", raise_exception=True)
+@permission_required("org.change_courseduration", raise_exception=True)
+@login_required
+def update_coursedur(request):
+    course_dur = None
+    course_dur_p = None
+    try:
+        course_dur = CourseDuration.objects.get(institution=None)
+        course_dur_p = course_dur
+    except CourseDuration.DoesNotExist:
+        pass
+
+    if request.method == "POST":
+        form = CourseDurationForm(request.POST)
+        if form.is_valid():
+            try:
+                if course_dur:
+                    course_dur.update(**form.cleaned_data)
+                else:
+                    CourseDuration(**form.cleaned_data).create()
+
+                messages.success(request, "Course Duration created successfully.")
+                return HttpResponseRedirect(reverse("home"))
+            except Exception as e:
+                logger.exception("Error creating course duration.")
+                messages.error(request, f"Error creating course duration -{e}")
+
+        else:
+            logger.debug(form.errors)
+    else:
+        initial = {}
+        if course_dur:
+            initial = {"duration_in_days": course_dur.duration_in_days}
+        form = CourseDurationForm(initial=initial)
+    context = {
+        "course_dur": course_dur,
+        "course_dur_p": course_dur_p,
+        "form": form,
+        "cancel_url": reverse("home"),
+    }
+    return render(request, "org/create_coursedur.html", context)
+
+
+@permission_required("org.add_courseduration", raise_exception=True)
+@permission_required("org.change_courseduration", raise_exception=True)
+@login_required
+def update_inst_coursedur(request, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+
+    course_dur_platform = None
+    course_dur_inst = None
+    duration = 0
+
+    qs = CourseDuration.objects.filter(Q(institution=inst_obj) | Q(institution=None))
+    if qs:
+        tmp_qs = list(filter(lambda x: x.institution is not None, qs))
+        if tmp_qs:
+            course_dur_inst = tmp_qs[0]
+
+        tmp_qs = list(filter(lambda x: x.institution is None, qs))
+        if tmp_qs:
+            course_dur_platform = tmp_qs[0]
+
+        if course_dur_inst:
+            duration = course_dur_inst.duration_in_days
+        elif course_dur_platform:
+            duration = course_dur_platform.duration_in_days
+
+    if request.method == "POST":
+        form = CourseDurationForm(request.POST)
+        if form.is_valid():
+            try:
+                if course_dur_inst:
+                    course_dur_inst.update(**form.cleaned_data)
+                else:
+                    CourseDuration(**form.cleaned_data, institution=inst_obj).create()
+
+                messages.success(request, "Course Duration created successfully.")
+                return HttpResponseRedirect(
+                    reverse("detail_institution", kwargs={"pk": inst_obj.id})
+                )
+            except Exception as e:
+                logger.exception("Error creating course duration.")
+                messages.error(request, f"Error creating course duration -{e}")
+
+        else:
+            logger.debug(form.errors)
+    else:
+        initial = {"duration_in_days": duration}
+        form = CourseDurationForm(initial=initial)
+
+    context = {
+        "form": form,
+        "course_dur_p": course_dur_platform,
+        "course_dur_i": course_dur_inst,
+        "inst_obj": inst_obj,
+        "cancel_url": reverse("detail_institution", kwargs={"pk": inst_obj.id}),
+        "curr_tab": "update_inst_coursedur",
+    }
+    return render(request, "org/create_coursedur.html", context)
+
+
+# pass percentage
+
+
+class PassPercentForm(forms.Form):
+    percentage = forms.IntegerField()
+
+    def percent(self):
+        per_cent = self.cleaned_data["percentage"]
+        if not (per_cent > 0 and per_cent <= 100):
+            raise forms.ValidationError("Pass Percentage should be > 0 and <= 100.")
+
+        return per_cent
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+
+@permission_required("org.add_passpercent", raise_exception=True)
+@permission_required("org.change_passpercent", raise_exception=True)
+@login_required
+def update_passpercent(request):
+    pass_percent = None
+    pass_percent_p = None
+    try:
+        pass_percent = PassPercent.objects.get(institution=None)
+        pass_percent_p = pass_percent
+    except PassPercent.DoesNotExist:
+        pass
+
+    if request.method == "POST":
+        form = PassPercentForm(request.POST)
+        if form.is_valid():
+            try:
+                if pass_percent:
+                    pass_percent.update(**{"percent": form.cleaned_data["percentage"]})
+                else:
+                    PassPercent(**{"percent": form.cleaned_data["percentage"]}).create()
+
+                messages.success(request, "Pass Percentage created successfully.")
+                return HttpResponseRedirect(reverse("home"))
+            except Exception as e:
+                logger.exception("Error creating pass percentage.")
+                messages.error(request, f"Error creating pass percentage -{e}")
+
+        else:
+            logger.debug(form.errors)
+    else:
+        initial = {"percentage": 0}
+        if pass_percent:
+            initial = {"percentage": pass_percent.percent}
+        form = PassPercentForm(initial=initial)
+
+    logger.debug(form)
+
+    context = {
+        "pass_percent": pass_percent,
+        "pass_percent_p": pass_percent_p,
+        "form": form,
+        "cancel_url": reverse("home"),
+    }
+    return render(request, "org/create_passpercent.html", context)
+
+
+@permission_required("org.add_passpercent", raise_exception=True)
+@permission_required("org.change_passpercent", raise_exception=True)
+@login_required
+def update_inst_passpercent(request, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+
+    pass_percent_platform = None
+    pass_percent_inst = None
+    percent = 0
+
+    qs = PassPercent.objects.filter(Q(institution=inst_obj) | Q(institution=None))
+    if qs:
+        tmp_qs = list(filter(lambda x: x.institution is not None, qs))
+        if tmp_qs:
+            pass_percent_inst = tmp_qs[0]
+
+        tmp_qs = list(filter(lambda x: x.institution is None, qs))
+        if tmp_qs:
+            pass_percent_platform = tmp_qs[0]
+
+        if pass_percent_inst:
+            percent = pass_percent_inst.percent
+        elif pass_percent_platform:
+            percent = pass_percent_platform.percent
+
+    if request.method == "POST":
+        form = PassPercentForm(request.POST)
+        if form.is_valid():
+            try:
+                if pass_percent_inst:
+                    pass_percent_inst.update(
+                        **{"percent": form.cleaned_data["percentage"]}
+                    )
+                else:
+                    PassPercent(
+                        **{"percent": form.cleaned_data["percentage"]},
+                        institution=inst_obj,
+                    ).create()
+
+                messages.success(request, "pass percentage created successfully.")
+                return HttpResponseRedirect(
+                    reverse("detail_institution", kwargs={"pk": inst_obj.id})
+                )
+            except Exception as e:
+                logger.exception("Error creating pass percentage.")
+                messages.error(request, f"Error creating pass percentage -{e}")
+
+        else:
+            logger.debug(form.errors)
+    else:
+        initial = {"percentage": percent}
+        form = PassPercentForm(initial=initial)
+
+    context = {
+        "form": form,
+        "pass_percent_p": pass_percent_platform,
+        "pass_percent_i": pass_percent_inst,
+        "inst_obj": inst_obj,
+        "cancel_url": reverse("detail_institution", kwargs={"pk": inst_obj.id}),
+        "curr_tab": "update_inst_passpercent",
+    }
+    return render(request, "org/create_passpercent.html", context)
+
+
+@permission_required("org.view_dashboard", raise_exception=True)
+@login_required
+def home_page(request):
+    # *******
+
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+
+    # revenue ****
+    revenue = 0
+    user_role_set = set(request.user.groups.values_list("name", flat=True))
+    revenue_role_set = set(["super_admin", "finance", "sales", "sales_external"])
+    show_revenue = user_role_set & revenue_role_set
+    if show_revenue or request.user.is_superuser:
+        inv_qs = InvoiceApproval.objects.filter(status="onboarded")
+        if limit_inst:
+            inv_qs = inv_qs.filter(institution_id__in=inst_ids)
+        inv = inv_qs.aggregate(Sum("amount"))
+        try:
+            revenue += inv.get("amount__sum", 0)
+        except:
+            pass
+        # print(revenue)
+        # in razorpay --amount is in paise --so div by 100
+        ord_qs = Order.objects.filter(
+            student__institution__status="onboarded", student__paid_ind="pp"
+        )
+        if limit_inst:
+            ord_qs = ord_qs.filter(student__institution_id__in=inst_ids)
+        ord_sum = sum(
+            [
+                o.pg_order_resp.get("amount", 0) / decimal.Decimal("100")
+                for o in ord_qs
+                if o.pg_order_resp and o.pg_order_resp.get("status", "") == "created"
+            ]
+        )
+        revenue += ord_sum
+
+    # inst *******
+    inst_qs = Institution.objects.all()
+    if limit_inst:
+        inst_qs = inst_qs.filter(id__in=inst_ids)
+    inst_count = inst_qs.count()
+
+    # domains
+    dom_qs = Industry.objects.all()
+    if limit_inst:
+        dom_qs = dom_qs.filter(dept__institution_id__in=inst_ids)
+    if limit_dept:
+        dom_qs = dom_qs.filter(dept__id__in=dept_ids)
+    dom_set = set([d.title for d in dom_qs])
+    dom_count = len(dom_set)
+    # dom_count = dom_qs.count()
+    doms = dom_qs.annotate(Count("dept__stu_dept"))
+
+    #
+    dept_qs = Dept.objects.all()
+    if limit_inst:
+        dept_qs = dept_qs.filter(institution_id__in=inst_ids)
+    if limit_dept:
+        dept_qs = dept_qs.filter(id__in=dept_ids)
+    dept_count = dept_qs.count()
+
+    #
+    stu_qs = Student.objects.all()
+    if limit_inst:
+        stu_qs = stu_qs.filter(institution_id__in=inst_ids)
+    if limit_dept:
+        stu_qs = stu_qs.filter(dept_id__in=dept_ids)
+    stu_count = stu_qs.count()
+
+    pp_stu_count = stu_qs.filter(paid_ind="pp").count()
+    np_stu_count = stu_qs.filter(paid_ind="np").count()
+
+    today = datetime.now().date()
+
+    act_stu_count = stu_qs.filter(start_dt__lte=today, end_dt__gte=today).count()
+
+    expired_stu_count = stu_qs.filter(end_dt__lt=today).count()
+
+    # aging
+    expiry_qs = Student.objects.filter(
+        end_dt__lte=today + timedelta(days=30),
+        end_dt__gte=today,
+    )
+    if limit_inst:
+        expiry_qs = expiry_qs.filter(institution_id__in=inst_ids)
+    if limit_dept:
+        expiry_qs = expiry_qs.filter(dept_id__in=dept_ids)
+    expiry_in_30days = expiry_qs.count()
+
+    earnings = Order.objects.exclude(pg_order_resp=None).aggregate(Sum("final_price"))
+
+    context = {
+        "revenue": revenue,
+        "inst_count": inst_count,
+        "dept_count": dept_count,
+        "stu_count": stu_count,
+        "pp_stu_count": pp_stu_count,
+        "np_stu_count": np_stu_count,
+        "dom_count": dom_count,
+        "doms": doms,
+        "act_stu_count": act_stu_count,
+        "expired_stu_count": expired_stu_count,
+        "expiry_in_30days": expiry_in_30days,
+    }
+    return render(request, "org/home.html", context)
+
+
+# sales crud ********
+@permission_required("hostorg.view_sales", raise_exception=True)
+@login_required
+def list_sales(request):
+    objs = Sales.objects.all()
+    context = {"objs": objs}
+    return render(request, "hostorg/list_sales.html", context)
+
+
+class SalesCreateForm(forms.Form):
+    full_name = forms.CharField(max_length=100, required=False)
+    email = forms.EmailField(max_length=255, required=False)
+    ph = forms.CharField(max_length=15, required=False)
+
+    sales_type = forms.ChoiceField(
+        choices=[
+            ("internal", "Internal"),
+            ("external", "External"),
+        ],
+        required=True,
+    )
+
+    internal_emp = forms.ModelChoiceField(
+        HostAdm.objects.filter(grp2__name__in=["sales"]), required=False
+    )
+    # manually entered
+    sales_id = forms.CharField(max_length=20, required=False)
+    company_name = forms.CharField(max_length=100, required=False)
+    line1 = forms.CharField(max_length=255, required=False)
+    line2 = forms.CharField(max_length=255, required=False)
+    city = forms.CharField(max_length=255, required=False)
+    # state_prov = models.CharField(max_length=255, required=False)
+    state_prov = forms.ModelChoiceField(
+        StateProv.objects.all(), label="State / Province", required=False
+    )
+    country = forms.CharField(max_length=100, required=False)
+    pincode = forms.CharField(max_length=10, required=False)
+    pan_no = forms.CharField(max_length=50, required=False)
+    gst_no = forms.CharField(max_length=50, required=False)
+
+    password = forms.CharField(
+        max_length=32, widget=forms.PasswordInput, required=False
+    )
+    confirm_password = forms.CharField(
+        max_length=32, widget=forms.PasswordInput, required=False
+    )
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        sales_type = cleaned_data.get("sales_type")
+        internal_emp = cleaned_data.get("internal_emp")
+
+        if sales_type == "internal":
+            if not internal_emp:
+                self.add_error("internal_emp", "This field is required.")
+
+        elif sales_type == "external":
+            full_name = cleaned_data.get("full_name")
+            ph = cleaned_data.get("ph")
+            company_name = cleaned_data.get("company_name")
+            password = cleaned_data.get("password")
+            confirm_password = cleaned_data.get("confirm_password")
+
+            if not company_name:
+                self.add_error("company_name", "This field is required.")
+            if not password:
+                self.add_error("password", "This field is required.")
+            if not confirm_password:
+                self.add_error("confirm_password", "This field is required.")
+
+            if password != confirm_password:
+                # Only do something if both fields are valid so far.
+                raise forms.ValidationError(
+                    "Password and Confirm password are not matching."
+                )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+
+class SalesUpdateForm(forms.Form):
+    full_name = forms.CharField(max_length=100, required=True)
+    email = forms.EmailField(max_length=255, required=True)
+    ph = forms.CharField(max_length=15, required=False)
+
+    sales_type = forms.ChoiceField(
+        choices=[
+            ("internal", "Internal"),
+            ("external", "External"),
+        ],
+        required=True,
+    )
+
+    internal_emp = forms.ModelChoiceField(HostAdm.objects.all(), required=False)
+    # manually entered
+    sales_id = forms.CharField(max_length=20, required=False)
+    company_name = forms.CharField(max_length=100, required=False)
+    line1 = forms.CharField(max_length=255, required=False)
+    line2 = forms.CharField(max_length=255, required=False)
+    city = forms.CharField(max_length=255, required=False)
+    # state_prov = models.CharField(max_length=255, required=False)
+    state_prov = forms.ModelChoiceField(
+        StateProv.objects.all(), label="State / Province", required=False
+    )
+    country = forms.CharField(max_length=100, required=False)
+    pincode = forms.CharField(max_length=10, required=False)
+    pan_no = forms.CharField(max_length=50, required=False)
+    gst_no = forms.CharField(max_length=50, required=False)
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        sales_type = cleaned_data.get("sales_type")
+        internal_emp = cleaned_data.get("internal_emp")
+
+        if sales_type == "internal":
+            if not internal_emp:
+                self.add_error("internal_emp", "This field is required.")
+
+        elif sales_type == "external":
+            company_name = cleaned_data.get("company_name")
+            # password = cleaned_data.get("password")
+            # confirm_password = cleaned_data.get("confirm_password")
+
+            if not company_name:
+                self.add_error("company_name", "This field is required.")
+            # if not password:
+            #     self.add_error("password", "This field is required.")
+            # if not confirm_password:
+            #     self.add_error("confirm_password", "This field is required.")
+
+            # if password != confirm_password:
+            #     # Only do something if both fields are valid so far.
+            #     raise forms.ValidationError(
+            #         "Password and Confirm password are not matching."
+            #     )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+
+@permission_required("hostorg.add_sales", raise_exception=True)
+@permission_required("hostorg.change_sales", raise_exception=True)
+@login_required
+def create_sales(request):
+    if request.method == "POST":
+        form = SalesCreateForm(request.POST)
+        if form.is_valid():
+            try:
+                cd_copy = form.cleaned_data.copy()
+
+                pwd = cd_copy.pop("password")
+                confirm_pwd = cd_copy.pop("confirm_password")
+
+                Sales(**cd_copy).create(password=pwd, confirm_password=confirm_pwd)
+
+                messages.success(request, "Sales contact created successfully.")
+                return HttpResponseRedirect(reverse("list_sales"))
+            except Exception as e:
+                logger.exception("Error creating Sales contact.")
+                messages.error(request, f"Error creating Sales contact -{e}")
+
+        else:
+            logger.debug(form.errors)
+    else:
+        form = SalesCreateForm()
+    context = {
+        "form": form,
+        "cancel_url": reverse("list_sales"),
+    }
+    return render(request, "hostorg/create_sales.html", context)
+
+
+@permission_required("hostorg.view_sales", raise_exception=True)
+@login_required
+def detail_sales(request, pk):
+    obj = Sales.objects.get(pk=pk)
+    context = {
+        "pk": pk,
+        "obj": obj,
+        "cancel_url": reverse("list_sales"),
+    }
+    return render(request, "hostorg/detail_sales.html", context)
+
+
+@permission_required("hostorg.delete_sales", raise_exception=True)
+@login_required
+def delete_sales(request, pk):
+    obj = Sales.objects.get(pk=pk)
+    if request.method == "POST":
+        try:
+            obj.delete_sales()
+            messages.success(request, "Sales contact deleted successfully.")
+            return HttpResponseRedirect(reverse("list_sales"))
+        except Exception as e:
+            logger.exception("Error deleting Sales contact")
+            messages.error(request, f"Error deleting Sales contact - {e}")
+
+    context = {
+        "pk": pk,
+        "obj": obj,
+        "cancel_url": reverse("list_sales"),
+    }
+    return render(request, "hostorg/delete_sales.html", context)
+
+
+@permission_required("hostorg.add_sales", raise_exception=True)
+@permission_required("hostorg.change_sales", raise_exception=True)
+@login_required
+def update_sales(request, pk):
+    obj = Sales.objects.get(pk=pk)
+    obj_dict = m_to_d(obj)
+    logger.debug(obj_dict)
+    if request.method == "POST":
+        form = SalesUpdateForm(request.POST)
+        if form.is_valid():
+            obj.update(**form.cleaned_data)
+
+            messages.success(request, "Sales contact updated successfully.")
+            return HttpResponseRedirect(reverse("list_sales"))
+        else:
+            logger.debug(form.errors)
+    else:
+        obj_dict["internal_emp"] = obj_dict.get("internal_emp_id")
+        obj_dict["state_prov"] = obj_dict.get("state_prov_id")
+        form = SalesUpdateForm(initial=obj_dict)
+
+    context = {
+        "pk": pk,
+        "obj": obj,
+        "form": form,
+        "cancel_url": reverse("list_sales"),
+    }
+    return render(request, "hostorg/create_sales.html", context)
+
+
+@permission_required("hostorg.add_sales", raise_exception=True)
+@permission_required("hostorg.change_sales", raise_exception=True)
+@login_required
+def changepwd_sales_ext(request, pk):
+    adm = Sales.objects.get(pk=pk)
+    adm_dict = m_to_d(adm)
+    logger.debug(adm_dict)
+    if request.method == "POST":
+        form = AdmChangePwdForm(request.POST)
+        if form.is_valid():
+            try:
+                adm.change_pwd(**form.cleaned_data)
+
+                messages.success(
+                    request,
+                    "Sales external user password has been changed successfully.",
+                )
+                return HttpResponseRedirect(reverse("list_sales"))
+            except Exception as e:
+                logger.exception("Error changing password.")
+                messages.error(request, f"Error changing password - {e}")
+        else:
+            logger.debug(form.errors)
+    else:
+        form = AdmChangePwdForm(initial=adm_dict)
+
+    context = {
+        "pk": pk,
+        "adm": adm,
+        "form": form,
+        "cancel_url": reverse("list_sales"),
+    }
+    return render(request, "org/change_pwd.html", context)
+
+
+# tax class ********
+
+
+@permission_required("hostorg.view_taxclass", raise_exception=True)
+@login_required
+def list_taxclass(request):
+    objs = Taxclass.objects.all()
+    context = {"objs": objs}
+    return render(request, "hostorg/list_taxclass.html", context)
+
+
+class TaxclassCreateForm(forms.Form):
+    title = forms.CharField(max_length=100, required=True)
+    description = forms.CharField(max_length=100, required=False)
+    perc = forms.DecimalField(
+        label="Percent", max_digits=5, decimal_places=2, required=True
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+
+@permission_required("hostorg.add_taxclass", raise_exception=True)
+@permission_required("hostorg.change_taxclass", raise_exception=True)
+@login_required
+def create_taxclass(request):
+    if request.method == "POST":
+        form = TaxclassCreateForm(request.POST)
+        if form.is_valid():
+            try:
+                Taxclass(**form.cleaned_data).create()
+
+                messages.success(request, "Tax class created successfully.")
+                return HttpResponseRedirect(reverse("list_taxclass"))
+            except Exception as e:
+                logger.exception("Error creating Tax class.")
+                messages.error(request, f"Error creating Tax class -{e}")
+
+        else:
+            logger.debug(form.errors)
+    else:
+        form = TaxclassCreateForm()
+    context = {
+        "form": form,
+        "cancel_url": reverse("list_taxclass"),
+    }
+    return render(request, "hostorg/create_taxclass.html", context)
+
+
+@permission_required("hostorg.view_taxclass", raise_exception=True)
+@login_required
+def detail_taxclass(request, pk):
+    obj = Taxclass.objects.get(pk=pk)
+    context = {
+        "pk": pk,
+        "obj": obj,
+        "cancel_url": reverse("list_taxclass"),
+    }
+    return render(request, "hostorg/detail_taxclass.html", context)
+
+
+@permission_required("hostorg.delete_taxclass", raise_exception=True)
+@login_required
+def delete_taxclass(request, pk):
+    obj = Taxclass.objects.get(pk=pk)
+    if request.method == "POST":
+        try:
+            obj.delete_taxclass()
+            messages.success(request, "Tax class deleted successfully.")
+            return HttpResponseRedirect(reverse("list_taxclass"))
+        except Exception as e:
+            logger.exception("Error deleting Tax class")
+            messages.error(request, f"Error deleting Tax class - {e}")
+
+    context = {
+        "pk": pk,
+        "obj": obj,
+        "cancel_url": reverse("list_taxclass"),
+    }
+    return render(request, "hostorg/delete_taxclass.html", context)
+
+
+@permission_required("hostorg.add_taxclass", raise_exception=True)
+@permission_required("hostorg.change_taxclass", raise_exception=True)
+@login_required
+def update_taxclass(request, pk):
+    obj = Taxclass.objects.get(pk=pk)
+    obj_dict = m_to_d(obj)
+    logger.debug(obj_dict)
+    if request.method == "POST":
+        form = TaxclassCreateForm(request.POST)
+        if form.is_valid():
+            # Mainobj(**form.cleaned_data).update()
+            obj.update(**form.cleaned_data)
+
+            messages.success(request, "Tax class updated successfully.")
+            return HttpResponseRedirect(reverse("list_taxclass"))
+        else:
+            logger.debug(form.errors)
+    else:
+        form = TaxclassCreateForm(initial=obj_dict)
+
+    context = {
+        "pk": pk,
+        "obj": obj,
+        "form": form,
+        "cancel_url": reverse("list_taxclass"),
+    }
+    return render(request, "hostorg/create_taxclass.html", context)
+
+
+# gst ******
+
+
+@permission_required("hostorg.view_gst", raise_exception=True)
+@login_required
+def list_gst(request):
+    objs = Gst.objects.all()
+    context = {"objs": objs}
+    return render(request, "hostorg/list_gst.html", context)
+
+
+class GstCreateForm(forms.ModelForm):
+    class Meta:
+        model = Gst
+        fields = ("title", "description", "perc", "intra_st_taxes", "inter_st_taxes")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+
+@permission_required("hostorg.add_gst", raise_exception=True)
+@permission_required("hostorg.change_gst", raise_exception=True)
+@login_required
+def create_gst(request):
+    if request.method == "POST":
+        form = GstCreateForm(request.POST)
+        if form.is_valid():
+            try:
+                cd_copy = d_copy(
+                    form.cleaned_data, ["intra_st_taxes", "inter_st_taxes"]
+                )
+                Gst(**cd_copy).create(
+                    form.cleaned_data["intra_st_taxes"],
+                    form.cleaned_data["inter_st_taxes"],
+                )
+
+                messages.success(request, "Gst created successfully.")
+                return HttpResponseRedirect(reverse("list_gst"))
+            except Exception as e:
+                logger.exception("Error creating Gst.")
+                messages.error(request, f"Error creating Gst -{e}")
+
+        else:
+            logger.debug(form.errors)
+    else:
+        form = GstCreateForm()
+    context = {
+        "form": form,
+        "cancel_url": reverse("list_gst"),
+    }
+    return render(request, "hostorg/create_gst.html", context)
+
+
+@permission_required("hostorg.view_gst", raise_exception=True)
+@login_required
+def detail_gst(request, pk):
+    obj = Gst.objects.get(pk=pk)
+    context = {
+        "pk": pk,
+        "obj": obj,
+        "cancel_url": reverse("list_gst"),
+    }
+    return render(request, "hostorg/detail_gst.html", context)
+
+
+@permission_required("hostorg.delete_gst", raise_exception=True)
+@login_required
+def delete_gst(request, pk):
+    obj = Gst.objects.get(pk=pk)
+    if request.method == "POST":
+        try:
+            obj.delete_gst()
+            messages.success(request, "Gst deleted successfully.")
+            return HttpResponseRedirect(reverse("list_gst"))
+        except Exception as e:
+            logger.exception("Error deleting Gst")
+            messages.error(request, f"Error deleting Gst - {e}")
+
+    context = {
+        "pk": pk,
+        "obj": obj,
+        "cancel_url": reverse("list_gst"),
+    }
+    return render(request, "hostorg/delete_gst.html", context)
+
+
+@permission_required("hostorg.add_gst", raise_exception=True)
+@permission_required("hostorg.change_gst", raise_exception=True)
+@login_required
+def update_gst(request, pk):
+    obj = Gst.objects.get(pk=pk)
+    obj_dict = m_to_d(obj)
+    logger.debug(obj_dict)
+    if request.method == "POST":
+        form = GstCreateForm(request.POST)
+        if form.is_valid():
+            # Mainobj(**form.cleaned_data).update()
+            obj.update(**form.cleaned_data)
+
+            messages.success(request, "Gst updated successfully.")
+            return HttpResponseRedirect(reverse("list_gst"))
+        else:
+            logger.debug(form.errors)
+    else:
+        obj_dict["intra_st_taxes"] = obj.intra_st_taxes.all()
+        obj_dict["inter_st_taxes"] = obj.inter_st_taxes.all()
+
+        form = GstCreateForm(initial=obj_dict)
+
+    context = {
+        "pk": pk,
+        "obj": obj,
+        "form": form,
+        "cancel_url": reverse("list_gst"),
+    }
+    return render(request, "hostorg/create_gst.html", context)
+
+
+# inv approval
+
+
+@permission_required("org.view_invoiceapproval", raise_exception=True)
+@login_required
+def list_inv(request, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = get_object_or_404(Institution, pk=inst)
+
+    objs = InvoiceApproval.objects.filter(institution_id=inst)
+    context = {"objs": objs, "inst": inst, "inst_obj": inst_obj, "curr_tab": "list_inv"}
+    return render(request, "org/list_inv.html", context)
+
+
+# class FileFieldForm(forms.Form):
+#     file_field = MultipleFileField(label="Yaml files")
+#     def clean(self):
+#         cleaned_data = super().clean()
+#         file_field = cleaned_data.get("file_field")
+#         for file in file_field:
+#             if not file.name.endswith("yaml"):
+#                 raise forms.ValidationError("invalid file--{}".format(file.name))
+
+
+class StuOnboardForm(forms.ModelForm):
+    # title = forms.CharField(label="Title", max_length=100)
+    # dt = forms.DateField(
+    #     label="Date",
+    #     input_formats=("%d-%m-%Y",),
+    #     help_text="please enter date in format dd-mm-yyyy",
+    # )
+
+    # contract = forms.FileField(label="Contract")
+    # proforma_inv = forms.FileField(label="Proforma invoice")
+
+    dept = forms.ModelChoiceField(queryset=Dept.objects.none())
+    # stu_csv_file2 = forms.FileField(label="Student csv file")
+
+    # tax_invs = MultipleFileField(label="Tax invoices")
+
+    def clean_dt(self):
+        dt = self.cleaned_data.get("dt")
+
+        today = datetime.now().date()
+
+        if dt > today:
+            raise forms.ValidationError(
+                "Date value cant be in future. it has to be <= today's date."
+            )
+
+        return dt
+
+    def clean_invoice_dt(self):
+        invoice_dt = self.cleaned_data.get("invoice_dt")
+        today = datetime.now().date()
+        if invoice_dt and invoice_dt > today:
+            raise forms.ValidationError(
+                "Date value cant be in future. it has to be <= today's date."
+            )
+
+        return invoice_dt
+
+    class Meta:
+        model = InvoiceApproval
+        fields = [
+            "title",
+            "dt",
+            "contract",
+            "proforma_inv",
+            "dept",
+            "stu_csv_file",
+            "invoice_num",
+            "invoice_dt",
+            "payment_mode",
+            "txn_id",
+            "amount",
+            "is_part_payment",
+            "remarks",
+        ]
+
+    def __init__(self, *args, **kwargs):
+        inst_id = kwargs.pop("inst_id")
+        super().__init__(*args, **kwargs)
+
+        self.fields["dt"].input_formats = ("%d-%m-%Y",)
+        self.fields["invoice_dt"].input_formats = ("%d-%m-%Y",)
+
+        self.fields["dt"].widget.format = "%d-%m-%Y"
+        self.fields["invoice_dt"].widget.format = "%d-%m-%Y"
+
+        self.fields["dt"].widget.attrs.update(
+            {"datepicker": "", "datepicker-format": "dd-mm-yyyy"}
+        )
+        self.fields["invoice_dt"].widget.attrs.update(
+            {"datepicker": "", "datepicker-format": "dd-mm-yyyy"}
+        )
+
+        # set required flds
+        self.fields["title"].required = True
+        self.fields["dt"].required = True
+        self.fields["contract"].required = False
+        self.fields["proforma_inv"].required = False
+        self.fields["dept"].required = True
+        self.fields["stu_csv_file"].required = True
+        # self.fields["stu_csv_file2"].required = True
+        self.fields["invoice_num"].required = False
+        self.fields["invoice_dt"].required = False
+        self.fields["payment_mode"].required = False
+        self.fields["txn_id"].required = False
+        self.fields["amount"].required = False
+        self.fields["is_part_payment"].required = False
+        self.fields["remarks"].required = False
+
+        self.fields["dept"].queryset = Dept.objects.filter(institution_id=inst_id)
+
+        # self.fields["stu_csv_file2"].widget = forms.widgets.FileInput()
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            elif isinstance(self.fields[fld].widget, forms.widgets.CheckboxInput):
+                pass
+            elif isinstance(self.fields[fld].widget, forms.widgets.RadioSelect):
+                pass
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+
+class UpdateStuOnboardForm(StuOnboardForm):
+    status2 = forms.ChoiceField(
+        label="Status",
+        choices=StuOnboardStatus.CHOICES,
+        widget=forms.widgets.RadioSelect,
+        required=False,
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields["stu_csv_file"].required = False
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        # print(cleaned_data)
+
+        # stu_csv_file = cleaned_data["stu_csv_file"]
+        # print(stu_csv_file, self.instance.stu_csv_file)
+
+        # if (stu_csv_file == False) and self.instance.stu_csv_file:
+        #     if os.path.isfile(self.instance.stu_csv_file.path):
+        #         self.instance.stu_csv_file.delete(False)
+
+        #
+
+        # print(cleaned_data.get("stu_csv_file2"))
+        invoice_num = cleaned_data.get("invoice_num")
+        invoice_dt = cleaned_data.get("invoice_dt")
+        payment_mode = cleaned_data.get("payment_mode")
+        txn_id = cleaned_data.get("txn_id")
+        amount = cleaned_data.get("amount")
+        tax_invs = cleaned_data.get("tax_invs")
+
+        status2 = cleaned_data.get("status2")
+
+        if status2 == "fin_approved":
+            # if not invoice_num or not invoice_dt or not payment_mode or not txn_id:
+            #     raise forms.ValidationError(
+            #         "Invoice Number, Invoice Date, Payment Mode, Transaction Identifier, Amount are required fields."
+            #     )
+
+            if not invoice_num:
+                self.add_error("invoice_num", "This is a required field.")
+            if not invoice_dt:
+                self.add_error("invoice_dt", "This is a required field.")
+            if not payment_mode:
+                self.add_error("payment_mode", "This is a required field.")
+            if not txn_id:
+                self.add_error("txn_id", "This is a required field.")
+
+            if amount <= decimal.Decimal("0"):
+                self.add_error("amount", "Amount should be > 0.")
+
+            # if not tax_invs:
+            #     self.add_error("tax_invs", "Tax Invoices are required.")
+
+        return cleaned_data
+
+
+@permission_required("org.add_invoiceapproval", raise_exception=True)
+@permission_required("org.change_invoiceapproval", raise_exception=True)
+@login_required
+def create_inv(request, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = get_object_or_404(Institution, pk=inst)
+
+    # business rule
+    if inst_obj.status == "onboarded":
+        pass
+    else:
+        messages.error(
+            request, "Institution needs to be onboarded, before onboarding students."
+        )
+        # raise Exception("asdf")
+        return HttpResponseRedirect(reverse("list_inv", kwargs={"inst": inst}))
+
+    stu_errors = []
+
+    csv_text = None
+    TaxInvFormSet = modelformset_factory(InvApprovalDoc, fields=["tax_inv"], extra=3)
+    if request.method == "POST":
+        form = StuOnboardForm(request.POST, request.FILES, inst_id=inst)
+
+        formset = TaxInvFormSet(request.POST, request.FILES)
+        if form.is_valid() and formset.is_valid():
+            try:
+                with transaction.atomic():
+                    cd_copy = form.cleaned_data
+                    # tax_invs = cd_copy.pop("tax_invs")
+                    stu_csv_file = cd_copy.get("stu_csv_file")
+
+                    invdoc_instances = formset.save(commit=False)
+                    tax_invs = [doc.tax_inv for doc in invdoc_instances]
+
+                    # if stu_csv_file:
+                    #     cd_copy["stu_csv_file"] = stu_csv_file
+
+                    dept = cd_copy["dept"]
+
+                    if stu_csv_file:
+                        csv_text = stu_csv_file.read().decode("utf-8")
+
+                    stu_onboard = InvoiceApproval(
+                        **cd_copy, institution=inst_obj
+                    ).new_inv(tax_invs=tax_invs)
+                    # upload students
+                    if csv_text:
+                        f = io.StringIO(csv_text)
+                        reader = csv.DictReader(f)
+                        stu_cleaned_data = []
+                        for row in reader:
+                            row_copy = {
+                                k: v
+                                for k, v in row.items()
+                                if row
+                                and k
+                                in [
+                                    "full_name",
+                                    "email",
+                                    "ph",
+                                    "gender",
+                                    "age_range",
+                                    "year_of_study",
+                                    "roll_no",
+                                ]
+                            }
+
+                            logger.debug(row_copy)
+                            stu_form = StudentForm(row_copy)
+                            if stu_form.is_valid():
+                                logger.debug(stu_form.cleaned_data)
+                                stu_cleaned_data.append(stu_form.cleaned_data)
+                            else:
+                                logger.debug(stu_form.errors)
+                                stu_errors.append((row_copy, stu_form.errors))
+                        # TODO: check for duplicate rollnos
+                        #
+                        rollnos = [
+                            cd.get("roll_no")
+                            for cd in stu_cleaned_data
+                            if cd.get("roll_no")
+                        ]
+
+                        exist_stus = Student.objects.filter(
+                            institution_id=inst,
+                            stu_onboard__status="onboarded",
+                            roll_no__in=rollnos,
+                        )
+                        if exist_stus:
+                            exist_rollnos = [stu.roll_no for stu in exist_stus]
+                            exist_stus_err_msg = "The students with following roll nos - {} have already been onboarded. Can't onboard them again.".format(
+                                ",".join(exist_rollnos)
+                            )
+                            # messages.error(request, exist_stus_err_msg)
+                            stu_errors.append((None, exist_stus_err_msg))
+
+                            raise StuOnboardError("")
+
+                        #
+                        if not stu_errors:
+                            (
+                                no_stu_created,
+                                no_stu_updated,
+                            ) = Student.objects.upload_students(
+                                stu_cleaned_data,
+                                inst=inst_obj,
+                                stu_onboard=stu_onboard,
+                                dept=form.cleaned_data["dept"],
+                            )
+                            messages.success(
+                                request, f"{no_stu_created} Student records created."
+                            )
+                            messages.success(
+                                request, f"{no_stu_updated} Student records updated."
+                            )
+                        else:
+                            raise StuOnboardError()
+                    messages.success(
+                        request, "Student onboarding form created successfully."
+                    )
+                    # raise Exception("asdf")
+                    return HttpResponseRedirect(
+                        reverse("list_inv", kwargs={"inst": inst})
+                    )
+            except StuOnboardError:
+                messages.error(
+                    request,
+                    "Please correct below errors related to student csv upload.",
+                )
+                # raise
+            except Exception as e:
+                logger.exception("Error creating Student onboarding form.")
+                messages.error(request, f"Error creating Student onboarding form -{e}")
+                # raise
+
+        else:
+            logger.debug(form.errors)
+            logger.debug(formset.errors)
+    else:
+        form = StuOnboardForm(inst_id=inst)
+        formset = TaxInvFormSet(queryset=InvApprovalDoc.objects.none())
+
+    context = {
+        "form": form,
+        "formset": formset,
+        "inst_obj": inst_obj,
+        "stu_errors": stu_errors,
+        "cancel_url": reverse("list_inv", kwargs={"inst": inst}),
+    }
+    return render(request, "org/create_inv.html", context)
+
+
+@permission_required("org.view_invoiceapproval", raise_exception=True)
+@login_required
+def detail_inv(request, inst, pk):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = get_object_or_404(Institution, pk=inst)
+
+    obj = InvoiceApproval.objects.get(pk=pk)
+    tax_invs = InvApprovalDoc.objects.filter(inv_approval=obj)
+    students = Student.objects.filter(stu_onboard=obj, institution=inst_obj)
+    context = {
+        "pk": pk,
+        "inst_obj": inst_obj,
+        "obj": obj,
+        "tax_invs": tax_invs,
+        "students": students,
+        "cancel_url": reverse("list_inv", kwargs={"inst": inst}),
+    }
+    return render(request, "org/detail_inv.html", context)
+
+
+@permission_required("org.delete_invoiceapproval", raise_exception=True)
+@login_required
+def delete_inv(request, inst, pk):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = get_object_or_404(Institution, pk=inst)
+    obj = InvoiceApproval.objects.get(pk=pk)
+    if request.method == "POST":
+        try:
+            if obj.status == "onboarded":
+                raise Exception(
+                    "No Changes allowed after student onboarding form is in onboarded status."
+                )
+            obj.delete_adm()
+            messages.success(request, "Student onboarding form deleted successfully.")
+            return HttpResponseRedirect(reverse("list_inv", kwargs={"inst": inst}))
+        except Exception as e:
+            logger.exception("Error deleting Student onboarding form")
+            messages.error(request, f"Error deleting Student onboarding form - {e}")
+
+    context = {
+        "pk": pk,
+        "inst_obj": inst_obj,
+        "obj": obj,
+        "cancel_url": reverse("list_inv", kwargs={"inst": inst}),
+    }
+    return render(request, "org/delete_inv.html", context)
+
+
+@permission_required("org.add_invoiceapproval", raise_exception=True)
+@permission_required("org.change_invoiceapproval", raise_exception=True)
+@login_required
+def update_inv(request, inst, pk):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = get_object_or_404(Institution, pk=inst)
+    inv_obj = InvoiceApproval.objects.get(pk=pk)
+    stu_errors = []
+
+    inv_docs = InvApprovalDoc.objects.filter(inv_approval=inv_obj)
+    # print(type(inv_docs))
+
+    # for doc in inv_docs:
+    #     print(type(doc), type(doc.tax_inv), doc.tax_inv.url)
+
+    TaxInvFormSet = modelformset_factory(
+        InvApprovalDoc, fields=["tax_inv"], can_delete=True, extra=3
+    )
+
+    upload_csv = False
+    update_stu_coursedur = False
+
+    csv_text = None
+
+    if request.method == "POST":
+        form = UpdateStuOnboardForm(
+            request.POST, request.FILES, instance=inv_obj, inst_id=inst
+        )
+
+        formset = TaxInvFormSet(request.POST, request.FILES, queryset=inv_docs)
+        if form.is_valid() and formset.is_valid():
+            try:
+                with transaction.atomic():
+                    if inv_obj.status == "onboarded":
+                        raise NoEditAllowedError(
+                            "No changes allowed once student onboarding form is in onboarded status"
+                        )
+                    cd = form.cleaned_data
+
+                    # tax_invs = cd.pop("tax_invs")
+                    status2 = cd.pop("status2")
+                    # for csv upload *******
+                    dept = cd.get("dept")
+                    stu_csv_file = cd.get("stu_csv_file")
+                    upload_csv = isinstance(
+                        stu_csv_file,
+                        InMemoryUploadedFile,
+                    )
+                    if stu_csv_file:
+                        csv_text = stu_csv_file.read().decode("utf-8")
+
+                    # save
+                    inv_obj2 = form.save(commit=False)
+
+                    # status transition here
+                    if status2 != inv_obj.status:
+                        if status2 == "new":
+                            raise InvalidStatusTransition()
+                        elif status2 == "fin_approved":
+                            if (
+                                request.user.groups.filter(name="finance").exists()
+                                or request.user.is_superuser
+                            ):
+                                inv_obj2.stuonboard_finapprove()
+                            else:
+                                raise NotEnoughPermission()
+                        elif status2 == "onboarded":
+                            if (
+                                request.user.groups.filter(name="super_admin").exists()
+                                or request.user.is_superuser
+                            ):
+                                inv_obj2.stuonboard_onboard()
+                                update_stu_coursedur = True
+                            else:
+                                raise NotEnoughPermission()
+
+                    # save stu onboarding
+                    inv_obj2.save()
+                    # for doc in tax_invs:
+                    #     InvApprovalDoc(tax_inv=doc, inv_approval=inv_obj2).save()
+                    docs = formset.save(commit=False)
+                    for doc in docs:
+                        doc.inv_approval = inv_obj2
+                        doc.save()
+
+                    if upload_csv:
+                        f = io.StringIO(csv_text)
+                        reader = csv.DictReader(f)
+                        stu_cleaned_data = []
+                        for row in reader:
+                            row_copy = {
+                                k: v
+                                for k, v in row.items()
+                                if row
+                                and k
+                                in [
+                                    "full_name",
+                                    "email",
+                                    "ph",
+                                    "gender",
+                                    "age_range",
+                                    "year_of_study",
+                                    "roll_no",
+                                ]
+                            }
+
+                            logger.debug(row_copy)
+                            stu_form = StudentForm(row_copy)
+                            if stu_form.is_valid():
+                                logger.debug(stu_form.cleaned_data)
+                                stu_cleaned_data.append(stu_form.cleaned_data)
+                            else:
+                                logger.debug(stu_form.errors)
+                                stu_errors.append((row_copy, stu_form.errors))
+                        if not stu_errors:
+                            (
+                                no_stu_created,
+                                no_stu_updated,
+                            ) = Student.objects.upload_students(
+                                stu_cleaned_data,
+                                inst=inst_obj,
+                                stu_onboard=inv_obj2,
+                                dept=form.cleaned_data["dept"],
+                                # course_duration=course_duration,
+                            )
+                            messages.success(
+                                request, f"{no_stu_created} Student records created."
+                            )
+                            messages.success(
+                                request, f"{no_stu_updated} Student records updated."
+                            )
+                        else:
+                            raise StuOnboardError()
+
+                    #
+
+                    if update_stu_coursedur:
+                        course_duration = get_course_duration(inst_obj)
+                        today = datetime.now().date()
+                        start_dt = today
+                        end_dt = start_dt + timedelta(days=course_duration)
+                        duration_in_days = course_duration
+                        Student.objects.filter(stu_onboard=inv_obj2).update(
+                            paid_ind="pp",
+                            start_dt=start_dt,
+                            end_dt=end_dt,
+                            duration_in_days=duration_in_days,
+                        )
+
+                    messages.success(
+                        request, "Student onboarding form created successfully."
+                    )
+                    # raise Exception("asdf")
+                    return HttpResponseRedirect(
+                        reverse("list_inv", kwargs={"inst": inst})
+                    )
+            except NoEditAllowedError as e2:
+                messages.error(request, str(e2))
+            except (TransitionNotAllowed, InvalidStatusTransition):
+                messages.error(request, "Invalid status transition !")
+            except StuOnboardError:
+                messages.error(
+                    request,
+                    "Please correct below errors related to student csv upload.",
+                )
+                # raise
+            except Exception as e:
+                logger.exception("Error creating Student onboarding form.")
+                messages.error(request, f"Error creating Student onboarding form -{e}")
+                # raise
+
+        else:
+            logger.debug(form.errors)
+    else:
+        form = UpdateStuOnboardForm(
+            instance=inv_obj,
+            inst_id=inst,
+            initial={
+                "status2": inv_obj.status,
+                # "tax_invs": [doc.tax_inv for doc in inv_docs],
+            },
+        )
+        formset = TaxInvFormSet(queryset=inv_docs)
+
+    context = {
+        "pk": pk,
+        "inst_obj": inst_obj,
+        "obj": inv_obj,
+        "stu_errors": stu_errors,
+        "form": form,
+        "formset": formset,
+        "cancel_url": reverse("list_inv", kwargs={"inst": inst}),
+    }
+    return render(request, "org/create_inv.html", context)
+
+
+def normalize_mod_name(x):
+    if x.endswith("fas"):
+        parts = x.split("fas")
+        return "{}m99fas".format(parts[0])
+
+    for n in range(1, 10):
+        if x.endswith(str(n)):
+            parts = x.split(str(n))
+            return "{}0{}".format(parts[0], n)
+    return x
+
+
+def normalize_mod_topic_name(mod_uniq_id, topic_uniq_id):
+    mod_part = ""
+    if mod_uniq_id.endswith("fas"):
+        parts = mod_uniq_id.split("fas")
+        mod_part = "{}m99fas".format(parts[0])
+
+        tparts = topic_uniq_id.split(mod_uniq_id)
+
+        topic_part = ""
+
+        if tparts[1] == "t1":
+            topic_part = "t01"
+        elif tparts[1] == "t2":
+            topic_part = "t02"
+        elif tparts[1] == "t3":
+            topic_part = "t03"
+        elif tparts[1] == "pv":
+            topic_part = "t04"
+        elif tparts[1] == "as":
+            topic_part = "t05"
+
+        return f"{mod_part}{topic_part}"
+
+    for n in range(1, 10):
+        if mod_uniq_id.endswith(str(n)):
+            parts = mod_uniq_id.split(str(n))
+            mod_part = "{}0{}".format(parts[0], n)
+            #
+            topic_part = ""
+            tparts = topic_uniq_id.split(mod_uniq_id)
+
+            if tparts[1] == "t1":
+                topic_part = "t01"
+            elif tparts[1] == "t2":
+                topic_part = "t02"
+            elif tparts[1] == "t3":
+                topic_part = "t03"
+            elif tparts[1] == "pv":
+                topic_part = "t04"
+            elif tparts[1] == "as":
+                topic_part = "t05"
+
+            return f"{mod_part}{topic_part}"
+
+    return mod_uniq_id
+
+
+class RptParamForm(forms.Form):
+    # TODO: Define form fields here
+    institution = forms.ModelChoiceField(
+        queryset=Institution.objects.filter(status="onboarded"), required=False
+    )
+    institution.widget.attrs.update(
+        {"hx-post": ".", "hx-target": "body", "hx-trigger": "change"}
+    )
+
+    domain = forms.ModelChoiceField(queryset=Industry.objects.all(), required=False)
+
+    dept = forms.ModelChoiceField(queryset=Dept.objects.none(), required=False)
+    students = forms.ModelMultipleChoiceField(
+        queryset=Student.objects.none(), required=False
+    )
+
+    def __init__(self, *args, **kwargs):
+        inst_id = None
+        if "institution" in kwargs:
+            inst_id = kwargs.pop("institution")
+
+        # data owner check
+        inst_ids = kwargs.pop("inst_ids")
+        dept_ids = kwargs.pop("dept_ids")
+        limit_inst = kwargs.pop("limit_inst")
+        limit_dept = kwargs.pop("limit_dept")
+
+        super().__init__(*args, **kwargs)
+
+        if limit_inst:
+            inst_qs = self.fields["institution"].queryset
+            inst_qs = inst_qs.filter(id__in=inst_ids)
+            self.fields["institution"].queryset = inst_qs
+
+        if inst_id:
+            dept_qs = Dept.objects.filter(institution_id=inst_id)
+            if limit_dept:
+                dept_qs = dept_qs.filter(id__in=dept_ids)
+            self.fields["dept"].queryset = dept_qs
+
+            stu_qs = Student.objects.filter(institution_id=inst_id)
+            if limit_dept:
+                stu_qs = stu_qs.filter(dept_id__in=dept_ids)
+            self.fields["students"].queryset = stu_qs
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+
+def prepare_stu_mas(
+    inst_id, dom_id, dept_id, stu_ids, inst_ids, dept_ids, limit_inst, limit_dept
+):
+    spec = [
+        "id",
+        "full_name",
+        {"institution": ["title", "uniq_id"]},
+        {"dept": ["title", {"domain": "title"}]},
+        {
+            "mod_topic_progs": [
+                pairs.filter(topic_uniq_id__endswith="as"),
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "value",
+                "score",
+                "rwscore",
+                "lsscore",
+            ]
+        },
+    ]
+    today = datetime.now().date()
+
+    qs = Student.objects.filter(
+        paid_ind="pp",
+        start_dt__lte=today,
+        end_dt__gte=today,
+        institution__status="onboarded",
+    )
+
+    if limit_inst:
+        qs = qs.filter(institution_id__in=inst_ids)
+
+    if limit_dept:
+        qs = qs.filter(dept_id__in=dept_ids)
+
+    # qs = Student.objects.all()
+    if inst_id:
+        qs = qs.filter(institution_id=inst_id)
+    if dept_id:
+        qs = qs.filter(dept_id=dept_id)
+    if dom_id:
+        qs = qs.filter(dept__domain_id=dom_id)
+    if stu_ids:
+        qs = qs.filter(id__in=stu_ids)
+
+    prepare, project = specs.process(spec)
+    queryset = prepare(qs)
+
+    scores = {
+        "scores": [project(instance) for instance in queryset],
+    }
+    # *********
+
+    for s in scores.get("scores"):
+        s["m_dict"] = {}
+        for m in s.get("mod_topic_progs", []):
+            if m.get("mod_uniq_id"):
+                s["m_dict"][m.get("mod_uniq_id")] = m
+
+    uniq_mod_set = set()
+    for s in scores.get("scores"):
+        for m in s.get("mod_topic_progs", []):
+            if m.get("mod_uniq_id"):
+                uniq_mod_set.add(m.get("mod_uniq_id"))
+
+    uniq_mods = sorted(list(uniq_mod_set), key=normalize_mod_name)
+    logger.info(uniq_mods)
+
+    for s in scores.get("scores"):
+        s["reorder_scores"] = [
+            {"mod": uniq_mod_id, "prog": {}} for uniq_mod_id in uniq_mods
+        ]
+
+        for mod_score in s["reorder_scores"]:
+            mod_score["prog"] = s["m_dict"].get(mod_score["mod"])
+
+    # ************
+
+    scores.update(
+        {
+            "uniq_mods": uniq_mods,
+        }
+    )
+
+    return scores
+
+
+def prepare_revenue(
+    inst_id, dom_id, dept_id, stu_ids, inst_ids, dept_ids, limit_inst, limit_dept
+):
+    inst_qs = Institution.objects.filter(status="onboarded")
+    if limit_inst:
+        inst_qs = inst_qs.filter(id__in=inst_ids)
+
+    if inst_id:
+        inst_qs = inst_qs.filter(id=inst_id)
+
+    #
+    inv_qs = InvoiceApproval.objects.filter(status="onboarded").select_related(
+        "institution"
+    )
+    if limit_inst:
+        inv_qs = inv_qs.filter(institution_id__in=inst_ids)
+
+    if inst_id:
+        inv_qs = inv_qs.filter(institution_id=inst_id)
+
+    if dept_id:
+        inv_qs = inv_qs.filter(dept_id=dept_id)
+
+    if dom_id:
+        inv_qs = inv_qs.filter(dept__domain_id=dom_id)
+
+    inst_inv = collections.defaultdict(int)
+    for inv in inv_qs:
+        inst_inv[inv.institution_id] += inv.amount
+    #
+    # in razorpay --amount is in paise --so div by 100
+    ord_qs = (
+        Order.objects.filter(
+            student__institution__status="onboarded", student__paid_ind="pp"
+        )
+        .select_related("student")
+        .select_related("student__institution")
+    )
+    if limit_inst:
+        ord_qs = ord_qs.filter(student__institution_id__in=inst_ids)
+
+    if inst_id:
+        ord_qs = ord_qs.filter(student__institution_id=inst_id)
+
+    if dept_id:
+        ord_qs = ord_qs.filter(student__dept_id=dept_id)
+    if dom_id:
+        ord_qs = ord_qs.filter(student__dept__domain_id=dom_id)
+
+    for o in ord_qs:
+        if o.pg_order_resp and o.pg_order_resp.get("status", "") == "created":
+            inst_inv[o.student.institution_id] += o.pg_order_resp.get(
+                "amount", 0
+            ) / decimal.Decimal("100")
+
+    #
+    inst_rev = []
+
+    for inst in inst_qs:
+        rev = inst_inv.get(inst.id, decimal.Decimal(0))
+
+        inst_rev.append({"id": inst.id, "title": inst.title, "revenue": rev})
+
+    return inst_rev
+
+
+def prepare_revenue_by_dept(
+    inst_id, dom_id, dept_id, stu_ids, inst_ids, dept_ids, limit_inst, limit_dept
+):
+    dept_qs = Dept.objects.filter(institution__status="onboarded").select_related(
+        "institution"
+    )
+    if limit_inst:
+        dept_qs = dept_qs.filter(institution_id__in=inst_ids)
+
+    if inst_id:
+        dept_qs = dept_qs.filter(institution_id=inst_id)
+
+    if limit_dept:
+        dept_qs = dept_qs.filter(id__in=dept_ids)
+
+    if dept_id:
+        dept_qs = dept_qs.filter(id=dept_id)
+
+    #
+    inv_qs = InvoiceApproval.objects.filter(status="onboarded").select_related("dept")
+    if limit_inst:
+        inv_qs = inv_qs.filter(institution_id__in=inst_ids)
+
+    if inst_id:
+        inv_qs = inv_qs.filter(institution_id=inst_id)
+
+    if limit_dept:
+        inv_qs = inv_qs.filter(dept_id__in=dept_ids)
+
+    if dept_id:
+        inv_qs = inv_qs.filter(dept_id=dept_id)
+
+    if dom_id:
+        inv_qs = inv_qs.filter(dept__domain_id=dom_id)
+
+    dept_inv = collections.defaultdict(int)
+    for inv in inv_qs:
+        dept_inv[inv.dept_id] += inv.amount
+
+    #
+    # in razorpay --amount is in paise --so div by 100
+    ord_qs = (
+        Order.objects.filter(
+            student__institution__status="onboarded", student__paid_ind="pp"
+        )
+        .select_related("student")
+        .select_related("student__institution")
+    )
+    if limit_inst:
+        ord_qs = ord_qs.filter(student__institution_id__in=inst_ids)
+
+    if inst_id:
+        ord_qs = ord_qs.filter(student__institution_id=inst_id)
+
+    if dept_id:
+        ord_qs = ord_qs.filter(student__dept_id=dept_id)
+    if dom_id:
+        ord_qs = ord_qs.filter(student__dept__domain_id=dom_id)
+
+    for o in ord_qs:
+        if o.pg_order_resp and o.pg_order_resp.get("status", "") == "created":
+            dept_inv[o.student.dept_id] += o.pg_order_resp.get(
+                "amount", 0
+            ) / decimal.Decimal("100")
+
+    #
+    dept_rev = []
+
+    for dept in dept_qs:
+        rev = dept_inv.get(dept.id, decimal.Decimal(0))
+
+        dept_rev.append(
+            {
+                "id": dept.id,
+                "inst_title": dept.institution.title,
+                "title": dept.title,
+                "revenue": rev,
+            }
+        )
+
+    return dept_rev
+
+
+def prepare_revenue_by_domain(
+    inst_id, dom_id, dept_id, stu_ids, inst_ids, dept_ids, limit_inst, limit_dept
+):
+    dom_qs = Industry.objects.all()
+    if dom_id:
+        dom_qs = dom_qs.filter(id=dom_id)
+    # if limit_inst:
+    #     dept_qs = dept_qs.filter(institution_id__in=inst_ids)
+    # if inst_id:
+    #     dept_qs = dept_qs.filter(institution_id=inst_id)
+    # if limit_dept:
+    #     dept_qs = dept_qs.filter(id__in=dept_ids)
+    # if dept_id:
+    #     dept_qs = dept_qs.filter(id=dept_id)
+
+    #
+    inv_qs = InvoiceApproval.objects.filter(status="onboarded").select_related(
+        "dept__domain"
+    )
+    if limit_inst:
+        inv_qs = inv_qs.filter(institution_id__in=inst_ids)
+
+    if inst_id:
+        inv_qs = inv_qs.filter(institution_id=inst_id)
+
+    if limit_dept:
+        inv_qs = inv_qs.filter(dept_id__in=dept_ids)
+
+    if dept_id:
+        inv_qs = inv_qs.filter(dept_id=dept_id)
+
+    if dom_id:
+        inv_qs = inv_qs.filter(dept__domain_id=dom_id)
+
+    dept_inv = collections.defaultdict(int)
+    for inv in inv_qs:
+        dept_inv[inv.dept.domain_id] += inv.amount
+
+    #
+    # in razorpay --amount is in paise --so div by 100
+    ord_qs = (
+        Order.objects.filter(
+            student__institution__status="onboarded", student__paid_ind="pp"
+        )
+        .select_related("student")
+        .select_related("student__dept__domain")
+        .select_related("student__institution")
+    )
+    if limit_inst:
+        ord_qs = ord_qs.filter(student__institution_id__in=inst_ids)
+
+    if inst_id:
+        ord_qs = ord_qs.filter(student__institution_id=inst_id)
+    if dept_id:
+        ord_qs = ord_qs.filter(student__dept_id=dept_id)
+    if dom_id:
+        ord_qs = ord_qs.filter(student__dept__domain_id=dom_id)
+
+    for o in ord_qs:
+        if o.pg_order_resp and o.pg_order_resp.get("status", "") == "created":
+            dept_inv[o.student.dept.domain_id] += o.pg_order_resp.get(
+                "amount", 0
+            ) / decimal.Decimal("100")
+
+    #
+    dept_rev = []
+
+    for dom in dom_qs:
+        rev = dept_inv.get(dom.id, decimal.Decimal(0))
+
+        dept_rev.append(
+            {
+                "id": dom.id,
+                "title": dom.title,
+                "revenue": rev,
+            }
+        )
+
+    return dept_rev
+
+
+def flatten(xss):
+    return [x for xs in xss for x in xs]
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def inst_rev_report(request):
+    #
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+
+    user_role_set = set(request.user.groups.values_list("name", flat=True))
+    revenue_role_set = set(["super_admin", "finance", "sales", "sales_external"])
+    show_revenue = user_role_set & revenue_role_set
+    context = {}
+    if show_revenue or request.user.is_superuser:
+        inst_id = None
+        dom_id = None
+        dept_id = None
+        stu_ids = []
+
+        inst_revs = {}
+
+        if request.method == "POST":
+            # this is for chained dropdown
+            inst_id = request.POST.get("institution")
+            try:
+                Institution.objects.get(pk=inst_id)
+            except Exception as e:
+                inst_id = None
+            #
+            form = RptParamForm(
+                request.POST,
+                institution=inst_id,
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+            if form.is_valid():
+                cd = form.cleaned_data
+
+                dom = cd.get("domain")
+                dept = cd.get("dept")
+                students = cd.get("students")
+                if dom:
+                    dom_id = dom.id
+
+                if dept:
+                    dept_id = dept.id
+
+                if students:
+                    stu_ids = [s.id for s in students]
+
+                inst_revs = prepare_revenue(
+                    inst_id,
+                    dom_id,
+                    dept_id,
+                    stu_ids,
+                    inst_ids=inst_ids,
+                    dept_ids=dept_ids,
+                    limit_inst=limit_inst,
+                    limit_dept=limit_dept,
+                )
+
+                if request.POST.get("submit", "search") == "Download":
+
+                    def get_header_row(scores):
+                        # row1 = ["Student"] + flatten(
+                        #     [
+                        #         (mod.upper(), mod.upper(), mod.upper())
+                        #         for mod in scores.get("uniq_mods", [])
+                        #     ]
+                        # )
+
+                        # row2 = [""] + flatten(
+                        #     [("RW", "LS", "") for mod in scores.get("uniq_mods", [])]
+                        # )
+
+                        # return [row1, row2]
+
+                        return [["Institution", "Revenue"]]
+
+                    def get_row(score):
+                        # row = [score.get("full_name")] + flatten(
+                        #     [
+                        #         (
+                        #             try_get(s, ["prog", "rwscore"]),
+                        #             try_get(s, ["prog", "lsscore"]),
+                        #             try_get(s, ["prog", "score"]),
+                        #         )
+                        #         for s in score.get("reorder_scores", [])
+                        #     ]
+                        # )
+
+                        return [score.get("title"), score.get("revenue")]
+
+                    return download_csv(
+                        {"scores": inst_revs}, "inst_revenue", get_header_row, get_row
+                    )
+
+            else:
+                pass
+
+        else:
+            form = RptParamForm(
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+
+        context = {"curr_tab": "inst_rev_report", "form": form}
+        context.update({"inst_revs": inst_revs})
+        # context.update()
+    return render(request, "org/revenue_report.html", context)
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def dept_rev_report(request):
+    #
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+
+    user_role_set = set(request.user.groups.values_list("name", flat=True))
+    revenue_role_set = set(["super_admin", "finance", "sales", "sales_external"])
+    show_revenue = user_role_set & revenue_role_set
+    context = {}
+    if show_revenue or request.user.is_superuser:
+        inst_id = None
+        dom_id = None
+        dept_id = None
+        stu_ids = []
+
+        inst_revs = {}
+
+        if request.method == "POST":
+            # this is for chained dropdown
+            inst_id = request.POST.get("institution")
+            try:
+                Institution.objects.get(pk=inst_id)
+            except Exception as e:
+                inst_id = None
+            #
+            form = RptParamForm(
+                request.POST,
+                institution=inst_id,
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+            if form.is_valid():
+                cd = form.cleaned_data
+
+                dom = cd.get("domain")
+                dept = cd.get("dept")
+                students = cd.get("students")
+                if dom:
+                    dom_id = dom.id
+
+                if dept:
+                    dept_id = dept.id
+
+                if students:
+                    stu_ids = [s.id for s in students]
+
+                inst_revs = prepare_revenue_by_dept(
+                    inst_id,
+                    dom_id,
+                    dept_id,
+                    stu_ids,
+                    inst_ids=inst_ids,
+                    dept_ids=dept_ids,
+                    limit_inst=limit_inst,
+                    limit_dept=limit_dept,
+                )
+
+                if request.POST.get("submit", "search") == "Download":
+
+                    def get_header_row(scores):
+                        # row1 = ["Student"] + flatten(
+                        #     [
+                        #         (mod.upper(), mod.upper(), mod.upper())
+                        #         for mod in scores.get("uniq_mods", [])
+                        #     ]
+                        # )
+
+                        # row2 = [""] + flatten(
+                        #     [("RW", "LS", "") for mod in scores.get("uniq_mods", [])]
+                        # )
+
+                        # return [row1, row2]
+
+                        return [["Institution", "Dept", "Revenue"]]
+
+                    def get_row(score):
+                        # row = [score.get("full_name")] + flatten(
+                        #     [
+                        #         (
+                        #             try_get(s, ["prog", "rwscore"]),
+                        #             try_get(s, ["prog", "lsscore"]),
+                        #             try_get(s, ["prog", "score"]),
+                        #         )
+                        #         for s in score.get("reorder_scores", [])
+                        #     ]
+                        # )
+
+                        return [
+                            score.get("inst_title"),
+                            score.get("title"),
+                            score.get("revenue"),
+                        ]
+
+                    return download_csv(
+                        {"scores": inst_revs}, "dept_revenue", get_header_row, get_row
+                    )
+
+            else:
+                pass
+
+        else:
+            form = RptParamForm(
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+
+        context = {"curr_tab": "dept_rev_report", "form": form}
+        context.update({"inst_revs": inst_revs})
+        # context.update()
+    return render(request, "org/dept_revenue_report.html", context)
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def dom_rev_report(request):
+    #
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+
+    user_role_set = set(request.user.groups.values_list("name", flat=True))
+    revenue_role_set = set(["super_admin", "finance", "sales", "sales_external"])
+    show_revenue = user_role_set & revenue_role_set
+    context = {}
+    if show_revenue or request.user.is_superuser:
+        inst_id = None
+        dom_id = None
+        dept_id = None
+        stu_ids = []
+
+        inst_revs = {}
+
+        if request.method == "POST":
+            # this is for chained dropdown
+            inst_id = request.POST.get("institution")
+            try:
+                Institution.objects.get(pk=inst_id)
+            except Exception as e:
+                inst_id = None
+            #
+            form = RptParamForm(
+                request.POST,
+                institution=inst_id,
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+            if form.is_valid():
+                cd = form.cleaned_data
+
+                dom = cd.get("domain")
+                dept = cd.get("dept")
+                students = cd.get("students")
+                if dom:
+                    dom_id = dom.id
+
+                if dept:
+                    dept_id = dept.id
+
+                if students:
+                    stu_ids = [s.id for s in students]
+
+                inst_revs = prepare_revenue_by_domain(
+                    inst_id,
+                    dom_id,
+                    dept_id,
+                    stu_ids,
+                    inst_ids=inst_ids,
+                    dept_ids=dept_ids,
+                    limit_inst=limit_inst,
+                    limit_dept=limit_dept,
+                )
+
+                if request.POST.get("submit", "search") == "Download":
+
+                    def get_header_row(scores):
+                        # row1 = ["Student"] + flatten(
+                        #     [
+                        #         (mod.upper(), mod.upper(), mod.upper())
+                        #         for mod in scores.get("uniq_mods", [])
+                        #     ]
+                        # )
+
+                        # row2 = [""] + flatten(
+                        #     [("RW", "LS", "") for mod in scores.get("uniq_mods", [])]
+                        # )
+
+                        # return [row1, row2]
+
+                        return [["Domain", "Revenue"]]
+
+                    def get_row(score):
+                        # row = [score.get("full_name")] + flatten(
+                        #     [
+                        #         (
+                        #             try_get(s, ["prog", "rwscore"]),
+                        #             try_get(s, ["prog", "lsscore"]),
+                        #             try_get(s, ["prog", "score"]),
+                        #         )
+                        #         for s in score.get("reorder_scores", [])
+                        #     ]
+                        # )
+
+                        return [score.get("title"), score.get("revenue")]
+
+                    return download_csv(
+                        {"scores": inst_revs}, "dom_revenue", get_header_row, get_row
+                    )
+
+            else:
+                pass
+
+        else:
+            form = RptParamForm(
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+
+        context = {"curr_tab": "dom_rev_report", "form": form}
+        context.update({"inst_revs": inst_revs})
+        # context.update()
+    return render(request, "org/dom_revenue_report.html", context)
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def stu_mas_report(request):
+    #
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+
+    inst_id = None
+    dom_id = None
+    dept_id = None
+    stu_ids = []
+
+    scores = {}
+
+    if request.method == "POST":
+        # this is for chained dropdown
+        inst_id = request.POST.get("institution")
+        try:
+            Institution.objects.get(pk=inst_id)
+        except Exception as e:
+            inst_id = None
+        #
+        form = RptParamForm(
+            request.POST,
+            institution=inst_id,
+            inst_ids=inst_ids,
+            dept_ids=dept_ids,
+            limit_inst=limit_inst,
+            limit_dept=limit_dept,
+        )
+        if form.is_valid():
+            cd = form.cleaned_data
+
+            dom = cd.get("domain")
+            dept = cd.get("dept")
+            students = cd.get("students")
+            if dom:
+                dom_id = dom.id
+
+            if dept:
+                dept_id = dept.id
+
+            if students:
+                stu_ids = [s.id for s in students]
+
+            scores = prepare_stu_mas(
+                inst_id,
+                dom_id,
+                dept_id,
+                stu_ids,
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+
+            if request.POST.get("submit", "search") == "Download":
+
+                def get_header_row(scores):
+                    row1 = ["Student"] + flatten(
+                        [
+                            (mod.upper(), mod.upper(), mod.upper())
+                            for mod in scores.get("uniq_mods", [])
+                        ]
+                    )
+
+                    row2 = [""] + flatten(
+                        [("RW", "LS", "") for mod in scores.get("uniq_mods", [])]
+                    )
+
+                    return [row1, row2]
+
+                def get_row(score):
+                    row = [score.get("full_name")] + flatten(
+                        [
+                            (
+                                try_get(s, ["prog", "rwscore"]),
+                                try_get(s, ["prog", "lsscore"]),
+                                try_get(s, ["prog", "score"]),
+                            )
+                            for s in score.get("reorder_scores", [])
+                        ]
+                    )
+
+                    return row
+
+                return download_csv(scores, "stu_mod_assess", get_header_row, get_row)
+
+        else:
+            pass
+
+    else:
+        form = RptParamForm(
+            inst_ids=inst_ids,
+            dept_ids=dept_ids,
+            limit_inst=limit_inst,
+            limit_dept=limit_dept,
+        )
+
+    context = {"curr_tab": "stu_mas_report", "form": form}
+    context.update(scores)
+    # context.update()
+    return render(request, "org/stu_mas_report.html", context)
+
+
+def prepare_stu_login(
+    inst_id, dom_id, dept_id, stu_ids, inst_ids, dept_ids, limit_inst, limit_dept
+):
+    spec = [
+        "id",
+        "full_name",
+        "user_id",
+        {"institution": ["id", "title", "uniq_id"]},
+        {"dept": ["id", "title", {"domain": "title"}]},
+        {
+            "mod_topic_progs": [
+                # pairs.filter(topic_uniq_id__endswith="t1"),
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "value",
+                "score",
+                "rwscore",
+                "lsscore",
+            ]
+        },
+    ]
+    today = datetime.now().date()
+
+    inst_qs = Institution.objects.filter(status="onboarded")
+    if limit_inst:
+        inst_qs = inst_qs.filter(id__in=inst_ids)
+
+    inst_onboard_lst = inst_qs.values_list("id", "title")
+
+    inst_onboard_set = set(list(inst_onboard_lst))
+
+    # expired_users_count = Student.objects.filter(
+    #     paid_ind="pp",
+    #     end_dt__lt=today,
+    #     institution__status="onboarded",
+    # ).count()
+
+    qs = Student.objects.filter(
+        paid_ind="pp",
+        institution__status="onboarded",
+    )
+
+    if limit_inst:
+        qs = qs.filter(institution_id__in=inst_ids)
+
+    if limit_dept:
+        qs = qs.filter(dept_id__in=dept_ids)
+
+    # qs = Student.objects.all()
+    if inst_id:
+        qs = qs.filter(institution_id=inst_id)
+    if dept_id:
+        qs = qs.filter(dept_id=dept_id)
+    if dom_id:
+        qs = qs.filter(dept__domain_id=dom_id)
+    if stu_ids:
+        qs = qs.filter(id__in=stu_ids)
+
+    qs0 = qs.filter(end_dt__lt=today)
+    qs = qs.filter(start_dt__lte=today, end_dt__gte=today)
+
+    prepare, project = specs.process(spec)
+    queryset = prepare(qs)
+
+    scores = {
+        "scores": [project(instance) for instance in queryset],
+    }
+
+    # expired users
+    queryset2 = prepare(qs0)
+
+    scores2 = {
+        "scores2": [project(instance) for instance in queryset2],
+    }
+
+    expired_stu_inst_dict = collections.defaultdict(int)
+
+    for s in scores2.get("scores2"):
+        expired_stu_inst_dict[s["institution"]["id"]] += 1
+
+    # curr logged in users
+    from drfpasswordless.utils import validate_token_age
+
+    # tk_users_qs = CallbackToken.objects.filter(is_active=True)
+    # tk_user_set = set(tk.user_id for tk in tk_users_qs if validate_token_age(tk))
+    tk_users = CallbackToken.objects.filter(is_active=True).values_list(
+        "user_id", flat=True
+    )
+    tk_user_set = set(tk_users)
+
+    # active in 30 min window
+    now = datetime.now()
+    qs = StuModTopicProg.objects.filter(
+        created__gte=now - timedelta(minutes=30), created__lte=now
+    )
+    if limit_inst:
+        qs = qs.filter(student__institution_id__in=inst_ids)
+    if limit_dept:
+        qs = qs.filter(student__dept_id__in=dept_ids)
+    users_actv_last_30_mins_set = set(qs.values_list("student__user_id", flat=True))
+
+    #
+    tk_user_set = tk_user_set & users_actv_last_30_mins_set
+
+    # *********
+
+    uniq_inst_set = set()
+
+    yet_to_start_stu_inst_dict = collections.defaultdict(int)
+    unreg_stu_inst_dict = collections.defaultdict(int)
+    inactive_stu_inst_dict = collections.defaultdict(int)
+    course_comp_stu_inst_dict = collections.defaultdict(int)
+
+    inst_dict = {}
+    for s in scores.get("scores"):
+        s["m_dict"] = {}
+
+        # if s.get("user_id") in tk_user_set:
+        progs = s.get("mod_topic_progs", [])
+        mods = sorted(
+            progs,
+            key=lambda x: normalize_mod_topic_name(
+                x.get("mod_uniq_id"), x.get("topic_uniq_id")
+            ),
+        )
+
+        mod = None
+        if mods:
+            mod = mods[-1]
+
+            if mod.get("topic_uniq_id").endswith("fas"):
+                course_comp_stu_inst_dict[s["institution"]["id"]] += 1
+            else:
+                if s.get("user_id") in tk_user_set:
+                    mod_uniq_id = mod.get("mod_uniq_id")
+                    s["m_dict"][mod_uniq_id] = mod
+
+                    inst_id = s["institution"]["id"]
+
+                    if not inst_dict.get(inst_id):
+                        inst_dict[inst_id] = {}
+                        inst_dict[inst_id][mod_uniq_id] = [mod]
+                    else:
+                        if not inst_dict[inst_id].get(mod_uniq_id):
+                            inst_dict[inst_id][mod_uniq_id] = [mod]
+                        else:
+                            inst_dict[inst_id][mod_uniq_id].append(mod)
+
+                else:
+                    inactive_stu_inst_dict[s["institution"]["id"]] += 1
+
+            uniq_inst_set.add((s["institution"]["id"], s["institution"]["title"]))
+        else:
+            uniq_inst_set.add((s["institution"]["id"], s["institution"]["title"]))
+
+            if not s.get("user_id"):
+                unreg_stu_inst_dict[s["institution"]["id"]] += 1
+            else:
+                yet_to_start_stu_inst_dict[s["institution"]["id"]] += 1
+
+        # for m in s.get("mod_topic_progs", []):
+        #     if m.get("mod_uniq_id"):
+        #         s["m_dict"][m.get("mod_uniq_id")] = m
+
+    uniq_insts = sorted(list(uniq_inst_set | inst_onboard_set), key=lambda x: x[1])
+
+    uniq_mod_set = set()
+    for s in scores.get("scores"):
+        for m in s.get("mod_topic_progs", []):
+            if m.get("mod_uniq_id"):
+                uniq_mod_set.add(m.get("mod_uniq_id"))
+
+    uniq_mods = sorted(list(uniq_mod_set), key=normalize_mod_name)
+    logger.info(uniq_mods)
+
+    # for s in scores.get("scores"):
+    #     s["reorder_scores"] = [
+    #         {"mod": uniq_mod_id, "prog": {}} for uniq_mod_id in uniq_mods
+    #     ]
+
+    #     for mod_score in s["reorder_scores"]:
+    #         mod_score["prog"] = s["m_dict"].get(mod_score["mod"])
+
+    inst_data = []
+
+    for inst_id, inst_title in uniq_insts:
+        inst_data.append(
+            {
+                "id": inst_id,
+                "title": inst_title,
+                "reorder_scores": [
+                    {
+                        "mod": uniq_mod_id,
+                        "count": len(inst_dict[inst_id].get(uniq_mod_id, []))
+                        if inst_id in inst_dict
+                        else 0,
+                    }
+                    for uniq_mod_id in uniq_mods
+                ],
+            }
+        )
+
+    # **********
+
+    for data in inst_data:
+        data.get("reorder_scores").append(
+            {
+                "mod": "inactive_students",
+                "count": inactive_stu_inst_dict.get(data.get("id"), 0),
+            }
+        )
+        data.get("reorder_scores").append(
+            {
+                "mod": "unreg_students",
+                "count": unreg_stu_inst_dict.get(data.get("id"), 0),
+            }
+        )
+        data.get("reorder_scores").append(
+            {
+                "mod": "yet_to_start_course",
+                "count": yet_to_start_stu_inst_dict.get(data.get("id"), 0),
+            }
+        )
+        data.get("reorder_scores").append(
+            {
+                "mod": "course_completed_count",
+                "count": course_comp_stu_inst_dict.get(data.get("id"), 0),
+            }
+        )
+
+        # expired users
+        data.get("reorder_scores").append(
+            {
+                "mod": "expired_count",
+                "count": expired_stu_inst_dict.get(data.get("id"), 0),
+            }
+        )
+
+    # row total
+    for data in inst_data:
+        inst_tot = sum(
+            [score.get("count", 0) for score in data.get("reorder_scores", [])]
+        )
+
+        data.get("reorder_scores").append({"mod": "Total", "count": inst_tot})
+
+    # cols
+    uniq_mods += [
+        "inactive_students",
+        "unreg_students",
+        "yet_to_start_course",
+        "course_completed_count",
+        "expired_count",
+        "Total",
+    ]
+    # col total
+
+    col_tots = [{"mod": m, "count": 0} for m in uniq_mods]
+
+    for data in inst_data:
+        scores = data.get("reorder_scores", [])
+
+        for t, s in zip(col_tots, scores):
+            t["count"] += s.get("count", 0)
+
+    inst_data.append(
+        {
+            "reorder_scores": col_tots,
+            "id": -1,
+            "title": "Column Totals",
+        }
+    )
+
+    # ************
+
+    resp = {}
+    resp.update(
+        {
+            "uniq_mods": uniq_mods,
+            "scores": inst_data,
+        }
+    )
+
+    return resp
+
+
+def prepare_inactive_stu_login(
+    inst_id,
+    dom_id,
+    dept_id,
+    stu_ids,
+    inst_ids,
+    dept_ids,
+    limit_inst,
+    limit_dept,
+):
+    spec = [
+        "id",
+        "full_name",
+        "user_id",
+        {"institution": ["id", "title", "uniq_id"]},
+        {"dept": ["id", "title", {"domain": "title"}]},
+        {
+            "mod_topic_progs": [
+                # pairs.filter(topic_uniq_id__endswith="t1"),
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "value",
+                "score",
+                "rwscore",
+                "lsscore",
+            ]
+        },
+    ]
+    today = datetime.now().date()
+
+    inst_qs = Institution.objects.filter(status="onboarded")
+
+    if limit_inst:
+        inst_qs = inst_qs.filter(id__in=inst_ids)
+
+    inst_onboard_lst = inst_qs.values_list("id", "title")
+
+    # print(inst_onboard_lst)
+
+    inst_onboard_set = set(list(inst_onboard_lst))
+
+    # print(inst_onboard_set)
+
+    # expired_users_count = Student.objects.filter(
+    #     paid_ind="pp",
+    #     end_dt__lt=today,
+    #     institution__status="onboarded",
+    # ).count()
+
+    qs = Student.objects.filter(
+        paid_ind="pp",
+        institution__status="onboarded",
+    )
+
+    if limit_inst:
+        qs = qs.filter(institution_id__in=inst_ids)
+    if limit_dept:
+        qs = qs.filter(dept_id__in=dept_ids)
+
+    # qs = Student.objects.all()
+    if inst_id:
+        qs = qs.filter(institution_id=inst_id)
+    if dept_id:
+        qs = qs.filter(dept_id=dept_id)
+    if dom_id:
+        qs = qs.filter(dept__domain_id=dom_id)
+    if stu_ids:
+        qs = qs.filter(id__in=stu_ids)
+
+    qs0 = qs.filter(end_dt__lt=today)
+    qs = qs.filter(start_dt__lte=today, end_dt__gte=today)
+
+    prepare, project = specs.process(spec)
+    queryset = prepare(qs)
+
+    scores = {
+        "scores": [project(instance) for instance in queryset],
+    }
+
+    # expired users
+    queryset2 = prepare(qs0)
+
+    scores2 = {
+        "scores2": [project(instance) for instance in queryset2],
+    }
+
+    expired_stu_inst_dict = collections.defaultdict(int)
+
+    for s in scores2.get("scores2"):
+        expired_stu_inst_dict[s["institution"]["id"]] += 1
+
+    # curr logged in users
+    # tk_users = CallbackToken.objects.filter(is_active=True).values_list(
+    #     "user_id", flat=True
+    # )
+    # tk_user_set = set(tk_users)
+    # *********
+
+    uniq_inst_set = set()
+
+    yet_to_start_stu_inst_dict = collections.defaultdict(int)
+    unreg_stu_inst_dict = collections.defaultdict(int)
+    course_comp_stu_inst_dict = collections.defaultdict(int)
+
+    inst_dict = {}
+    for s in scores.get("scores"):
+        s["m_dict"] = {}
+
+        # if s.get("user_id") in tk_user_set:
+        progs = s.get("mod_topic_progs", [])
+        mods = sorted(
+            # filter(lambda y: y.get("topic_uniq_id").endswith("fas"), progs),
+            progs,
+            key=lambda x: normalize_mod_topic_name(
+                x.get("mod_uniq_id"), x.get("topic_uniq_id")
+            ),
+        )
+        mod = None
+        if mods:
+            mod = mods[-1]
+            if mod.get("topic_uniq_id").endswith("fas"):
+                course_comp_stu_inst_dict[s["institution"]["id"]] += 1
+
+            else:
+                mod_uniq_id = mod.get("mod_uniq_id")
+                s["m_dict"][mod_uniq_id] = mod
+
+                inst_id = s["institution"]["id"]
+
+                if not inst_dict.get(inst_id):
+                    inst_dict[inst_id] = {}
+                    inst_dict[inst_id][mod_uniq_id] = [mod]
+                else:
+                    if not inst_dict[inst_id].get(mod_uniq_id):
+                        inst_dict[inst_id][mod_uniq_id] = [mod]
+                    else:
+                        inst_dict[inst_id][mod_uniq_id].append(mod)
+
+            uniq_inst_set.add((s["institution"]["id"], s["institution"]["title"]))
+        else:
+            uniq_inst_set.add((s["institution"]["id"], s["institution"]["title"]))
+
+            if not s.get("user_id"):
+                unreg_stu_inst_dict[s["institution"]["id"]] += 1
+            else:
+                yet_to_start_stu_inst_dict[s["institution"]["id"]] += 1
+
+        # for m in s.get("mod_topic_progs", []):
+        #     if m.get("mod_uniq_id"):
+        #         s["m_dict"][m.get("mod_uniq_id")] = m
+
+    uniq_insts = sorted(list(uniq_inst_set | inst_onboard_set), key=lambda x: x[1])
+
+    uniq_mod_set = set()
+    for s in scores.get("scores"):
+        for m in s.get("mod_topic_progs", []):
+            if m.get("mod_uniq_id"):
+                uniq_mod_set.add(m.get("mod_uniq_id"))
+
+    uniq_mods = sorted(list(uniq_mod_set), key=normalize_mod_name)
+    logger.info(uniq_mods)
+
+    # for s in scores.get("scores"):
+    #     s["reorder_scores"] = [
+    #         {"mod": uniq_mod_id, "prog": {}} for uniq_mod_id in uniq_mods
+    #     ]
+
+    #     for mod_score in s["reorder_scores"]:
+    #         mod_score["prog"] = s["m_dict"].get(mod_score["mod"])
+
+    inst_data = []
+
+    for inst_id, inst_title in uniq_insts:
+        inst_data.append(
+            {
+                "id": inst_id,
+                "title": inst_title,
+                "reorder_scores": [
+                    {
+                        "mod": uniq_mod_id,
+                        "count": len(inst_dict[inst_id].get(uniq_mod_id, []))
+                        if inst_id in inst_dict
+                        else 0,
+                    }
+                    for uniq_mod_id in uniq_mods
+                ],
+            }
+        )
+
+    # **********
+
+    for data in inst_data:
+        data.get("reorder_scores").append(
+            {
+                "mod": "unreg_students",
+                "count": unreg_stu_inst_dict.get(data.get("id"), 0),
+            }
+        )
+        data.get("reorder_scores").append(
+            {
+                "mod": "yet_to_start_course",
+                "count": yet_to_start_stu_inst_dict.get(data.get("id"), 0),
+            }
+        )
+        data.get("reorder_scores").append(
+            {
+                "mod": "course_completed_count",
+                "count": course_comp_stu_inst_dict.get(data.get("id"), 0),
+            }
+        )
+
+        # expired users
+        data.get("reorder_scores").append(
+            {
+                "mod": "expired_count",
+                "count": expired_stu_inst_dict.get(data.get("id"), 0),
+            }
+        )
+
+    # total
+    for data in inst_data:
+        inst_tot = sum(
+            [score.get("count", 0) for score in data.get("reorder_scores", [])]
+        )
+
+        data.get("reorder_scores").append({"mod": "Total", "count": inst_tot})
+
+    # cols
+    uniq_mods += [
+        "unreg_students",
+        "yet_to_start_course",
+        "course_completed_count",
+        "expired_count",
+        "Total",
+    ]
+    # col total
+
+    col_tots = [{"mod": m, "count": 0} for m in uniq_mods]
+
+    for data in inst_data:
+        scores = data.get("reorder_scores", [])
+
+        for t, s in zip(col_tots, scores):
+            t["count"] += s.get("count", 0)
+
+    inst_data.append(
+        {
+            "reorder_scores": col_tots,
+            "id": -1,
+            "title": "Column Totals",
+        }
+    )
+    # ************
+
+    resp = {}
+    resp.update(
+        {
+            "uniq_mods": uniq_mods,  # + ["yet_to_start_course", "unreg_students", "expired_count", "Total"],
+            "scores": inst_data,
+        }
+    )
+
+    return resp
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def stu_login_report(request):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+
+    inst_id = None
+    dom_id = None
+    dept_id = None
+    stu_ids = []
+
+    scores = {}
+
+    if request.method == "POST":
+        # this is for chained dropdown
+        inst_id = request.POST.get("institution")
+        try:
+            Institution.objects.get(pk=inst_id)
+        except Exception as e:
+            inst_id = None
+        #
+        form = RptParamForm(
+            request.POST,
+            institution=inst_id,
+            inst_ids=inst_ids,
+            dept_ids=dept_ids,
+            limit_inst=limit_inst,
+            limit_dept=limit_dept,
+        )
+        if form.is_valid():
+            cd = form.cleaned_data
+
+            dom = cd.get("domain")
+            dept = cd.get("dept")
+            students = cd.get("students")
+            if dom:
+                dom_id = dom.id
+
+            if dept:
+                dept_id = dept.id
+
+            if students:
+                stu_ids = [s.id for s in students]
+
+            scores = prepare_stu_login(
+                inst_id,
+                dom_id,
+                dept_id,
+                stu_ids,
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+            if request.POST.get("submit", "search") == "Download":
+
+                def get_header_row(scores):
+                    row = ["Institution"] + [
+                        mod.upper() for mod in scores.get("uniq_mods", [])
+                    ]
+
+                    return [row]
+
+                def get_row(score):
+                    row = [score.get("title")] + [
+                        s.get("count") if s.get("count", 0) > 0 else ""
+                        for s in score.get("reorder_scores", [])
+                    ]
+
+                    return row
+
+                return download_csv(scores, "active_stu_login", get_header_row, get_row)
+
+        else:
+            pass
+
+    else:
+        form = RptParamForm(
+            inst_ids=inst_ids,
+            dept_ids=dept_ids,
+            limit_inst=limit_inst,
+            limit_dept=limit_dept,
+        )
+
+    context = {"curr_tab": "stu_login_report", "form": form}
+    context.update(scores)
+    return render(request, "org/stu_login_report.html", context)
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def inactive_stu_login_report(request):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+
+    inst_id = None
+    dom_id = None
+    dept_id = None
+    stu_ids = []
+
+    scores = {}
+
+    if request.method == "POST":
+        # this is for chained dropdown
+        inst_id = request.POST.get("institution")
+        try:
+            Institution.objects.get(pk=inst_id)
+        except Exception as e:
+            inst_id = None
+        #
+        form = RptParamForm(
+            request.POST,
+            institution=inst_id,
+            inst_ids=inst_ids,
+            dept_ids=dept_ids,
+            limit_inst=limit_inst,
+            limit_dept=limit_dept,
+        )
+        if form.is_valid():
+            cd = form.cleaned_data
+
+            dom = cd.get("domain")
+            dept = cd.get("dept")
+            students = cd.get("students")
+            if dom:
+                dom_id = dom.id
+
+            if dept:
+                dept_id = dept.id
+
+            if students:
+                stu_ids = [s.id for s in students]
+
+            scores = prepare_inactive_stu_login(
+                inst_id,
+                dom_id,
+                dept_id,
+                stu_ids,
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+            if request.POST.get("submit", "search") == "Download":
+
+                def get_header_row(scores):
+                    row = ["Institution"] + [
+                        mod.upper() for mod in scores.get("uniq_mods", [])
+                    ]
+
+                    return [row]
+
+                def get_row(score):
+                    row = [score.get("title")] + [
+                        s.get("count", 0) if s.get("count", 0) > 0 else ""
+                        for s in score.get("reorder_scores", [])
+                    ]
+
+                    return row
+
+                return download_csv(scores, "stu_login", get_header_row, get_row)
+
+        else:
+            pass
+
+    else:
+        form = RptParamForm(
+            inst_ids=inst_ids,
+            dept_ids=dept_ids,
+            limit_inst=limit_inst,
+            limit_dept=limit_dept,
+        )
+
+    context = {"curr_tab": "inactive_stu_login_report", "form": form}
+    context.update(scores)
+    return render(request, "org/stu_login_report.html", context)
+
+
+def prepare_stu_mod_comp(
+    inst_id,
+    dom_id,
+    dept_id,
+    stu_ids,
+    inst_ids,
+    dept_ids,
+    limit_inst,
+    limit_dept,
+):
+    spec = [
+        "id",
+        "full_name",
+        {"institution": ["id", "title", "uniq_id"]},
+        {"dept": ["id", "title", {"domain": "title"}]},
+        {
+            "mod_topic_progs": [
+                pairs.filter(topic_uniq_id__endswith="as", value="100"),
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "value",
+                "score",
+                "rwscore",
+                "lsscore",
+            ]
+        },
+    ]
+
+    today = datetime.now().date()
+
+    qs = Student.objects.filter(
+        paid_ind="pp",
+        start_dt__lte=today,
+        end_dt__gte=today,
+        institution__status="onboarded",
+    )
+
+    if limit_inst:
+        qs = qs.filter(institution_id__in=inst_ids)
+
+    if limit_dept:
+        qs = qs.filter(dept_id__in=dept_ids)
+
+    if inst_id:
+        qs = qs.filter(institution_id=inst_id)
+    if dept_id:
+        qs = qs.filter(dept_id=dept_id)
+    if dom_id:
+        qs = qs.filter(dept__domain_id=dom_id)
+    if stu_ids:
+        qs = qs.filter(id__in=stu_ids)
+
+    prepare, project = specs.process(spec)
+    queryset = prepare(qs)
+
+    scores = {
+        "scores": [project(instance) for instance in queryset],
+    }
+    # *********
+
+    stu_count_dict = collections.defaultdict(int)
+
+    for s in scores.get("scores"):
+        stu_count_dict[s["dept"]["id"]] += 1
+
+    # dept_qs = Dept.objects.all()
+    # if inst_id:
+    #     dept_qs = dept_qs.filter(institution_id=inst_id)
+    # dept_qs = dept_qs.annotate(Count("student"))
+
+    dept_dict = {}
+
+    uniq_dept_set = set()
+    for s in scores.get("scores"):
+        # s["m_dict"] = {}
+
+        tmp_set = set()
+        for m in s.get("mod_topic_progs", []):
+            tmp_tup = (
+                m.get("mod_uniq_id"),
+                m.get("topic_uniq_id"),
+                m.get("value"),
+            )
+
+            if tmp_tup not in tmp_set:
+                tmp_set.add(
+                    (
+                        m.get("mod_uniq_id"),
+                        m.get("topic_uniq_id"),
+                        m.get("value"),
+                    )
+                )
+
+                mod_uniq_id = m.get("mod_uniq_id")
+
+                # if mod_uniq_id:
+                #     s["m_dict"][mod_uniq_id] = m
+                dept_id = s["dept"]["id"]
+                if not dept_dict.get(dept_id):
+                    dept_dict[dept_id] = {}
+                    dept_dict[dept_id][mod_uniq_id] = [m]
+                else:
+                    try:
+                        dept_dict[dept_id][mod_uniq_id].append(m)
+                    except Exception as e:
+                        dept_dict[dept_id][mod_uniq_id] = [m]
+
+            uniq_dept_set.add(
+                (
+                    s["dept"]["id"],
+                    s["dept"]["title"],
+                    s["institution"]["title"],
+                )
+            )
+
+    # dept list in y direction
+    uniq_depts = sorted(list(uniq_dept_set), key=lambda x: x[0])
+    logger.info(uniq_depts)
+
+    # mod list in x direction
+    uniq_mod_set = set()
+    for s in scores.get("scores"):
+        for m in s.get("mod_topic_progs", []):
+            if m.get("mod_uniq_id"):
+                uniq_mod_set.add(m.get("mod_uniq_id"))
+
+    uniq_mods = sorted(list(uniq_mod_set), key=normalize_mod_name)
+    logger.info(uniq_mods)
+
+    dept_data = []
+    for dept_id, dept_title, inst_title in uniq_depts:
+        dept_data.append(
+            {
+                "id": dept_id,
+                "title": dept_title,
+                "institution": inst_title,
+                "reorder_scores": [
+                    {
+                        "mod": uniq_mod_id,
+                        "count": round(
+                            (
+                                len(dept_dict[dept_id].get(uniq_mod_id, []))
+                                / stu_count_dict[dept_id]
+                            )
+                            * 100,
+                            0,
+                        ),
+                    }
+                    for uniq_mod_id in uniq_mods
+                ],
+            }
+        )
+
+    # for s in scores.get("scores"):
+    #     s["reorder_scores"] = [
+    #         {"mod": uniq_mod_id, "prog": {}} for uniq_mod_id in uniq_mods
+    #     ]
+    #     for mod_score in s["reorder_scores"]:
+    #         mod_score["prog"] = s["m_dict"].get(mod_score["mod"])
+
+    resp = {}
+
+    # ************
+    resp.update(
+        {
+            "uniq_mods": uniq_mods,
+            # "uniq_depts": uniq_depts,
+            # "dept_dict": dept_dict,
+            "scores": dept_data,
+        }
+    )
+
+    return resp
+
+
+def prepare_stu_mod_comp_dom_wise(
+    inst_id,
+    dom_id,
+    dept_id,
+    stu_ids,
+    inst_ids,
+    dept_ids,
+    limit_inst,
+    limit_dept,
+):
+    spec = [
+        "id",
+        "full_name",
+        {"institution": ["id", "title", "uniq_id"]},
+        {"dept": ["id", "title", {"domain": ["id", "title"]}]},
+        {
+            "mod_topic_progs": [
+                pairs.filter(topic_uniq_id__endswith="as", value="100"),
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "value",
+                "score",
+                "rwscore",
+                "lsscore",
+            ]
+        },
+    ]
+
+    today = datetime.now().date()
+
+    qs = Student.objects.filter(
+        paid_ind="pp",
+        start_dt__lte=today,
+        end_dt__gte=today,
+        institution__status="onboarded",
+    )
+
+    if limit_inst:
+        qs = qs.filter(institution_id__in=inst_ids)
+    if limit_dept:
+        qs = qs.filter(dept_id__in=dept_ids)
+
+    if inst_id:
+        qs = qs.filter(institution_id=inst_id)
+    if dept_id:
+        qs = qs.filter(dept_id=dept_id)
+    if dom_id:
+        qs = qs.filter(dept__domain_id=dom_id)
+    if stu_ids:
+        qs = qs.filter(id__in=stu_ids)
+
+    prepare, project = specs.process(spec)
+    queryset = prepare(qs)
+
+    scores = {
+        "scores": [project(instance) for instance in queryset],
+    }
+    # *********
+
+    stu_count_dict = collections.defaultdict(int)
+
+    for s in scores.get("scores"):
+        stu_count_dict[s["dept"]["domain"]["id"]] += 1
+
+    # dept_qs = Dept.objects.all()
+    # if inst_id:
+    #     dept_qs = dept_qs.filter(institution_id=inst_id)
+    # dept_qs = dept_qs.annotate(Count("student"))
+
+    dept_dict = {}
+
+    uniq_dept_set = set()
+    for s in scores.get("scores"):
+        # s["m_dict"] = {}
+        tmp_set = set()
+
+        for m in s.get("mod_topic_progs", []):
+            tmp_tup = (
+                m.get("mod_uniq_id"),
+                m.get("topic_uniq_id"),
+                m.get("value"),
+            )
+
+            if tmp_tup not in tmp_set:
+                tmp_set.add(
+                    (
+                        m.get("mod_uniq_id"),
+                        m.get("topic_uniq_id"),
+                        m.get("value"),
+                    )
+                )
+
+                mod_uniq_id = m.get("mod_uniq_id")
+
+                # if mod_uniq_id:
+                #     s["m_dict"][mod_uniq_id] = m
+                dept_id = s["dept"]["domain"]["id"]
+                if not dept_dict.get(dept_id):
+                    dept_dict[dept_id] = {}
+                    dept_dict[dept_id][mod_uniq_id] = [m]
+                else:
+                    try:
+                        dept_dict[dept_id][mod_uniq_id].append(m)
+                    except Exception as e:
+                        dept_dict[dept_id][mod_uniq_id] = [m]
+
+            uniq_dept_set.add((s["dept"]["domain"]["id"], s["dept"]["domain"]["title"]))
+
+    # dept list in y direction
+    uniq_depts = sorted(list(uniq_dept_set), key=lambda x: x[0])
+    logger.info(uniq_depts)
+
+    # mod list in x direction
+    uniq_mod_set = set()
+    for s in scores.get("scores"):
+        for m in s.get("mod_topic_progs", []):
+            if m.get("mod_uniq_id"):
+                uniq_mod_set.add(m.get("mod_uniq_id"))
+
+    uniq_mods = sorted(list(uniq_mod_set), key=normalize_mod_name)
+    logger.info(uniq_mods)
+
+    dept_data = []
+    for dept_id, dept_title in uniq_depts:
+        dept_data.append(
+            {
+                "id": dept_id,
+                "title": dept_title,
+                "reorder_scores": [
+                    {
+                        "mod": uniq_mod_id,
+                        "count": round(
+                            (
+                                len(dept_dict[dept_id].get(uniq_mod_id, []))
+                                / stu_count_dict[dept_id]
+                            )
+                            * 100,
+                            0,
+                        ),
+                    }
+                    for uniq_mod_id in uniq_mods
+                ],
+            }
+        )
+
+    # for s in scores.get("scores"):
+    #     s["reorder_scores"] = [
+    #         {"mod": uniq_mod_id, "prog": {}} for uniq_mod_id in uniq_mods
+    #     ]
+    #     for mod_score in s["reorder_scores"]:
+    #         mod_score["prog"] = s["m_dict"].get(mod_score["mod"])
+
+    resp = {}
+
+    # ************
+    resp.update(
+        {
+            "uniq_mods": uniq_mods,
+            # "uniq_depts": uniq_depts,
+            # "dept_dict": dept_dict,
+            "scores": dept_data,
+        }
+    )
+
+    return resp
+
+
+def prepare_stu_mod_comp_inst_wise(
+    inst_id,
+    dom_id,
+    dept_id,
+    stu_ids,
+    inst_ids,
+    dept_ids,
+    limit_inst,
+    limit_dept,
+):
+    def get_trim_mod_uniq_id(mod_uniq_id):
+        trim_mod_uniq_id = ""
+
+        pattern = r"^[a-z]m(\d{1,2})|[a-z]fas$"
+        result = re.search(pattern, mod_uniq_id)
+        if result.group(1):
+            trim_mod_uniq_id = f"m{result.group(1)}"
+        else:
+            trim_mod_uniq_id = "fas"
+        return trim_mod_uniq_id
+
+    spec = [
+        "id",
+        "full_name",
+        {"institution": ["id", "title", "uniq_id"]},
+        {"dept": ["id", "title", {"domain": ["title"]}]},
+        {
+            "mod_topic_progs": [
+                pairs.filter(topic_uniq_id__endswith="as", value="100"),
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "value",
+                "score",
+                "rwscore",
+                "lsscore",
+            ]
+        },
+    ]
+
+    today = datetime.now().date()
+
+    qs = Student.objects.filter(
+        paid_ind="pp",
+        start_dt__lte=today,
+        end_dt__gte=today,
+        institution__status="onboarded",
+    )
+    if limit_inst:
+        qs = qs.filter(institution_id__in=inst_ids)
+    if limit_dept:
+        qs = qs.filter(dept_id__in=dept_ids)
+
+    if inst_id:
+        qs = qs.filter(institution_id=inst_id)
+    if dept_id:
+        qs = qs.filter(dept_id=dept_id)
+    if dom_id:
+        qs = qs.filter(dept__domain_id=dom_id)
+    if stu_ids:
+        qs = qs.filter(id__in=stu_ids)
+
+    prepare, project = specs.process(spec)
+    queryset = prepare(qs)
+
+    scores = {
+        "scores": [project(instance) for instance in queryset],
+    }
+    # *********
+
+    stu_count_dict = collections.defaultdict(int)
+
+    for s in scores.get("scores"):
+        stu_count_dict[s["institution"]["id"]] += 1
+
+    # dept_qs = Dept.objects.all()
+    # if inst_id:
+    #     dept_qs = dept_qs.filter(institution_id=inst_id)
+    # dept_qs = dept_qs.annotate(Count("student"))
+
+    inst_dict = {}
+
+    uniq_inst_set = set()
+    for s in scores.get("scores"):
+        # s["m_dict"] = {}
+        tmp_set = set()
+
+        for m in s.get("mod_topic_progs", []):
+            tmp_tup = (
+                m.get("mod_uniq_id"),
+                m.get("topic_uniq_id"),
+                m.get("value"),
+            )
+
+            if tmp_tup not in tmp_set:
+                tmp_set.add(
+                    (
+                        m.get("mod_uniq_id"),
+                        m.get("topic_uniq_id"),
+                        m.get("value"),
+                    )
+                )
+
+                mod_uniq_id = m.get("mod_uniq_id")
+
+                #
+                pattern = r"^[a-z]m(\d{1,2})|[a-z]fas$"
+                result = re.search(pattern, mod_uniq_id)
+                if result.group(1):
+                    trim_mod_uniq_id = f"m{result.group(1)}"
+                else:
+                    trim_mod_uniq_id = "fas"
+
+                # if mod_uniq_id:
+                #     s["m_dict"][mod_uniq_id] = m
+                inst_id = s["institution"]["id"]
+                if not inst_dict.get(inst_id):
+                    inst_dict[inst_id] = {}
+                    inst_dict[inst_id][trim_mod_uniq_id] = [m]
+                else:
+                    try:
+                        inst_dict[inst_id][trim_mod_uniq_id].append(m)
+                    except Exception as e:
+                        inst_dict[inst_id][trim_mod_uniq_id] = [m]
+
+            uniq_inst_set.add((s["institution"]["id"], s["institution"]["title"]))
+
+    # dept list in y direction
+    uniq_insts = sorted(list(uniq_inst_set), key=lambda x: x[0])
+    logger.info(uniq_insts)
+
+    # mod list in x direction
+    uniq_mod_set = set()
+    for s in scores.get("scores"):
+        for m in s.get("mod_topic_progs", []):
+            mod_uniq_id = m.get("mod_uniq_id")
+
+            #
+            pattern = r"^[a-z]m(\d{1,2})|[a-z]fas$"
+            result = re.search(pattern, mod_uniq_id)
+            if result.group(1):
+                trim_mod_uniq_id = f"m{result.group(1)}"
+            else:
+                trim_mod_uniq_id = "fas"
+            uniq_mod_set.add(trim_mod_uniq_id)
+
+            # if m.get("mod_uniq_id"):
+            #     uniq_mod_set.add(m.get("mod_uniq_id"))
+
+    uniq_mods = sorted(list(uniq_mod_set), key=normalize_mod_name)
+    logger.info(uniq_mods)
+
+    inst_data = []
+    for inst_id, inst_title in uniq_insts:
+        inst_data.append(
+            {
+                "id": inst_id,
+                "title": inst_title,
+                "reorder_scores": [
+                    {
+                        "mod": mod_uniq_id,
+                        "count": round(
+                            (
+                                len(inst_dict[inst_id].get(mod_uniq_id, []))
+                                / stu_count_dict[inst_id]
+                            )
+                            * 100,
+                            0,
+                        ),
+                    }
+                    for mod_uniq_id in uniq_mods
+                ],
+            }
+        )
+
+    # for s in scores.get("scores"):
+    #     s["reorder_scores"] = [
+    #         {"mod": uniq_mod_id, "prog": {}} for uniq_mod_id in uniq_mods
+    #     ]
+    #     for mod_score in s["reorder_scores"]:
+    #         mod_score["prog"] = s["m_dict"].get(mod_score["mod"])
+
+    resp = {}
+
+    # ************
+    resp.update(
+        {
+            "uniq_mods": uniq_mods,
+            # "uniq_depts": uniq_depts,
+            # "dept_dict": dept_dict,
+            "scores": inst_data,
+        }
+    )
+
+    return resp
+
+
+def try_get_int_or_blank(val):
+    if val and val > 0:
+        return val
+    else:
+        return ""
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def stu_mod_comp_report(request):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+
+    inst_id = None
+    dom_id = None
+    dept_id = None
+    stu_ids = []
+
+    scores = {}
+
+    if request.method == "POST":
+        # this is for chained dropdown
+        inst_id = request.POST.get("institution")
+        try:
+            Institution.objects.get(pk=inst_id)
+        except Exception as e:
+            inst_id = None
+        #
+        form = RptParamForm(
+            request.POST,
+            institution=inst_id,
+            inst_ids=inst_ids,
+            dept_ids=dept_ids,
+            limit_inst=limit_inst,
+            limit_dept=limit_dept,
+        )
+        if form.is_valid():
+            cd = form.cleaned_data
+
+            dom = cd.get("domain")
+            dept = cd.get("dept")
+            students = cd.get("students")
+            if dom:
+                dom_id = dom.id
+
+            if dept:
+                dept_id = dept.id
+
+            if students:
+                stu_ids = [s.id for s in students]
+
+            scores = prepare_stu_mod_comp(
+                inst_id,
+                dom_id,
+                dept_id,
+                stu_ids,
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+            if request.POST.get("submit", "search") == "Download":
+
+                def get_header_row(scores):
+                    row = ["Institution", "Dept"] + [
+                        mod.upper() for mod in scores.get("uniq_mods", [])
+                    ]
+
+                    return [row]
+
+                def get_row(score):
+                    row = [score.get("institution"), score.get("title")] + [
+                        s.get("count", 0) if s.get("count", 0) > 0 else ""
+                        for s in score.get("reorder_scores", [])
+                    ]
+
+                    return row
+
+                return download_csv(
+                    scores, "stu_mod_comp_dept_wise", get_header_row, get_row
+                )
+
+        else:
+            pass
+
+    else:
+        form = RptParamForm(
+            inst_ids=inst_ids,
+            dept_ids=dept_ids,
+            limit_inst=limit_inst,
+            limit_dept=limit_dept,
+        )
+
+    context = {"curr_tab": "stu_mod_comp_report", "form": form}
+    context.update(scores)
+    return render(request, "org/stu_mod_comp_report.html", context)
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def stu_mod_comp_report_dom_wise(request):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+
+    inst_id = None
+    dom_id = None
+    dept_id = None
+    stu_ids = []
+
+    scores = {}
+
+    if request.method == "POST":
+        # this is for chained dropdown
+        inst_id = request.POST.get("institution")
+        try:
+            Institution.objects.get(pk=inst_id)
+        except Exception as e:
+            inst_id = None
+        #
+        form = RptParamForm(
+            request.POST,
+            institution=inst_id,
+            inst_ids=inst_ids,
+            dept_ids=dept_ids,
+            limit_inst=limit_inst,
+            limit_dept=limit_dept,
+        )
+        if form.is_valid():
+            cd = form.cleaned_data
+
+            dom = cd.get("domain")
+            dept = cd.get("dept")
+            students = cd.get("students")
+            if dom:
+                dom_id = dom.id
+
+            if dept:
+                dept_id = dept.id
+
+            if students:
+                stu_ids = [s.id for s in students]
+
+            scores = prepare_stu_mod_comp_dom_wise(
+                inst_id,
+                dom_id,
+                dept_id,
+                stu_ids,
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+            if request.POST.get("submit", "search") == "Download":
+
+                def get_header_row(scores):
+                    row = ["Domain"] + [
+                        mod.upper() for mod in scores.get("uniq_mods", [])
+                    ]
+
+                    return [row]
+
+                def get_row(score):
+                    row = [score.get("title")] + [
+                        s.get("count", 0) if s.get("count", 0) > 0 else ""
+                        for s in score.get("reorder_scores", [])
+                    ]
+
+                    return row
+
+                return download_csv(
+                    scores, "stu_mod_comp_dom_wise", get_header_row, get_row
+                )
+        else:
+            pass
+
+    else:
+        form = RptParamForm(
+            inst_ids=inst_ids,
+            dept_ids=dept_ids,
+            limit_inst=limit_inst,
+            limit_dept=limit_dept,
+        )
+
+    context = {"curr_tab": "stu_mod_comp_report_dom_wise", "form": form}
+    context.update(scores)
+    return render(request, "org/stu_mod_comp_report_dom_wise.html", context)
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def stu_mod_comp_report_inst_wise(request):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+
+    inst_id = None
+    dom_id = None
+    dept_id = None
+    stu_ids = []
+
+    scores = {}
+
+    if request.method == "POST":
+        # this is for chained dropdown
+        inst_id = request.POST.get("institution")
+        try:
+            Institution.objects.get(pk=inst_id)
+        except Exception as e:
+            inst_id = None
+        #
+        form = RptParamForm(
+            request.POST,
+            institution=inst_id,
+            inst_ids=inst_ids,
+            dept_ids=dept_ids,
+            limit_inst=limit_inst,
+            limit_dept=limit_dept,
+        )
+        if form.is_valid():
+            cd = form.cleaned_data
+
+            dom = cd.get("domain")
+            dept = cd.get("dept")
+            students = cd.get("students")
+            if dom:
+                dom_id = dom.id
+
+            if dept:
+                dept_id = dept.id
+
+            if students:
+                stu_ids = [s.id for s in students]
+
+            scores = prepare_stu_mod_comp_inst_wise(
+                inst_id,
+                dom_id,
+                dept_id,
+                stu_ids,
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+            if request.POST.get("submit", "search") == "Download":
+
+                def get_header_row(scores):
+                    row = ["Institution"] + [
+                        mod.upper() for mod in scores.get("uniq_mods", [])
+                    ]
+
+                    return [row]
+
+                def get_row(score):
+                    row = [score.get("title")] + [
+                        s.get("count", 0) if s.get("count", 0) > 0 else ""
+                        for s in score.get("reorder_scores", [])
+                    ]
+
+                    return row
+
+                return download_csv(
+                    scores, "stu_mod_comp_inst_wise", get_header_row, get_row
+                )
+
+        else:
+            pass
+
+    else:
+        form = RptParamForm(
+            inst_ids=inst_ids,
+            dept_ids=dept_ids,
+            limit_inst=limit_inst,
+            limit_dept=limit_dept,
+        )
+
+    context = {"curr_tab": "stu_mod_comp_report_inst_wise", "form": form}
+    context.update(scores)
+    return render(request, "org/stu_mod_comp_report_inst_wise.html", context)
+
+
+def prepare_stu_mod_prog(
+    inst_id,
+    dom_id,
+    dept_id,
+    stu_ids,
+    inst_ids,
+    dept_ids,
+    limit_inst,
+    limit_dept,
+):
+    spec = [
+        "id",
+        "full_name",
+        {"institution": ["title", "uniq_id"]},
+        {"dept": ["title", {"domain": "title"}]},
+        {
+            "mod_topic_progs": [
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "value",
+                "score",
+                "rwscore",
+                "lsscore",
+            ]
+        },
+    ]
+
+    today = datetime.now().date()
+
+    qs = Student.objects.filter(
+        paid_ind="pp",
+        start_dt__lte=today,
+        end_dt__gte=today,
+        institution__status="onboarded",
+    )
+    if limit_inst:
+        qs = qs.filter(institution_id__in=inst_ids)
+    if limit_dept:
+        qs = qs.filter(dept_id__in=dept_ids)
+
+    # qs = Student.objects.all()
+    if inst_id:
+        qs = qs.filter(institution_id=inst_id)
+    if dept_id:
+        qs = qs.filter(dept_id=dept_id)
+    if dom_id:
+        qs = qs.filter(dept__domain_id=dom_id)
+    if stu_ids:
+        qs = qs.filter(id__in=stu_ids)
+
+    prepare, project = specs.process(spec)
+    queryset = prepare(qs)
+
+    scores = {
+        "scores": [project(instance) for instance in queryset],
+    }
+    # *********
+
+    for s in scores.get("scores"):
+        s["m_dict"] = {}
+        for m in s.get("mod_topic_progs", []):
+            mod_uniq_id = m.get("mod_uniq_id")
+
+            if mod_uniq_id:
+                exist_m = s["m_dict"].get(mod_uniq_id)
+                if not exist_m:
+                    s["m_dict"][mod_uniq_id] = m
+                else:
+                    try:
+                        m_val = int(m.get("value", 0))
+                    except Exception as e:
+                        m_val = 0
+                    try:
+                        exist_m_val = int(exist_m.get("value", 0))
+                    except Exception as e:
+                        exist_m_val = 0
+                    if m_val > exist_m_val:
+                        s["m_dict"][mod_uniq_id] = m
+
+    uniq_mod_set = set()
+    for s in scores.get("scores"):
+        for m in s.get("mod_topic_progs", []):
+            if m.get("mod_uniq_id"):
+                uniq_mod_set.add(m.get("mod_uniq_id"))
+
+    uniq_mods = sorted(list(uniq_mod_set), key=normalize_mod_name)
+    logger.info(uniq_mods)
+
+    for s in scores.get("scores"):
+        s["reorder_scores"] = [
+            {"mod": uniq_mod_id, "prog": {}} for uniq_mod_id in uniq_mods
+        ]
+
+        for mod_score in s["reorder_scores"]:
+            mod_score["prog"] = s["m_dict"].get(mod_score["mod"])
+
+    # ************
+
+    scores.update(
+        {
+            "uniq_mods": uniq_mods,
+        }
+    )
+
+    return scores
+
+
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def stu_mod_prog_report(request):
+    #
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+
+    inst_id = None
+    dom_id = None
+    dept_id = None
+    stu_ids = []
+
+    scores = {}
+
+    if request.method == "POST":
+        # this is for chained dropdown
+        inst_id = request.POST.get("institution")
+        try:
+            Institution.objects.get(pk=inst_id)
+        except Exception as e:
+            inst_id = None
+
+        print(request.POST)
+        #
+        form = RptParamForm(
+            request.POST,
+            institution=inst_id,
+            inst_ids=inst_ids,
+            dept_ids=dept_ids,
+            limit_inst=limit_inst,
+            limit_dept=limit_dept,
+        )
+        if form.is_valid():
+            cd = form.cleaned_data
+
+            dom = cd.get("domain")
+            dept = cd.get("dept")
+            students = cd.get("students")
+            if dom:
+                dom_id = dom.id
+
+            if dept:
+                dept_id = dept.id
+
+            if students:
+                stu_ids = [s.id for s in students]
+
+            scores = prepare_stu_mod_prog(
+                inst_id,
+                dom_id,
+                dept_id,
+                stu_ids,
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+
+            if request.POST.get("submit", "search") == "Download":
+
+                def get_header_row(scores):
+                    row = ["Student"] + [
+                        mod.upper() for mod in scores.get("uniq_mods", [])
+                    ]
+
+                    return [row]
+
+                def get_row(score):
+                    row = [score.get("full_name")] + [
+                        try_get(s, ["prog", "value"])
+                        for s in score.get("reorder_scores", [])
+                    ]
+
+                    return row
+
+                return download_csv(scores, "stu_prog", get_header_row, get_row)
+        else:
+            pass
+
+    else:
+        form = RptParamForm(
+            inst_ids=inst_ids,
+            dept_ids=dept_ids,
+            limit_inst=limit_inst,
+            limit_dept=limit_dept,
+        )
+
+    context = {"curr_tab": "stu_mod_prog_report", "form": form}
+    context.update(scores)
+    return render(request, "org/stu_mod_prog_report.html", context)
+
+
+class BinaryFileRenderer(BaseRenderer):
+    media_type = "application/octet-stream"
+    format = None
+    charset = "utf-8"
+    render_style = "binary"
+
+    def render(self, data, media_type=None, renderer_context=None):
+        return data
+
+
+@api_view(("GET",))
+# @permission_classes((AllowAny,))
+@renderer_classes((BinaryFileRenderer,))
+def download_cert(request, pk):
+    today = datetime.now().date()
+    stu = get_object_or_404(Student, pk=pk)
+
+    # get pass percent ****
+    pp = None
+    try:
+        pp = PassPercent.objects.get(institution=stu.institution)
+    except PassPercent.DoesNotExist:
+        qs = PassPercent.objects.filter(institution=None)
+        if qs:
+            pp = qs[0]
+        else:
+            # raise Http404("Pass percent needs to be setup!")
+            return Response(
+                "Pass percent needs to be setup!", status=status.HTTP_400_BAD_REQUEST
+            )
+
+    # get cert template***********
+
+    qs = CertTmpl.objects.all()
+    part_tmpl = None
+    appr_tmpl = None
+    cert_tmpl = None
+    if qs.count() >= 2:
+        if qs[0].cert_type == "participation":
+            part_tmpl = qs[0]
+        else:
+            appr_tmpl = qs[0]
+        if qs[1].cert_type == "appreciation":
+            appr_tmpl = qs[1]
+        else:
+            part_tmpl = qs[1]
+
+    fas_qs = StuModTopicProg.objects.filter(student=stu, mod_uniq_id__endswith="fas")
+    if not fas_qs:
+        return Response(
+            "Final assessment needs to be completed to download Course completion certificate !",
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    fas = fas_qs.first()
+    try:
+        score = int(fas.score)
+    except Exception as e:
+        score = 0
+
+    course_cmpl_dt = fas.created.date()
+    if score >= pp.percent:
+        cert_tmpl = appr_tmpl
+
+    else:
+        cert_tmpl = part_tmpl
+
+    if not cert_tmpl:
+        return Response(
+            "Certificate Templates need to be setup !",
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    sig01_png = None
+    sig02_png = None
+    logo01_png = None
+    bg_cover_png = None
+    img01_png = None
+    img02_png = None
+    img03_png = None
+    img04_png = None
+    img05_png = None
+    img06_png = None
+    img07_png = None
+    img08_png = None
+    img09_png = None
+
+    if cert_tmpl.sig01_png:
+        sig01_png = cert_tmpl.sig01_png.url
+    if cert_tmpl.sig02_png:
+        sig02_png = cert_tmpl.sig02_png.url
+    if cert_tmpl.logo01_png:
+        logo01_png = cert_tmpl.logo01_png.url
+    if cert_tmpl.bg_cover_png:
+        bg_cover_png = cert_tmpl.bg_cover_png.url.split("?")[0]
+
+    if cert_tmpl.img01_png:
+        img01_png = cert_tmpl.img01_png.url
+    if cert_tmpl.img02_png:
+        img02_png = cert_tmpl.img02_png.url
+    if cert_tmpl.img03_png:
+        img03_png = cert_tmpl.img03_png.url
+    if cert_tmpl.img04_png:
+        img04_png = cert_tmpl.img04_png.url
+    if cert_tmpl.img05_png:
+        img05_png = cert_tmpl.img05_png.url
+    if cert_tmpl.img06_png:
+        img06_png = cert_tmpl.img06_png.url
+    if cert_tmpl.img07_png:
+        img07_png = cert_tmpl.img07_png.url
+    if cert_tmpl.img08_png:
+        img08_png = cert_tmpl.img08_png.url
+    if cert_tmpl.img09_png:
+        img09_png = cert_tmpl.img09_png.url
+
+    #
+    #
+    # https://codingislove.com/custom-font-pdfkit-wkhtmltopdf/
+    # https://amio.github.io/embedded-google-fonts/
+
+    from django.template import Context, Template
+    from django.templatetags.static import static
+
+    # t = Template(tmpl)
+    t = Template(cert_tmpl.tmpl)
+    d = {
+        "stu_name": stu.full_name,
+        "stu_score": score,
+        "dt": course_cmpl_dt,
+        "bg_cover_png": bg_cover_png,
+        "img01_png": img01_png,
+        "sig01_png": sig01_png,
+        "logo01_png": logo01_png,
+        "sig02_png": sig02_png,
+    }
+    # d = {
+    #     "stu_name": stu.full_name,
+    #     "stu_score": score,
+    #     "dt": today,
+    #     "bg_cover_png": "https://fluenc.blr1.digitaloceanspaces.com/Dev/staticfiles/bg_cover2.png",  # static("bg_cover2.png"),
+    #     "img01_png": static("divider.png"),
+    #     "sig01_png": static("sig01.png"),
+    #     "logo01_png": static("logo01.png"),
+    #     "sig02_png": static("sig02.png"),
+    # }
+    html = t.render(Context(d))
+
+    # print(html)
+
+    # html to pdf **************
+
+    filepath = f"/tmp/cert_{stu.id}.pdf"
+
+    # css_file = settings.BASE_DIR / "static" / "tailwind.min.css"
+    # pdfkit.from_string(html, filepath, css=[css_file], verbose=True)
+
+    pdfkit.from_string(
+        html,
+        filepath,
+        options={
+            "page-height": "6in",
+            "page-width": "8.27in",
+        },
+    )
+
+    # stu_full_name = slugify(stu.full_name)
+
+    # stream pdf file ******************
+    with open(filepath, "rb") as cert_file:
+        return Response(
+            cert_file.read(),
+            headers={
+                "Content-Disposition": f'attachment; filename="cert_{stu.id}.pdf"'
+            },
+            content_type="application/pdf",
+        )
+
+
+# obsolete***
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def gen_cert(request, pk):
+    today = datetime.now().date()
+    stu = get_object_or_404(Student, pk=pk)
+    pp = None
+    try:
+        pp = PassPercent.objects.get(institution=stu.institution)
+    except PassPercent.DoesNotExist:
+        qs = PassPercent.objects.filter(institution=None)
+        if qs:
+            pp = qs[0]
+        else:
+            raise Http404("Pass percent needs to be setup!")
+    # ***********
+
+    qs = CertTmpl.objects.all()
+    part_tmpl = None
+    appr_tmpl = None
+    if qs.count() >= 2:
+        if qs[0].cert_type == "participation":
+            part_tmpl = qs[0].tmpl
+        else:
+            appr_tmpl = qs[0].tmpl
+        if qs[1].cert_type == "appreciation":
+            part_tmpl = qs[1].tmpl
+        else:
+            appr_tmpl = qs[1].tmpl
+
+    score = 70
+    if score >= pp.percent:
+        tmpl = appr_tmpl
+
+    else:
+        tmpl = part_tmpl
+
+    from django.template import Context, Template
+
+    t = Template(tmpl)
+    d = {
+        "stu_name": stu.full_name,
+        "stu_score": score,
+        "dt": today,
+    }
+    html = t.render(Context(d))
+
+    pdfkit.from_string(html, f"/tmp/cert_{stu.id}.pdf")
+
+    # tmpl_name = ""
+    # score = 70
+    # if score >= pp.percent:
+    #     tmpl_name = "org/appr_cert.html"
+    # else:
+    #     tmpl_name = "org/part_cert.html"
+    # context = {
+    #     "curr_tab": "gen_cert",
+    #     "stu_name": stu.full_name,
+    #     "stu_score": score,
+    #     "dt": today,
+    # }
+    # return render(request, tmpl_name, context)
+
+    return HttpResponse("ok")
+
+
+def try_get(d, keys=[]):
+    val = ""
+
+    tmp_d = d
+
+    if tmp_d:
+        try:
+            for k in keys:
+                tmp_d = tmp_d[k]
+
+            val = tmp_d
+        except Exception as e:
+            pass
+
+    return val
+
+
+def download_csv(scores, rpt, get_header_row, get_row):
+    # Create the HttpResponse object with the appropriate CSV header.
+    dt = datetime.now().date().strftime("%d%m%Y")
+    response = HttpResponse(
+        content_type="text/csv",
+        headers={
+            "Content-Disposition": f'attachment; filename="{rpt}_report_{dt}.csv"'
+        },
+    )
+
+    writer = csv.writer(response)
+
+    for row in get_header_row(scores):
+        writer.writerow(row)
+
+    for score in scores.get("scores", []):
+        writer.writerow(get_row(score))
+
+    # writer.writerow(["First row", "Foo", "Bar", "Baz"])
+    # writer.writerow(["Second row", "A", "B", "C", '"Testing"', "Here's a quote"])
+
+    return response
+
+
+@permission_required("org.add_suadmchangenotify", raise_exception=True)
+@login_required
+def mark_notification_as_read(request, pk):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+
+    user_role_set = set(request.user.groups.values_list("name", flat=True))
+    suadm_role_set = set(
+        [
+            "super_admin",
+        ]
+    )
+    is_suadm = user_role_set & suadm_role_set
+    if is_suadm or request.user.is_superuser:
+        pass
+    else:
+        raise PermissionDenied()
+
+    # if request.method == "POST":
+
+    SuAdmChangeNotify.objects.filter(pk=pk).update(status="read")
+
+    return HttpResponseRedirect(reverse("list_suadm_notifications"))
+
+    # form = TaxclassCreateForm(request.POST)
+    # if form.is_valid():
+    #     try:
+    #         Taxclass(**form.cleaned_data).create()
+
+    #         messages.success(request, "Tax class created successfully.")
+    #         return HttpResponseRedirect(reverse("list_taxclass"))
+    #     except Exception as e:
+    #         logger.exception("Error creating Tax class.")
+    #         messages.error(request, f"Error creating Tax class -{e}")
+
+    # else:
+    #     logger.debug(form.errors)
+    # else:
+    #     form = TaxclassCreateForm()
+
+    # context = {
+    #     "form": form,
+    #     "cancel_url": reverse("list_taxclass"),
+    # }
+    # return render(request, "hostorg/create_taxclass.html", context)
+
+
+@permission_required("org.view_suadmchangenotify", raise_exception=True)
+@login_required
+def list_suadm_notifications(request):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+
+    user_role_set = set(request.user.groups.values_list("name", flat=True))
+    suadm_role_set = set(
+        [
+            "super_admin",
+        ]
+    )
+    is_suadm = user_role_set & suadm_role_set
+    if is_suadm or request.user.is_superuser:
+        pass
+    else:
+        raise PermissionDenied()
+
+    if request.user.is_superuser:
+        qs = SuAdmChangeNotify.objects.none()
+    else:
+        adm = HostAdm.objects.get(user=request.user)
+
+        qs = (
+            SuAdmChangeNotify.objects.filter(host_adm=adm, status="new")
+            .select_related("notify")
+            .select_related("notify__user")
+            .order_by("-created")
+        )
+
+    # pagination
+    paginator = Paginator(qs, 20)
+
+    page_number = request.GET.get("page")
+    page_obj = paginator.get_page(page_number)
+    # return render(request, "list.html", {"page_obj": page_obj})
+
+    context = {
+        "page_obj": page_obj,
+    }
+    return render(request, "org/list_suadm_notifications.html", context)
+
+
+@permission_required("org.view_datadump", raise_exception=True)
+@login_required
+def data_dump(request):
+    # S.No
+    # INSTITUTION NAME
+    # AREA
+    # CITY
+    # STATE
+    # PINCODE
+    # NAME OF STUDENT
+    # ROLL NUMBER
+    # EMAIL
+    # PH
+    # AGE RANGE
+    # YEAR OF STUDY
+    # GENDER
+    # PAID IND
+    # START DT
+    # END DT
+    # DURATION
+    # PASS PERCENTAGE
+    # LOGIN STATUS
+    # STARTED COURSE
+    # FINAL PRICE
+    # DEPARTMENT
+    # DOMAIN
+    # STU MOD PROG
+    # LS MA SCORE
+    # RW MA SCORE
+    # MODULE ASSESSMENT SCORE
+    # STU MOD PROG
+    # LS MA SCORE
+    # RW MA SCORE
+    # MODULE ASSESSMENT SCORE
+    # STU MOD PROG
+    # LS MA SCORE
+    # RW MA SCORE
+    # MODULE ASSESSMENT SCORE
+    # STU MOD PROG
+    # LS MA SCORE
+    # RW MA SCORE
+    # MODULE ASSESSMENT SCORE
+    # STU MOD PROG
+    # LS MA SCORE
+    # RW MA SCORE
+    # MODULE ASSESSMENT SCORE
+    # STU MOD PROG
+    # LS MA SCORE
+    # RW MA SCORE
+    # MODULE ASSESSMENT SCORE
+    # STU MOD PROG
+    # LS MA SCORE
+    # RW MA SCORE
+    # MODULE ASSESSMENT SCORE
+    # STU MOD PROG
+    # LS MA SCORE
+    # RW MA SCORE
+    # MODULE ASSESSMENT SCORE
+    # STU MOD PROG
+    # LS MA SCORE
+    # RW MA SCORE
+    # MODULE ASSESSMENT SCORE
+    # STU MOD PROG
+    # LS MA SCORE
+    # RW MA SCORE
+    # MODULE ASSESSMENT SCORE
+    # BRAND NAME
+    # MODEL NUM
+    # OS NAME
+    # OS VERSION
+    # COMPANY NAME
+    # SALES NAME
+    # SALES ID
+    # SALES TYPE
+
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+
+    inst_id = None
+    dom_id = None
+    dept_id = None
+    stu_ids = []
+
+    scores = {}
+
+    if request.method == "POST":
+        scores = prepare_data_dump()
+
+        # print(scores)
+
+        def get_header_row(scores):
+            fixed_cols = [
+                "INSTITUTION NAME",
+                "AREA",
+                "CITY",
+                "STATE",
+                "PINCODE",
+                "NAME OF STUDENT",
+                "ROLL NUMBER",
+                "EMAIL",
+                "PH",
+                "AGE RANGE",
+                "YEAR OF STUDY",
+                "GENDER",
+                "PAID IND",
+                "START DT",
+                "END DT",
+                "DURATION",
+                "PASS PERCENTAGE ",
+                "LOGIN STATUS",
+                "STARTED COURSE",
+                "FINAL PRICE",
+                "DEPARTMENT",
+                "DOMAIN",
+                "BRAND NAME",
+                "MODEL NUM",
+                "OS NAME",
+                "OS VERSION",
+                "COMPANY NAME",
+                "SALES NAME",
+                "SALES ID",
+                "SALES TYPE",
+            ]
+            row1 = fixed_cols + flatten(
+                [
+                    (mod.upper(), mod.upper(), mod.upper(), mod.upper())
+                    for mod in scores.get("uniq_mods", [])
+                ]
+            )
+
+            row2 = ["" for c in fixed_cols] + flatten(
+                [
+                    (
+                        "STU MOD PROG",
+                        "LS MA SCORE",
+                        "RW MA SCORE",
+                        "MODULE ASSESSMENT SCORE",
+                    )
+                    for mod in scores.get("uniq_mods", [])
+                ]
+            )
+
+            return [row1, row2]
+
+        def get_row(score):
+            row = [
+                score["institution"]["title"],
+                score["institution"]["area"],
+                score["institution"]["city"],
+                score["institution"]["state_prov"]["title"]
+                if score["institution"].get("state_prov")
+                else "",
+                score["institution"]["pincode"],
+                score["full_name"],
+                score["roll_no"],
+                score["email"],
+                score["ph"],
+                score["age_range"],
+                score["year_of_study"],
+                score["gender"],
+                score["paid_ind"],
+                score["start_dt"],
+                score["end_dt"],
+                score["duration_in_days"],
+                score["pass_percent"],
+                "yes" if score["user_id"] else "no",
+                "yes" if score["mod_topic_progs"] else "no",
+                score["final_price"],
+                score["dept"]["title"],
+                score["dept"]["domain"]["title"],
+                score["brand_name"],
+                score["model_num"],
+                score["os_name"],
+                score["os_version"],
+                score["institution"]["sales"].get("company_name")
+                if score["institution"].get("sales")
+                else "",
+                score["institution"]["sales"].get("full_name")
+                if score["institution"].get("sales")
+                else "",
+                score["institution"]["sales"].get("sales_id")
+                if score["institution"].get("sales")
+                else "",
+                score["institution"]["sales"].get("sales_type")
+                if score["institution"].get("sales")
+                else "",
+            ] + flatten(
+                [
+                    (
+                        try_get(s, ["prog", "value"]),
+                        try_get(s, ["prog", "rwscore"]),
+                        try_get(s, ["prog", "lsscore"]),
+                        try_get(s, ["prog", "score"]),
+                    )
+                    for s in score.get("reorder_scores", [])
+                ]
+            )
+
+            return row
+
+        return download_csv(scores, "data_dump", get_header_row, get_row)
+
+    return render(request, "org/data_dump.html", {"curr_tab": "data_dump"})
+
+    # this is for chained dropdown
+    # inst_id = request.POST.get("institution")
+    # try:
+    #     Institution.objects.get(pk=inst_id)
+    # except Exception as e:
+    #     inst_id = None
+    # #
+    # form = RptParamForm(
+    #     request.POST,
+    #     institution=inst_id,
+    #     inst_ids=inst_ids,
+    #     dept_ids=dept_ids,
+    #     limit_inst=limit_inst,
+    #     limit_dept=limit_dept,
+    # )
+    #     if form.is_valid():
+    #         # cd = form.cleaned_data
+
+    #         # dom = cd.get("domain")
+    #         # dept = cd.get("dept")
+    #         # students = cd.get("students")
+    #         # if dom:
+    #         #     dom_id = dom.id
+
+    #         # if dept:
+    #         #     dept_id = dept.id
+
+    #         # if students:
+    #         #     stu_ids = [s.id for s in students]
+
+    #     else:
+    #         pass
+
+    # else:
+    #     form = RptParamForm(
+    #         inst_ids=inst_ids,
+    #         dept_ids=dept_ids,
+    #         limit_inst=limit_inst,
+    #         limit_dept=limit_dept,
+    #     )
+
+    # context = {"curr_tab": "stu_mas_report", "form": form}
+    # context.update(scores)
+    # # context.update()
+    # return render(request, "org/data_dump.html", context)
+
+
+from decimal import ROUND_HALF_UP, ROUND_HALF_DOWN, ROUND_HALF_EVEN
+
+
+def round_to_0dec(value):
+    rounded_value = value.quantize(decimal.Decimal("1"), rounding=ROUND_HALF_UP)
+
+    return rounded_value
+
+
+def calc_price(p):
+    price = decimal.Decimal(0)
+
+    # discounted price
+    price = round_to_0dec(p.price - (p.price * p.disc_perc / decimal.Decimal(100)))
+
+    # gst
+    gst = decimal.Decimal(0)
+    for tax in p.intra_st_taxes.all():
+        gst += price * tax.perc / decimal.Decimal(100)
+
+    # + gst
+    price = price + round_to_0dec(gst)
+
+    return price
+
+
+def prepare_data_dump():
+    # prcing
+    p_qs = Pricing.objects.all()
+    price_lst = list(filter(lambda x: x.institution is None and x.dept is None, p_qs))
+    platform_pricing = price_lst[0]
+    pricing_dict = {p.institution_id: p for p in p_qs if p.institution is not None}
+    inst_qs = Institution.objects.filter(status="onboarded")
+    inst_pricing_dict = {}
+    for inst in inst_qs:
+        p = pricing_dict.get(inst.id)
+        if not p:
+            p = platform_pricing
+        inst_pricing_dict[inst.id] = calc_price(p)
+
+    # pass percent
+    pp_qs = PassPercent.objects.all()
+    pp_lst = list(filter(lambda x: x.institution is None, pp_qs))
+
+    platform_pp = pp_lst[0]
+
+    pp_dict = {p.institution_id: p for p in pp_qs if p.institution is not None}
+    inst_pp_dict = {}
+    for inst in inst_qs:
+        p = pp_dict.get(inst.id)
+        if not p:
+            p = platform_pp
+        inst_pp_dict[inst.id] = p.percent
+
+    # student data
+    spec = [
+        {
+            "institution": [
+                "id",
+                "title",
+                "area",
+                "city",
+                {"state_prov": ["title"]},
+                "pincode",
+                {"sales": ["company_name", "full_name", "sales_id", "sales_type"]},
+            ]
+        },
+        "id",
+        "full_name",
+        "roll_no",
+        "email",
+        "ph",
+        "age_range",
+        "year_of_study",
+        "gender",
+        "paid_ind",
+        "start_dt",
+        "end_dt",
+        "duration_in_days",  # PASS PERCENTAGE   LOGIN STATUS    STARTED COURSE FINAL PRICE
+        {"dept": ["title", {"domain": ["title"]}]},
+        {
+            "mod_topic_progs": [
+                # pairs.filter(topic_uniq_id__endswith="as"),
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "value",
+                "score",
+                "rwscore",
+                "lsscore",
+            ]
+        },
+        "brand_name",
+        "model_num",
+        "os_name",
+        "os_version",
+        "user_id",  # started course
+    ]
+    # today = datetime.now().date()
+
+    qs = Student.objects.filter(
+        # paid_ind="pp",
+        # start_dt__lte=today,
+        # end_dt__gte=today,
+        institution__status="onboarded",
+    )
+
+    # if limit_inst:
+    #     qs = qs.filter(institution_id__in=inst_ids)
+
+    # if limit_dept:
+    #     qs = qs.filter(dept_id__in=dept_ids)
+
+    # # qs = Student.objects.all()
+    # if inst_id:
+    #     qs = qs.filter(institution_id=inst_id)
+    # if dept_id:
+    #     qs = qs.filter(dept_id=dept_id)
+    # if dom_id:
+    #     qs = qs.filter(dept__domain_id=dom_id)
+    # if stu_ids:
+    #     qs = qs.filter(id__in=stu_ids)
+
+    prepare, project = specs.process(spec)
+    queryset = prepare(qs)
+
+    scores = {
+        "scores": [project(instance) for instance in queryset],
+    }
+    # *********
+
+    for s in scores.get("scores"):
+        # build curr prog
+        s["m_prog_dict"] = {}
+        for m in s.get("mod_topic_progs", []):
+            if m.get("mod_uniq_id"):
+                curr_prog = s["m_prog_dict"].get(m.get("mod_uniq_id"))
+                if not curr_prog:
+                    s["m_prog_dict"][m.get("mod_uniq_id")] = m.get("value")
+                else:
+                    if m.get("value", 0) > curr_prog:
+                        s["m_prog_dict"][m.get("mod_uniq_id")] = m.get("value")
+
+        # rows to cols -- mod assess and score
+        s["m_dict"] = {}
+        for m in filter(
+            lambda x: x.get("topic_uniq_id").endswith("as"),
+            s.get("mod_topic_progs", []),
+        ):
+            if m.get("mod_uniq_id"):
+                s["m_dict"][m.get("mod_uniq_id")] = m
+
+    uniq_mod_set = set()
+    for s in scores.get("scores"):
+        for m in s.get("mod_topic_progs", []):
+            if m.get("mod_uniq_id"):
+                uniq_mod_set.add(m.get("mod_uniq_id"))
+
+    uniq_mods = sorted(list(uniq_mod_set), key=normalize_mod_name)
+    logger.info(uniq_mods)
+
+    for s in scores.get("scores"):
+        # price
+        price = inst_pricing_dict.get(s["institution"]["id"], 0)
+        s["final_price"] = price
+
+        # pass percent
+        pp = inst_pp_dict.get(s["institution"]["id"], 0)
+        s["pass_percent"] = pp
+
+        # mod assess and prog
+        s["reorder_scores"] = [
+            {"mod": uniq_mod_id, "prog": {}} for uniq_mod_id in uniq_mods
+        ]
+        for mod_score in s["reorder_scores"]:
+            if s["m_dict"].get(mod_score["mod"]):
+                mod_score["prog"] = s["m_dict"].get(mod_score["mod"])
+            else:
+                curr_prog = s["m_prog_dict"].get(mod_score["mod"])
+                if curr_prog:
+                    mod_score["prog"].update({"value": curr_prog})
+
+    # ************
+
+    scores.update(
+        {
+            "uniq_mods": uniq_mods,
+        }
+    )
+
+    return scores

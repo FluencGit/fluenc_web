@@ -1,0 +1,451 @@
+mod: Module 4
+uniq_id: mm4
+topics:
+  - name: Topic 1
+    uniq_id: mm4t1
+    order: 1  
+    title: Naming words and their substitutions
+    video:
+      uniq_id: mm4t1in
+      url: m4/m4t1/M4T1.mp4
+      voiceover: |
+        Let me tell you a short story about a person named 'John'.
+        John woke up in the morning. John went to the store. John bought some bread. John paid for the bread. John came back home and John ate the bread.
+
+        Don't you feel the word John is very repetitive?
+        Here is where we need to use a substitute word for John. A pronoun is a substitute for the noun. A pronoun is a word used in the place of a noun to avoid repetition and it makes the sentence sound less repetitive.
+
+        There are many types of pronouns which are important in their own way, and each serves a specific purpose in communication. However, personal pronouns are generally considered the most important type of pronouns; they  indicate the gender, number, and person of the subject or object. They help us to communicate more effectively by avoiding repetitive use of nouns. Personal pronouns can also be used to show respect and sensitivity towards individuals' gender identities and cultural backgrounds.
+        Overall, pronouns are an important tool for effective and efficient communication in English, allowing speakers and writers to convey meaning clearly and concisely.
+
+    sections:
+      - uniq_id: mm4t1r1
+        title: Read
+        tech:
+        type: text-reading
+
+        instructions_as_text: Personal pronouns and classifications
+        chunks:
+          - content:
+              - |
+                <br>Pronouns are an essential part of communication, and they play a significant role in how we express ourselves and interact with others.                
+                <ul><li>Personal pronouns refer to specific people or things and indicate the person's role in the conversation. Personal pronouns can be categorised into three persons: first person, second person, and third person.</li>
+                    <li>The use of personal pronouns can help to establish a connection between the speaker and the audience, and can help to convey the tone and intent of the message being conveyed. For example, the use of first-person pronouns like "I" or "we" can create a sense of intimacy and personal connection, while the use of third-person pronouns like "he" or "she" can create a more formal tone.</li>
+                    <li>Overall, while all types of pronouns are important in communication, personal pronouns are the most crucial as they convey essential information about the people or things being referred to, and they help us to communicate more effectively and respectfully.</li></ul>
+
+          - content:
+              - image_url: m4/m4t1/First_person.png
+                text: |
+                  <ul><li>First person pronouns refer to the speaker or writer, such as <i>"I,"</i> <i>"we,"</i> and <i>"us."</i></ul>
+
+              - image_url: m4/m4t1/You_second_person.jpg
+                text: |
+                  <ul><li>Second person pronouns refer to the person or people being spoken to, such as <i>"you, your."</i></ul>
+
+              - image_url: m4/m4t1/Third_person_1.jpg
+                text: |
+                  <ul><li>Third person pronouns refer to someone or something being spoken about, such as <i>"he,"</i> <i>"she,"</i> <i>"it,"</i> <i>"they,"</i> and <i>"them."</i></ul>
+              - |
+                <ul><li>It's important to use the correct pronouns for individuals and to be respectful of their gender identity. For example, some individuals may prefer to use gender-neutral pronouns such as "they" or "them" instead of traditional binary pronouns like "he" or "she."</li></ul>
+                <b>Examples:</b>               
+                <ul>
+                 <li>Veda is my friend. I enjoy her company.</li>
+                 <li>Prince is a dog. He is very friendly.</li>
+                 <li>Sid is a student. This book belongs to him</li></ul>
+
+          - content:
+              - |
+                <br><b><u>Person and Pronouns</u></b><br>
+                Now let us dig deeper and understand Singular, Plural and Subject and Object pronouns. Observe the table below.
+
+              - table:
+                  -
+                    - ""
+                    - <b>Person</b>
+                    - <b>Personal Pronoun</b>
+                    - <b>Personal Pronoun</b>
+                  -
+                    - ""
+                    - ""
+                    - <b>Subject</b>
+                    - <b>Object</b>
+                  -
+                    - <b>Singular</b>
+                    - 1st
+                    - i
+                    - me
+                  -
+                    - <b>Singular</b>
+                    - 2nd 
+                    - you
+                    - you
+                  -
+                    - <b>Singular</b>
+                    - 3rd
+                    - he, she, it
+                    - him, her, it
+                  -
+                    - <b>Plural</b>
+                    - 1st
+                    - we
+                    - us
+                  -
+                    - <b>Plural</b>
+                    - 2nd 
+                    - you
+                    - you
+                  -
+                    - <b>Plural</b>
+                    - 3rd
+                    - they
+                    - them
+
+      - uniq_id: mm4t1r2
+        instructions_as_text: We will now learn more about the other types of pronouns
+        type: text-reading
+        title: Read
+
+        chunks:
+          - content: 
+              - |
+                <br><b><u>Reflexive pronouns:</u></b><br>
+                  These are used instead of an object pronoun when the object is the same person or thing as the subject. This is by adding self or selves to personal pronouns from them. The subject is the doer and receiver of the action<br>
+                  Myself, yourself, themselves, ourself, ourselves, himself and herself<br>
+                  <b>Examples:</b>
+                  <ul>
+                   <li>I cut myself while shaving.</li>
+                   <li>They built the house themselves.</li>
+                   <li>We tested the product ourselves.</li></ul>
+                
+          - content: 
+              - |
+                <br><b><u>Demonstrative Pronouns:</u></b><br>
+                  They refer to the nouns for which they are used. These are used for things near or closely connected to the subject, or for things further away.<br>
+                  <b>Examples:</b>
+                  <ul>
+                   <li>This is my pen and that is yours.</li>
+                   <li>This is the same book, which I read sometime back.</li>
+                   <li>Those are the documents I need for the auditing.</li></ul>
+
+          - content: 
+              - |
+                <br><b><u>Interrogative Pronouns</u></b><br>
+                  They are used in questions – who, which, whose<br>
+                  <b>Examples:</b>
+                    <ul>
+                     <li>Who is the thief?</li>
+                     <li> Which dish do you prefer?</li>
+                     <li> Whose responsibility is it to conduct employee onboarding?</li></ul>
+
+          - content: 
+              - |
+                <br><b><u>Relative Pronouns</u></b><br>
+                  They refer to nouns mentioned before them.<br>
+                  <b>Examples:</b>
+                  <ul>
+                   <li>He is the boy who danced at the party.</li>
+                   <li> This is the bungalow, which my uncle has bought.</li>
+                   <li> This is our CEO, who has just returned from our head office in the USA.</li></ul>
+    
+              
+          - content: 
+              - |
+                <br><b><u>Indefinite Pronouns</u></b><br>
+                  These do not have any definite nouns. These are used to talk about people/things in a very general way, especially because we can't or do not want to identify them.<br>
+                  They are like someone, anybody, something, somebody, everybody<br>
+                  <b>Examples:</b>
+                  <ul>
+                   <li>Everyone is coming to the party.</li>
+                   <li> Each of us will participate.</li>
+                   <li> Someone needs to review the financial statements.</li></ul>
+
+      - uniq_id: mm4t1p1
+        title: Write
+        subtitle: Practice 1
+        tech: Tech instructions – The users should be able to drag the green box or highlight the correct answer in green. After completing all 6, correct ones remain in green and the wrong ones turn red.  Correct answers are in green.
+
+        type: multiple_choice_q_a
+        capture_q_a: yes
+
+        instructions_as_text: You will see six sentences below. Identify the pronoun or the naming word substitute in the sentence by choosing the right word.
+        score: 0
+
+        chunks:
+          - content:
+              - questions:
+
+                  - question: 1. Betsy herself/myself has quit the sales team.
+                    ans:
+                      - herself
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - herself
+                      - myself
+                  - question: 2. Those/That social media post received a high engagement rate.
+                    ans:
+                      - That
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Those
+                      - That
+                  - question: 3. Everything/Each was properly documented in the audit report.
+                    ans:
+                      -Everything
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Everything
+                      - Each
+                  - question: 4. The expense report this/that was submitted without proper receipts was rejected.
+                    ans:
+                      - that
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - this
+                      - that
+                  - question: 5. Where/Whom can I find the employee handbook?
+                    ans:
+                      - Where
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Where
+                      - Whom
+                  - question: 6. Everything/Each department should provide supporting documentation for their expenses.
+                    ans:
+                      - Each
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Everything
+                      - Each
+
+      - uniq_id: mm4t1wp2
+        title: Write
+        subtitle: Practice 2
+        tech: Tech instructions – The users should be able to drag and drop the answers to fill in the blank spaces. After final submission, correct answers can be highlighted in green and wrong answers can be highlighted in red.
+        instructions_as_text: |
+            The sentences below don’t have pronouns. Choose the correct one from the list and click on it to save.
+          
+        type: q_ans_drop_down
+
+        capture_q_a: yes
+
+        chunks:
+          - content:
+
+              - questions:
+
+                  - question: 1. $select$ was promoted to a higher position after demonstrating exceptional leadership skills.
+                    ans:
+                      - He was promoted to a higher position after demonstrating exceptional leadership skills.
+                    bold_ans:
+                      - <span style="background:lightgreen;">He</span> was promoted to a higher position after demonstrating exceptional leadership skills.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Several
+                      - Why
+                      - who
+                      - herself
+                      - He
+                      - I
+                      - They
+                      - These
+
+                  - question: 2. $select$ did the employee resign from their position?
+                    ans:
+                      - Why did the employee resign from their position?
+                    bold_ans:
+                      - <span style="background:lightgreen;">Why</span> did the employee resign from their position?
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Several
+                      - Why
+                      - who
+                      - herself
+                      - He
+                      - I
+                      - They
+                      - These
+
+                  - question: 3. She $select$ conducted the performance evaluations for her team members.
+                    ans:
+                      - She herself conducted the performance evaluations for her team members.
+                    bold_ans:
+                      - She <span style="background:lightgreen;">herself</span> conducted the performance evaluations for her team members.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Several
+                      - Why
+                      - who
+                      - herself
+                      - He
+                      - I
+                      - They
+                      - These
+                  - question: 4. $select$ are the ones who are visiting us tomorrow.
+                    ans:
+                      - They are the ones who are visiting us tomorrow.
+                    bold_ans:
+                      - <span style="background:lightgreen;">They</span> are the ones who are visiting us tomorrow.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Several
+                      - Why
+                      - who
+                      - herself
+                      - He
+                      - I
+                      - They
+                      - These
+
+                  - question: 5. $select$ employees were interviewed as part of the audit investigation.
+                    ans:
+                      - Several employees were interviewed as part of the audit investigation.
+                    bold_ans: 
+                      - <span style="background:lightgreen;">Several</span> employees were interviewed as part of the audit investigation.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Several
+                      - Why
+                      - who
+                      - herself
+                      - He
+                      - I
+                      - They
+                      - These
+
+                  - question: 6. $select$ cookies are delicious.
+                    ans:
+                      - These cookies are delicious.
+                    bold_ans:
+                      - <span style="background:lightgreen;">These</span> cookies are delicious.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Several
+                      - Why
+                      - who
+                      - herself
+                      - He
+                      - I
+                      - They
+                      - These
+                  - question: 7. $select$ focus on sustainable waste management solutions.
+                    ans:
+                      - I focus on sustainable waste management solutions.
+                    bold_ans:
+                      - <span style="background:lightgreen;">I</span> focus on sustainable waste management solutions.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Several
+                      - Why
+                      - who
+                      - herself
+                      - He
+                      - I
+                      - They
+                      - These
+
+                  - question: 8. The team is collaborating with a sales manager $select$ is good at achieving sales targets.
+                    ans:
+                      - The team is collaborating with a sales manager who is good at achieving sales targets.
+                    bold_ans:
+                      - The team is collaborating with a sales manager <span style="background:lightgreen;">who</span> is good at achieving sales targets.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Several
+                      - Why
+                      - who
+                      - herself
+                      - He
+                      - I
+                      - They
+                      - These
+
+      - uniq_id: mm4t1lp3
+        type: listen-write-correct-version
+        title: Listen
+        subtitle: Practice 3
+        tech: Tech instructions – Check if the answers are correct after they write and submit. Highlight the mistakes in red for a few seconds and then display the correct version.
+        score: 0
+        compare_sentence: yes
+        chunks:
+          - instructions_as_text: |
+              Listen to the passage. They do not have pronouns. The nouns are repeated.
+              Does it sound correct?
+              It doesn't, right.
+              Add the appropriate pronouns and write the corrected version below.
+            listen_now: yes
+            audio_url: mm4/mm4t1/MM4_T1_R2.mp3
+            voiceover: |
+              <p>There was a diligent and experienced auditor named Sarah. Sarah worked for a reputable auditing firm and was known for Sarah's attention to detail and thoroughness in Sarah's work. One day, Sarah was assigned to conduct an audit of a large manufacturing company. Sarah carefully reviewed the financial statements and identified several discrepancies in the company's financial records. Sarah presented Sarah's findings to the audit team and recommended necessary adjustments. Sarah's findings were crucial in uncovering potential fraud and financial irregularities in the company. Sarah's meticulous work and attention to detail helped the company strengthen the company's internal controls and improve financial reporting practices. Sarah's dedication, expertise, and professionalism were highly appreciated by Sarah's colleagues and the company's management.</p>
+
+            content:
+             - questions:
+                - question: |
+                    There was a diligent and experienced auditor named Sarah. $blank$ worked for a reputable auditing firm and was known for $blank$ attention to detail and thoroughness in $blank$ work. One day, Sarah was assigned to conduct an audit of a large manufacturing company. $blank$ carefully reviewed the financial statements and identified several discrepancies in the company's financial records. Sarah presented $blank$ findings to the audit team and recommended necessary adjustments. $blank$ findings were crucial in uncovering potential fraud and financial irregularities in the company. Sarah's meticulous work and attention to detail helped the company strengthen $blank$ internal controls and improve financial reporting practices. $blank$ dedication, expertise, and professionalism were highly appreciated by $blank$ colleagues and the company's management.
+                  ans: |
+                    There was a diligent and experienced auditor named Sarah. She worked for a reputable auditing firm and was known for her attention to detail and thoroughness in her work. One day, Sarah was assigned to conduct an audit of a large manufacturing company. She carefully reviewed the financial statements and identified several discrepancies in the company's financial records. Sarah presented her findings to the audit team and recommended necessary adjustments. Her findings were crucial in uncovering potential fraud and financial irregularities in the company. Sarah's meticulous work and attention to detail helped the company strengthen its internal controls and improve financial reporting practices. Her dedication, expertise, and professionalism were highly appreciated by her colleagues and the company's management.
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans: |
+                    There was a diligent and experienced auditor named Sarah. <span style="background:lightgreen;">She</span> worked for a reputable auditing firm and was known for <span style="background:lightgreen;">her</span> attention to detail and thoroughness in <span style="background:lightgreen;">her</span> work. One day, Sarah was assigned to conduct an audit of a large manufacturing company. <span style="background:lightgreen;">She</span> carefully reviewed the financial statements and identified several discrepancies in the company's financial records. Sarah presented <span style="background:lightgreen;">her</span> findings to the audit team and recommended necessary adjustments. <span style="background:lightgreen;">Her</span> findings were crucial in uncovering potential fraud and financial irregularities in the company. Sarah's meticulous work and attention to detail helped the company strengthen <span style="background:lightgreen;">its</span> internal controls and improve financial reporting practices. <span style="background:lightgreen;">Her</span> dedication, expertise, and professionalism were highly appreciated by <span style="background:lightgreen;">her</span> colleagues and the company's management.
+
+      - uniq_id: mm4t1sp4
+        title: Speak
+        subtitle: Practice 4
+        tech: Tech instructions – The users will read, write the correct version and then speak. Check if the answers are correct after they write and submit. Highlight the mistakes in red. Enable the speak  now button after they correct all the grammar mistakes.
+        type: read-write-correct-version-speak
+        score: 0
+        chunks:
+          - instructions_as_text: |
+                The pronouns used in the following passage are wrong. Read carefully, and change to appropriate pronouns, write the corrected version below and speak out.               
+        
+            content:              
+              - question_passage: |
+                   I studied English in my first school, but I don't remember something from there. We had one teacher who always brought music tapes and she played it for we to learn the words. I think they were her favourite songs, but in our class some one really understood the words. She put us in groups to discuss the songs, but anyone talked about something  different in his groups and someone was trying to practise English. I only remember the words of one song that went like that: 'You can't always get what you want, but if you try sometimes, you get what you need.' That were interesting words, and obviously, I did learn something from those teacher.                
+              - instructions_as_text: |
+                   You can write the corrected version below and then speak out.
+
+              - questions:
+                - question: |
+                     I studied English in my first school, but I don't remember $blank$ from there. We had one teacher who always brought music tapes and she played it for $blank$ to learn the words. I think they were her favourite songs, but in our class $blank$ really understood the words. She put us in groups to discuss the songs, but $blank$ talked about something  different in $blank$ groups and $blank$ was trying to practise English. I only remember the words of one song that went like $blank$ : 'You can't always get what you want, but if you try sometimes, you get what you need.' $blank$ were interesting words, and obviously, I did learn something from $blank$ teacher.
+                 
+                  tech: corrected version
+
+                  ans: |
+                     I studied English in my first school, but I don't remember anything from there. We had one teacher who always brought music tapes and she played it for us to learn the words. I think they were her favourite songs, but in our class none really understood the words. She put us in groups to discuss the songs, but everyone talked about something  different in their groups and none was trying to practise English. I only remember the words of one song that went like this : 'You can't always get what you want, but if you try sometimes, you get what you need.' Those were interesting words, and obviously, I did learn something from that teacher.
+                  bold_ans: |
+                     I studied English in my first school, but I don't remember <span style="background:lightgreen;">anything</span> from there. We had one teacher who always brought music tapes and she played it for <span style="background:lightgreen;">us</span> to learn the words. I think they were her favourite songs, but in our class <span style="background:lightgreen;">none</span> really understood the words. She put us in groups to discuss the songs, but <span style="background:lightgreen;">everyone</span> talked about something  different in <span style="background:lightgreen;">their</span> groups and <span style="background:lightgreen;">none</span> was trying to practise English. I only remember the words of one song that went like <span style="background:lightgreen;">this</span> : ‘You can't always get what you want, but if you try sometimes, you get what you need.' <span style="background:lightgreen;">Those</span> were interesting words, and obviously, I did learn something from <span style="background:lightgreen;">that</span> teacher.
+                 
+                  user_ans: []                  
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  write_ans_check: true
+                  user_write_ans: []
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  grammar_check: yes
+                  record_time_limit_in_mins: 1
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 1.</b><br>
+        <b>All the best for Topic 2!</b></p>

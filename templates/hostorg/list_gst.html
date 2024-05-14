@@ -1,0 +1,64 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+{% block css %}
+  <style>
+    .cont {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+  </style>
+{% endblock css %}
+{% block content %}
+
+
+  <div class="flex space-x-4">
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Gst</h1>
+    {% if perms.hostorg.add_gst %}
+
+      <a class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" href="{% url 'create_gst'  %}">New Gst</a>
+    {% endif %}
+
+  </div>
+
+  <div class="relative overflow-x-auto shadow-md sm:rounded-lg"><table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+    <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+      <tr>
+        <th class="px-3">Action</th>
+        <th class="px-3">Title</th>
+        <th class="px-3">Description</th>
+        <th class="px-3">Percentage</th>
+      </tr>
+    </thead>
+    {% for obj in objs %}
+
+      <tr>
+        <td class="px-3">
+
+          {% if perms.hostorg.change_gst %}
+
+            <a class="text-blue-600 visited:text-purple-600" href="{% url 'update_gst' pk=obj.id %}">Update</a>
+          {% endif %}
+          {% if perms.hostorg.delete_gst %}
+
+            | <a class="text-blue-600 visited:text-purple-600" href="{% url 'delete_gst' pk=obj.id %}">Delete</a>
+          {% endif %}
+
+        </td>
+
+        <td class="px-3">
+
+          <a class="text-blue-600 visited:text-purple-600" href="{% url 'detail_gst' pk=obj.id %}">{{obj.title}}</a>
+
+        </td>
+        <td class="px-3">{{obj.description}}</td>
+        <td class="px-3">{{obj.perc}}</td>
+      </tr>
+
+    {% endfor %}
+
+  </table></div>
+
+{% endblock %}
+

@@ -1,0 +1,192 @@
+mod: Module 6
+uniq_id: mm6
+assess:
+  title: Assessment6
+  uniq_id: mm6as
+  pass_weightage: 40
+  sections:
+    - title: Read and write
+      uniq_id: mm6asrw1
+      type: q_ans_drop_down
+      score_weightage: 60
+      score_obtained: ''
+      capture_q_a: yes
+      tech: "Tech – It can be a multiple choice question. After final submission, highlight wrong answers in red and show the correct version. Correct answers are highlighted in green for your reference."
+      chunks:
+        - instructions_as_text: For each sentence, choose the single best relationship word as the answer.
+          score: 0
+          content:
+            - questions: 
+                - question: 1. I'll be ready to leave $select$ about twenty minutes.
+                  ans:
+                  - I'll be ready to leave in about twenty minutes.
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - I'll be ready to leave <span style="background:lightgreen;">in</span> about twenty minutes.
+                  options:
+
+                    - in
+                    - "on"
+                    - at
+
+                - question: 2. I think she spent the entire afternoon $select$ the phone.
+                  ans:
+                  - I think she spent the entire afternoon on the phone.
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - I think she spent the entire afternoon <span style="background:lightgreen;">on</span> the phone.  
+                  options:
+
+                    - "on"
+                    - in
+                    - at
+                - question: 3. Accurate bookkeeping is an essential part $select$ the accounting process.
+                  ans:
+                  - Accurate bookkeeping is an essential part of the accounting process.
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - Accurate bookkeeping is an essential part <span style="background:lightgreen;">of</span> the accounting process.  
+                  options:
+
+                    - about
+                    - to
+                    - of
+                - question: 4. Gavi stayed up $select$ two in the morning to finish the assignment.
+                  ans:
+                  - Gavi stayed up until two in the morning to finish the assignment.
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - Gavi stayed up <span style="background:lightgreen;">until</span> two in the morning to finish the assignment.
+                  options:
+
+                    - since
+                    - for
+                    - until
+                - question: 5. Ankit usually travels to his hometown from the hostel $select$ train.
+                  ans:
+                  - Ankit usually travels to his hometown from the hostel by train.
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - Ankit usually travels to his hometown from the hostel <span style="background:lightgreen;">by</span> train.
+                  options:
+
+                    - by
+                    - at
+                    - with
+                - question: 6. The professor from South Africa amazed the engineering students $select$ her stories.
+                  ans:
+                  - The professor from South Africa amazed the engineering students with her stories.
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - The professor from South Africa amazed the engineering students <span style="background:lightgreen;">with</span> her stories.
+                  options:
+
+                    - from
+                    - of
+                    - with
+                - question: 7. It's been raining $select$ yesterday morning.
+                  ans:
+                  - It's been raining since yesterday morning.
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - It's been raining <span style="background:lightgreen;">since</span> yesterday morning.
+                  options:
+
+                    - since
+                    - for
+                    - until
+                - question: 8. The idea for the new product came $select$ customer feedback.
+                  ans:
+                  - The idea for the new product came from customer feedback.
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - The idea for the new product came <span style="background:lightgreen;">from</span> customer feedback.
+                  options:
+
+                    - for
+                    - from
+                    - of
+
+    - title: Listen and Speak
+      tech: "Tech – Grammar check and show corrected version."
+      uniq_id: mm6asls1
+      type: form_story_using_words
+      score_weightage: 40
+      grammar_check: yes
+      instructions_as_text: Listen to this audio byte and build a story using the three characters given below.
+
+      chunks:
+        - instructions_as_text: |
+            Here are a few common conjunctions and prepositions. You have to use at least 5 prepositions and 5 conjunctions to build a story of 10 to 12 sentences.<br>            
+        
+          listen_now: yes
+          audio_url: mm6/MM6_AR1_1.mp3
+          voiceover: |
+            <ol>
+             <li>Sam is the silent but dependable person in the group.</li>
+             <li>Sid is the irritating person in the group and always thinks he is right. But he usually takes care of everyone.</li>
+             <li>Dia is sweet but she always forgets things and worries.</li></ol>
+
+        
+          content:
+            - questions:
+                - question:
+                    <b>Prepositions</b><br>
+                    by, for, among, in spite of, during, in, at, on, with, except, through, according to<br>
+                    <b>Conjunctions</b><br>
+                    and, but, by, for, as well as, however, because, or, so that, after, than, if
+                        
+                    
+                  ans: []
+                  user_ans: []
+                  grammar_checked_ans: []
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  is_correct: ''
+                  write_here: yes
+                  speak_now: yes
+                  grammar_check: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  no_of_sentences: 10
+                  record_time_limit_in_mins: 1
+                  multi_word_phrases: true
+                  no_of_prowords : 5
+                  no_of_conwords : 5
+                  prowords:
+                  - by
+                  - from
+                  - among
+                  - in spite of
+                  - during
+                  - in
+                  - at
+                  - "on"
+                  - with
+                  - except
+                  - through
+                  - according to
+                  conwords :
+                  - and
+                  - but
+                  - by 
+                  - for 
+                  - as well as 
+                  - however
+                  - because 
+                  - or 
+                  - so that
+                  - after
+                  - than
+                  - if

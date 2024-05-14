@@ -1,0 +1,130 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+{% block content %}
+
+  {% if inst_obj %}
+
+    {% include "org/_inst_tabs.html" with inst=inst_obj %}
+  {% endif %}
+
+
+  <div class="flex items-baseline place-content-between">
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Student Onboarding Detail</h1>
+    <a href="{{cancel_url}}" class="text-blue-600 visited:text-purple-600">Back</a>
+  </div>
+
+  <div class="grid grid-cols-1 gap-y-4 mt-8">
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      <div>Institution: {{inst_obj.title}}</div>
+
+      <div>Title: {{obj.title}}</div>
+      <div>Date: {{obj.dt}}</div>
+      <div>Status:
+
+        {% if obj.status == "new" %}
+
+          <span class="bg-red-100 text-red-800 text-md font-medium me-2 px-2.5 py-0.5 rounded dark:bg-red-900 dark:text-red-300">{{obj.status}}</span>
+        {% endif %}
+        {% if obj.status == "fin_approved" %}
+
+          <span class="bg-yellow-100 text-yellow-800 text-md font-medium me-2 px-2.5 py-0.5 rounded dark:bg-yellow-900 dark:text-yellow-300">{{obj.status}}</span>
+        {% endif %}
+        {% if obj.status == "onboarded" %}
+
+          <span class="bg-green-100 text-green-800 text-md font-medium me-2 px-2.5 py-0.5 rounded dark:bg-green-900 dark:text-green-300">{{obj.status}}</span>
+        {% endif %}
+      </div>
+      <div>Contract:
+        {% if obj.contract %}
+
+          <a class="text-blue-600 visited:text-purple-600" href="{{obj.contract.url}}">{{obj.contract}}</a>
+        {% endif %}
+      </div>
+      <div>Proforma Invoice:
+        {% if obj.proforma_inv %}
+
+          <a class="text-blue-600 visited:text-purple-600" href="{{obj.proforma_inv.url}}">{{obj.proforma_inv}}</a>
+        {% endif %}
+      </div>
+
+    </div>
+
+
+
+    {% if obj.invoice_num %}
+
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+        <div>Invoice Number: {{obj.invoice_num|default_if_none:""}}</div>
+        <div>Invoice Date: {{obj.invoice_dt|default_if_none:""}}</div>
+        <div>Payment Mode: {{obj.payment_mode|default_if_none:""}}</div>
+        <div>Transaction Identifier: {{obj.txn_id|default_if_none:""}}</div>
+        <div>Amount: {{obj.amount|default_if_none:""}}</div>
+        <div>Is Part Payment: {{obj.is_part_payment|default_if_none:""|yesno}}</div>
+        <div>Remarks: {{obj.remarks|default_if_none:""}}</div>
+
+
+        <div>Tax Invoices:
+          <ul>
+
+            {% for tax_inv in tax_invs %}
+
+              <li><a class="text-blue-600 visited:text-purple-600" href="{{tax_inv.tax_inv.url}}">Click for tax invoice</a></li>
+            {% endfor %}
+          </ul>
+
+
+        </div>
+
+      </div>
+    {% endif %}
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>Dept: {{obj.dept}}</div>
+      <div>Student Csv File:
+        {% if obj.stu_csv_file %}
+
+          <a class="text-blue-600 visited:text-purple-600" href="{{obj.stu_csv_file.url}}">Click for Student csv file</a>
+        {% endif %}
+
+      </div>
+
+    </div>
+
+    <div class="relative overflow-x-auto shadow-md sm:rounded-lg"><table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+      <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+
+        <tr>
+          <th class="px-3">Name</th>
+          <th class="px-3">Email</th>
+          <th class="px-3">Ph</th>
+          <th class="px-3">Gender</th>
+          <th class="px-3">Roll No.</th>
+          <th class="px-3">Dept</th>
+          <th class="px-3">Paid ?</th>
+          <th class="px-3">Course Start</th>
+          <th class="px-3">Course End</th>
+        </tr>
+      </thead>
+      {% for stu in students  %}
+        <tr>
+          <td class="px-3">{{stu.full_name}}</td>
+          <td class="px-3">{{stu.email}}</td>
+          <td class="px-3">{{stu.ph}}</td>
+          <td class="px-3">{{stu.gender}}</td>
+          <td class="px-3">{{stu.roll_no}}</td>
+          <td class="px-3">{{stu.dept}}</td>
+          <td class="px-3">{{stu.paid_ind|default_if_none:""}}</td>
+
+          <td class="px-3">{{stu.start_dt|date:'d-m-Y'}}</td>
+          <td class="px-3">{{stu.end_dt|date:'d-m-Y'}}</td>
+
+        </tr>
+      {% endfor %}
+    </table></div>
+  </div>
+{% endblock content %}

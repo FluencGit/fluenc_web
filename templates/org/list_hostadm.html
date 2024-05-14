@@ -1,0 +1,71 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+{% block content %}
+
+
+  <div class="flex space-x-4">
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Host Admin</h1>
+    {% if perms.hostorg.add_hostadm %}
+
+      <a class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" href="{% url 'create_hostadm'  %}">New Host Admin</a>
+    {% endif %}
+
+  </div>
+  <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+    <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+
+      <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+
+
+
+        <tr>
+          <th class="px-3">Action</th>
+          <th class="px-3">Full Name</th>
+          <th class="px-3">Group</th>
+          <th class="px-3">Position</th>
+          <th class="px-3">Email</th>
+          <th class="px-3">Phone</th>
+          <th class="px-3">User</th>
+        </tr>
+      </thead>
+
+      {% for adm in mainadms %}
+
+        <tr>
+          <td class="px-3">
+
+
+            {% if perms.hostorg.change_hostadm %}
+
+
+              <a class="text-blue-600 visited:text-purple-600" href="{% url 'update_hostadm' pk=adm.id %}">Update</a>
+            {% endif %}
+            {% if perms.hostorg.delete_hostadm %}
+
+              | <a class="text-blue-600 visited:text-purple-600" href="{% url 'delete_hostadm' pk=adm.id %}">Delete</a>
+            {% endif %}
+
+            {% if perms.hostorg.change_hostadm %}
+
+              | <a class="text-blue-600 visited:text-purple-600" href="{% url 'changepwd_hostadm' pk=adm.id %}">Change Password</a>
+            {% endif %}
+
+          </td>
+          <td class="px-3">
+
+            <a class="text-blue-600 visited:text-purple-600" href="{% url 'detail_hostadm' pk=adm.id %}">{{adm.full_name}}</a>
+          </td>
+          <td class="px-3">{{adm.grp2|default_if_none:""}}</td>
+
+          <td class="px-3">{{adm.position}}</td>
+          <td class="px-3">{{adm.email}}</td>
+          <td class="px-3">{{adm.ph}}</td>
+          <td class="px-3">{{adm.user}}</td>
+        </tr>
+
+      {% endfor %}
+
+    </table></div>
+
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+
+{% block content %}
+
+  <div class="flex space-x-4">
+
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white"> {% if adm %} Update {% else %} New {% endif %} Host Admin </h1>
+  </div>
+
+  {% include "org/_non_fld_err.html" with form_non_fld_errors=form.non_field_errors %}
+
+  <form action="" method="post" novalidate>
+    {% csrf_token %}
+
+    <div class="grid grid-cols-1 md:w-2/3 gap-4 mt-8">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        {% include "org/_fld.html" with fld=form.full_name %}
+        {% include "org/_fld.html" with fld=form.grp2 %}
+      </div>
+
+      <fieldset>
+        <legend>Employment Info:</legend>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {% include "org/_fld.html" with fld=form.emp_id %}
+          {% include "org/_fld.html" with fld=form.position %}
+
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Contact:</legend>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+
+          {% include "org/_fld.html" with fld=form.email %}
+          {% include "org/_fld.html" with fld=form.ph %}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Identification:</legend>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          {% include "org/_fld.html" with fld=form.aadhaar %}
+          {% include "org/_fld.html" with fld=form.pan_no %}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Address:</legend>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          {% include "org/_fld.html" with fld=form.line1 %}
+          {% include "org/_fld.html" with fld=form.line2 %}
+          {% include "org/_fld.html" with fld=form.city %}
+          {% include "org/_fld.html" with fld=form.state_prov %}
+          {% include "org/_fld.html" with fld=form.country %}
+          {% include "org/_fld.html" with fld=form.pincode %}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Credentials:</legend>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          {% include "org/_fld.html" with fld=form.password %}
+          {% include "org/_fld.html" with fld=form.confirm_password %}
+        </div>
+      </fieldset>
+
+    </div>
+
+    <div class="flex space-x-4 items-baseline mt-8">
+
+      <input type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" value="Save">
+      <a href="{{cancel_url}}" class="text-blue-600 visited:text-purple-600">Cancel</a>
+    </div>
+
+  </form>
+
+{% endblock %}

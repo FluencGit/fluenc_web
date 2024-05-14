@@ -1,0 +1,12 @@
+<div class="">
+  {{fld.label_tag}}
+  {{fld}}
+  {% if field.help_text %}
+    <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ field.help_text|safe }}</p>
+  {% endif %}  <ul>
+
+    {% for err in fld.errors %}
+      <li class="mt-2 text-sm text-red-600 dark:text-red-500">{{err}}</li>
+    {% endfor %}
+  </ul>
+</div>

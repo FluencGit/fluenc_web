@@ -1,0 +1,110 @@
+
+{% extends "org/base.html" %}
+{% load static %}
+
+
+{% block content %}
+
+
+  <div class="flex items-baseline place-content-between">
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Ticket Detail</h1>
+    <a href="{{cancel_url}}" class="text-blue-600 visited:text-purple-600">Back</a>
+  </div>
+
+  <div class="grid grid-cols-1 gap-y-4 mt-8">
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div><span class="font-semibold">Issue Summary: </span>{{obj.issue_summ}}</div>
+      <div><span class="font-semibold">Issue Description: </span>{{obj.issue_desc}}</div>
+      <div><span class="font-semibold">Issue Category: </span>{{obj.cat}}</div>
+      <div><span class="font-semibold">Issue Date: </span>{{obj.issue_dt|date:'d-m-Y'}}</div>
+      <div><span class="font-semibold">Assigned To: </span>{{obj.assigned_to|default_if_none:""}}</div>
+      <div><span class="font-semibold">Status: </span>
+
+
+        {% if obj.status == "new" %}
+
+          <span class="bg-red-100 text-red-800 text-md font-medium me-2 px-2.5 py-0.5 rounded dark:bg-red-900 dark:text-red-300">{{obj.status}}</span>
+        {% endif %}
+        {% if obj.status == "assigned" or obj.status == "reassigned"  %}
+
+          <span class="bg-blue-100 text-blue-800 text-md font-medium me-2 px-2.5 py-0.5 rounded dark:bg-blue-900 dark:text-blue-300">{{obj.status}}</span>
+
+        {% endif %}
+        {% if obj.status == "wip"   %}
+
+          <span class="bg-yellow-100 text-yellow-800 text-md font-medium me-2 px-2.5 py-0.5 rounded dark:bg-yellow-900 dark:text-yellow-300">{{obj.status}}</span>
+        {% endif %}
+        {% if obj.status == "closed" %}
+
+          <span class="bg-green-100 text-green-800 text-md font-medium me-2 px-2.5 py-0.5 rounded dark:bg-green-900 dark:text-green-300">{{obj.status}}</span>
+        {% endif %}
+        {% if obj.status == "cancelled" %}
+
+          <span class="bg-gray-100 text-gray-800 text-md font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-gray-300">{{obj.status}}</span>
+        {% endif %}
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+
+      <div><span class="font-semibold">Institution: </span>{{obj.institution|default_if_none:""}}</div>
+      <div><span class="font-semibold">Dept: </span>{{obj.dept|default_if_none:""}}</div>
+      <div><span class="font-semibold">Student: </span>{{obj.student|default_if_none:""}}</div>
+      <div><span class="font-semibold">Institution Admin: </span>{{obj.inst_adm|default_if_none:""}}</div>
+      <div><span class="font-semibold">Dept Admin: </span>{{obj.dept_adm|default_if_none:""}}</div>
+
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      <div><span class="font-semibold">Logged By: </span>{{obj.logged_by|default_if_none:""}}</div>
+      <div><span class="font-semibold">Updated By: </span>{{obj.updated_by|default_if_none:""}}</div>
+    </div>
+
+  </div>
+
+  {% if comments %}
+
+
+    <div class="mt-8">
+
+      <p>Updates:</p>
+
+
+      <div class="relative overflow-x-auto shadow-md sm:rounded-lg mt-4">
+        <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+            <tr>
+              <th class="px-3">Comment</th>
+              <th class="px-3">Host Admin</th>
+              <th class="px-3">Institution Admin</th>
+              <th class="px-3">Dept Admin</th>
+              <th class="px-3">Student</th>
+              <th class="px-3">Updated By</th>
+              <th class="px-3">Created</th>
+              <th class="px-3">Modified</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            {% for x in comments  %}
+              <tr>
+
+                <td class="px-3">{{x.comment}} </td>
+                <td class="px-3">{{x.host_adm|default_if_none:""}} </td>
+                <td class="px-3">{{x.inst_adm|default_if_none:""}} </td>
+                <td class="px-3">{{x.dept_adm|default_if_none:""}} </td>
+                <td class="px-3">{{x.student|default_if_none:""}} </td>
+                <td class="px-3">{{x.updated_by}} </td>
+                <td class="px-3">{{x.created}} </td>
+                <td class="px-3">{{x.modified}} </td>
+              </tr>
+            {% endfor %}
+
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  {% endif %}
+{% endblock content %}

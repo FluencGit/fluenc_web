@@ -1,0 +1,161 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+{% block content %}
+
+
+
+  <div id="id_content">  {% if inst_obj %}
+
+    {% include "org/_inst_tabs.html" with inst=inst_obj %}
+  {% endif %}
+
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Pricing
+
+      {% if inst_obj  %}
+
+        {% if dept_obj %}
+
+          (Dept level)
+        {% else %}
+          (Institution level)
+        {% endif %}
+
+      {% else %}
+        (Platform level)
+
+      {% endif %}
+
+    </h1>
+
+    {% if inst_obj %}
+      <div class="flex space-x-4 mt-4">
+        <div><span class="font-semibold">Institute DB Id:</span> {{inst_obj.id}}</div>
+        <div><span class="font-semibold">Institute:</span> {{inst_obj.title}}</div>
+        <div><span class="font-semibold">Id:</span> {{inst_obj.uniq_id}}</div>
+      </div>
+
+    {% endif %}
+
+    {% if dept_obj %}
+
+      <div class="flex space-x-4 mt-4">
+        <div><span class="font-semibold">Dept DB Id</span>: {{dept_obj.id}}</div>
+        <div><span class="font-semibold">Title</span>: {{dept_obj.title}}</div>
+        <div><span class="font-semibold">Desc</span>: {{dept_obj.description}}</div>
+        <div><span class="font-semibold">Domain</span>: {{dept_obj.domain}}</div>
+        <div><span class="font-semibold">Paid?</span>: {{dept_obj.paid_ind}}</div>
+      </div>
+
+    {% endif %}
+
+    {% if pricing_p %}
+
+      <p class="font-semibold dark:text-white ">Current Platform Pricing</p>
+
+      <div class="grid grid-cols-2 md:w-2/3 gap-4 mt-4 mb-4">
+        <div>Price: {{pricing_p.price}}</div>
+        <div>Discount %: {{pricing_p.disc_perc}}</div>
+
+        <div>Intra state taxes:
+
+          {% for tax in pricing_p.intra_st_taxes.all  %}
+            {{tax}}
+          {% endfor %}
+        </div>
+        <div>Inter state taxes:
+
+          {% for tax in pricing_p.inter_st_taxes.all  %}
+            {{tax}}
+          {% endfor %}
+        </div>
+        <div>Price (incl gst): {{pricing_p.get_price_incl_gst}}</div>
+      </div>
+    {% endif %}
+
+
+    {% if pricing_i %}
+
+
+      <p class="font-semibold dark:text-white ">Current Institution Pricing</p>
+
+      <div class="grid grid-cols-2 md:w-2/3 gap-4 mt-4 mb-4">
+        <div>Price: {{pricing_i.price}}</div>
+        <div>Discount %: {{pricing_i.disc_perc}}</div>
+
+        <div>Intra state taxes:
+
+          {% for tax in pricing_i.intra_st_taxes.all  %}
+            {{tax}}
+          {% endfor %}
+        </div>
+        <div>Inter state taxes:
+
+          {% for tax in pricing_i.inter_st_taxes.all  %}
+            {{tax}}
+          {% endfor %}
+        </div>
+        <div>Price (incl gst): {{pricing_i.get_price_incl_gst}}</div>
+      </div>
+    {% endif %}
+
+    {% if pricing_d %}
+
+      <p class="font-semibold dark:text-white ">Current Department Pricing</p>
+
+      <div class="grid grid-cols-2 md:w-2/3 gap-4 mt-4 mb-4">
+        <div>Price: {{pricing_d.price}}</div>
+        <div>Discount %: {{pricing_d.disc_perc}}</div>
+
+        <div>Intra state taxes:
+
+          {% for tax in pricing_d.intra_st_taxes.all  %}
+            {{tax}}
+          {% endfor %}
+        </div>
+        <div>Inter state taxes:
+
+          {% for tax in pricing_d.inter_st_taxes.all  %}
+            {{tax}}
+          {% endfor %}
+        </div>
+        <div>Price (incl gst): {{pricing_d.get_price_incl_gst}}</div>
+      </div>
+    {% endif %}
+
+    <p class="font-semibold dark:text-white">Update Price</p>
+    {% include "org/_non_fld_err.html" with form_non_fld_errors=form.non_field_errors %}
+
+    <form action="" enctype="multipart/form-data" method="post" novalidate="novalidate">
+
+      {% csrf_token %}
+
+      <div class="grid grid-cols-1 md:w-2/3 gap-4 mt-4">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          {% for hidden in form.hidden_fields %}
+            {{ hidden }}
+          {% endfor %}
+{# Include the visible fields #}
+          {% for field in form.visible_fields %}
+            {% include "org/_fld.html" with fld=field %}
+          {% endfor %}
+
+        </div>
+
+        <div class="flex space-x-4 items-baseline mt-8">
+          <input type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" value="Save">
+          {% if inst_obj %}
+
+            <a href="{% url 'detail_institution' pk=inst_obj.id %}">Cancel</a>
+          {% else %}
+            <a href="/">Cancel</a>
+
+          {% endif %}
+        </div>
+
+      </div>
+    </form>
+  </div>
+{% endblock content %}

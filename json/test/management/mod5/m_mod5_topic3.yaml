@@ -1,0 +1,440 @@
+mod: Module 5
+uniq_id: mm5
+topics:
+  - name: Topic 3
+    title: Modals and Modifying words
+    uniq_id: mm5t3
+    order: 3    
+    video:
+      uniq_id: mm5t3in
+      url: m5/m5t3/M5T3.mp4
+      voiceover: |
+        Shall we talk about modal verbs?
+        Did you know that the word 'can' is a modal verb?
+
+        But what are these modals?
+
+        Modal verbs are one of the most important sections of English grammar. When a speaker is speaking about possibility and probability, or making requests, making offers or asking for permissions they use modal verbs.
+
+        The modal verbs are actually different from the normal verbs, that is because modal verbs are not used separately. They do not reflect a certain action or state and are always used along with other action words. They also do not have tenses like Action verbs. They are the Emoticons of language.
+
+        Modal verbs are not main verbs but are helping verbs that indicate various levels of concepts like certainty, possibility, duty.
+        Modal verbs have only one form. They do not change for person or tense.
+        Modal verbs cannot be used alone, without a main verb in a sentence, except in short answers:
+        For example-
+        • "Can you see him?"
+        • " Yes, I can."
+        • "Should I call him?"
+        • "No, you shouldn't.
+
+    sections:
+      - title: Read
+        uniq_id: mm5t3r1
+
+        type: text-reading
+
+        chunks:
+          - instructions_as_text: |
+              Modals - The Emoticons of language
+              Let us look at them in detail
+              Use of Can, Could, May and Might
+            content:
+              - cards:
+                  - expression:
+                      image_url: m5/m5t3/Ability.jpg
+                      text: Ability or capacity
+                      modal: Can
+                    ex: |
+                      <ul><li><b>Can</b> you read French?</li>
+                          <li>The project manager <b>can</b> allocate resources effectively to meet project deadlines.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Possibility.jpg
+                      text: |
+                        Possibility of an action or event.( May is usually used to refer to a less likely possibility than Can)
+                      modal: Can, May
+                    ex: |
+                      <ul><li><b>Can</b> this be true?</li>
+                          <li>The CEO <b>may</b> approve the budget proposal for the upcoming fiscal year.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/A_wish.jpg
+                      text: A wish
+                      modal: May
+                    ex: |
+                      <ul><li><b>May</b> you live happily.</li>
+                          <li><b>May</b> your product launch be successful.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Could_might.jpg
+                      text: Past equivalents of Can and May
+                      modal: Could, Might
+                    ex: |
+                      <ul><li>I <b>could</b> swim across the lake when I was young.</li>
+                          <li>Rajesh <b>might</b> have considered outsourcing certain functions last month.</li></ul>
+
+                  - expression:
+                      image_url:
+                      text: Less positive versions of Can and May
+                      modal: Could, Might
+                    ex: |
+                      <ul><li>It <b>might</b> rain tonight.</li>
+                          <li>I <b>could</b> attend the seminar on Data Analytics.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/permission.jpg
+                      text: Permission, to make a request
+                      modal: Could
+                    ex: |
+                      <ul><li><b>Could</b> you pass me the water jug?</li>
+                          <li><b>Could</b> you please provide me with the latest sales report for review?</li></ul>
+
+      - title: Read
+        uniq_id: mm5t3r2
+
+        type: text-reading
+
+        chunks:
+          - instructions_as_text: |
+              Use of Shall, Will, Would, Should, Ought to and Must
+            content:
+              - cards:
+                  - expression:
+                      image_url: m5/m5t3/simple_future.jpg
+                      text: The simple future
+                      modal: Will, Shall
+                    ex: |
+                      <ul><li>When <b>shall</b> we see you again?</li>
+                          <li>The finance manager <b>will</b> prepare the budget for the next fiscal year.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Questions_in_the_first-person.jpg
+                      text: Questions in the first-person
+                      modal: Shall
+                    ex: |
+                      <ul><li><b>Shall</b> I open the window?</li>
+                          <li><b>Shall</b> I schedule a meeting with the client to discuss their requirements?</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Making_suggestions.png
+                      text: |
+                        Making suggestions,
+                        Making an offer
+                        Asking for advice
+                      modal: Shall
+                    ex: |
+                      <ul><li><b>Shall</b> we go out for dinner tonight?</li>
+                          <li>We <b>shall</b> we explore new marketing strategies to increase customer engagement?</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Willingness_promise.png
+                      text: Willingness, promise, determination, threat, and refusal
+                      modal: Will
+                    ex: |
+                      <ul><li>I <b>will</b> lend you the money tomorrow.</li>
+                          <li>The CEO <b>will</b> present the annual performance report to the board of directors next month.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Past_equivalents_of_Shall_and_Will.png
+                      text: Past equivalents of Shall and Will
+                      modal: Would, Should
+                    ex: |
+                      <ul><li>You <b>should</b> keep your promise.</li>
+                          <li>The sales manager mentioned that if the sales team had met their targets, they <b>would</b> have received a bonus.</li></ul>
+                  - expression:
+                      image_url: m5/m5t3/Advice.png
+                      text: Advice, Make recommendations, Duty
+                      modal: Should, Ought to
+                    ex: |
+                      <ul><li>I feel you <b>should</b> think twice.</li>
+                          <li>You <b>ought to</b> conduct a thorough market analysis before launching the new product.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Obligation.jpg
+                      text: Obligation, Necessity
+                      modal: Ought to, Need to
+                    ex: |
+                      <ul><li>You <b>ought to</b> follow the rules.</li>
+                          <li>The team <b>needs to</b> complete the project deliverables by the deadline.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Urgency_or_importance_in_a_situation.jpg
+                      text: |
+                        Urgency or importance in a situation,
+                        Strong obligation or necessity
+                      modal: Must
+                    ex: |
+                      <ul><li>You <b>must</b> be responsible.</li>
+                          <li>All employees <b>must</b> adhere to the company's code of conduct and ethics policy.</li></ul>
+
+      - title: Write
+        subtitle: Practice 1
+        tech: "Tech instructions - Grammar check"
+        uniq_id: mm5t3p1
+        type: form_sentence_using_modal
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Form sentences using these Modals.
+            content:
+              - questions:
+
+                  - question: Can
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: May
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: Might
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: Shall
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: Will
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: Should
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: Must
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+      - title: Listen
+        instructions_as_text: Modifying words
+        uniq_id: mm5t3r3
+        type: audio_bytes
+        chunks:
+          - voiceover: |
+              <p>Modifying words or Adverbs play an important role in communication as they modify verbs, adjectives, and other adverbs to provide additional information about the action or state being described.</p>
+              <ul><li><i>For example, consider the following sentence without an adverb:</i></li>
+                  <li><b><i>"She walked to the store."</i></b></li>
+                  <li>This sentence is grammatically correct and conveys the basic information that she walked to the store. However, it doesn't provide any additional details about how she walked, how long it took, or how she felt while walking.</li>
+              
+                  <li><i>Now, consider the following sentences with adverbs:</i></li>
+                  <li><b><i>"She briskly walked to the store in just ten minutes, feeling energised."</i></b></li>
+                  <li>These adverbs add more details about the action and provide a clearer picture of what happened. The word "briskly" modifies the verb "walked" to indicate the pace of the action, "just" modifies the time frame to provide a more specific detail, and "energised" modifies the feeling to indicate her emotional state during the action.</li></ul>
+
+            audio_url: mm5/mm5t3/MM5_T3_R2.mp3
+            listen_now: yes
+
+      - title: Read
+        uniq_id: mm5t3r4
+        type: text-reading
+        chunks:
+
+          - instructions_as_text: Let us understand them better
+            content: |
+              <p><b><u>Modifying words</u></b><br>
+              Adverbs are one of the four major word classes, along with nouns, verbs and adjectives. We use<br> adverbs to add more information about a verb, an adjective or another adverb. They are usually<br> words ending in <b>ly.</b></p>
+              <p>Here are some examples.
+               <ul>
+                <li>Please move it <b>carefully.</b></li>
+                <li>Sheela swims <b>well.</b></li>
+                <li>Rehan runs <b>fast.</b></li>
+                <li>I haven't met her <b>recently.</b></li></ul></p>
+
+          - content: 
+              - |
+                <p><b><u>Adverbs: meanings and functions</u></b></p>
+                <p>Adverbs have many different meanings and functions. They are especially important for indicating<br> the time, manner, place, degree and frequency of something.</p>
+
+              - table:
+                  -
+                    - Time
+                    - The marketing team will launch the new advertising campaign <b>Soon</b>.
+                  -
+                    - Manner
+                    - The team lead <b>effortlessly</b> resolved conflicts among team members to maintain a harmonious work environment.
+                  -
+                    - Place
+                    - The restaurant is <b>nearby</b>.
+                  -
+                    - Degree
+                    - The financial statements were adjusted <b>marginally</b> to reflect changes in accounting policies.
+                  -
+                    - Frequency
+                    - We conduct safety inspections <b>periodically</b>.
+
+
+      - title: Write
+        subtitle: Practice 2
+        uniq_id: mm5t3wp2
+        tech: "Tech instructions – Users will drag and drop the words into the blanks. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+
+        type: q_ans_drop_down
+        capture_q_a: yes
+
+        score: 0
+
+        chunks:
+        - instructions_as_text: Choose an appropriate adverb from the list below. 
+            
+          content:
+            - questions:
+
+                - question: 1. The manager $select$ holds meetings every Monday morning to discuss project progress.
+                  options:
+                    - always
+                    - never
+                    - usually
+                    - once
+                    - often
+                  ans:
+                    - The manager usually holds meetings every Monday morning to discuss project progress.
+                  bold_ans:
+                    - The manager <span style="background:lightgreen;">usually</span> holds meetings every Monday morning to discuss project progress.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: 2. The CEO  $select$ compromises on quality and always insists on high standards.
+                  options:
+                    - always
+                    - never
+                    - usually
+                    - once
+                    - often
+                  ans:
+                    - The CEO never compromises on quality and always insists on high standards.
+                  bold_ans:
+                    - The CEO <span style="background:lightgreen;">never</span> compromises on quality and always insists on high standards.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: 3. I have been to the client outlet just $select$ for the branding internship.
+                  options:
+                    - always
+                    - never
+                    - usually
+                    - once
+                    - often
+                  ans:
+                    - I have been to the client outlet just once for the branding internship.
+                  bold_ans:
+                    - I have been to the client outlet just <span style="background:lightgreen;">once</span> for the branding internship.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: 4. The HR manager  $select$ ensures that new employees receive onboarding training.
+                  options:
+                    - always
+                    - never
+                    - usually
+                    - once
+                    - often
+                  ans:
+                    - The HR manager always ensures that new employees receive onboarding training.
+                  bold_ans:
+                    - The HR manager <span style="background:lightgreen;">always</span> ensures that new employees receive onboarding training.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: 5. My college project work is in the tech park. I visit them $select$ .
+                  options:
+                    - always
+                    - never
+                    - usually
+                    - once
+                    - often
+                  ans:
+                     - My college project work is in the tech park. I visit them often .
+                  bold_ans:
+                     - My college project work is in the tech park. I visit them <span style="background:lightgreen;">often</span> .
+                  user_ans: []
+                  is_correct: ''
+
+      - uniq_id: mm5t3lp3
+        title: Listen
+        subtitle: Practice 3
+        tech: "Tech instructions - Grammar check"
+        type: audio_bytes
+
+        chunks:
+          - audio_url: mm5/mm5t3/MM5_T3_R3.mp3
+            instructions_as_text: |
+              Can you do anything creative? 
+              For example, can you sing, dance, play a musical instrument, paint, draw, or write poetry?
+              You might become famous tomorrow.
+              Listen to this audio byte about how I became famous and then you can speak about how you are going to develop your skills to become famous like me.
+            listen_now: yes
+
+            voiceover: |
+              Hi, I am Michael and I have a keen interest in finance. I <b>can</b> analyse problems with ease and I <b>used to</b> dream of making a difference in the world through my financial skills. My mother has said that I <b>would</b> manage my pocket money wisely even as a kid. Once, I enrolled in an international finance competition and I had a strong urge that I <b>must</b> win the competition. I know that I <b>have to</b> use my creativity and financial knowledge to build a winning investment portfolio for the competition. I <b>ought to</b> carefully research and analyse different investment options, making sure they are optimised for returns. During the competition, my investment portfolio performed exceptionally well, showcasing its profitability. My portfolio generated profits with precision and efficiency, impressing the judges and the audience alike. My hard work paid off and I won the competition. It gained me widespread recognition in the finance community. I also <b>should</b> express my gratitude to my mentors and teachers who always supported me in my financial endeavours.
+
+      - uniq_id: mm5t3sp4
+        title: Speak
+        subtitle: Practice 4
+        tech: "Tech instructions - Grammar check"
+
+        type: form_story_using_words
+        chunks:
+        - instructions_as_text: |
+            Express some of your abilities and capacities using the below mentioned Modals. Write down first in the space provided  in about 10-12 sentences and then you can speak the same. 
+
+          content:
+   
+            - questions:
+                - question: 
+                  words:
+                    - Can
+                    - Could
+                    - May
+                    - Might
+                    - Shall
+                    - Will
+                    - Would
+                    - Should
+                    - Ought to
+                    - Must
+
+                  ans: []
+                  user_ans: []
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  is_correct: '' 
+                  write_here: yes
+                  speak_now: yes
+                  grammar_check: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  no_of_sentences: 10
+                  record_time_limit_in_mins: 1
+          
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 3.<br>
+           All the best for Pronunciation and Vocabulary!</b></p>
+
+
+

@@ -1,0 +1,23 @@
+{% extends "org/base.html" %}
+{% load static %}
+
+
+{% block content %}
+
+
+  <div class="flex items-baseline place-content-between">
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Tax class Detail</h1>
+    <a href="{{cancel_url}}" class="text-blue-600 visited:text-purple-600">Back</a>
+  </div>
+
+  <div class="grid grid-cols-1 gap-y-4 mt-8">
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      <div><span class="font-semibold">Title : </span>{{obj.title}}</div>
+      <div><span class="font-semibold">Description : </span>{{obj.description}}</div>
+      <div><span class="font-semibold">Percent : </span>{{obj.perc}}</div>
+
+    </div>
+  </div>
+{% endblock content %}
