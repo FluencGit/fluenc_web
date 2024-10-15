@@ -1,0 +1,103 @@
+mod: Module 1
+uniq_id: eim1
+assess:
+  uniq_id: eim1as
+  title: Assessment1
+  pass_weightage: 40
+  sections:
+  - uniq_id: eim1asrw1
+    title: Read and Write
+    score_weightage: 60
+    score_obtained: ''
+    type: radiobox_checkbox_q_a
+    capture_q_a: yes
+    tech: This exercise can be a choice question with 2 options. Check box or tick box
+    chunks:
+      - instructions_as_text: Which of the following are Smart tips to fluent English?
+        content:
+          - questions:
+              - question: 
+                options:
+                - Learn tips for healthy lifestyle
+                - Be a Confident Speaker
+                - Don't worry about starting trouble
+                - Think positive and attract abundance
+                - Develop your vocabulary
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Be a Confident Speaker
+                - Don't worry about starting trouble
+                - Develop your vocabulary
+                multiple_ans: yes
+
+      - instructions_as_text: Tick on the correct greetings according to the situations.
+        content:
+          - questions:
+              - question: 1. Greeting your Team lead.
+                options:
+                - Good morning, thank you for meeting me.
+                - Hello, how have you been?
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Good morning, thank you for meeting me.
+              - question: 2. Meeting a close friend after many years
+                options:
+                - Hi, it's great to see you.
+                - Good evening, how are you feeling today?
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Hi, it's great to see you.
+              - question: 3.  Presentation in front of your client
+                options:
+                - Hello, I'm delighted to meet you today.
+                - Good evening all, thank you for this opportunity.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Good evening all, thank you for this opportunity.
+
+  - uniq_id: eim1asls1
+    score_weightage: 40
+    title: Listen and Speak
+    tech: The check for this will be grammarly and it should not exceed 5 sentences.
+    type: speak_now
+    chunks:
+    - type: listen_now
+      listen_now: yes
+      instructions_as_text: |
+        Listen carefully to this short yet effective self-introduction.
+      voiceover: |
+        I am Lisa, currently pursuing my bachelor's degree in computer science. I am constantly striving to learn more about emerging technologies such as AI, robotics, and renewable energy. I love reading books and spending time with nature. I am a firm believer in the power of teamwork and enjoy working with people from diverse backgrounds and perspectives.
+      audio_url: em1/EM1_AR1.mp3
+
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                Now speak a short and crisp one of your own based on what you have learnt. Note, it should not be longer than 5 sentences. You can use the space provided to write before you speak.
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+
+              write_here: yes
+              speak_now: yes
+              grammar_check: yes
+              no_of_sentences: 5
+              no_of_retries: 3
+              no_times_recorded: 0  
+              record_time_limit_in_mins: 1            
+
+    meta: |
+      Scoring weightage - They can move to the next module if they score 40%. If not, they can try again.
+      Read and write - 60%
+      Grammar in Listen and speak - 40%

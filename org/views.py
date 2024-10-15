@@ -4,14 +4,14 @@ import django_filters
 from django.core.paginator import Paginator
 from django.db.models import Avg, Sum, Count
 from django.db.models import OuterRef, Subquery
-from django.db.models.functions import JSONObject
+from django.db.models.functions import JSONObject, Upper
 from django.forms import inlineformset_factory
 from django.core.exceptions import PermissionDenied
 from django.core.files.uploadedfile import InMemoryUploadedFile
 from django_fsm import TransitionNotAllowed
 import pdfkit
 from rest_framework.renderers import BaseRenderer
-from rest_framework.decorators import action
+from rest_framework.decorators import action, api_view, authentication_classes
 
 import collections
 import csv
@@ -44,7 +44,7 @@ from django.db import transaction
 from django.db.models import Q
 from django.forms.models import model_to_dict
 from django.http import HttpResponse, HttpResponseRedirect, JsonResponse, Http404
-from django.shortcuts import render, reverse, get_object_or_404
+from django.shortcuts import render, reverse, get_object_or_404, redirect
 from django.utils import timezone
 from django_readers import pairs, qs, specs
 from pydub import AudioSegment
@@ -69,7 +69,7 @@ from hostorg.models import (
     Manual,
 )
 from module.models import Industry
-
+from firebase_admin import auth
 from .forms import DeptFormset, CreateInstForm, UpdateInstForm, DeptMdlForm
 from .models import (
     CourseDuration,
@@ -97,6 +97,7 @@ from .models import (
     SuAdmChangeNotify,
     ChangeNotify,
 )
+from . import serializers
 from .serializers import (
     InstitutionSerializer,
     NewStuModAssessSerializer,
@@ -122,7 +123,11 @@ from .serializers import (
 )
 
 from drfpasswordless.models import CallbackToken
-
+from verification.models import NewUser
+from firebase_admin import auth as firebase_auth
+from django.contrib.auth import authenticate, login
+# from verification.emailservice import EmailService
+import time
 CUST_USER = get_user_model()
 
 import logging
@@ -230,7 +235,7 @@ def stumodprog_list(request):
     """
     List all code snippets, or create a new snippet.
     """
-
+    
     # from request.user -> student
     # group check
     student = Student.objects.get(user=request.user)
@@ -415,12 +420,13 @@ def get_pass_percent(inst):
 
 # used
 @api_view(["GET", "PUT"])
+@permission_classes([AllowAny])
 def student_detail(request):
     # looks like we need to pass inst id as well
 
     # print(request.user)
     student = None
-
+    # return request
     try:
         student = Student.objects.select_related("institution").get(user=request.user)
     except Student.DoesNotExist:
@@ -618,9 +624,9 @@ def department(request):
 @api_view(["GET"])
 @permission_classes((AllowAny,))
 def getregisteredstudentinfo(request):
-    institutionid = request.query_params["institutionid"]
-    rollno = request.query_params["rollno"]
-    ph = request.query_params["phone"]
+    institutionid = request.query_params["institutionid"].strip().upper()
+    rollno = request.query_params["rollno"].strip().upper()
+    ph = request.query_params["phone"].strip().replace(" ", "")
     # logger.info(str(institutionid))
     # logger.info(str(rollno))
     # logger.info(str(ph))
@@ -637,8 +643,9 @@ def getregisteredstudentinfo(request):
             json_object = json.dumps(data, indent=4)
             return HttpResponse(json_object, content_type="application/json")
         logger.info("Id is " + str(inst.id))
-        stu = Student.objects.select_related("stu_onboard").get(
-            institution_id=inst.id, roll_no=rollno
+        stu = Student.objects.select_related("stu_onboard").annotate(
+                upper_roll_no=Upper('roll_no')).get(
+            institution_id=inst.id, upper_roll_no=rollno
         )
 
         # check student is via student onboarding
@@ -659,10 +666,10 @@ def getregisteredstudentinfo(request):
         json_object = json.dumps(data, indent=4)
         return HttpResponse(json_object, content_type="application/json")
     else:
-        if "+91" in ph:
-            ph = ph
-        else:
-            ph = "+91" + ph
+        # if "+91" in ph:
+        #     ph = ph
+        # else:
+        #     ph = "+91" + ph
 
         if ph != stu.ph:
             data = {}
@@ -699,9 +706,9 @@ def getregisteredstudentinfo(request):
 @api_view(["GET"])
 @permission_classes((AllowAny,))
 def getunregisteredstudentinfo(request):
-    institutionid = request.query_params["institutionid"]
-    rollno = request.query_params["rollno"]
-    ph = request.query_params["phone"]
+    institutionid = request.query_params["institutionid"].strip().upper()
+    rollno = request.query_params["rollno"].strip().upper()
+    ph = request.query_params["phone"].strip().replace(" ", "")
     # logger.info(str(institutionid))
     # logger.info(str(rollno))
     # logger.info(str(ph))
@@ -718,8 +725,9 @@ def getunregisteredstudentinfo(request):
             json_object = json.dumps(data, indent=4)
             return HttpResponse(json_object, content_type="application/json")
 
-        studentcount = Student.objects.filter(
-            institution_id=industry.id, roll_no=rollno
+        studentcount = Student.objects.annotate(
+                upper_roll_no=Upper('roll_no')).filter(
+            institution_id=industry.id, upper_roll_no=rollno
         ).count()
 
         if studentcount > 0:
@@ -742,7 +750,8 @@ def getunregisteredstudentinfo(request):
             return HttpResponse(json_object, content_type="application/json")
 
         logger.info("Id is " + str(industry.id))
-        stu = Student.objects.get(institution_id=industry.id, roll_no=rollno, ph=ph)
+        stu = Student.objects.annotate(
+                upper_roll_no=Upper('roll_no')).get(institution_id=industry.id, upper_roll_no=rollno, ph=ph)
     except Student.DoesNotExist:
         stu = None
     if stu is None:
@@ -825,7 +834,7 @@ def getstudentinfo(request):
 @permission_classes((AllowAny,))
 def insertstudentinfo(request):
     collegeid = request.data.get("collegeid")
-    rollno = request.data.get("rollno")
+    rollno = request.data.get("rollno").strip()
     agreed_to_terms = request.data.get("agreed_to_terms")
     gender = request.data.get("gender")
     year_of_study = request.data.get("year_of_study")
@@ -1005,7 +1014,7 @@ def updateintrovideo(request):
 @permission_classes((AllowAny,))
 def updatestudentinfo(request):
     collegeid = request.data.get("collegeid")
-    rollno = request.data.get("rollno")
+    rollno = request.data.get("rollno").strip()
     agreed_to_terms = request.data.get("agreed_to_terms")
     paid_ind = request.data.get("paid_ind")
 
@@ -3104,20 +3113,20 @@ class StudentForm(forms.ModelForm):
     def clean_ph(self):
         ph = self.cleaned_data["ph"]
 
-        ph_pat = re.compile(r"(\d{10})|(\+91\d{10})|(\+91\s{1}\d{10})")
+        ph_pat = re.compile(r"(\d{10})|(\+91\d{10})|(\+91\s{1}\d{10})|(\+\d{1,3}\s?\d{4,14})")
         if not ph_pat.fullmatch(ph):
             raise forms.ValidationError(
-                "Invalid Phone number. Valid Phone number formats are- xxxxxxxxxx, +91xxxxxxxxxx, +91 xxxxxxxxxx, where x is any digit."
+                "Invalid Phone number. Valid formats are: xxxxxxxxxx (India), +91xxxxxxxxxx, +91 xxxxxxxxxx, or international formats such as +<CountryCode> <Number>."
             )
 
         # assuming india phone nums only
         if ph:
             ph = ph.strip()
-            if len(ph) <= 10 and not ph.startswith("+91"):
-                ph = "+91{}".format(ph)
-            elif ph.startswith("+91"):
-                # skip if country code already present
-                pass
+            # if len(ph) <= 10 and not ph.startswith("+91"):
+            #     ph = "+91{}".format(ph)
+            # elif ph.startswith("+91"):
+            #     # skip if country code already present
+            #     pass
 
         return ph
 
@@ -4367,7 +4376,7 @@ def update_dept_pricing(request, inst, dept):
 
 def send_sms_with_callback_token(user, mobile_token, **kwargs):
     today = datetime.now().date()
-
+ 
     try:
         stu = Student.objects.get(
             user=user
@@ -4378,7 +4387,7 @@ def send_sms_with_callback_token(user, mobile_token, **kwargs):
         # logger.error("no valid course is present for the user - %s", user.mobile)
         # return False
         raise Exception("no_student_assoc")
-
+ 
     mobile_no = ""
     if user.mobile.startswith("+91") and len(user.mobile) == 13:
         mobile_no = user.mobile[3:]
@@ -4386,11 +4395,13 @@ def send_sms_with_callback_token(user, mobile_token, **kwargs):
         mobile_no = user.mobile[2:]
     else:
         mobile_no = user.mobile
-
+ 
     assert mobile_no
-
+ 
+    # Skipping the SMS sending logic
+    # ............................................
     app_hash = settings.APP_HASH
-
+ 
     api_url = settings.SMS_API_URL
     params = {
         "username": settings.SMS_API_USERNAME,
@@ -4404,31 +4415,33 @@ def send_sms_with_callback_token(user, mobile_token, **kwargs):
         "route": "TRANS",
         "format": "JSON",
     }
-
+ 
     enc_params = urllib.parse.urlencode(params)
-
+ 
     logger.debug(enc_params)
-
+ 
     try:
         r = requests.get(f"{api_url}?{enc_params}")
-
+ 
         logger.debug("json response --%s", r.json())
-
+ 
         json_resp = r.json()
-
+ 
         # {"status":"success","message-id":["7263-635-b7d8-b1c1"],"message":"SMS Sent Successfully"}
         if json_resp.get("status") == "success":
             return True
         elif r.text:
             logger.error("json response --%s", r.json())
             return False
-
+ 
     except Exception as e:
         # raise e
         logger.exception("error while sending sms.")
         return False
+    # ...................................................................
+    
+    # Assume the SMS was sent successfully without actually sending it
     return False
-
 
 # course duration ***********
 
@@ -4515,6 +4528,7 @@ def update_inst_coursedur(request, inst):
     duration = 0
 
     qs = CourseDuration.objects.filter(Q(institution=inst_obj) | Q(institution=None))
+    students = Student.objects.filter(institution=inst)
     if qs:
         tmp_qs = list(filter(lambda x: x.institution is not None, qs))
         if tmp_qs:
@@ -4536,16 +4550,26 @@ def update_inst_coursedur(request, inst):
                 if course_dur_inst:
                     course_dur_inst.update(**form.cleaned_data)
                 else:
-                    CourseDuration(**form.cleaned_data, institution=inst_obj).create()
-
-                messages.success(request, "Course Duration created successfully.")
+                    course_dur_inst = CourseDuration.objects.create(
+                        **form.cleaned_data, institution=inst_obj
+                    )
+ 
+                # Update the course duration for all currently enrolled students
+                new_duration = form.cleaned_data['duration_in_days']
+                for student in students:
+                    if student.start_dt:
+                        student.end_dt = student.start_dt + timezone.timedelta(days=new_duration)
+                        student.duration_in_days = new_duration
+                        student.save()
+ 
+                messages.success(request, "Course Duration updated successfully.")
                 return HttpResponseRedirect(
                     reverse("detail_institution", kwargs={"pk": inst_obj.id})
                 )
             except Exception as e:
-                logger.exception("Error creating course duration.")
-                messages.error(request, f"Error creating course duration -{e}")
-
+                logger.exception("Error updating course duration.")
+                messages.error(request, f"Error updating course duration - {e}")
+ 
         else:
             logger.debug(form.errors)
     else:
@@ -4567,14 +4591,22 @@ def update_inst_coursedur(request, inst):
 
 
 class PassPercentForm(forms.Form):
-    percentage = forms.IntegerField()
+    final_percentage = forms.IntegerField()
+    module_percentage = forms.IntegerField()
+    def clean(self):
+        cleaned_data = super().clean()
+        per_cent = cleaned_data.get("final_percentage")
+        mod_per_cent = cleaned_data.get("module_percentage")
 
-    def percent(self):
-        per_cent = self.cleaned_data["percentage"]
-        if not (per_cent > 0 and per_cent <= 100):
-            raise forms.ValidationError("Pass Percentage should be > 0 and <= 100.")
+        # Validate the percentage field
+        if per_cent is not None and not (0 < per_cent <= 100):
+            self.add_error('final_percentage', "Final Percentage should be > 0 and <= 100.")
 
-        return per_cent
+        # Validate the module_percentage field
+        if mod_per_cent is not None and not (0 < mod_per_cent <= 100):
+            self.add_error('module_percentage', "Module Pass Percentage should be > 0 and <= 100.")
+
+        return cleaned_data
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -4607,9 +4639,17 @@ def update_passpercent(request):
         if form.is_valid():
             try:
                 if pass_percent:
-                    pass_percent.update(**{"percent": form.cleaned_data["percentage"]})
+                    pass_percent.update(
+                        percent=form.cleaned_data["final_percentage"],
+                        module_pass_percent=form.cleaned_data["module_percentage"] 
+                        # **{"percent": form.cleaned_data["percentage"]}
+                    )
                 else:
-                    PassPercent(**{"percent": form.cleaned_data["percentage"]}).create()
+                    PassPercent(
+                        percent=form.cleaned_data["final_percentage"],
+                        module_pass_percent=form.cleaned_data["module_percentage"]
+                        # **{"percent": form.cleaned_data["percentage"]}
+                    ).create()
 
                 messages.success(request, "Pass Percentage created successfully.")
                 return HttpResponseRedirect(reverse("home"))
@@ -4620,9 +4660,9 @@ def update_passpercent(request):
         else:
             logger.debug(form.errors)
     else:
-        initial = {"percentage": 0}
+        initial = {"final_percentage": 0, "module_percentage": 0}
         if pass_percent:
-            initial = {"percentage": pass_percent.percent}
+            initial = {"final_percentage": pass_percent.percent, "module_percentage": pass_percent.module_pass_percent}
         form = PassPercentForm(initial=initial)
 
     logger.debug(form)
@@ -4649,7 +4689,7 @@ def update_inst_passpercent(request, inst):
     pass_percent_platform = None
     pass_percent_inst = None
     percent = 0
-
+    module_pass_percent = 40
     qs = PassPercent.objects.filter(Q(institution=inst_obj) | Q(institution=None))
     if qs:
         tmp_qs = list(filter(lambda x: x.institution is not None, qs))
@@ -4662,20 +4702,26 @@ def update_inst_passpercent(request, inst):
 
         if pass_percent_inst:
             percent = pass_percent_inst.percent
+            module_pass_percent = pass_percent_inst.module_pass_percent
         elif pass_percent_platform:
             percent = pass_percent_platform.percent
-
+            module_pass_percent = pass_percent_platform.module_pass_percent
     if request.method == "POST":
         form = PassPercentForm(request.POST)
         if form.is_valid():
             try:
                 if pass_percent_inst:
                     pass_percent_inst.update(
-                        **{"percent": form.cleaned_data["percentage"]}
+                        # **{"percent": form.cleaned_data["percentage"]}
+                        percent=form.cleaned_data["final_percentage"],
+                        module_pass_percent=form.cleaned_data.get("module_percentage")  # Use default if not provided
                     )
                 else:
                     PassPercent(
-                        **{"percent": form.cleaned_data["percentage"]},
+                        # **{"percent": form.cleaned_data["percentage"]},
+                        # institution=inst_obj,
+                        percent=form.cleaned_data["final_percentage"],
+                        module_pass_percent=form.cleaned_data.get("module_percentage"),
                         institution=inst_obj,
                     ).create()
 
@@ -4690,7 +4736,7 @@ def update_inst_passpercent(request, inst):
         else:
             logger.debug(form.errors)
     else:
-        initial = {"percentage": percent}
+        initial = {"final_percentage": percent, "module_percentage": module_pass_percent}
         form = PassPercentForm(initial=initial)
 
     context = {
@@ -7922,15 +7968,15 @@ def prepare_stu_mod_comp_inst_wise(
 ):
     def get_trim_mod_uniq_id(mod_uniq_id):
         trim_mod_uniq_id = ""
-
+        print(trim_mod_uniq_id)
         pattern = r"^[a-z]m(\d{1,2})|[a-z]fas$"
         result = re.search(pattern, mod_uniq_id)
-        if result.group(1):
+        if result and result.group(1):
             trim_mod_uniq_id = f"m{result.group(1)}"
         else:
             trim_mod_uniq_id = "fas"
         return trim_mod_uniq_id
-
+            
     spec = [
         "id",
         "full_name",
@@ -8049,12 +8095,16 @@ def prepare_stu_mod_comp_inst_wise(
             #
             pattern = r"^[a-z]m(\d{1,2})|[a-z]fas$"
             result = re.search(pattern, mod_uniq_id)
+            # print("0")
             if result.group(1):
+                # print(result)
+                # print("1")
                 trim_mod_uniq_id = f"m{result.group(1)}"
             else:
+                # print("2")
                 trim_mod_uniq_id = "fas"
             uniq_mod_set.add(trim_mod_uniq_id)
-
+            # print(trim_mod_uniq_id)
             # if m.get("mod_uniq_id"):
             #     uniq_mod_set.add(m.get("mod_uniq_id"))
 
@@ -8303,7 +8353,7 @@ def stu_mod_comp_report_inst_wise(request):
     stu_ids = []
 
     scores = {}
-
+    # print("test 0")
     if request.method == "POST":
         # this is for chained dropdown
         inst_id = request.POST.get("institution")
@@ -8321,6 +8371,7 @@ def stu_mod_comp_report_inst_wise(request):
             limit_dept=limit_dept,
         )
         if form.is_valid():
+            # print("test 1")
             cd = form.cleaned_data
 
             dom = cd.get("domain")

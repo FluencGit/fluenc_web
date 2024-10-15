@@ -1027,7 +1027,7 @@ class PassPercent(TimeStampedModel):
     )
 
     percent = models.PositiveSmallIntegerField(default=60)
-
+    module_pass_percent = models.PositiveSmallIntegerField(default=40)
     @transaction.atomic
     def create(self):
         self.save()
@@ -1035,6 +1035,7 @@ class PassPercent(TimeStampedModel):
     @transaction.atomic
     def update(self, **kwargs):
         self.percent = kwargs.get("percent")
+        self.module_pass_percent = kwargs.get("module_pass_percent")
         self.save()
 
     class Meta:
@@ -1042,7 +1043,7 @@ class PassPercent(TimeStampedModel):
         verbose_name_plural = "Pass Percentages"
 
     def __str__(self):
-        return str(self.percent)
+        return str(self.percent, self.module_pass_percent)
 
 
 class InstModMap(TimeStampedModel):

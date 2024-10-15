@@ -103,6 +103,7 @@ urlpatterns = [
     path("", home_page, name="home"),
     # path("hello/", HelloView.as_view(), name="hello"),
     # path("api-token-auth/", obtain_auth_token, name="api_token_auth"),  # <-- And here
+    
 ]
 
 if settings.DEBUG:

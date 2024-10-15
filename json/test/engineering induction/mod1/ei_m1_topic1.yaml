@@ -1,0 +1,251 @@
+mod: Module 1
+topics:
+- uniq_id: eim1t1
+  order: 1
+  name: Topic 1
+  title: Smart tips to fluent English
+  video:
+    uniq_id: eim1t1in
+    url: m1/m1t1/M1T1_V1.mp4
+    code: IN EIIM1T1VR1
+    voiceover: |
+      Learners think that English is a difficult language. Let us understand some of the common reasons as to why they think so, as English is different from other languages across the globe.
+      a. Words with the same spelling can have different pronunciations in English
+      b. Grammatical "Rules" too often have exceptions
+      c. English uses a lot of Idioms, that are not meant to be taken literally
+      d. English has different dialects like American English, British English, and Australian English
+      e. Vocabulary can also differ from region to region so finding the right words can be challenging
+      Despite these challenges, there's always value in learning new languages, especially those like English which you will use commonly, socially, in college or at work. That is why it's a good idea to get some extra help when using English.
+      So, if you're keen to be a great communicator in English, consider these Smart Tips to make it easy for you.
+      If you add the following ideas to your day-to-day language learning, you will see some marked improvement.
+
+      • Don't worry too much about Making Mistakes
+      • Don't Speak Very Fast
+      • Be a Confident Speaker
+      • Don't follow written English Style / don't learn by heart
+      • Speak Spontaneously
+      • Don't worry about starting trouble
+      • Hear English Everywhere
+      • Watch Television, films, and relevant  social media
+      • Learn English idioms and phrases
+      • Converse with friends and family
+      • Develop your vocabulary
+      • Communicate with confidence
+  sections:
+  - uniq_id: eim1t1r1
+    tech: Text display, 1 min per screen, 1 tips in a screen i.e., 12 screens
+    title: Read
+    subtitle:
+    type: text-reading
+    instructions_as_text: Now that you are done listening, begin reading to understand the Smart Tips in detail.
+    chunks:
+    - content:
+      - text: |
+          <br>
+          <b>1. Don't worry too much about Making Mistakes</b><br>
+      - image_url: m1/m1t1/Tip_1.jpg
+      - text: |
+          <br>
+          As a new joiner, you might worry about making mistakes or not being understood when communicating in English, especially since it's not your native language. It's normal to feel like you're making countless mistakes, but in reality, you're likely making the same few mistakes repeatedly. It's important to overcome any shyness or hesitation. Use English as often as you can in your interactions with colleagues, clients and your seniors. The more you practise, the faster you will improve, and the easier communication will become. Clear and effective communication is essential in engineering, so embrace the learning process and focus on continuous improvement.
+
+    - content:
+      - text: |
+          <br>
+          <b>2. Don't Speak Very Fast</b><br>
+      - image_url: m1/m1t1/Tip_2.png
+      - text: |
+          <br>
+          Remember that fluency in communication is not about speaking quickly. It's more important to speak slowly and clearly rather than quickly and incoherently. If you speak too quickly with incorrect intonation or at an inappropriate pace, your colleagues and seniors might struggle to understand you. Clear communication ensures that your ideas and contributions are effectively received, which is vital in an engineering environment where precision and clarity are key.
+
+    - content:
+      - text: |
+          <br>
+          <b>3. Be a Confident Speaker</b><br>
+      - image_url: m1/m1t1/Tip_3.png
+      - text: |
+          <br>
+          As a person in a new job, speaking becomes easier when you have something meaningful to say and enjoy the conversation. Planning and rehearsing your points can boost your confidence. Maintaining a relaxed attitude is crucial; worrying too much about correctness can lead to unnecessary pauses. Adopting a positive mindset can accelerate your learning process. This positive approach will enhance your ability to communicate effectively with your team, contributing to your success in your organisation.
+
+    - content:
+      - text: |
+          <br>
+          <b>4. Don't follow written English Style / don't learn by heart</b><br>
+      - image_url: m1/m1t1/Tip_4.jpg
+      - text: |
+          <br>
+          As a fresher in a multinational company, it's important to remember that spoken English differs from formal written English. Avoid trying to speak in full, complete sentences as you would in writing. Focus on clear and concise communication that is more natural and conversational. This approach will make your interactions with colleagues more effective and help you integrate smoothly into the international work environment.
+
+    - content:
+      - text: |
+          <br>
+          <b>5. Speak Spontaneously</b><br>
+      - image_url: m1/m1t1/Tip_5.png
+      - text: |
+          <br>
+          As a new employee in a  company, avoid trying to speak by translating sentences from your native language. Speaking spontaneously is more effective. Practice by talking to yourself and rehearsing conversations or explanations you might need to give. Replay good English conversations in your mind, mimicking the intonation, stress, and rate of speech. This will help you think in English, improve your fluency, and reduce any anxiety about speaking in English.
+    - content:
+      - text: |
+          <br>
+          <b>6. Don't worry about starting trouble</b><br>
+      - image_url: m1/m1t1/Tip_6.png
+      - text: |
+          <br>
+          Even native English speakers sometimes find it challenging to get started in conversations. So, don't let initial hesitation bother you. Using discourse markers can help you manage this starting trouble. Phrases like "okay," "all right," "right then," "well," and "you know" are all examples of discourse markers used in conversation. They give you a moment to think about what you want to say next. As a fresh engineer joining a corporate environment, incorporating these markers into your speech can help you start conversations more smoothly and give you the confidence to communicate effectively with your colleagues.
+
+    - content:
+      - text: |
+          <br>
+          <b>7. Hear English Everywhere</b><br>
+      - image_url: m1/m1t1/Tip_7.jpg
+      - text: |
+          <br>
+          If you can communicate well in one language, you can certainly do so in another.  Constant exposure is essential for you to start speaking fluently.As some one who has just joined a corporate environment, the same principle applies to learning English. Hearing and listening to English as much as possible is crucial. The more English you expose yourself to, the more natural it will become for you to use it. Engage with English media, listen to your colleagues, and immerse yourself in the language. The more English you put in, the more you'll get out, enhancing your communication skills and helping you succeed in your new role.
+
+    - content:
+      - text: |
+          <br>
+          <b>8. Watch Television, films, and relevant social media</b><br>
+      - image_url: m1/m1t1/Tip_8.jpg
+      - text: |
+          <br>
+          Using television and films can be an excellent way to improve your English listening skills. The visuals help you understand the context, and you can observe the lip movements of the speakers. Try repeating what they say, imitating their intonation and rhythm. If needed, use subtitles—you'll still be hearing English even if you don't understand everything right away. Additionally, leveraging your social media can be a great way to learn communicative English. Set your Instagram, Facebook, Twitter, and other smartphone apps to English. This way, you can continue to learn the language while interacting with friends and staying updated. Integrating English into your daily activities will help you improve your language skills, making it easier to communicate effectively in your corporate role.
+    - content:
+      - text: |
+          <br>
+          <b>9. Learn English idioms and phrases</b><br>
+      - image_url: m1/m1t1/Tip_9.jpg
+      - text: |
+          <br>
+          As a recent engineering graduate, you'll encounter many aspects of the English language that aren't covered in school or college books. Idioms and phrases are extremely common in everyday conversations, especially in the workplace. Learning these can significantly improve your ability to communicate and understand your colleagues. Familiarising yourself with common idioms and phrases will make it much easier to engage in conversations and integrate smoothly into your new environment. This knowledge will enhance your communication skills, helping you collaborate more effectively with your team.
+
+    - content:
+      - text: |
+          <br>
+          <b>10. Converse with Friends and family</b><br>
+      - image_url: m1/m1t1/tip_10_image_2.jpg
+      - text: |
+          <br>
+          Practising English with your friends and family members can be incredibly beneficial for both speaking and listening skills. Engaging in regular conversations with them will not only help you improve your fluency but also boost your confidence in using English. To further enhance your language proficiency, prioritise speaking English as much as possible with supportive individuals who won't judge your language skills. This approach will create a comfortable environment for learning and allow you to refine your communication abilities essential for your professional growth in your chosen field and organisation.
+
+    - content:
+      - text: |
+          <br>
+          <b>11. Develop your vocabulary</b><br>
+      - image_url: m1/m1t1/tip_11_image_4.jpg
+      - text: |
+          <br>
+          As a new joiner, taking an active approach to learning new words is crucial for enhancing your language skills. Aim to discover around 5 new words a day, 6 days a week, which will enable you to learn about 130 new words each month. Keep a small notebook handy or use your smartphone to jot down words and expressions that you encounter while reading, studying, watching TV, or conversing with others.To sound more fluent and easily understood, practice using these words in combinations that fluent speakers commonly use. When you come across challenging words, use a dictionary or vocabulary apps to look up their definitions and correct pronunciations.
+    - content:
+      - text: |
+          <br>
+          <b>12. Communicate with confidence</b><br>
+      - image_url: m1/m1t1/Tip_12.png
+      - text: |
+          <br>
+          Breath! As a beginner joining the team, communicating confidently in English is key to effectively sharing your ideas and collaborating with colleagues and other team leads. Practice regularly, engage in conversations, and don't be afraid to make mistakes—they're part of learning. Listen actively, observe how others speak, and seek feedback to improve. Stay curious, expand your vocabulary, and use English in everyday situations. With consistent effort and a positive mindset, your confidence in English communication will grow, enhancing your professional interactions and contributing to your success in the engineering field.
+
+
+  - uniq_id: eim1t1r2
+    tech: Text display, 1 min per screen, 1 tips in a screen i.e., 12 screens
+    title: Read
+    subtitle:
+    type: text-reading
+    chunks:
+
+    - content:
+      - text: |
+          <p><b>Are you feeling confident, yet?</b></p>
+          <p><b>Commit to trying one of these smart tips today and see how much more confident it makes you in Communicating in English.</b></p>
+
+  - uniq_id: eim1t1wp1
+    tech: This exercise can be done as a multi choice question with 2 options. Correct version pops up after the user submits the answer. Check box or tick box
+    title: Write
+    subtitle: Practice 1
+    type: multiple_choice_q_a
+    capture_q_a: yes
+    total_marks: 0
+    score: 0
+    percentage: 0
+    chunks:
+      - instructions_as_text: Choose the right smart tip that matches the following scenarios.
+        content:
+          - questions:
+              - question: 1. Kunal, the team lead, advised the new joiner not to worry too much about making mistakes while speaking in English, so he was able to communicate with ease.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Don't worry too much about making mistakes
+                options:
+                - Communicate with confidence
+                - Don't worry too much about making mistakes
+              - question: 2. .Our team leader explained the complex project requirements very clearly and at a slow pace, ensuring that the new recruit was able to understand everything.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Don't speak very fast
+                options:
+                - Don't speak very fast
+                - Be a confident speaker
+              - question: 3. The new engineers came from a non-English medium background, but over time, they spoke in English with ease.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Speak Spontaneously
+                options:
+                - Speak Spontaneously
+                - Don't follow written English style/ don't learn by heart
+              - question: 4. I, as someone who has recently joined the corporate force, listened to ‘The English’ podcast everyday for an hour for two months and now my English speaking skills have drastically improved.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Hear English everywhere
+                options:
+                - Hear English everywhere
+                - Learn English idioms and phrases
+              - question: 5. Our mentor always advised the IT professionals to keep a spoken English APP in our mobile and learn new words every day, as it would really help them in professional communication and presentations.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Develop your vocabulary
+                options:
+                - Don't worry about starting trouble
+                - Develop your vocabulary
+  - uniq_id: eim1t1sp2
+    tech: |
+      Speaking for a set time of 60 seconds on a topic - Any 1 of the 5 topics displayed below. They can get 3 trials and then submit. Once they submit, Grammar check by Grammarly or similar
+    title: Speak
+    subtitle: Practice 2
+    type: speaking-on-a-topic
+    chunks:
+      - instructions_as_text_and_voiceover: There are five topics below. Choose the one you like the best and speak on it for 60 seconds. You can write before you speak. Remember the Smart tips, especially the first one - Don't worry too much about Making Mistakes.
+         You have 3 practice attempts.
+        content:
+          - questions:
+              - question: |
+                  
+                topics:
+                - 1. Discuss the specific requirements, objectives, and scope of the project you are assigned to.
+                - 2. Regular updates on progress on the project to an overseas client
+                - 3. Explain how you plan to do credit courses while working full time
+                - 4. How you are planning to keep mentally and physically fit in spite of long working hours
+                - 5. My Expectations from the job
+                options: []
+                ans: []
+                user_ans: []
+                user_selected_topic: ''
+                user_audio_1_url: ''
+                user_audio_2_url: ''
+                user_audio_3_url: ''
+                user_audio_final_url: ''
+                user_audio_final_to_text: []
+                grammar_checked_ans: []
+                write_here: yes
+                speak_now: yes
+                no_of_retries: 3
+                no_times_recorded: 0
+                grammar_check: yes
+                record_time_limit_in_mins: 1
+
+  closing: |
+    <p><b>You have successfully completed Topic 1.</b></p>
+    <p><b>All the best for Topic 2!</b></p>
