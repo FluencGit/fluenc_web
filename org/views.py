@@ -12,7 +12,7 @@ from django_fsm import TransitionNotAllowed
 import pdfkit
 from rest_framework.renderers import BaseRenderer
 from rest_framework.decorators import action, api_view, authentication_classes
-
+from rest_framework.exceptions import ValidationError 
 import collections
 import csv
 import decimal
@@ -120,13 +120,15 @@ from .serializers import (
     UpdatePaymentSerializer,
     ManualSerializer,
     CourseSummSerializer,
+    Sendotp,
+    verifyotp,
 )
 
 from drfpasswordless.models import CallbackToken
 from verification.models import NewUser
 from firebase_admin import auth as firebase_auth
 from django.contrib.auth import authenticate, login
-# from verification.emailservice import EmailService
+from verification.emailservice import EmailService
 import time
 CUST_USER = get_user_model()
 
@@ -9443,3 +9445,68 @@ def prepare_data_dump():
     )
 
     return scores
+
+# email otp code
+otp_storage = {}
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def send_otp(request):
+    if request.method == "POST":
+        serializer = Sendotp(data=request.data)
+        if serializer.is_valid():
+            try:
+                user = serializer.send_otp()
+                email_service = EmailService()
+                student_email = Student.objects.get(id=user)
+                otp = email_service.generate_otp()
+                otp_storage[student_email.email.lower().strip()] = {
+                    "otp": otp,
+                    "timestamp": time.time() 
+                }
+                to_email = student_email.email.lower().strip()
+                subject = "Your OTP for FluenC App login"
+                html_body = f"""
+                    <p>Dear {student_email.full_name},</p> 
+                    <p>Please use the OTP <b>{otp}</b> to log into the FluenC App.</p> 
+                    <p>Note - the OTP is valid for only 15 minutes, and can be used only once.</p> 
+                    <p>Regards,<br>Team FluenC</p>
+                """
+                
+                body = "Dear " +student_email.full_name + "\n\nPlease use the OTP " + otp + " to log into the FluenC App." + "\n\nNote - the OTP is valid for only 15 minutes, and can be used only once." + "\n\nRegards,\nTeam FluenC"
+                email_service.send_email(to_email,subject,body, html_body=html_body)
+                return Response({"message": "OTP sent to your registered Email Id"}, status=status.HTTP_200_OK)
+            except serializers.ValidationError as e:
+                return Response({"error": [str(e.detail[0])]}, status=status.HTTP_400_BAD_REQUEST)
+        else:
+            # Collect all serializer errors
+            error_messages = [str(error[0]) for error in serializer.errors.values()]
+            return Response({"error": error_messages}, status=status.HTTP_400_BAD_REQUEST)
+
+@api_view(["POST"])
+@permission_classes([AllowAny])   
+def verify_otp(request):
+    if request.method == "POST":
+        serializer = verifyotp(data=request.data)
+        if serializer.is_valid():
+            try:
+                user = serializer.verify_otp()
+                email_service = EmailService()
+                student_email = Student.objects.get(id=user["student"])
+                email = student_email.email.lower().strip()    
+                otp = user["otp"]
+                if email not in otp_storage or otp_storage[email]["otp"] != otp:
+                    return Response({"error": "Invalid OTP"}, status=status.HTTP_400_BAD_REQUEST)
+                timestamp = otp_storage[email]["timestamp"]
+                current_time = time.time()
+                if current_time - timestamp > 900:
+                    del otp_storage[email]
+                    return Response({"error": "OTP has expired"}, status=status.HTTP_400_BAD_REQUEST)
+                if(user):
+                    del otp_storage[email]
+                    return Response({"success": "otp verified successfully."})
+            except serializers.ValidationError as e:
+                return Response({"error": [str(e.detail[0])]}, status=status.HTTP_400_BAD_REQUEST)
+        else:
+            error_messages = [str(error[0]) for error in serializer.errors.values()]
+            return Response({"error": error_messages}, status=status.HTTP_400_BAD_REQUEST)

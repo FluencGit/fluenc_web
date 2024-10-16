@@ -23,7 +23,7 @@ from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
 # from rest_framework.authtoken.views import obtain_auth_token  # <-- Here
-from org.views import home_page
+from org.views import home_page, send_otp, verify_otp
 
 from notification.views import (
     send_notification,
@@ -103,6 +103,8 @@ urlpatterns = [
     path("", home_page, name="home"),
     # path("hello/", HelloView.as_view(), name="hello"),
     # path("api-token-auth/", obtain_auth_token, name="api_token_auth"),  # <-- And here
+    path("auth/send_otp/",send_otp,  name="sendotp"),
+    path("auth/verify_otp/",verify_otp,  name="verifyotp"),
     
 ]
 

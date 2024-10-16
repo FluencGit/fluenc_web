@@ -57,7 +57,8 @@ class NewUser(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField(unique=True)
     username = models.CharField(max_length=150, unique=True)
     phone_regex = RegexValidator(
-        regex=r"^\+91\d{10}$", message="Please enter a valid phone number"
+        regex=r"^\+\d{1,3}\d{4,14}$", 
+        message="Please enter a valid phone number with the country code"
     )
     mobile = models.CharField(validators=[], max_length=17, blank=True, unique=True)
     # need to deprecate phone_number
