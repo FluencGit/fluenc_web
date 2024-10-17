@@ -19,7 +19,8 @@ from .models import (
 
 from rest_framework.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
-
+from datetime import timedelta
+from django.utils import timezone
 class ManualSerializer(serializers.ModelSerializer):
     class Meta:
         model = Manual
@@ -653,6 +654,16 @@ class verifyotp(serializers.Serializer):
             email = self.validated_data['email'].strip().lower()
             otp = self.validated_data['otp']
             student = Student.objects.get(email__iexact = email)
+            if student.otp != otp:
+                msg = _("Invalid OTP.")
+                raise serializers.ValidationError(msg)
+            # Check if OTP has expired
+            if timezone.now() > student.otp_timestamp + timedelta(minutes=15):
+                student.otp = None  # Clear expired OTP
+                student.otp_timestamp = None
+                student.save(update_fields=['otp', 'otp_timestamp'])
+                msg = _("OTP has expired.")
+                raise serializers.ValidationError(msg)
             return {"student" : student.id, "otp": otp}
         except Student.DoesNotExist:
             msg = _("No student found with this email number.")

@@ -4399,51 +4399,51 @@ def send_sms_with_callback_token(user, mobile_token, **kwargs):
         mobile_no = user.mobile
  
     assert mobile_no
- 
+    return True
     # Skipping the SMS sending logic
     # ............................................
-    app_hash = settings.APP_HASH
- 
-    api_url = settings.SMS_API_URL
-    params = {
-        "username": settings.SMS_API_USERNAME,
-        "apikey": settings.SMS_API_KEY,
-        "sender": settings.SMS_API_SENDER,
-        "TemplateID": settings.SMS_API_TMPLID,
-        "apirequest": "Text",
-        "mobile": mobile_no,  # user.mobile.replace("+", ""),
-        # "message": f"Use this code to log in: {mobile_token}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
-        "message": f"Your OTP for logging in to FluenC App is {mobile_token}. Valid for the next 10 min. Do not share with anyone. {app_hash}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
-        "route": "TRANS",
-        "format": "JSON",
-    }
- 
-    enc_params = urllib.parse.urlencode(params)
- 
-    logger.debug(enc_params)
- 
-    try:
-        r = requests.get(f"{api_url}?{enc_params}")
- 
-        logger.debug("json response --%s", r.json())
- 
-        json_resp = r.json()
- 
-        # {"status":"success","message-id":["7263-635-b7d8-b1c1"],"message":"SMS Sent Successfully"}
-        if json_resp.get("status") == "success":
-            return True
-        elif r.text:
-            logger.error("json response --%s", r.json())
-            return False
- 
-    except Exception as e:
-        # raise e
-        logger.exception("error while sending sms.")
-        return False
-    # ...................................................................
+    # app_hash = settings.APP_HASH
     
-    # Assume the SMS was sent successfully without actually sending it
-    return False
+    # api_url = settings.SMS_API_URL
+    # params = {
+    #     "username": settings.SMS_API_USERNAME,
+    #     "apikey": settings.SMS_API_KEY,
+    #     "sender": settings.SMS_API_SENDER,
+    #     "TemplateID": settings.SMS_API_TMPLID,
+    #     "apirequest": "Text",
+    #     "mobile": mobile_no,  # user.mobile.replace("+", ""),
+    #     # "message": f"Use this code to log in: {mobile_token}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
+    #     "message": f"Your OTP for logging in to FluenC App is {mobile_token}. Valid for the next 10 min. Do not share with anyone. {app_hash}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
+    #     "route": "TRANS",
+    #     "format": "JSON",
+    # }
+ 
+    # enc_params = urllib.parse.urlencode(params)
+ 
+    # logger.debug(enc_params)
+ 
+    # try:
+    #     r = requests.get(f"{api_url}?{enc_params}")
+ 
+    #     logger.debug("json response --%s", r.json())
+ 
+    #     json_resp = r.json()
+ 
+    #     # {"status":"success","message-id":["7263-635-b7d8-b1c1"],"message":"SMS Sent Successfully"}
+    #     if json_resp.get("status") == "success":
+    #         return True
+    #     elif r.text:
+    #         logger.error("json response --%s", r.json())
+    #         return False
+ 
+    # except Exception as e:
+    #     # raise e
+    #     logger.exception("error while sending sms.")
+    #     return False
+    # # ...................................................................
+    
+    # # Assume the SMS was sent successfully without actually sending it
+    # return False
 
 # course duration ***********
 
@@ -9447,7 +9447,6 @@ def prepare_data_dump():
     return scores
 
 # email otp code
-otp_storage = {}
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
@@ -9460,10 +9459,10 @@ def send_otp(request):
                 email_service = EmailService()
                 student_email = Student.objects.get(id=user)
                 otp = email_service.generate_otp()
-                otp_storage[student_email.email.lower().strip()] = {
-                    "otp": otp,
-                    "timestamp": time.time() 
-                }
+                # Store the OTP and its timestamp in the Student model
+                student_email.otp = otp
+                student_email.otp_timestamp = timezone.now()
+                student_email.save(update_fields=['otp', 'otp_timestamp'])
                 to_email = student_email.email.lower().strip()
                 subject = "Your OTP for FluenC App login"
                 html_body = f"""
@@ -9491,19 +9490,11 @@ def verify_otp(request):
         if serializer.is_valid():
             try:
                 user = serializer.verify_otp()
-                email_service = EmailService()
                 student_email = Student.objects.get(id=user["student"])
-                email = student_email.email.lower().strip()    
-                otp = user["otp"]
-                if email not in otp_storage or otp_storage[email]["otp"] != otp:
-                    return Response({"error": "Invalid OTP"}, status=status.HTTP_400_BAD_REQUEST)
-                timestamp = otp_storage[email]["timestamp"]
-                current_time = time.time()
-                if current_time - timestamp > 900:
-                    del otp_storage[email]
-                    return Response({"error": "OTP has expired"}, status=status.HTTP_400_BAD_REQUEST)
-                if(user):
-                    del otp_storage[email]
+                if student_email:
+                    student_email.otp = None
+                    student_email.otp_timestamp = None
+                    student_email.save(update_fields=['otp', 'otp_timestamp'])  
                     return Response({"success": "otp verified successfully."})
             except serializers.ValidationError as e:
                 return Response({"error": [str(e.detail[0])]}, status=status.HTTP_400_BAD_REQUEST)

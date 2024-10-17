@@ -633,7 +633,9 @@ class Student(TimeStampedModel):
         null=True,
         default="np",
     )
-
+    # otp fields
+    otp = models.CharField(max_length=6, null=True, blank=True)
+    otp_timestamp = models.DateTimeField(null=True, blank=True)
     # course duration
     start_dt = models.DateField(blank=True, null=True)
     end_dt = models.DateField(blank=True, null=True)
