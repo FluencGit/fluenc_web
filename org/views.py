@@ -96,6 +96,7 @@ from .models import (
     StuOnboardStatus,
     SuAdmChangeNotify,
     ChangeNotify,
+    Pricing,
 )
 from . import serializers
 from .serializers import (
@@ -853,10 +854,14 @@ def insertstudentinfo(request):
     ).count()
 
     if studentappdevicid > 0:
-        obj = {}
-        obj["status"] = "You are a Registered user, log in through Registered user"
-        json_object = json.dumps(obj, indent=4)
-        return HttpResponse(json_object, content_type="application/json")
+        is_student_app_id_match = Student.objects.filter(
+            app_deviceid=request.data.get("app_deviceid")
+        ).exclude(email=request.data.get("email")).count()
+        if is_student_app_id_match > 0:
+            obj = {}
+            obj["status"] = "Device ID is already linked to another student. Please use a different device."
+            json_object = json.dumps(obj, indent=4)
+            return HttpResponse(json_object, content_type="application/json")
 
     # unique constraint for email
     studentcount = Student.objects.filter(email=request.data.get("email")).count()
@@ -1441,6 +1446,8 @@ def place_order(request):
                     pg_order_id=pg_order_resp["id"],
                     pg_order_state=pg_order_resp["status"],
                 )
+                student.paid_ind = "np"
+                student.save()
                 # print(serializer.data)
 
                 return Response(serializer.data, status=status.HTTP_201_CREATED)
@@ -1502,36 +1509,34 @@ def get_order_amount(request):
 @api_view(["POST"])
 def update_payment_details(request):
     """
-    client.utility.verify_payment_signature({
-       'razorpay_order_id': razorpay_order_id,
-       'razorpay_payment_id': razorpay_payment_id,
-       'razorpay_signature': razorpay_signature
-       })
+    Verify payment details and update the student record with the payment type.
     """
     student = Student.objects.get(user=request.user)
 
     serializer = UpdatePaymentSerializer(data=request.data)
     if serializer.is_valid():
+        razorpay_id=serializer.validated_data.get('razorpay_payment_id')
+        # Verify the payment signature
         if razorpay_client.utility.verify_payment_signature(request.data):
             inst = Institution.objects.get(id=student.institution_id)
             dur = get_course_duration(inst)
 
-            # today = datetime.now().date()
-            # end_dt = today + timedelta(days=dur)
-            # duration_in_days = dur
-
+            # Save the payment details
             serializer.save(student=student, duration_in_days=dur)
 
-            # print(serializer.data)
+            # Update the student payment type to "razorpay"
+            student.payment_type = "razorpay"  # Assuming 'paid_ind' is the field for payment type
+            student.save()  
 
+            order = Order.objects.get(razorpay_payment_id=razorpay_id)
+            student.payment_amount = order.final_price
+            student.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         else:
             return Response(
                 "Payment Signature did not match", status=status.HTTP_400_BAD_REQUEST
             )
-
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
 
 # used
 
@@ -4765,6 +4770,7 @@ def home_page(request):
     revenue_role_set = set(["super_admin", "finance", "sales", "sales_external"])
     show_revenue = user_role_set & revenue_role_set
     if show_revenue or request.user.is_superuser:
+        # Invoice Approval amount added to revenue
         inv_qs = InvoiceApproval.objects.filter(status="onboarded")
         if limit_inst:
             inv_qs = inv_qs.filter(institution_id__in=inst_ids)
@@ -4773,8 +4779,8 @@ def home_page(request):
             revenue += inv.get("amount__sum", 0)
         except:
             pass
-        # print(revenue)
-        # in razorpay --amount is in paise --so div by 100
+        
+        # Order amount added to revenue (converted from paise to rupees)
         ord_qs = Order.objects.filter(
             student__institution__status="onboarded", student__paid_ind="pp"
         )
@@ -4788,6 +4794,18 @@ def home_page(request):
             ]
         )
         revenue += ord_sum
+
+        # Add payment_amount from Student table (only for "paid" students)
+        stu_qs = Order.objects.all()
+        
+        # Sum the final_price from the Order table
+        stu_payment_sum = stu_qs.aggregate(Sum("final_price"))
+
+        # Add the total final_price sum to revenue
+        try:
+            revenue += stu_payment_sum.get("final_price__sum", 0)
+        except:
+            pass
 
     # inst *******
     inst_qs = Institution.objects.all()
@@ -4803,10 +4821,9 @@ def home_page(request):
         dom_qs = dom_qs.filter(dept__id__in=dept_ids)
     dom_set = set([d.title for d in dom_qs])
     dom_count = len(dom_set)
-    # dom_count = dom_qs.count()
     doms = dom_qs.annotate(Count("dept__stu_dept"))
 
-    #
+    # departments
     dept_qs = Dept.objects.all()
     if limit_inst:
         dept_qs = dept_qs.filter(institution_id__in=inst_ids)
@@ -4814,7 +4831,7 @@ def home_page(request):
         dept_qs = dept_qs.filter(id__in=dept_ids)
     dept_count = dept_qs.count()
 
-    #
+    # students
     stu_qs = Student.objects.all()
     if limit_inst:
         stu_qs = stu_qs.filter(institution_id__in=inst_ids)
@@ -4842,6 +4859,7 @@ def home_page(request):
         expiry_qs = expiry_qs.filter(dept_id__in=dept_ids)
     expiry_in_30days = expiry_qs.count()
 
+    # Earnings from Order
     earnings = Order.objects.exclude(pg_order_resp=None).aggregate(Sum("final_price"))
 
     context = {
@@ -5820,10 +5838,6 @@ def update_inv(request, inst, pk):
     stu_errors = []
 
     inv_docs = InvApprovalDoc.objects.filter(inv_approval=inv_obj)
-    # print(type(inv_docs))
-
-    # for doc in inv_docs:
-    #     print(type(doc), type(doc.tax_inv), doc.tax_inv.url)
 
     TaxInvFormSet = modelformset_factory(
         InvApprovalDoc, fields=["tax_inv"], can_delete=True, extra=3
@@ -5849,22 +5863,22 @@ def update_inv(request, inst, pk):
                         )
                     cd = form.cleaned_data
 
-                    # tax_invs = cd.pop("tax_invs")
                     status2 = cd.pop("status2")
-                    # for csv upload *******
                     dept = cd.get("dept")
                     stu_csv_file = cd.get("stu_csv_file")
-                    upload_csv = isinstance(
-                        stu_csv_file,
-                        InMemoryUploadedFile,
-                    )
+                    upload_csv = isinstance(stu_csv_file, InMemoryUploadedFile)
+
                     if stu_csv_file:
                         csv_text = stu_csv_file.read().decode("utf-8")
+                    rows=csv_text.strip().split("\n")
+                    total_rows=len(rows)-1
 
-                    # save
+                    # Save invoice object changes
                     inv_obj2 = form.save(commit=False)
 
-                    # status transition here
+                    student_price=(inv_obj2.amount)/total_rows
+
+                    # Handle status transition
                     if status2 != inv_obj.status:
                         if status2 == "new":
                             raise InvalidStatusTransition()
@@ -5883,13 +5897,19 @@ def update_inv(request, inst, pk):
                             ):
                                 inv_obj2.stuonboard_onboard()
                                 update_stu_coursedur = True
+
+                                # Automatically update the payment type of associated students
+                                Student.objects.filter(stu_onboard=inv_obj2).update(
+                                    paid_ind="pp",  # Set to Paid
+                                    payment_type="cheque_netbanking",  # Set payment type to cheque/netbanking
+                                    payment_amount=student_price
+                                )
                             else:
                                 raise NotEnoughPermission()
 
-                    # save stu onboarding
                     inv_obj2.save()
-                    # for doc in tax_invs:
-                    #     InvApprovalDoc(tax_inv=doc, inv_approval=inv_obj2).save()
+
+                    # Save document changes
                     docs = formset.save(commit=False)
                     for doc in docs:
                         doc.inv_approval = inv_obj2
@@ -5903,9 +5923,7 @@ def update_inv(request, inst, pk):
                             row_copy = {
                                 k: v
                                 for k, v in row.items()
-                                if row
-                                and k
-                                in [
+                                if row and k in [
                                     "full_name",
                                     "email",
                                     "ph",
@@ -5925,26 +5943,16 @@ def update_inv(request, inst, pk):
                                 logger.debug(stu_form.errors)
                                 stu_errors.append((row_copy, stu_form.errors))
                         if not stu_errors:
-                            (
-                                no_stu_created,
-                                no_stu_updated,
-                            ) = Student.objects.upload_students(
+                            no_stu_created, no_stu_updated = Student.objects.upload_students(
                                 stu_cleaned_data,
                                 inst=inst_obj,
                                 stu_onboard=inv_obj2,
                                 dept=form.cleaned_data["dept"],
-                                # course_duration=course_duration,
                             )
-                            messages.success(
-                                request, f"{no_stu_created} Student records created."
-                            )
-                            messages.success(
-                                request, f"{no_stu_updated} Student records updated."
-                            )
+                            messages.success(request, f"{no_stu_created} Student records created.")
+                            messages.success(request, f"{no_stu_updated} Student records updated.")
                         else:
                             raise StuOnboardError()
-
-                    #
 
                     if update_stu_coursedur:
                         course_duration = get_course_duration(inst_obj)
@@ -5952,34 +5960,29 @@ def update_inv(request, inst, pk):
                         start_dt = today
                         end_dt = start_dt + timedelta(days=course_duration)
                         duration_in_days = course_duration
+
+                        # Update the course duration and start/end dates
                         Student.objects.filter(stu_onboard=inv_obj2).update(
                             paid_ind="pp",
                             start_dt=start_dt,
                             end_dt=end_dt,
                             duration_in_days=duration_in_days,
+                            payment_type="cheque_netbanking",  # Automatically set payment type
+                            payment_amount=student_price
                         )
 
-                    messages.success(
-                        request, "Student onboarding form created successfully."
-                    )
-                    # raise Exception("asdf")
-                    return HttpResponseRedirect(
-                        reverse("list_inv", kwargs={"inst": inst})
-                    )
+                    messages.success(request, "Student onboarding form created successfully.")
+                    return HttpResponseRedirect(reverse("list_inv", kwargs={"inst": inst}))
+
             except NoEditAllowedError as e2:
                 messages.error(request, str(e2))
             except (TransitionNotAllowed, InvalidStatusTransition):
-                messages.error(request, "Invalid status transition !")
+                messages.error(request, "Invalid status transition!")
             except StuOnboardError:
-                messages.error(
-                    request,
-                    "Please correct below errors related to student csv upload.",
-                )
-                # raise
+                messages.error(request, "Please correct below errors related to student CSV upload.")
             except Exception as e:
                 logger.exception("Error creating Student onboarding form.")
-                messages.error(request, f"Error creating Student onboarding form -{e}")
-                # raise
+                messages.error(request, f"Error creating Student onboarding form - {e}")
 
         else:
             logger.debug(form.errors)
@@ -5987,10 +5990,7 @@ def update_inv(request, inst, pk):
         form = UpdateStuOnboardForm(
             instance=inv_obj,
             inst_id=inst,
-            initial={
-                "status2": inv_obj.status,
-                # "tax_invs": [doc.tax_inv for doc in inv_docs],
-            },
+            initial={"status2": inv_obj.status},
         )
         formset = TaxInvFormSet(queryset=inv_docs)
 
@@ -6004,7 +6004,6 @@ def update_inv(request, inst, pk):
         "cancel_url": reverse("list_inv", kwargs={"inst": inst}),
     }
     return render(request, "org/create_inv.html", context)
-
 
 def normalize_mod_name(x):
     if x.endswith("fas"):

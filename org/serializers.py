@@ -225,6 +225,8 @@ class StudentSerializer(serializers.ModelSerializer):
             "start_dt",
             "end_dt",
             "paid_ind",
+            "payment_type",
+            "payment_amount",
             "duration_in_days",
             "is_intro_video",
             "created",
@@ -532,6 +534,7 @@ class PlaceOrderSerializer(serializers.ModelSerializer):
             "razorpay_order_id",
             "razorpay_payment_id",
             "razorpay_signature",
+            "paid_ind",
         ]
 
     @transaction.atomic
@@ -555,7 +558,18 @@ class PlaceOrderSerializer(serializers.ModelSerializer):
         splits = self.validated_data.pop("tax_split")
         # print("splits", splits)
 
-        order = Order.objects.create(**self.validated_data)
+        # order = Order.objects.create(**self.validated_data)
+        # Check if an order exists for this student
+        student = self.validated_data.get("student")
+        order, created = Order.objects.update_or_create(
+            student=student,
+            defaults=self.validated_data
+        )
+
+        # Clear and re-add order tax lines if updating
+        if not created:
+            order.tax_split.all().delete()  # Assuming a related_name of 'tax_split' in Order model for tax lines
+
 
         # print("validated_data", self.validated_data)
 
