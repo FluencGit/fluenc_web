@@ -916,9 +916,9 @@ class Order(TimeStampedModel):
             super().save(*args, **kwargs)
 
             # If the student exists, set the 'paid_ind' field to 'pp' (Paid)
-            if self.student:
-                self.student.paid_ind = 'pp'  # Set to 'Paid'
-                self.student.save()
+            # if self.student:
+            #     self.student.paid_ind = 'pp'  # Set to 'Paid'
+            #     self.student.save()
 
 
 class OrderTaxLine(TimeStampedModel):

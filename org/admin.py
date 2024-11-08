@@ -1135,24 +1135,39 @@ class StudentAdmin(admin.ModelAdmin):
                     obj.payment_type = 'cash'
             # Save the updated object with payment_type
             obj.save(update_fields=['payment_type'])
+            if obj.payment_type in ["cash", "razorpay"]:
+                # Update or create order
+                if obj.payment_type=="cash":
+                    order, created = Order.objects.update_or_create(
+                        student=obj,
+                        defaults={
+                            'dt': timezone.now(),
+                            'price': obj.payment_amount or 0,
+                            'final_price': obj.payment_amount or 0,
+                            'full_name': obj.full_name,
+                            'email': obj.email,
+                            'ph': obj.ph,
+                            'pg_order_resp':None
+                        }
+                    )
+                else:
+                    order, created = Order.objects.update_or_create(
+                        student=obj,
+                        defaults={
+                            'dt': timezone.now(),
+                            'price': obj.payment_amount or 0,
+                            'final_price': obj.payment_amount or 0,
+                            'full_name': obj.full_name,
+                            'email': obj.email,
+                            'ph': obj.ph,
+                        }
+                    )
 
-            # Update or create order
-            order, created = Order.objects.update_or_create(
-                student=obj,
-                defaults={
-                    'dt': timezone.now(),
-                    'price': obj.payment_amount or 0,
-                    'final_price': obj.payment_amount or 0,
-                    'full_name': obj.full_name,
-                    'email': obj.email,
-                    'ph': obj.ph,
-                }
-            )
 
-            if created:
-                self.message_user(request, f'Order created for {obj.full_name}.')
-            else:
-                self.message_user(request, f'Order updated for {obj.full_name}.')
+                    if created:
+                        self.message_user(request, f'Order created for {obj.full_name}.')
+                    else:
+                        self.message_user(request, f'Order updated for {obj.full_name}.')
         else:
             Order.objects.filter(student=obj).delete()
             self.message_user(request, f'Order deleted for {obj.full_name} due to payment status.')

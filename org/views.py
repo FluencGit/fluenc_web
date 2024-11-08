@@ -859,7 +859,7 @@ def insertstudentinfo(request):
         ).exclude(email=request.data.get("email")).count()
         if is_student_app_id_match > 0:
             obj = {}
-            obj["status"] = "Device ID is already linked to another student. Please use a different device."
+            obj["status"] = "Your device is already registered with us. Please login with correct details."
             json_object = json.dumps(obj, indent=4)
             return HttpResponse(json_object, content_type="application/json")
 
@@ -1446,8 +1446,6 @@ def place_order(request):
                     pg_order_id=pg_order_resp["id"],
                     pg_order_state=pg_order_resp["status"],
                 )
-                student.paid_ind = "np"
-                student.save()
                 # print(serializer.data)
 
                 return Response(serializer.data, status=status.HTTP_201_CREATED)
@@ -4793,20 +4791,17 @@ def home_page(request):
                 if o.pg_order_resp and o.pg_order_resp.get("status", "") == "created"
             ]
         )
+
         revenue += ord_sum
 
-        # Add payment_amount from Student table (only for "paid" students)
-        stu_qs = Order.objects.all()
-        
-        # Sum the final_price from the Order table
-        stu_payment_sum = stu_qs.aggregate(Sum("final_price"))
-
-        # Add the total final_price sum to revenue
+        # Add cash payment_amount for revenue
+        stu_cash=Order.objects.filter(razorpay_payment_id__isnull=True).filter(Q(student__paid_ind="pp") | Q(student__isnull=True))
+        stu_cash_sum=stu_cash.aggregate(Sum("final_price"))
         try:
-            revenue += stu_payment_sum.get("final_price__sum", 0)
+            revenue += stu_cash_sum.get("final_price__sum", 0)
         except:
             pass
-
+        
     # inst *******
     inst_qs = Institution.objects.all()
     if limit_inst:
