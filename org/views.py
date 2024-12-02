@@ -1063,6 +1063,12 @@ def updatestudentinfo(request):
         stu_status = "DoesNotExist"
 
     if stu_status == "Exist":
+        if stu.app_deviceid:
+            if stu.app_deviceid != request.data.get("app_deviceid"):
+                obj = {}
+                obj["status"] = "The phone number is not associated with this device. Please contact FluenC administrator."
+                json_object = json.dumps(obj, indent=4)
+                return HttpResponse(json_object, content_type="application/json")
         student_grp = Group.objects.get(name="student")
         stu_user = None
         try:
@@ -4402,51 +4408,50 @@ def send_sms_with_callback_token(user, mobile_token, **kwargs):
         mobile_no = user.mobile
  
     assert mobile_no
-    return True
     # Skipping the SMS sending logic
     # ............................................
-    # app_hash = settings.APP_HASH
+    app_hash = settings.APP_HASH
     
-    # api_url = settings.SMS_API_URL
-    # params = {
-    #     "username": settings.SMS_API_USERNAME,
-    #     "apikey": settings.SMS_API_KEY,
-    #     "sender": settings.SMS_API_SENDER,
-    #     "TemplateID": settings.SMS_API_TMPLID,
-    #     "apirequest": "Text",
-    #     "mobile": mobile_no,  # user.mobile.replace("+", ""),
-    #     # "message": f"Use this code to log in: {mobile_token}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
-    #     "message": f"Your OTP for logging in to FluenC App is {mobile_token}. Valid for the next 10 min. Do not share with anyone. {app_hash}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
-    #     "route": "TRANS",
-    #     "format": "JSON",
-    # }
+    api_url = settings.SMS_API_URL
+    params = {
+        "username": settings.SMS_API_USERNAME,
+        "apikey": settings.SMS_API_KEY,
+        "sender": settings.SMS_API_SENDER,
+        "TemplateID": settings.SMS_API_TMPLID,
+        "apirequest": "Text",
+        "mobile": mobile_no,  # user.mobile.replace("+", ""),
+        # "message": f"Use this code to log in: {mobile_token}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
+        "message": f"Your OTP for logging in to FluenC App is {mobile_token}. Valid for the next 10 min. Do not share with anyone. {app_hash}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
+        "route": "TRANS",
+        "format": "JSON",
+    }
  
-    # enc_params = urllib.parse.urlencode(params)
+    enc_params = urllib.parse.urlencode(params)
  
-    # logger.debug(enc_params)
+    logger.debug(enc_params)
  
-    # try:
-    #     r = requests.get(f"{api_url}?{enc_params}")
+    try:
+        r = requests.get(f"{api_url}?{enc_params}")
  
-    #     logger.debug("json response --%s", r.json())
+        logger.debug("json response --%s", r.json())
  
-    #     json_resp = r.json()
+        json_resp = r.json()
  
-    #     # {"status":"success","message-id":["7263-635-b7d8-b1c1"],"message":"SMS Sent Successfully"}
-    #     if json_resp.get("status") == "success":
-    #         return True
-    #     elif r.text:
-    #         logger.error("json response --%s", r.json())
-    #         return False
+        # {"status":"success","message-id":["7263-635-b7d8-b1c1"],"message":"SMS Sent Successfully"}
+        if json_resp.get("status") == "success":
+            return True
+        elif r.text:
+            logger.error("json response --%s", r.json())
+            return False
  
-    # except Exception as e:
-    #     # raise e
-    #     logger.exception("error while sending sms.")
-    #     return False
-    # # ...................................................................
+    except Exception as e:
+        # raise e
+        logger.exception("error while sending sms.")
+        return False
+    # ...................................................................
     
-    # # Assume the SMS was sent successfully without actually sending it
-    # return False
+    # Assume the SMS was sent successfully without actually sending it
+    return False
 
 # course duration ***********
 
