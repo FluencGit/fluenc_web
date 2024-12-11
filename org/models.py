@@ -621,7 +621,7 @@ class Student(TimeStampedModel):
     playerid = models.CharField(max_length=250, blank=True, null=True)
     is_sim_verified = models.BooleanField(default=False, blank=True, null=True)
     is_intro_video = models.BooleanField(default=False, blank=True, null=True)
-
+    # device_token = models.CharField(max_length=255, null=True, blank=True)  # FCM token
     # on placing order, update this to pp
     paid_ind = models.CharField(
         choices=[
@@ -633,7 +633,24 @@ class Student(TimeStampedModel):
         null=True,
         default="np",
     )
-
+    # PAYMENT_TYPE_CHOICES = [
+    #     ('none', 'None'),
+    #     ('cash', 'Cash'),
+    #     ('razorpay', 'Razorpay'),
+    #     ('cheque_netbanking', 'Cheque/Netbanking'),
+    #     ('scanner', 'Scanner')
+    # ]
+    
+    # payment_type = models.CharField(
+    #     choices=PAYMENT_TYPE_CHOICES,
+    #     max_length=20,
+    #     default='none',
+    #     blank=True,
+    #     null=True
+    # )
+    # payment_amount = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)    # otp fields
+    # otp = models.CharField(max_length=6, null=True, blank=True)
+    # otp_timestamp = models.DateTimeField(null=True, blank=True)
     # course duration
     start_dt = models.DateField(blank=True, null=True)
     end_dt = models.DateField(blank=True, null=True)
@@ -654,6 +671,14 @@ class Student(TimeStampedModel):
                 self.start_dt = today
             self.end_dt = self.start_dt + timedelta(days=course_duration)
             self.duration_in_days = course_duration
+            
+            # Automatically select payment type based on conditions
+            # if self.stu_onboard is not None and not self.payment_amount:
+            #     self.payment_type = 'cheque_netbanking'
+            # elif Order.objects.filter(student=self).exists() and Order.objects.filter(student=self).first().razorpay_payment_id:
+            #     self.payment_type = 'razorpay'
+            # else:
+            #     self.payment_type = 'cash'
 
     class Meta:
         verbose_name = "Student"
@@ -812,7 +837,7 @@ class StuTopicAssess(TimeStampedModel):
 
 class Order(TimeStampedModel):
     student = models.ForeignKey(
-        Student, related_name="stu_orders", on_delete=models.CASCADE
+        Student, related_name="stu_orders", on_delete=models.SET_NULL ,null=True, blank=True
     )
     dt = models.DateTimeField()
 
@@ -882,10 +907,19 @@ class Order(TimeStampedModel):
         blank=True,
         null=True,
     )
-
+    # qr_id = models.CharField(max_length=50, blank=True, null=True)
     class Meta:
         verbose_name = "Order"
         verbose_name_plural = "Orders"
+
+    # def save(self, *args, **kwargs):
+    #     with transaction.atomic():
+    #         super().save(*args, **kwargs)
+
+            # If the student exists, set the 'paid_ind' field to 'pp' (Paid)
+            # if self.student:
+            #     self.student.paid_ind = 'pp'  # Set to 'Paid'
+            #     self.student.save()
 
 
 class OrderTaxLine(TimeStampedModel):
@@ -1027,7 +1061,7 @@ class PassPercent(TimeStampedModel):
     )
 
     percent = models.PositiveSmallIntegerField(default=60)
-
+    module_pass_percent = models.PositiveSmallIntegerField(default=40)
     @transaction.atomic
     def create(self):
         self.save()
@@ -1035,6 +1069,7 @@ class PassPercent(TimeStampedModel):
     @transaction.atomic
     def update(self, **kwargs):
         self.percent = kwargs.get("percent")
+        self.module_pass_percent = kwargs.get("module_pass_percent")
         self.save()
 
     class Meta:
@@ -1042,7 +1077,7 @@ class PassPercent(TimeStampedModel):
         verbose_name_plural = "Pass Percentages"
 
     def __str__(self):
-        return str(self.percent)
+        return f"{self.percent}, {self.module_pass_percent}"
 
 
 class InstModMap(TimeStampedModel):

@@ -138,7 +138,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/4.2/topics/i18n/
 LANGUAGE_CODE = "en-us"
-TIME_ZONE = "UTC"
+TIME_ZONE = "Asia/Kolkata"
 USE_I18N = True
 USE_TZ = True
 # Static files (CSS, JavaScript, Images)
@@ -287,11 +287,11 @@ RAZORPAY_KEYSECRET = os.getenv("RAZORPAY_KEYSECRET")
 
 FIREBASE_JSON = {
     "type": "service_account",
-    "project_id": "",
-    "private_key_id": "",
-    "private_key": "",
-    "client_email": "",
-    "client_id": "",
+    "project_id": "fluenc-84539",
+    "private_key_id": "bdcec56d80f74031abecddeec1c56598760863af",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDXgNoBJI8YJQhd\nkFVW34aC+THj5J+hvTq9atEuJvis6P7qFQOIW0uO+8KkTKzioqh2pFBFWmc5SVIx\n7dwnYRiWJosv0QlwCCNzKz31nfoqtaj/6FNM1S9JLzvr7BqGBGXzdTlId0f9IwKC\nBEfU7W7m2k4qMRgLNvUm75ZOJE1/janZxM1SSMby+6TR35mH4GzA6mR4Z0u7TL4+\nA+uV5Xdty6FUF2Fq32/cVz6+IFeKz9o+eMI3FY2nbsyrF9IvLTGYSabK3soA2fBK\nAd90KNUFnFKqUZIbhlHD/BIEyjNAFAScD6+OiMJBRfgbpXTXGa17jkSF1byUBNHs\ngyz1A1vZAgMBAAECggEADHAz1QFNz4pSpmjWXiBiaISWzjUjyA9umKB10Jy/+WXs\n0aizFp+TV748/KPuzhlukQN4nRojz1UFrRtSG8VBSKhSnAjMC0by+dqe9cJfni+0\nQIoBpdN/qlETO7GZ0c6m7kN/sgitc2U+B7BUz4vBPQqQXKPPBBWw1mWZdqrmfLQ+\nreh//3zgNdycOnsYltXbf0n+nHy49YqxscpZsaBaIwPF5In/0yUF/rCNA0iI5M39\nfDX1zvUYyIGLgwjbCoSH7p/Rvib7iX84pQ6xv9N7HhO6dV9fBRxUJgNbDOHmT3c2\nkI09qL68J3WQ7T4E3WHdFEKA7zhZRK0y7WTOBnRgkQKBgQD9p7TJH94EW1R2TZrN\ntebRtm7eH/QPyf0tdPE9UrNK2tBRKEuNB4Hh6h0U0sumiXaTEbCH9vpS3ys0zFG3\nM7mStBeamg4G8fvk3rX71NObjJjr5oSV9LIMcn8mQgRZbfvClrzuftIk+Lhs1we+\nHeJvLf2IkRjcAHmiTWyxoUi6UQKBgQDZfts5vUrHAlv+c2Udtw9Mm/tmgRoY+kJg\ntbbM9LqWIHW9gB8meukjnB714LPCJahFtveVdduC9Cot0nLSmdJJ2iMD5MOen5Zj\nuEp4+BorwWwQFoo8ijlwqxFcDl9W9Sz5Rkgjy78dYmy+sNhZcdetJqdIfaoww7Lf\nP2jRPlUfCQKBgE3mVlg6SDXwUoUumi85ARVAwNXI3GyI7Q8rzfa2UkfX4Yg7JtC+\nEH5wJtRBVLflmZvbH+rxx7jxvtQtN59a7FAIrQMW8t3hLSoB18Pqfb5UtJYmKmvf\nRVsbQr9eIPXSGDKPlqBsJF+kXwdWFpOlm+fnKOjrHsZaAwD8ZDg9PxexAoGAJXiY\nlnMJXg4HAWiqJBt01FMPVhKqB2GebAEClH8ZYmIHRvW66CtG3W65Ws0yyyEnw5MJ\nRsO+ZOpiFfDq/WOo+jZN0A7qsPp3s4h9tCeygpVZY9AuUs3RpZqjbAPB4z5sWCoG\npbwlmg9qAtR/AbH+YYOGUJPt7WbZ+2J2UY52pdkCgYBUBEOJ6Nc2u/d7l6N3EHoM\nHTIU9rM28Pp11ZvhP7OjbMspULZs4kDOqW3fwWPe/AbLO5VgdZu4hf72E6NJiqsj\niG10W+FB3TjoyWsGyC2cvSLbfaICANkIzQYNkkcXwRkqTRKcMdbgJxPnO2LS6Dp9\n+WVNt0dVGym+SySDgQJ/1A==\n-----END PRIVATE KEY-----\n",
+    "client_email": "firebase-adminsdk-y1dzk@fluenc-84539.iam.gserviceaccount.com",
+    "client_id": "115424812610828961868",
     "auth_uri": "https://accounts.google.com/o/oauth2/auth",
     "token_uri": "https://oauth2.googleapis.com/token",
     "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",

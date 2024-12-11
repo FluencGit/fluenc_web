@@ -19,6 +19,8 @@ from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
+from org.views import get_pass_percent
+from org.models import PassPercent
 # from .mod_json import build_mod_json
 
 # Create your views here.
@@ -510,6 +512,22 @@ def modtmpl_detail(request, pk):
         tmpl = ModTmpl.objects.get(mod_uniq_id=pk)
     except ModTmpl.DoesNotExist:
         return Response(status=status.HTTP_404_NOT_FOUND)
-
+    # Serialize the module template
     serializer = ModTmplSerializer(tmpl)
-    return Response(serializer.data)
+    tmpl_data = serializer.data
+
+    # Override the pass_weightage with the institution-specific value
+    # pass_percent = get_pass_percent(stu.institution)
+    try:
+        pass_percent_obj = PassPercent.objects.get(institution=inst)
+        module_pass_percent = pass_percent_obj.module_pass_percent
+    except PassPercent.DoesNotExist:
+        # Handle fallback for institution=None if needed
+        pass_percent_obj = PassPercent.objects.get(institution=None)
+        module_pass_percent = pass_percent_obj.module_pass_percent
+    if 'assess' in tmpl_data['tmpl']:
+        tmpl_data['tmpl']['assess']['pass_weightage'] = module_pass_percent
+    # e197b8c3f5eabe2a
+    return Response(tmpl_data)
+    # serializer = ModTmplSerializer(tmpl)
+    # return Response(serializer.data)
