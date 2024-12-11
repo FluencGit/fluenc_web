@@ -673,12 +673,12 @@ class Student(TimeStampedModel):
             self.duration_in_days = course_duration
             
             # Automatically select payment type based on conditions
-            # if self.stu_onboard is not None and not self.payment_amount:
-            #     self.payment_type = 'cheque_netbanking'
-            # elif Order.objects.filter(student=self).exists() and Order.objects.filter(student=self).first().razorpay_payment_id:
-            #     self.payment_type = 'razorpay'
-            # else:
-            #     self.payment_type = 'cash'
+            if self.stu_onboard is not None and not self.payment_amount:
+                self.payment_type = 'cheque_netbanking'
+            elif Order.objects.filter(student=self).exists() and Order.objects.filter(student=self).first().razorpay_payment_id:
+                self.payment_type = 'razorpay'
+            else:
+                self.payment_type = 'cash'
 
     class Meta:
         verbose_name = "Student"
@@ -912,9 +912,9 @@ class Order(TimeStampedModel):
         verbose_name = "Order"
         verbose_name_plural = "Orders"
 
-    # def save(self, *args, **kwargs):
-    #     with transaction.atomic():
-    #         super().save(*args, **kwargs)
+    def save(self, *args, **kwargs):
+        with transaction.atomic():
+            super().save(*args, **kwargs)
 
             # If the student exists, set the 'paid_ind' field to 'pp' (Paid)
             # if self.student:
