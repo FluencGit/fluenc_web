@@ -8,7 +8,7 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 import os
 from pathlib import Path
-
+# import whisper
 from dotenv import load_dotenv
 # import firebase_admin
 # from firebase_admin import credentials
@@ -285,6 +285,9 @@ APP_HASH = os.getenv("APP_HASH")
 
 RAZORPAY_KEYID = os.getenv("RAZORPAY_KEYID")
 RAZORPAY_KEYSECRET = os.getenv("RAZORPAY_KEYSECRET")
+# WHISPER_MODEL = whisper.load_model("base")
+# settings.py
+# WHISPER_MODEL = None  # This can be safely left empty by default, it will be loaded dynamically.
 
 FIREBASE_JSON = {
     "type": "service_account",

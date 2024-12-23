@@ -20,6 +20,7 @@ from hostorg.models import Sales, StateProv, Taxclass, Gst, HostAdm
 from module.models import Industry
 
 import logging
+import os
 
 logger = logging.getLogger(__name__)
 
@@ -621,7 +622,7 @@ class Student(TimeStampedModel):
     playerid = models.CharField(max_length=250, blank=True, null=True)
     is_sim_verified = models.BooleanField(default=False, blank=True, null=True)
     is_intro_video = models.BooleanField(default=False, blank=True, null=True)
-
+    device_token = models.CharField(max_length=255, null=True, blank=True)  # FCM token
     # on placing order, update this to pp
     paid_ind = models.CharField(
         choices=[
@@ -637,7 +638,8 @@ class Student(TimeStampedModel):
         ('none', 'None'),
         ('cash', 'Cash'),
         ('razorpay', 'Razorpay'),
-        ('cheque_netbanking', 'Cheque/Netbanking')
+        ('cheque_netbanking', 'Cheque/Netbanking'),
+        ('scanner', 'Scanner')
     ]
     
     payment_type = models.CharField(
@@ -906,7 +908,7 @@ class Order(TimeStampedModel):
         blank=True,
         null=True,
     )
-
+    qr_id = models.CharField(max_length=50, blank=True, null=True)
     class Meta:
         verbose_name = "Order"
         verbose_name_plural = "Orders"
@@ -954,7 +956,6 @@ class StuFileUpload(TimeStampedModel):
     mod_uniq_id = models.CharField(max_length=20)
     topic_uniq_id = models.CharField(max_length=20)
     section_uniq_id = models.CharField(max_length=20, blank=True, null=True)
-
     def upload_audio_file(self, file_data):
         import base64
         from django.core.files.base import ContentFile
@@ -973,7 +974,11 @@ class StuFileUpload(TimeStampedModel):
         audio_file = ContentFile(base64.b64decode(audio_str), name=file_name)
         self.audio.save(file_name, audio_file)
         self.save()
-
+        
+    def get_file_path(self):
+        if settings.USE_SPACES:
+            return self.audio.url  # URL for cloud storage
+        return self.audio.path  # Local file path
     class Meta:
         verbose_name = "Student File Upload"
         verbose_name_plural = "Student File Uploads"
@@ -1076,7 +1081,7 @@ class PassPercent(TimeStampedModel):
         verbose_name_plural = "Pass Percentages"
 
     def __str__(self):
-        return str(self.percent, self.module_pass_percent)
+        return f"{self.percent}, {self.module_pass_percent}"
 
 
 class InstModMap(TimeStampedModel):
@@ -1303,7 +1308,7 @@ UserMdl = get_user_model()
 class ChangeNotify(TimeStampedModel):
     # desc = models.CharField(max_length=255)
     desc = models.TextField()
-    user = models.ForeignKey(UserMdl, on_delete=models.PROTECT)
+    user = models.ForeignKey(UserMdl, on_delete=models.CASCADE)
 
     class Meta:
         verbose_name = "Change Notify"
@@ -1320,7 +1325,7 @@ class SuAdmChangeNotify(TimeStampedModel):
         default="new",
     )
 
-    notify = models.ForeignKey(ChangeNotify, on_delete=models.PROTECT)
+    notify = models.ForeignKey(ChangeNotify, on_delete=models.CASCADE)
     host_adm = models.ForeignKey(HostAdm, on_delete=models.PROTECT)
 
     class Meta:

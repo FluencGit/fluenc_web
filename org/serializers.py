@@ -476,7 +476,7 @@ class OrderTaxLineSerializer(serializers.ModelSerializer):
 
 class PlaceOrderSerializer(serializers.ModelSerializer):
     shp_same_as_blg = serializers.BooleanField(default=False)
-
+    payment_type = serializers.CharField(required=False, allow_null=True, write_only=True)
     blg_line2 = serializers.CharField(required=False, allow_blank=True)
     shp_line1 = serializers.CharField(required=False)
     shp_line2 = serializers.CharField(required=False, allow_blank=True)
@@ -522,6 +522,8 @@ class PlaceOrderSerializer(serializers.ModelSerializer):
             "razorpay_payment_id",
             "razorpay_signature",
             "tax_split",
+            "payment_type",
+            "qr_id",
         ]
         read_only_fields = [
             "student",
@@ -535,6 +537,7 @@ class PlaceOrderSerializer(serializers.ModelSerializer):
             "razorpay_payment_id",
             "razorpay_signature",
             "paid_ind",
+            "qr_id"
         ]
 
     @transaction.atomic
@@ -601,12 +604,12 @@ class UpdatePaymentSerializer(serializers.ModelSerializer):
             "razorpay_signature",
             # "razorpay_payment_err",
         ]
-
     @transaction.atomic
     def save(self, **kwargs):
         # update course duration and payment status ***
         student = kwargs.get("student")
         duration_in_days = kwargs.get("duration_in_days")
+        final_price = kwargs.get("final_price")
         today = datetime.now().date()
         end_dt = today + timedelta(days=duration_in_days)
         Student.objects.filter(id=student.id).update(
@@ -614,8 +617,9 @@ class UpdatePaymentSerializer(serializers.ModelSerializer):
             end_dt=end_dt,
             duration_in_days=duration_in_days,
             paid_ind="pp",
+            payment_type = "razorpay",
+            payment_amount = final_price
         )
-
         txn_id = self.validated_data.pop("txn_id")
         Order.objects.filter(student=student, txn_id=txn_id).update(
             **self.validated_data
@@ -681,4 +685,21 @@ class verifyotp(serializers.Serializer):
             return {"student" : student.id, "otp": otp}
         except Student.DoesNotExist:
             msg = _("No student found with this email number.")
+            raise serializers.ValidationError(msg)
+        
+class devicetoken(serializers.Serializer):
+    device_token = serializers.CharField(max_length=255)
+    def device_token_serializer(self,user):
+        try:
+            device_token = self.validated_data['device_token']
+            student = Student.objects.get(user=user)
+            # Update the student's device token
+            student.device_token = device_token
+            student.save(update_fields=['device_token'])
+            return {"student" : student}
+        except Student.DoesNotExist:
+            msg = _("Student not found.")
+            raise serializers.ValidationError(msg)
+        except Exception as e:
+            msg = _(e)
             raise serializers.ValidationError(msg)

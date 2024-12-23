@@ -71,6 +71,7 @@ from hostorg.models import (
 from module.models import Industry
 from firebase_admin import auth
 from .forms import DeptFormset, CreateInstForm, UpdateInstForm, DeptMdlForm
+# , GenerateScannerForm
 from .models import (
     CourseDuration,
     PassPercent,
@@ -123,6 +124,7 @@ from .serializers import (
     CourseSummSerializer,
     Sendotp,
     verifyotp,
+    devicetoken,
 )
 
 from drfpasswordless.models import CallbackToken
@@ -131,14 +133,18 @@ from firebase_admin import auth as firebase_auth
 from django.contrib.auth import authenticate, login
 from verification.emailservice import EmailService
 import time
+from requests.auth import HTTPBasicAuth
+import mimetypes
+import os
+import threading
+import tempfile
 CUST_USER = get_user_model()
-
+from django.apps import apps
 import logging
 
 logger = logging.getLogger(__name__)
 
 from fluenc_web.utils import get_inst_by_role
-
 
 class InvalidStatusTransition(Exception):
     pass
@@ -449,53 +455,147 @@ def student_detail(request):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     return Response(serializer.data)
+import gc 
+# Load Whisper model globally
+# whisper_model = settings.WHISPER_MODEL
+# Use a threading lock to ensure thread-safe access to the Whisper model.
+# whisper_model = apps.get_app_config("org").whisper_model
+# Initialize the whisper_model once when the module is loaded
+org_config = apps.get_app_config('org')  # 'org' is the name of your app
+whisper_model = org_config.whisper_model if hasattr(org_config, 'whisper_model') else None
 
+# This is a fallback to check if the model is still not loaded
+if whisper_model is None:
+    try:
+        org_config.whisper_model = whisper.load_model("base")
+        whisper_model = org_config.whisper_model
+        print("Whisper model loaded successfully.")
+    except Exception as e:
+        print(f"Error loading Whisper model: {e}")
+        whisper_model = None
 
-# used
+lock = threading.Lock()
+
+def download_file(url, file_path):
+    """Stream file download to save memory."""
+    try:
+        with requests.get(url, stream=True) as r:
+            r.raise_for_status()
+            with open(file_path, 'wb') as f:
+                for chunk in r.iter_content(chunk_size=8192):
+                    f.write(chunk)
+    except Exception as e:
+        logger.exception("Error downloading file")
+        raise e
+
+def preprocess_audio(input_path, output_path):
+    """Convert the audio to mono and set the frame rate to 16000Hz."""
+    try:
+        audio = AudioSegment.from_file(input_path)
+        # Convert to mono channel and set the sampling rate to 16000 Hz
+        audio = audio.set_channels(1).set_frame_rate(16000)
+        audio.export(output_path, format="wav")
+    except Exception as e:
+        logger.exception("Error preprocessing audio file")
+        raise e
+
 @api_view(["POST"])
 def student_convertaudiototext(request):
-    path = request.POST["path"].strip()
-    # print(path)
-    filename = request.POST["filename"].strip()
-    # print(filename)
+    path = request.data.get("path", "").strip()
+    filename = request.data.get("filename", "").strip()
 
-    audio_file_path = f"/tmp/{filename}.ogg"
+    if not path or not filename:
+        return Response({"error": "Missing 'path' or 'filename' parameter"}, status=400)
 
+    # Use tempfile to create unique file names for each request
     try:
-        r = requests.get(path)
-        with open(audio_file_path, "wb") as f:
-            f.write(r.content)
+        with tempfile.NamedTemporaryFile(delete=False, suffix=".ogg") as temp_ogg_file:
+            audio_file_path = temp_ogg_file.name
+            # Download the file to the temporary location
+            download_file(path, audio_file_path)
+
+        # Preprocess the audio file before transcription
+        try:
+            with tempfile.NamedTemporaryFile(delete=False, suffix=".wav") as temp_wav_file:
+                temp_audio_path = temp_wav_file.name
+                preprocess_audio(audio_file_path, temp_audio_path)
+
+            # Transcription
+            try:
+                # Use lock to ensure thread-safe transcription
+                with lock:
+                    if whisper_model is None:
+                        return JsonResponse({"error": "Whisper model not initialized"}, status=500)
+                    transcription = whisper_model.transcribe(temp_audio_path, fp16=False)
+                    result = transcription["text"]
+                    if isEnglish(result):
+                        regex = r"(\.{1,5})"
+                        result = re.sub(regex, ".", result)
+                        result = result
+                    else:
+                        result = ""
+            except Exception as e:
+                logger.exception("Error during transcription")
+                return Response({"error": "Failed to transcribe audio file"}, status=500)
+
+        except Exception as e:
+            logger.exception("Error preprocessing audio file")
+            return Response({"error": "Failed to preprocess audio file"}, status=500)
+        finally:
+            # Clean up temporary audio files
+            os.remove(audio_file_path)
+            os.remove(temp_audio_path)
+        # Trigger garbage collection
+        gc.collect()
 
     except Exception as e:
-        logger.exception(
-            f"error saving uploaded audio file on server -{audio_file_path}"
-        )
-        # need to return a error response to client
-        raise e
-
-    result = None
-
-    try:
-        # print("Writing")
-        speech = whisper.load_model("base")
-        whisp = speech.transcribe(audio_file_path, fp16=False)
-        result = whisp["text"]
-
-        if isEnglish(result):
-            regex = r"(\.{1,5})"
-            result = re.sub(regex, ".", result)
-            result = result
-        else:
-            result = ""
-        logger.debug(result)
-    except Exception as e:
-        logger.exception(f"error transcribing speech to text.")
-        # need to return a error response to client
-        raise e
+        logger.exception("Error downloading or handling audio file")
+        return Response({"error": "Failed to process the audio file"}, status=500)
 
     return Response(result)
 
+# previous audio to text code
+# @api_view(["POST"])
+# def student_convertaudiototext(request):
+#     path = request.data.get("path", "").strip()
+#     filename = request.data.get("filename", "").strip()
+#     # path = request.POST["path"].strip()
+#     # filename = request.POST["filename"].strip()
+#     audio_file_path = f"/tmp/{filename}.ogg"
 
+#     try:
+#         r = requests.get(path)
+#         with open(audio_file_path, "wb") as f:
+#             f.write(r.content)
+
+#     except Exception as e:
+#         logger.exception(
+#             f"error saving uploaded audio file on server -{audio_file_path}"
+#         )
+#         # need to return a error response to client
+#         raise e
+
+#     result = None
+
+#     try:
+#         # print("Writing")
+        #    speech = whisper.load_model("base")
+#         whisp = speech.transcribe(audio_file_path, fp16=False)
+#         result = whisp["text"]
+
+#         if isEnglish(result):
+#             regex = r"(\.{1,5})"
+#             result = re.sub(regex, ".", result)
+#             result = result
+#         else:
+#             result = ""
+#         logger.debug(result)
+#     except Exception as e:
+#         logger.exception(f"error transcribing speech to text.")
+#         # need to return a error response to client
+#         raise e
+
+#     return Response(result)
 def isEnglish(s):
     return s.isascii()
 
@@ -650,7 +750,46 @@ def getregisteredstudentinfo(request):
                 upper_roll_no=Upper('roll_no')).get(
             institution_id=inst.id, upper_roll_no=rollno
         )
+        order_status = Order.objects.filter(student_id=stu.id).first()
+        if order_status and order_status.qr_id:
+            if stu.paid_ind == "np":
+                logger.info("entering to the verify payment method.")
+                response = requests.get(
+                    f"https://api.razorpay.com/v1/payments/qr_codes/{order_status.qr_id}/payments",
+                    auth=HTTPBasicAuth(key_id, key_secret)
+                )
+                if response.status_code != 200:
+                    return Response({"error": "Error fetching payment details from Razorpay"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+                payments = response.json()
+                successful_payment = next(
+                    (p for p in payments.get("items", []) if p.get("status") == "captured"), None
+                )
 
+                if successful_payment:
+                    payment_id = successful_payment.get("id")
+                    amount = successful_payment.get("amount") / 100  # Convert paise to INR
+                    # Update database records based on successful payment
+                    order_status.pg_payment_state="captured"
+                    order_status.razorpay_payment_id=payment_id
+                    order_status.save()
+                    inst = Institution.objects.get(id=stu.institution_id)
+                    dur = get_course_duration(inst)
+                    # logger.info(f"{dur}")
+                    today = datetime.now().date()
+                    end_dt = today + timedelta(days=dur)
+                    stu.start_dt=today
+                    stu.end_dt=end_dt
+                    stu.duration_in_days=dur
+                    stu.paid_ind="pp"
+                    stu.payment_type = "scanner"
+                    stu.payment_amount = amount
+                    stu.save()
+                    logger.info("student paid ind was updated.")
+                    # Close the QR code after successful payment
+                    close_response = requests.post(
+                        f"https://api.razorpay.com/v1/payments/qr_codes/{order_status.qr_id}/close",
+                        auth=HTTPBasicAuth(key_id, key_secret)
+                    )
         # check student is via student onboarding
         if stu.stu_onboard:
             if stu.stu_onboard.status == "onboarded":
@@ -1131,16 +1270,28 @@ def getpricing(request):
     try:
         pricing = Pricing.objects.filter(institution_id=id)
         logger.debug("Pricing!!!!!!!!!!!" + str(pricing))
-    except Pricing.DoesNotExist:
-        pricing = None
-    if pricing is None:
-        data = {}
-        json_object = json.dumps(data, indent=4)
-        return HttpResponse(
-            "Invalid Value, Pass Correct Institution ID",
-            content_type="application/json",
-        )
-    else:
+        # Fallback to a record with institution_id=None if no match is found
+        if not pricing.exists():
+            logger.debug("No pricing found for institution_id. Falling back to null record.")
+            pricing = Pricing.objects.filter(institution_id=None)
+
+        if not pricing.exists():  # No fallback record exists
+            logger.debug("No pricing found for null institution_id.")
+            return JsonResponse(
+                {"error": "Pricing not found for the given institution ID or fallback."},
+                status=404,
+            )
+
+    # except Pricing.DoesNotExist:
+    #     pricing = None
+    # if pricing is None:
+    #     data = {}
+    #     json_object = json.dumps(data, indent=4)
+    #     return HttpResponse(
+    #         "Invalid Value, Pass Correct Institution ID",
+    #         content_type="application/json",
+    #     )
+    # else:
         data = {}
         for p in pricing:
             data["id"] = p.id
@@ -1187,7 +1338,9 @@ def getpricing(request):
             data["department"] = p.dept_id
         json_object = json.dumps(data, indent=4)
         return HttpResponse(json_object, content_type="application/json")
-
+    except Exception as e:
+        logger.error(f"Error processing pricing data: {str(e)}")
+        return JsonResponse({"error": "An unexpected error occurred."}, status=500)
 
 # used -- after payment -- need to remove-- move to updatepaymentserializer
 @api_view(["PUT"])
@@ -1220,8 +1373,109 @@ def terms(request):
 
     serializer = TermsSerializer(terms)
     return Response(serializer.data)
+from multiprocessing import Pool
+from django.core.files.storage import default_storage
+import shutil
+from concurrent.futures import ThreadPoolExecutor
+import concurrent.futures
+from io import BytesIO
+import base64
+import numpy as np
+from pydub import AudioSegment
+import io
+from tempfile import NamedTemporaryFile
+from django.core.files.uploadedfile import TemporaryUploadedFile, InMemoryUploadedFile
+from threading import Thread
+        
+# its working but taking time of 7-8 sec
+import soundfile as sf
+from threading import Lock
+transcription_lock = Lock()
 
 
+@api_view(["GET", "POST"])
+@parser_classes([FormParser, MultiPartParser])
+def student_audio_transcription(request):
+    student = Student.objects.get(user=request.user)
+
+    if request.method == "GET":
+        file_uploads = StuFileUpload.objects.filter(student=student)
+        serializer = StuFileUploadSerializer(file_uploads, many=True)
+        return Response(serializer.data)
+
+    elif request.method == "POST":
+        serializer = StuNewFileUploadSerializer(data=request.data)
+        if serializer.is_valid():
+            with transaction.atomic():
+                file_data = serializer.validated_data.pop("file_data")
+                file_upload = StuFileUpload(
+                    student=student, **serializer.validated_data
+                )
+                file_upload.upload_audio_file(file_data)
+
+                # Get the audio file URL
+                audio_url = file_upload.get_file_path()
+
+                try:
+                    if settings.USE_SPACES:
+                        # Stream audio content from the cloud
+                        response = requests.get(audio_url, stream=True)
+                        if response.status_code != 200:
+                            return Response(
+                                {"error": "Failed to retrieve file from cloud storage."},
+                                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                            )
+                        audio_stream = BytesIO(response.content)
+                    else:
+                        # For local storage, open the file directly
+                        audio_stream = open(audio_url, 'rb')
+                except Exception as e:
+                    logger.error(f"Failed to process file: {str(e)}")
+                    return Response(
+                        {"error": f"Failed to process file: {str(e)}"},
+                        status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                    )
+
+                try:
+                    # Convert audio stream to a format compatible with Whisper
+                    audio = AudioSegment.from_file(audio_stream)
+                    audio = audio.set_channels(1)  # Convert to mono
+                    audio = audio.set_frame_rate(16000)  # Set frame rate to 16kHz
+
+                    # Convert the audio to a NumPy array
+                    samples = np.array(audio.get_array_of_samples(), dtype=np.float32) / (2 ** 15)  # Normalize
+                    sample_rate = audio.frame_rate
+
+                    # Transcribe the audio using Whisper
+                    with transcription_lock:
+                        transcription_result = whisper_model.transcribe(audio=samples, fp16=False)
+                    transcription_text = transcription_result.get("text", "")
+                    if isEnglish(transcription_text):
+                        regex = r"(\.{1,5})"
+                        transcription_text = re.sub(regex, ".", transcription_text)
+                    else:
+                        transcription_text = ""
+                except Exception as e:
+                    logger.error(f"Transcription failed: {str(e)}")
+                    return Response(
+                        {"error": f"Transcription failed: {str(e)}"},
+                        status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                    )
+                finally:
+                    # Ensure stream is closed
+                    if isinstance(audio_stream, BytesIO):
+                        audio_stream.close()
+                    gc.collect()
+                # Serialize and return response
+                new_serializer = StuFileUploadSerializer(file_upload)
+                response_data = new_serializer.data
+                response_data["transcription"] = transcription_text
+
+                return Response(response_data, status=status.HTTP_201_CREATED)
+        else:
+            logger.error(serializer.errors)
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        
 # used
 @api_view(["GET", "POST"])
 @parser_classes([FormParser, MultiPartParser])
@@ -1250,7 +1504,6 @@ def student_audio_list(request):
             logger.error(serializer.errors)
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
 
 # ??
 @api_view(["GET"])
@@ -1352,66 +1605,50 @@ key_secret = settings.RAZORPAY_KEYSECRET
 razorpay_client = razorpay.Client(auth=(key_id, key_secret))
 razorpay_client.set_app_details({"title": "Fluenc", "version": "1.0"})
 
+# Helper functions
+def create_qr_code(data):
+    """
+    Create a QR code using Razorpay API.
+    """
+    response = requests.post(
+        "https://api.razorpay.com/v1/payments/qr_codes",
+        auth=HTTPBasicAuth(key_id, key_secret),
+        json=data,
+    )
+    return response
 
-# used
+def close_qr_code(qr_id):
+    """
+    Close an existing QR code using Razorpay API.
+    """
+    response = requests.post(
+        f"https://api.razorpay.com/v1/payments/qr_codes/{qr_id}/close",
+        auth=HTTPBasicAuth(key_id, key_secret),
+    )
+    return response
+
+def fetch_qr_status(qr_id):
+    """
+    Fetch the status of an existing QR code.
+    """
+    response = requests.get(
+        f"https://api.razorpay.com/v1/payments/qr_codes/{qr_id}",
+        auth=HTTPBasicAuth(key_id, key_secret),
+    )
+    return response
+
+def validate_qr_payment(qr_id):
+    """
+    Validate payment status for a QR code.
+    """
+    response = requests.get(
+        f"https://api.razorpay.com/v1/payments/qr_codes/{qr_id}/payments",
+        auth=HTTPBasicAuth(key_id, key_secret),
+    )
+    return response
+RAZORPAY_QR_EXPIRY_SECONDS = 300
 @api_view(["POST"])
 def place_order(request):
-    """
-    register student/ signup -- get/post
-    /stureg/?college=&roll_no=
-    normal flow
-        paid
-        agree to terms
-    alternate flow
-        if not paid or student rec does not exist--
-        create student
-        create user
-        associate dept
-        place order -- payment gateway integration
-        agree to terms
-
-    import razorpay
-    client = razorpay.Client(auth=("YOUR_ID", "YOUR_SECRET"))
-
-    client.order.create({
-      "amount": 50000,
-      "currency": "INR",
-      "receipt": "receipt#1",
-      "notes": {
-        "key1": "value3",
-        "key2": "value2"
-      }
-    })
-    razorpay order api responses:
-    success resp:
-    {
-      "id": "order_EKwxwAgItmmXdp",
-      "entity": "order",
-      "amount": 50000,
-      "amount_paid": 0,
-      "amount_due": 50000,
-      "currency": "INR",
-      "receipt": "receipt#1",
-      "offer_id": null,
-      "status": "created",
-      "attempts": 0,
-      "notes": [],
-      "created_at": 1582628071
-    }
-    error resp:
-    {
-      "error": {
-        "code": "BAD_REQUEST_ERROR",
-        "description": "The amount must be atleast INR 1.00",
-        "source": "business",
-        "step": "payment_initiation",
-        "reason": "input_validation_failed",
-        "metadata": {},
-        "field": "amount"
-      }
-    }
-
-    """
     student = Student.objects.get(user=request.user)
 
     # print("data", request.data)
@@ -1444,6 +1681,42 @@ def place_order(request):
                 return Response("error calling razorpay order api", status=500)
             else:
                 pg_order_resp = resp
+                payment_type = serializer.validated_data.get("payment_type")
+                qr_id, qrcode_url = None, None
+                if payment_type == "qrcode":
+                    qr_data = {
+                        "type": "upi_qr",
+                        "name": f"Payment for {student.full_name}",     
+                        "usage": "single_use",
+                        "fixed_amount": True,
+                        "payment_amount": data["amount"],
+                        "description": f"Payment for order {pg_order_resp['id']}",
+                        "close_by": int(time.time()) + RAZORPAY_QR_EXPIRY_SECONDS,
+                        "notes": {
+                            "purpose": "QR Code"
+                        }
+                    }
+                    order = Order.objects.filter(student_id=student.id).first()
+                    if order and order.qr_id :
+                        qr_status_resp = fetch_qr_status(order.qr_id).json()
+                        created_at = datetime.fromtimestamp(qr_status_resp.get("created_at", 0))
+                        if (qr_status_resp.get("payments_count_received", 0) > 0 or (datetime.now() - created_at).total_seconds() < RAZORPAY_QR_EXPIRY_SECONDS):
+                            if qr_status_resp.get("payments_count_received", 0) > 0:
+                                close_qr_code(order.qr_id)
+                            qrcode_url = qr_status_resp.get("image_url")
+                            qr_id = order.qr_id
+                        else:
+                            close_qr_code(order.qr_id)
+                            qr_response = create_qr_code(qr_data)
+                            qr_response_data = qr_response.json()
+                            qrcode_url = qr_response_data.get("image_url")
+                            qr_id = qr_response_data.get("id")
+                    else:
+                        qr_response = create_qr_code(qr_data)
+                        qr_response_data = qr_response.json()
+                        qrcode_url = qr_response_data.get("image_url")
+                        qr_id = qr_response_data.get("id")
+                payment_type = serializer.validated_data.pop("payment_type", None)
                 serializer.save(
                     student=student,
                     txn_id=txn_id,
@@ -1451,10 +1724,13 @@ def place_order(request):
                     pg_order_err_resp=pg_order_err_resp,
                     pg_order_id=pg_order_resp["id"],
                     pg_order_state=pg_order_resp["status"],
+                    qr_id = qr_id,
                 )
                 # print(serializer.data)
-
-                return Response(serializer.data, status=status.HTTP_201_CREATED)
+                response_data = serializer.data
+                if qrcode_url:
+                    response_data = {**response_data, "qrcode_url": qrcode_url}
+                return Response(response_data, status=status.HTTP_201_CREATED)
 
         except Exception as e:
             logger.exception("error saving order.")
@@ -1519,22 +1795,15 @@ def update_payment_details(request):
 
     serializer = UpdatePaymentSerializer(data=request.data)
     if serializer.is_valid():
-        razorpay_id=serializer.validated_data.get('razorpay_payment_id')
+        razorpay_id=serializer.validated_data.get('razorpay_order_id')
+        print(razorpay_id)
         # Verify the payment signature
         if razorpay_client.utility.verify_payment_signature(request.data):
             inst = Institution.objects.get(id=student.institution_id)
             dur = get_course_duration(inst)
-
+            order = Order.objects.get(pg_order_id=razorpay_id)
             # Save the payment details
-            serializer.save(student=student, duration_in_days=dur)
-
-            # Update the student payment type to "razorpay"
-            student.payment_type = "razorpay"  # Assuming 'paid_ind' is the field for payment type
-            student.save()  
-
-            order = Order.objects.get(razorpay_payment_id=razorpay_id)
-            student.payment_amount = order.final_price
-            student.save()
+            serializer.save(student=student, duration_in_days=dur, final_price=order.final_price)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         else:
             return Response(
@@ -4425,7 +4694,7 @@ def send_sms_with_callback_token(user, mobile_token, **kwargs):
         "route": "TRANS",
         "format": "JSON",
     }
- 
+    print(mobile_token)
     enc_params = urllib.parse.urlencode(params)
  
     logger.debug(enc_params)
@@ -9500,3 +9769,98 @@ def verify_otp(request):
         else:
             error_messages = [str(error[0]) for error in serializer.errors.values()]
             return Response({"error": error_messages}, status=status.HTTP_400_BAD_REQUEST)
+        
+@api_view(["POST"])   
+def device_token(request):
+    if request.method == "POST":
+        serializer = devicetoken(data=request.data)
+        if serializer.is_valid():
+            try:
+                response_data = serializer.device_token_serializer(user=request.user)
+                return Response({"success": "Device token updated successfully."}, status=status.HTTP_200_OK)
+            except serializers.ValidationError as e:
+                return Response({"error": [str(e.detail[0])]}, status=status.HTTP_400_BAD_REQUEST)
+        else:
+            error_messages = [str(error[0]) for error in serializer.errors.values()]
+            return Response({"error": error_messages}, status=status.HTTP_400_BAD_REQUEST)
+
+@api_view(["POST", "GET"])
+def verify_qrcode_payment(request):
+    """
+    Verify payment status using Razorpay's inbuilt methods.
+    """
+    qr_id = request.query_params.get("qr_id") if request.method == "GET" else request.data.get("qr_id")
+    if not qr_id:
+        return Response({"error": "qr_id is required."}, status=status.HTTP_400_BAD_REQUEST)
+    try:
+        logger.info(f"Received qr_id: {qr_id}")
+        response = validate_qr_payment(qr_id)
+        if response.status_code != 200:
+            return Response({"error": "Error fetching payment details from Razorpay"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+        payments = response.json()
+        successful_payment = next(
+            (p for p in payments.get("items", []) if p.get("status") == "captured"), None
+        )
+
+        if successful_payment:
+            payment_id = successful_payment.get("id")
+            amount = successful_payment.get("amount") / 100  # Convert paise to INR
+            # Update database records based on successful payment
+            Order.objects.filter(qr_id=qr_id).update(
+                pg_payment_state="captured",
+                razorpay_payment_id=payment_id,
+            )
+            student = Student.objects.get(user=request.user)
+            if student.paid_ind =="np":
+                inst = Institution.objects.get(id=student.institution_id)
+                dur = get_course_duration(inst)
+                # logger.info(f"{dur}")
+                today = datetime.now().date()
+                end_dt = today + timedelta(days=dur)
+                Student.objects.filter(id=student.id).update(
+                    start_dt=today,
+                    end_dt=end_dt,
+                    duration_in_days=dur,
+                    paid_ind="pp",
+                    payment_type = "scanner",
+                    payment_amount = amount,
+                )
+            # Close the QR code after successful payment
+            close_qr_code(qr_id)
+            return Response({"status": "success", "message": "Payment verified and QR code closed."}, status=status.HTTP_200_OK)
+        return Response({"error": "The payment is still pending please complete."}, status=status.HTTP_400_BAD_REQUEST)
+
+    except razorpay.errors.BadRequestError as e:
+        return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+    except Exception as e:
+        return Response({"error": "Something went wrong. " + str(e)},status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+        # dashboard total revenue : 327
+        
+@api_view(["POST"])
+def close_qrcode(request):
+    """
+    Close QR code 
+    """
+    qr_id = request.data.get("qr_id")
+    if not qr_id:
+        return Response({"error": "qr_id is required."}, status=status.HTTP_400_BAD_REQUEST)
+    try:
+        logger.info(f"Received qr_id: {qr_id}")
+        close_response = close_qr_code(qr_id)
+        # return Response({"status": "success"}, status=status.HTTP_200_OK)
+        if close_response.status_code == 200:
+            response_data = close_response.json()
+            payments_amount_received = response_data.get("payments_amount_received", 0)
+
+            if payments_amount_received > 1:
+                logger.info(f"QR code {qr_id} successfully closed., Response: {close_response.json()}")
+                return Response({"status" : "success","amount": "paid", "message": "The payment has been received, and the QR code has been successfully closed."}, status=status.HTTP_200_OK)
+            else:
+                logger.error(f"Failed to close QR code {qr_id}. Response: {close_response.json()}")
+                return Response({"status" : "success", "amount": "not paid", "message": "The QR code has been successfully closed, but no payment was received."}, status=status.HTTP_200_OK)
+        else:
+            logger.error(f"Failed to close QR code {qr_id}. Response: {close_response.json()}")
+            return Response({"status": "error", "warning": "QR code could not be closed."}, status=status.HTTP_500_OK)
+    except Exception as e:
+        return Response({"error": "Something went wrong. " + str(e)},status=status.HTTP_500_INTERNAL_SERVER_ERROR)    
+        

@@ -412,6 +412,9 @@ class HistoricalStudentAdmin(ImportExportModelAdmin):
 #     )
 #     raw_id_fields = ("user", "institution", "dept")
 
+    # list_select_related = ("user", "institution", "dept")
+    # Exclude only the fields you want to hide
+    # exclude = ("device_token","otp", "otp_timestamp")
 #     list_select_related = ("user", "institution", "dept")
 
 
@@ -1040,12 +1043,15 @@ class StudentAdminForm(forms.ModelForm):
                     self.fields['payment_type'].initial = 'cash'
 
                     if order and order.razorpay_payment_id:
+                        if order.qr_id:
+                            self.fields['payment_type'].initial = 'scanner'
+                        else :
+                            self.fields['payment_type'].initial = 'razorpay'
                         # If razorpay_payment_id is found, set payment_type to Razorpay
                         self.fields['payment_type'].widget.attrs.pop('disabled', None)
-                        self.fields['payment_type'].initial = 'razorpay'
                         self.fields['payment_amount'].widget.attrs.pop('disabled', None)
                         self.fields['payment_amount'].initial = order.final_price 
-
+                        
             # Pre-populate fields with data from the model instance
             self.fields['payment_type'].initial = self.instance.payment_type
 
@@ -1115,7 +1121,7 @@ class StudentAdmin(admin.ModelAdmin):
     list_select_related = ("user", "institution", "dept")
 
     # Exclude only the fields you want to hide
-    exclude = ("otp", "otp_timestamp")
+    exclude = ("device_token","otp", "otp_timestamp")
 
     def save_model(self, request, obj, form, change):
         super().save_model(request, obj, form, change)
@@ -1125,10 +1131,12 @@ class StudentAdmin(admin.ModelAdmin):
                 obj.payment_type = 'cheque_netbanking'
             elif obj.stu_onboard is None:
                 order = Order.objects.filter(student=obj).first()
-                
                 if order and order.razorpay_payment_id:
-                    # Set payment_type to Razorpay if razorpay_payment_id is present
-                    obj.payment_type = 'razorpay'
+                    if order.qr_id:
+                        obj.payment_type  = 'scanner'
+                    else:
+                        # Set payment_type to Razorpay if razorpay_payment_id is present
+                        obj.payment_type = 'razorpay'
                     obj.payment_amount = order.final_price
                 else:
                     # Default to Cash if no razorpay_payment_id is found
@@ -1147,7 +1155,8 @@ class StudentAdmin(admin.ModelAdmin):
                             'full_name': obj.full_name,
                             'email': obj.email,
                             'ph': obj.ph,
-                            'pg_order_resp':None
+                            'pg_order_resp':None,
+                            'qr_id' : None
                         }
                     )
                 else:

@@ -1,0 +1,158 @@
+mod: Module 4
+uniq_id: edm4
+assess:
+  title: Assessment
+  uniq_id: edm4as
+  pass_weightage: 40
+  sections:
+    - uniq_id: edm4asrw1
+      title: Read and write
+      type: read-write-corrected-version
+      capture_q_a: yes
+      score_weightage: 30
+      score_obtained: ''
+      chunks:
+        - tech: |
+            Tech – After final submission, highlight wrong answers in red and show the correct version.
+          instructions_as_text: Make appropriate article changes and correct the sentences.
+          type: ""
+          score: 0
+          content:
+            - questions:
+                - question: Students prepared for final exam.
+                  ans:
+                    - The students prepared for the final exam.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: He found wallet on street.
+                  ans:
+                    - He found a wallet on the street.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: Interesting book was recommended to me by librarian.
+                  ans:
+                    - An interesting book was recommended to me by the librarian.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: Flowers in the garden are blooming beautifully.
+                  ans:
+                    - The flowers in the garden are blooming beautifully.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: She is wearing red dress for the party.
+                  ans:
+                    - She is wearing a red dress for the party.
+                  user_ans: []
+                  is_correct: ''
+
+    - uniq_id: edm4asrw2
+      title: Read and write
+      type: fill_in_blanks_ans
+      score_weightage: 30
+      chunks:
+        - tech: |
+            Tech – After final submission, highlight wrong answers in red and show the correct version.
+          instructions_as_text: Add the correct pronouns in the blanks
+          content:
+            - questions:
+
+                - question: 1. $blank$ directed the engineering team during the project?
+                  ans:
+                  - Who directed the engineering team during the project?
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - <span style="background:lightgreen;">Who</span> directed the engineering team during the project?
+
+                - question: 2. $blank$ is an innovative approach to solving the problem.
+                  ans:
+                  - It is an innovative approach to solving the problem. 
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - <span style="background:lightgreen;">It</span> is an innovative approach to solving the problem.  
+         
+                - question: 3. Only $blank$ can ensure the safety measures are in place.
+                  ans:
+                  - Only we can ensure the safety measures are in place. 
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - Only <span style="background:lightgreen;">we</span> can ensure the safety measures are in place.
+
+                - question: 4. $blank$ demonstrated improved strength and durability with the new materials.
+                  ans:
+                  - They demonstrated improved strength and durability with the new materials.
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - <span style="background:lightgreen;">They</span> demonstrated improved strength and durability with the new materials.
+
+                - question: 5. $blank$ phone is ringing?
+                  ans:
+                  - Whose phone is ringing?
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - <span style="background:lightgreen;">Whose</span> phone is ringing?                
+
+    - uniq_id: edm4asls1
+      title: Listen and Speak
+      type: speaking-on-a-topic
+      score_weightage: 40
+      tech: |
+        Tech – Grammar check and show corrected version.
+      instructions_as_text: Listen to these two audio bytes and observe the use of adjectives.
+      chunks:          
+          - audio_url: em4/EM4_AR1.mp3
+            listen_now: yes
+            voiceover: |
+              He was widely regarded as the "People's President" due to his down-to-earth personality, approachability, and connection with the common people of India. He was known for his vision and contribution to science, technology, and education. He was an accomplished scientist and engineer, specializing in aeronautical engineering. He made significant contributions to India's missile and space programs. He was a visionary leader, an accomplished scientist, and a stronger advocate of education, youth empowerment, and national development. His humility, integrity, and dedication to public service continue to inspire generations of people around the globe.<br>
+              Can you guess the person?<br>
+              He is the renowned Indian scientist, and former President of India,  Dr. APJ Abdul Kalam.          
+         
+          - audio_url: em4/EM4_AR2_EAcFLPJ.mp3    
+            listen_now: yes
+            voiceover: |
+              It is a vibrant and joyous spring festival celebrated with colors, music, and dance. It is a time for unity, forgiveness, and renewal, and carries deep cultural and religious significance, while also spreading the message of joy, love, and inclusivity beyond cultural boundaries. It is usually celebrated in the month of March, and it typically lasts for several days, marking the arrival of spring and the victory of good over evil.<br>
+              Can you guess the name of the event?<br>
+              It's Holi, the festival of colours.
+
+          - instructions_as_text:
+
+              <br>Now that you have listened, choose any one of the topics below. First write about your topic in 10 to 12 sentences using as many adjectives as you can in different degrees of comparison in the write section. Once you are ready, speak the same.
+            score: 0
+            
+            content:
+              - questions:
+                  - question: 
+
+                    topics:
+                      - Talk about a food or dish you could eat every day.
+                      - Describe your dream job.
+                      - Share a goal you have for the next five years.
+                      - Tell us about a movie or show that inspires you.
+                      - Speak about a friend or family member who has influenced you.
+                      - Describe the perfect day if you could plan it however you liked.
+
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    user_selected_topic: ''
+                    grammar_checked_ans: []
+                    is_correct: '' 
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 10
+                    record_time_limit_in_mins: 1
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes

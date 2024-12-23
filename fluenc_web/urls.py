@@ -23,7 +23,7 @@ from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
 # from rest_framework.authtoken.views import obtain_auth_token  # <-- Here
-from org.views import home_page, send_otp, verify_otp
+from org.views import home_page, send_otp, verify_otp, device_token
 
 from notification.views import (
     send_notification,
@@ -31,6 +31,8 @@ from notification.views import (
     user_notification_detail_delete,
     user_notification_detail_update,
     user_all_notification_delete,
+    load_domains,
+    load_students,
 )
 
 # from verification.views import (
@@ -105,7 +107,9 @@ urlpatterns = [
     # path("api-token-auth/", obtain_auth_token, name="api_token_auth"),  # <-- And here
     path("auth/send_otp/",send_otp,  name="sendotp"),
     path("auth/verify_otp/",verify_otp,  name="verifyotp"),
-    
+    path("device_token/",device_token,  name="devicetoken"),
+    path('load-domains/', load_domains, name='load_domains'),
+    path('load-students/', load_students, name='load_students'),
 ]
 
 if settings.DEBUG:

@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", function() {
         const chequeNetbankingOption = paymentTypeField.querySelector('option[value="cheque_netbanking"]');
         const razorpayOption = paymentTypeField.querySelector('option[value="razorpay"]');
         const noneOption = paymentTypeField.querySelector('option[value="none"]');
+        const scannerOption = paymentTypeField.querySelector('option[value="scanner"]');
 
         // Disable payment_amount field if paid_ind is not "pp"
         if (!isPaid) {
@@ -39,6 +40,16 @@ document.addEventListener("DOMContentLoaded", function() {
                     razorpayOption.disabled = false;
                     noneOption.disabled = true;
                     paymentAmountField.disabled=true;
+                    scannerOption.disabled = true;
+                }else if (paymentTypeField.value=="scanner") {
+                    // Set payment type to Razorpay if razorpay_payment_id exists
+                    paymentTypeField.value = 'scanner';
+                    cashOption.disabled = true;
+                    chequeNetbankingOption.disabled = true;
+                    razorpayOption.disabled = true;
+                    noneOption.disabled = true;
+                    paymentAmountField.disabled=true;
+                    scannerOption.disabled= false
                 } else {
                     // Otherwise, show only 'Cash' option
                     paymentTypeField.value = 'cash';
@@ -46,6 +57,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     chequeNetbankingOption.disabled = true;
                     razorpayOption.disabled = true;
                     noneOption.disabled = true;
+                    scannerOption.disabled = true;
                 }
             } else {
                 // If stu_onboard has some value, set to cheque/netbanking
@@ -55,6 +67,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 chequeNetbankingOption.disabled = false;
                 razorpayOption.disabled = true;
                 noneOption.disabled = true;
+                scannerOption.disabled = true;
             }
         } else {
             // If not paid, reset payment_type field and options
@@ -63,6 +76,7 @@ document.addEventListener("DOMContentLoaded", function() {
             chequeNetbankingOption.disabled = false;
             razorpayOption.disabled = false;
             noneOption.disabled = false;
+            scannerOption.disabled = true;
         }
     }
 

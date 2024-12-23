@@ -204,7 +204,6 @@
 
               <li class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"><a href="{% url 'send_notification' %}">App Notification</a></li>
             {% endif %}
-
           </ul>
 
         </div>
@@ -280,6 +279,78 @@ ERROR   error
 
         });
       </script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+      <script type="text/javascript">
+        $(document).ready(function(){
+            // Handle institution selection change
+            $("#id_institution").change(function(){
+                var institution_ids = $(this).val();
+    
+                if(institution_ids && institution_ids.length > 0){
+                    // Fetch domains for selected institutions
+                    $.ajax({
+                        url: "{% url 'load_domains' %}",
+                        traditional: true,
+                        data: {'institution_ids[]': institution_ids},
+                        success: function(data){
+                            var domain_select = $("#id_domain");
+                            domain_select.empty();
+                            $.each(data, function(index, domain){
+                                domain_select.append('<option value="'+domain.id+'">'+domain.title+'</option>');
+                            });
+                        }
+                    });
+    
+                    // Fetch students without domain filter
+                    loadStudents(institution_ids, null, $("#id_expiry_date").val());
+                } else {
+                    $("#id_domain").empty();
+                    $("#id_roll").empty();
+                }
+            });
+    
+            // Handle domain selection change
+            $("#id_domain").change(function(){
+                var institution_ids = $("#id_institution").val();
+                var domain_ids = $(this).val();
+    
+                if(institution_ids && institution_ids.length > 0){
+                    loadStudents(institution_ids, domain_ids, $("#id_expiry_date").val());
+                }
+            });
+    
+            // Handle expiry date selection change
+            $("#id_expiry_date").change(function(){
+                var institution_ids = $("#id_institution").val();
+                var domain_ids = $("#id_domain").val();
+                var expiry_date = $(this).val();
+    
+                if(institution_ids && institution_ids.length > 0){
+                    loadStudents(institution_ids, domain_ids, expiry_date);
+                }
+            });
+    
+            // Function to load students based on filters
+            function loadStudents(institution_ids, domain_ids, expiry_date) {
+                $.ajax({
+                    url: "{% url 'load_students' %}",
+                    traditional: true,
+                    data: {
+                        'institution_ids[]': institution_ids,
+                        'domain_ids[]': domain_ids || [],
+                        'expiry_date': expiry_date
+                    },
+                    success: function(data){
+                        var roll_select = $("#id_roll");
+                        roll_select.empty();
+                        $.each(data, function(index, student){
+                            roll_select.append('<option value="'+student.id+'">'+student.roll+" &nbsp;-&nbsp; "+student.fullname+'</option>');
+                        });
+                    }
+                });
+            }
+        });
+    </script>
 
 
       {% block script %}

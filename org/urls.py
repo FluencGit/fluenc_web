@@ -35,6 +35,7 @@ urlpatterns = [
     path("studentaudiotext/", views.student_convertaudiototext),
     path("studentvideotext/", views.student_convertvideototext),
     path("stuaudioupload/", views.student_audio_list),
+    path("stuaudiouploadtranscription/", views.student_audio_transcription),
     path("stumodassessid/", views.stumodassess),
     path("stureg/", views.student_reg),
     # path("pricing/", views.pricing_detail),
@@ -261,4 +262,6 @@ urlpatterns = [
     path("stu_mod_prog_report/", views.stu_mod_prog_report, name="stu_mod_prog_report"),
     path("cert/<int:pk>/", views.gen_cert, name="gen_cert"),
     path("cert/download/<int:pk>/", views.download_cert, name="download_cert"),
+    path("verify_qrcode_payment/", views.verify_qrcode_payment, name="verify_qrcode_payment"),
+    path("close_qrcode/", views.close_qrcode, name="close_qrcode"),
 ]

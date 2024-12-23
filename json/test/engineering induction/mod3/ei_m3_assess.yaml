@@ -1,0 +1,124 @@
+mod: Module 3
+uniq_id: eim3
+assess:
+  title: Assessment8
+  uniq_id: eim3as
+  pass_weightage: 40
+  sections:
+    - title: Read and write
+      uniq_id: eim3asrw1
+      score: 0
+      tech: "Tech - Grammar check"
+      type: listen_ans_q_na
+      capture_q_a: yes
+      score_weightage: 60
+      score_obtained: ''
+      instructions_as_text: Read the situation and write one or two sentences expressing the emotion in it by answering the questions
+      chunks:        
+        - content:
+            - questions:
+                - question: |
+                    1. Sameer was a big fan of industry innovations. He met his favorite business leader at a conference after a keynote speech. How did he express his admiration?
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: ""
+                  no_of_sentences: 1
+                  grammar_checked_ans: []
+
+                - question: |
+                    2. Anusha was attending an interview in a Product company. She was given the choice of location and shift timing for the same. How did she express her preference?
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: ""
+                  no_of_sentences: 1
+                  grammar_checked_ans: []
+
+
+                - question: |
+                    3. The project that you are working on has been given an unrealistic deadline. How will you express your dissatisfaction to your team lead?
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: ""
+                  no_of_sentences: 1
+                  grammar_checked_ans: []
+
+
+                - question: |
+                    4. Thomas was a systems architect and he was consulted to advise on optimizing cloud storage. How did he advise the client?
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: ""
+                  no_of_sentences: 1
+                  grammar_checked_ans: []
+
+
+
+    - title: Listen and Speak
+      uniq_id: eim3asls1
+      tech: "Tech - Grammar check"
+      score: 0
+      type: speaking-on-a-topic
+      capture_q_a: yes
+      capture_audio: yes
+      score_weightage: 40
+      chunks:       
+        - instructions_as_text: |
+            Listen to the audio byte where Rahim expresses his admiration to his role model and mentor. 
+          listen_now: yes
+          audio_url: em8/EM8_AR1.mp3
+          voiceover: |
+            I just wanted to take a moment to express my deepest admiration for you. Your talent, hard work, and dedication have been a true inspiration to me and so many others.
+
+            I have followed your journey for years now, and I am constantly amazed by the incredible impact you have had on the field of technology and the world at large. Your vision, determination, and unwavering commitment to excellence have set a high standard for all of us to strive towards.
+
+            As a young person aspiring for a career in technology, I am grateful for your example and the impact you have had on the industry. You are a true role model, and I hope to one day emulate your success and dedication to making the world a better place through technology.
+
+            I feel incredibly fortunate to have the opportunity to witness your brilliance and to learn from your example. Please know that you have my deepest respect and admiration, and I look forward to continuing to follow your journey.
+
+            Thank you for being such an incredible role model.
+
+        - instructions_as_text: |
+
+              Now, write a similar one to your Role model and speak out the same. You can use the words below to frame your speech.You can speak for 60 seconds or in about 10 -12 sentences.
+                   
+          content:
+            - questions:
+                - question: 
+                  speak_now: yes
+                  write_here: yes
+                  grammar_check: yes
+                  words:
+                  - admire
+                  - respect 
+                  - love
+                  - happy 
+                  - excited 
+                  - hopeful 
+                  - surprised 
+                  - enthusiastic 
+                  - positive
+                  - brilliant 
+                  - remarkable 
+                  - dedicated 
+                  - creative 
+                  - innovative 
+                  - exceptional
+ 
+                  ans: []
+                  user_ans: []
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  is_correct: ''
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  no_of_sentences: 10
+                  record_time_limit_in_mins: 1
+

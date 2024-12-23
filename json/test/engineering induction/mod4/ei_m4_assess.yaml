@@ -1,0 +1,122 @@
+mod: Module 4
+uniq_id: eim4
+assess:
+  uniq_id: eim4as
+  title: Assessment1
+  pass_weightage: 40
+  sections:
+    - title: Read and write
+      uniq_id: eim4asrw1
+      type: form_sentence_using_modal_qus
+      score_weightage: 60
+      score_obtained: ''
+      capture_q_a: yes
+      tech: Tech - Grammar check
+      instructions_as_text: Read the passage and frame five questions. The answers to the questions should be found in the passage.
+      chunks: 
+        - question_passage: |
+            Sunil and Anil are seasoned IT engineers working at a multinational tech firm in Bengaluru. Sunil, with over a decade of experience in cybersecurity, and Anil, specializing in cloud computing solutions, collaborate on projects aimed at enhancing data security and optimizing cloud infrastructure. They both relocated to Bengaluru from their hometowns to pursue career growth in the tech industry. Sunil, known for his expertise in cybersecurity protocols, ensures robust protection against cyber threats, while Anil focuses on implementing scalable and efficient cloud solutions to meet the company's growing demands. Every weekday, they commence work at 10 am, leveraging their skills to innovate and maintain high standards of technological excellence in the company's operations.
+            - instructions_as_text: <b>Write your questions using the given question words.</b>
+              questions:                
+             
+                - question: What
+                  ans: []
+                  user_ans: []
+                  is_correct: ''
+                  grammar_corrected_ans: []
+                  grammar_check: yes
+
+                - question: Where
+                  ans: []
+                  user_ans: []
+                  is_correct: ''
+                  grammar_corrected_ans: []
+                  grammar_check: yes
+
+                - question: When
+                  ans: []
+                  user_ans: []
+                  is_correct: ''
+                  grammar_corrected_ans: []
+                  grammar_check: yes
+
+                - question: Who
+                  ans: []
+                  user_ans: []
+                  is_correct: ''
+                  grammar_corrected_ans: []
+                  grammar_check: yes
+
+                - question: How
+                  ans: []
+                  user_ans: []
+                  is_correct: ''
+                  grammar_corrected_ans: []
+                  grammar_check: yes
+
+    - title: Listen and Speak
+      uniq_id: eim4asls1
+      tech: Tech - Grammar check
+      type: speaking-on-a-topic
+      capture_q_a: yes
+      score_weightage: 40
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: |
+            Listen to the conversation between two co-passengers in a train. Paraphrase it, that is tell us about it in your own words in about 10-12 sentences. You may write first and then speak it out.
+          listen_now: yes
+          audio_url: em9/EM9_AR1.mp3
+          voiceover: |
+
+            <span><b>Bency:</b>  Do you like watching movies?</span>
+
+            <span><b>Diksha:</b> Absolutely! I'm a big fan of movies. How about you?</span>
+
+            <span><b>Bency:</b> I love movies too. What's your favourite movie of all time?</span>
+
+            <span><b>Diksha:</b> That's a tough one. But I think I have to go with Kantara. It's a classic.</span>
+
+            <span><b>Bency:</b> That's a great movie. I'm more into sci-fi and action movies myself. Have you seen the latest Marvel movie?</span>
+
+            <span><b>Diksha:</b> Yes, I have. It was awesome. I'm a big fan of the Marvel Cinematic Universe.</span>
+
+            <span><b>Bency:</b> Me too. I can't wait for the next one to come out. But do you watch Indian movies?</span>
+
+            <span><b>Diksha:</b> Ofcourse. Amir Khan’s Lagaan is my favourite. Have you seen it?</span>
+
+            <span><b>Bency:</b> No, I haven't seen it yet. Is it good?</span>
+
+            <span><b>Diksha:</b> It's amazing. The actors have done an excellent job. You should definitely watch it.</span>
+
+            <span><b>Bency:</b> I'll add it to my list. I think I'm going to watch a horror movie tonight. Have you seen any good ones recently?</span>
+
+            <span><b>Diksha:</b> Actually, I just watched The Conjuring. It's a really scary movie, but it's also really well-made. You should give it a try.</span>
+
+            <span><b>Bency:</b> Thanks for the recommendation. I'll check it out. </span>
+
+            <span><b>Diksha:</b> Well, that's my stop. It was nice talking to you about movies.</span>
+
+            <span><b>Bency:</b> Same here. Maybe we will meet again and continue the conversation.</span>
+
+            <span><b>Diksha:</b> That sounds like a plan. See you later!</span>
+
+          content:
+            - questions:
+                - question: 
+
+                  write_here: yes
+                  speak_now: yes
+                  grammar_check: yes
+
+                  ans: []
+                  user_ans: []
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []                  
+                  no_of_retries: 3
+                  no_times_recorded: 0  
+                  no_of_sentences: 10
+                  record_time_limit_in_mins: 1

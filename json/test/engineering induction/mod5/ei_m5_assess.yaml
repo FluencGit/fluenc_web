@@ -1,0 +1,180 @@
+mod: Module 5
+uniq_id: eim5
+assess:
+  title: Assessment10
+  uniq_id: eim5as
+  pass_weightage: 40
+  sections: 
+    - title: Read and write
+      capture_q_a: yes
+      score_weightage: 40
+      score_obtained: ''
+      uniq_id: eim5asrw1
+      tech: |
+        Tech – Provide space for users to type in the correct forms of the sentences given. Highlight correct answers in green and wrong answers in red.
+
+      type: read-write-corrected-version
+      chunks:
+        - instructions_as_text: |
+            Complete the exercise by correcting the sentences given below. They could have wrong words or incorrect grammar.
+          content:
+            - questions:
+
+                - question: 1. Can you come with we?
+                  user_ans: []
+                  ans:
+                    - Can you come with us?
+                  is_correct: 
+
+                - question:  2. I doesn’t know the correct mail id.
+                  user_ans: []
+                  ans:
+                    - I don’t know the correct mail id.
+                  is_correct: 
+
+                - question:  3. This is they're desk.
+                  user_ans: []
+                  ans:
+                    - This is their desk.
+                  is_correct: 
+
+                - question: 4.  I rechecked me presentation before  the client meeting.
+                  user_ans: []
+                  ans:
+                    - I rechecked my presentation  before the client meeting.
+                  is_correct: 
+
+                - question: 5. She is taller compared to her colleagues.
+                  user_ans: []
+                  ans:
+                    - She is taller than her colleagues.
+                  is_correct: 
+
+                - question: 6. The way he spoke had no affect on me.
+                  user_ans: []
+                  ans:
+                    - The way he spoke had no effect on me.
+                  is_correct: 
+
+                - question: 7. Could you pass me too laptops from the storage cabinet?
+                  user_ans: []
+                  ans:
+                    - Could you pass me two laptops from the storage cabinet?
+                  is_correct: 
+
+                - question: 8. I have a good news for you.
+                  user_ans: []
+                  ans:
+                    - I have good news for you.
+                  is_correct: 
+
+                - question: 9. That's a grate news
+                  user_ans: []
+                  ans:
+                    - That’s  a great news
+                  is_correct: 
+
+                - question: 10. Don’t do any mistakes in the presentation.
+                  user_ans: []
+                  ans:
+                    - Don’t make any mistakes in the presentation.
+                  is_correct: 
+
+    - title: Listen and Speak
+      uniq_id: eim5asls1
+      type: picture_narration
+      score_weightage: 20
+      tech: |
+        Tech - Grammar check      
+      capture_q_a: yes  
+      chunks:
+        - instructions_as_text: |
+            Assess the image given below and tell us what you think of the body language of the people in each of the images in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: M10_AS1_friends.jpg
+
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+    
+    - title: Listen and Speak
+      uniq_id: eim5asls1a
+      type: picture_narration
+      score_weightage: 20
+      tech: |
+        Tech - Grammar check
+      type: picture_narration
+      capture_q_a: yes  
+      chunks:
+        - instructions_as_text: |
+            Assess the image given below and tell us what you think of the body language of the people in each of the images in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: EM10_AS2_Presenting to a client.jpg
+                  
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+
+    - title: Listen and Speak
+      type: speaking-on-a-topic
+      tech: |
+        Tech - Grammar check
+      uniq_id: eim5asp2
+      score_weightage: 20      
+      chunks:
+        - instructions_as_text: |
+            Listen to this audio byte and explain in your own words the visual, verbal and vocal aspects of communication in the conversation. You have 60 seconds to do this.
+          listen_now: yes
+          audio_url: em10/EM10_AR1.mp3
+          voiceover: |
+            Narang and Anitha were worried about the results of their final exams. Narang had a worried frown on his face and Anitha was looking down and tapping her feet against the floor.
+            <br>Sheela, their senior, came there and saw that they were worried. In a calm voice she asked them to stop as it was of no use now. She told them that, whatever the results were, they will succeed in life. She also told them that she believed in them and was sure that they would pass with flying colours. Her soothing tone gave them confidence.
+            <br>Just then, they heard someone running towards them. It was their friend Ruth. Ruth had a big smile on her face and she waved her hands in excitement. She told them that everyone in class had passed with a first class. Anitha clapped her hands in glee and Narang broke out into a happy dance and called his mother. His tone was so happy that his mother knew that the result was positive immediately. The four friends hugged each other and skipped away towards their classes.
+        - content:
+            - questions:
+                - question: 
+                    
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 0
+
