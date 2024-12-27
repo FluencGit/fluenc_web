@@ -821,8 +821,9 @@ def getregisteredstudentinfo(request):
 
             json_object = json.dumps(data, indent=4)
             return HttpResponse(json_object, content_type="application/json")
-
+        
         data = {}
+        inst_logo = None
         data["id"] = stu.id
         data["full_name"] = stu.full_name
         data["email"] = stu.email
@@ -838,6 +839,9 @@ def getregisteredstudentinfo(request):
         data["app_deviceid"] = stu.app_deviceid
         data["institution_id"] = inst.id
         data["is_intro_video"] = stu.is_intro_video
+        if inst.logo:
+            inst_logo = inst.logo.url.split("?")[0]
+        data["institution_logo"] = inst_logo
         json_object = json.dumps(data, indent=4)
 
         return HttpResponse(json_object, content_type="application/json")
@@ -898,6 +902,7 @@ def getunregisteredstudentinfo(request):
         stu = None
     if stu is None:
         data = {}
+        inst_logo = None
         data["full_name"] = ""
         data["email"] = ""
         data["ph"] = ""
@@ -911,6 +916,9 @@ def getunregisteredstudentinfo(request):
         data["year_of_study"] = ""
         data["is_intro_video"] = ""
         data["institution_id"] = industry.id
+        if industry.logo:
+            inst_logo = industry.logo.url.split("?")[0]
+        data["institution_logo"] = inst_logo
         json_object = json.dumps(data, indent=4)
         return HttpResponse(json_object, content_type="application/json")
     else:
@@ -1392,89 +1400,139 @@ import soundfile as sf
 from threading import Lock
 transcription_lock = Lock()
 
-
 @api_view(["GET", "POST"])
 @parser_classes([FormParser, MultiPartParser])
 def student_audio_transcription(request):
     student = Student.objects.get(user=request.user)
-
+ 
     if request.method == "GET":
         file_uploads = StuFileUpload.objects.filter(student=student)
         serializer = StuFileUploadSerializer(file_uploads, many=True)
         return Response(serializer.data)
-
+ 
     elif request.method == "POST":
         serializer = StuNewFileUploadSerializer(data=request.data)
         if serializer.is_valid():
-            with transaction.atomic():
-                file_data = serializer.validated_data.pop("file_data")
-                file_upload = StuFileUpload(
-                    student=student, **serializer.validated_data
-                )
-                file_upload.upload_audio_file(file_data)
-
-                # Get the audio file URL
-                audio_url = file_upload.get_file_path()
-
-                try:
-                    if settings.USE_SPACES:
-                        # Stream audio content from the cloud
-                        response = requests.get(audio_url, stream=True)
-                        if response.status_code != 200:
-                            return Response(
-                                {"error": "Failed to retrieve file from cloud storage."},
-                                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                            )
-                        audio_stream = BytesIO(response.content)
-                    else:
-                        # For local storage, open the file directly
-                        audio_stream = open(audio_url, 'rb')
-                except Exception as e:
-                    logger.error(f"Failed to process file: {str(e)}")
-                    return Response(
-                        {"error": f"Failed to process file: {str(e)}"},
-                        status=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                    )
-
-                try:
-                    # Convert audio stream to a format compatible with Whisper
-                    audio = AudioSegment.from_file(audio_stream)
-                    audio = audio.set_channels(1)  # Convert to mono
-                    audio = audio.set_frame_rate(16000)  # Set frame rate to 16kHz
-
-                    # Convert the audio to a NumPy array
-                    samples = np.array(audio.get_array_of_samples(), dtype=np.float32) / (2 ** 15)  # Normalize
-                    sample_rate = audio.frame_rate
-
-                    # Transcribe the audio using Whisper
-                    with transcription_lock:
-                        transcription_result = whisper_model.transcribe(audio=samples, fp16=False)
-                    transcription_text = transcription_result.get("text", "")
-                    if isEnglish(transcription_text):
-                        regex = r"(\.{1,5})"
-                        transcription_text = re.sub(regex, ".", transcription_text)
-                    else:
-                        transcription_text = ""
-                except Exception as e:
-                    logger.error(f"Transcription failed: {str(e)}")
-                    return Response(
-                        {"error": f"Transcription failed: {str(e)}"},
-                        status=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                    )
-                finally:
-                    # Ensure stream is closed
-                    if isinstance(audio_stream, BytesIO):
-                        audio_stream.close()
-                    gc.collect()
-                # Serialize and return response
-                new_serializer = StuFileUploadSerializer(file_upload)
-                response_data = new_serializer.data
-                response_data["transcription"] = transcription_text
-
-                return Response(response_data, status=status.HTTP_201_CREATED)
+            validated_data = serializer.validated_data
+            file_data = validated_data.pop("file_data")
+            try:
+                # Decode and process audio
+                audio_bytes = base64.b64decode(file_data.split(",")[1])
+                audio_stream = BytesIO(audio_bytes)
+                audio = AudioSegment.from_file(audio_stream).set_channels(1).set_frame_rate(16000)
+                samples = np.array(audio.get_array_of_samples(), dtype=np.float32) / (2 ** 15)
+ 
+                # Transcribe audio
+                with transcription_lock:
+                    transcription_result = whisper_model.transcribe(audio=samples, fp16=True, language="en")
+                transcription_text = transcription_result.get("text", "").strip()
+                if isEnglish(transcription_text):
+                    regex = r"(\.{1,5})"
+                    transcription_text = re.sub(regex, ".", transcription_text)
+                else:
+                    transcription_text = ""
+ 
+            except Exception as e:
+                logger.error(f"Transcription failed: {str(e)}")
+                return Response({"error": "Transcription failed"}, status=500)
+            finally:
+                audio_stream.close()
+ 
+            # Save file upload
+            file_upload = StuFileUpload(student=student, **validated_data)
+            file_upload.upload_audio_file(file_data)
+            file_upload.save()
+ 
+            # Prepare response
+            response_data = StuFileUploadSerializer(file_upload).data
+            response_data["transcription"] = transcription_text
+            return Response(response_data, status=201)
         else:
             logger.error(serializer.errors)
-            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+# @api_view(["GET", "POST"])
+# @parser_classes([FormParser, MultiPartParser])
+# def student_audio_transcription(request):
+#     student = Student.objects.get(user=request.user)
+
+#     if request.method == "GET":
+#         file_uploads = StuFileUpload.objects.filter(student=student)
+#         serializer = StuFileUploadSerializer(file_uploads, many=True)
+#         return Response(serializer.data)
+
+#     elif request.method == "POST":
+#         serializer = StuNewFileUploadSerializer(data=request.data)
+#         if serializer.is_valid():
+#             with transaction.atomic():
+#                 file_data = serializer.validated_data.pop("file_data")
+#                 file_upload = StuFileUpload(
+#                     student=student, **serializer.validated_data
+#                 )
+#                 file_upload.upload_audio_file(file_data)
+
+#                 # Get the audio file URL
+#                 audio_url = file_upload.get_file_path()
+
+#                 try:
+#                     if settings.USE_SPACES:
+#                         # Stream audio content from the cloud
+#                         response = requests.get(audio_url, stream=True)
+#                         if response.status_code != 200:
+#                             return Response(
+#                                 {"error": "Failed to retrieve file from cloud storage."},
+#                                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+#                             )
+#                         audio_stream = BytesIO(response.content)
+#                     else:
+#                         # For local storage, open the file directly
+#                         audio_stream = open(audio_url, 'rb')
+#                 except Exception as e:
+#                     logger.error(f"Failed to process file: {str(e)}")
+#                     return Response(
+#                         {"error": f"Failed to process file: {str(e)}"},
+#                         status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+#                     )
+
+#                 try:
+#                     # Convert audio stream to a format compatible with Whisper
+#                     audio = AudioSegment.from_file(audio_stream)
+#                     audio = audio.set_channels(1)  # Convert to mono
+#                     audio = audio.set_frame_rate(16000)  # Set frame rate to 16kHz
+
+#                     # Convert the audio to a NumPy array
+#                     samples = np.array(audio.get_array_of_samples(), dtype=np.float32) / (2 ** 15)  # Normalize
+#                     sample_rate = audio.frame_rate
+
+#                     # Transcribe the audio using Whisper
+#                     with transcription_lock:
+#                         transcription_result = whisper_model.transcribe(audio=samples, fp16=False)
+#                     transcription_text = transcription_result.get("text", "")
+#                     if isEnglish(transcription_text):
+#                         regex = r"(\.{1,5})"
+#                         transcription_text = re.sub(regex, ".", transcription_text)
+#                     else:
+#                         transcription_text = ""
+#                 except Exception as e:
+#                     logger.error(f"Transcription failed: {str(e)}")
+#                     return Response(
+#                         {"error": f"Transcription failed: {str(e)}"},
+#                         status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+#                     )
+#                 finally:
+#                     # Ensure stream is closed
+#                     if isinstance(audio_stream, BytesIO):
+#                         audio_stream.close()
+#                     gc.collect()
+#                 # Serialize and return response
+#                 new_serializer = StuFileUploadSerializer(file_upload)
+#                 response_data = new_serializer.data
+#                 response_data["transcription"] = transcription_text
+
+#                 return Response(response_data, status=status.HTTP_201_CREATED)
+#         else:
+#             logger.error(serializer.errors)
+#             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
         
 # used
 @api_view(["GET", "POST"])
@@ -8947,7 +9005,6 @@ def download_cert(request, pk):
             appr_tmpl = qs[1]
         else:
             part_tmpl = qs[1]
-
     fas_qs = StuModTopicProg.objects.filter(student=stu, mod_uniq_id__endswith="fas")
     if not fas_qs:
         return Response(
@@ -8988,16 +9045,16 @@ def download_cert(request, pk):
     img09_png = None
 
     if cert_tmpl.sig01_png:
-        sig01_png = cert_tmpl.sig01_png.url
+        sig01_png = re.sub(r'_[^_]+\.', '.',cert_tmpl.sig01_png.url.split("?")[0])
     if cert_tmpl.sig02_png:
-        sig02_png = cert_tmpl.sig02_png.url
+        sig02_png = re.sub(r'_[^_]+\.', '.', cert_tmpl.sig02_png.url.split("?")[0])
     if cert_tmpl.logo01_png:
-        logo01_png = cert_tmpl.logo01_png.url
+        logo01_png = re.sub(r'_[^_]+\.', '.', cert_tmpl.logo01_png.url.split("?")[0])
     if cert_tmpl.bg_cover_png:
-        bg_cover_png = cert_tmpl.bg_cover_png.url.split("?")[0]
+        bg_cover_png = re.sub(r'_[^_]+\.', '.',cert_tmpl.bg_cover_png.url.split("?")[0])
 
     if cert_tmpl.img01_png:
-        img01_png = cert_tmpl.img01_png.url
+        img01_png = re.sub(r'_[^_]+\.', '.',cert_tmpl.img01_png.url.split("?")[0])
     if cert_tmpl.img02_png:
         img02_png = cert_tmpl.img02_png.url
     if cert_tmpl.img03_png:
@@ -9014,6 +9071,11 @@ def download_cert(request, pk):
         img08_png = cert_tmpl.img08_png.url
     if cert_tmpl.img09_png:
         img09_png = cert_tmpl.img09_png.url
+    
+    inst=Institution.objects.get(title=stu.institution)
+    inst_logo = None
+    if inst.logo:
+        inst_logo=inst.logo.url
 
     #
     #
@@ -9023,8 +9085,43 @@ def download_cert(request, pk):
     from django.template import Context, Template
     from django.templatetags.static import static
 
+    # Institution logo on certificate
+    if inst_logo:
+        img_tag = (
+            f"""
+            <div class="panel04">
+                <div class="row">                              
+                    <div class="col4 empty-div">
+                        null block
+                    </div>
+                    <div class="col4">
+                        <img src={img01_png} class="img-fluid borderNone" alt="">
+                    </div>
+                    <div class="col4" style="max-height: 90px;">
+                        <img src={inst_logo} style="border: none;float: inline-end;max-height: inherit;" alt="">
+                    </div>                              
+                </div>
+            </div>
+            """
+        )
+    else:
+        img_tag = (
+        f"""
+            <div style="padding: 20px 0px;">
+                <img src="{img01_png}"  alt="">
+            </div>
+        """
+    )
+
+    # Load the template and replace the placeholder with the image tag
+    tmpl_with_image = cert_tmpl.tmpl.replace("<!-- IMAGE_PLACEHOLDER -->", img_tag)
+
+    # Render the template with the context data
+    t = Template(tmpl_with_image)
+
+
     # t = Template(tmpl)
-    t = Template(cert_tmpl.tmpl)
+    # t = Template(cert_tmpl.tmpl)
     d = {
         "stu_name": stu.full_name,
         "stu_score": score,
@@ -9034,6 +9131,7 @@ def download_cert(request, pk):
         "sig01_png": sig01_png,
         "logo01_png": logo01_png,
         "sig02_png": sig02_png,
+        "inst_logo":inst_logo,
     }
     # d = {
     #     "stu_name": stu.full_name,
@@ -9046,15 +9144,14 @@ def download_cert(request, pk):
     #     "sig02_png": static("sig02.png"),
     # }
     html = t.render(Context(d))
-
     # print(html)
+
 
     # html to pdf **************
 
     filepath = f"/tmp/cert_{stu.id}.pdf"
+    # filepath= "cert.pdf"
 
-    # css_file = settings.BASE_DIR / "static" / "tailwind.min.css"
-    # pdfkit.from_string(html, filepath, css=[css_file], verbose=True)
 
     pdfkit.from_string(
         html,
@@ -9070,7 +9167,6 @@ def download_cert(request, pk):
     # stream pdf file ******************
     with open(filepath, "rb") as cert_file:
         return Response(
-            cert_file.read(),
             headers={
                 "Content-Disposition": f'attachment; filename="cert_{stu.id}.pdf"'
             },
@@ -9107,7 +9203,6 @@ def gen_cert(request, pk):
             part_tmpl = qs[1].tmpl
         else:
             appr_tmpl = qs[1].tmpl
-
     score = 70
     if score >= pp.percent:
         tmpl = appr_tmpl

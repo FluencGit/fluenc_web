@@ -36,15 +36,16 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3">
-        <div>
-          <span class="font-semibold">Logo: </span>
-          {% if inst.logo %}
-
-            <img src="{{inst.logo.url}}" alt="" width="100">
-          {% endif %}
-
+        <div style="width: 1000px;max-height: 50px;display: flex;align-items: center;">
+          <span class="font-semibold" style="margin-right:20px ;">Logo: </span>
+          <span>
+            {% if inst.logo %}
+    
+              <img src="{{inst.logo.url}}" style="max-height: 50px;" alt="">
+            {% endif %}
+        </span>
         </div>
-
+    
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3"> <span><span class="font-semibold">Address:</span>
