@@ -9169,7 +9169,7 @@ def download_cert(request, pk):
         html,
         filepath,
         options={
-            "page-height": "6in",
+            "page-height": "6.2in",
             "page-width": "8.27in",
         },
     )
@@ -9179,6 +9179,7 @@ def download_cert(request, pk):
     # stream pdf file ******************
     with open(filepath, "rb") as cert_file:
         return Response(
+            cert_file.read(),
             headers={
                 "Content-Disposition": f'attachment; filename="cert_{stu.id}.pdf"'
             },
