@@ -21,6 +21,9 @@ from module.models import Industry
 
 import logging
 import os
+from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator
+from PIL import Image
 
 logger = logging.getLogger(__name__)
 
@@ -169,7 +172,7 @@ class Institution(TitleSlugDescriptionModel, TimeStampedModel):
     # phone number field
     ph = models.CharField(max_length=50, blank=True, null=True)
     # custom path
-    logo = models.ImageField(upload_to="inst_logo/", blank=True, null=True)
+    logo = models.ImageField(upload_to="inst_logo/", blank=True, null=True, validators=[FileExtensionValidator(allowed_extensions=["jpg","jpeg", "png", "webp"])])
     domains = models.ManyToManyField(Industry, blank=True)
     uniq_id = models.CharField(max_length=50, blank=True, null=True, unique=True)
 
@@ -315,6 +318,25 @@ class Institution(TitleSlugDescriptionModel, TimeStampedModel):
         self.domains.set(domains)
 
         self.logo.save(logo.name, logo)
+    
+    def clean(self):
+        super().clean()
+
+        if self.logo:
+            max_file_size = 204800  # 200 KB (200 * 1024 = 204800 bytes)
+            if self.logo.size > max_file_size:
+                raise ValidationError(f"Logo size must not exceed 200 KB. Current size: {self.logo.size // 1024} KB.")
+
+            try:
+                image = Image.open(self.logo)
+                width, height = image.size
+                if width > 720 or height > 240:
+                    raise ValidationError(
+                        f"Logo dimensions must not exceed 720×240 px. Current dimensions: {width}×{height} px."
+                    )
+            except Exception as e:
+                raise ValidationError(f"Invalid image file. Ensure the logo is a valid image format. Error: {e}")
+
 
     class Meta:
         verbose_name = "Institution"

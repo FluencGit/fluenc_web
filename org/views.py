@@ -445,7 +445,19 @@ def student_detail(request):
         pass_percent = get_pass_percent(student.institution)
 
         serializer = StudentSerializer(student, context={"pass_percent": pass_percent})
-        return Response(serializer.data)
+        inst_id = serializer.data.get('institution_id')
+        inst_logo = None
+        if inst_id:
+            try:
+                inst = Institution.objects.get(id=inst_id)
+                if inst.logo:
+                    inst_logo = inst.logo.url.split("?")[0]  
+            except Institution.DoesNotExist:
+                inst_logo = None
+
+        response_data = serializer.data
+        response_data["institution_logo"] = inst_logo
+        return Response(response_data)
     elif request.method == "PUT":
         serializer = StudentSerializer(student, data=request.data)
         if serializer.is_valid():
