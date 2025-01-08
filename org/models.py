@@ -672,8 +672,6 @@ class Student(TimeStampedModel):
         null=True
     )
     payment_amount = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)    # otp fields
-    otp = models.CharField(max_length=6, null=True, blank=True)
-    otp_timestamp = models.DateTimeField(null=True, blank=True)
     # course duration
     start_dt = models.DateField(blank=True, null=True)
     end_dt = models.DateField(blank=True, null=True)

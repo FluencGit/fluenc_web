@@ -122,8 +122,6 @@ from .serializers import (
     UpdatePaymentSerializer,
     ManualSerializer,
     CourseSummSerializer,
-    Sendotp,
-    verifyotp,
     devicetoken,
 )
 
@@ -133,6 +131,7 @@ from firebase_admin import auth as firebase_auth
 from django.contrib.auth import authenticate, login
 from verification.emailservice import EmailService
 import time
+from twilio.rest import Client
 from requests.auth import HTTPBasicAuth
 import mimetypes
 import os
@@ -468,24 +467,17 @@ def student_detail(request):
 
     return Response(serializer.data)
 import gc 
-# Load Whisper model globally
-# whisper_model = settings.WHISPER_MODEL
-# Use a threading lock to ensure thread-safe access to the Whisper model.
-# whisper_model = apps.get_app_config("org").whisper_model
-# Initialize the whisper_model once when the module is loaded
-org_config = apps.get_app_config('org')  # 'org' is the name of your app
-whisper_model = org_config.whisper_model if hasattr(org_config, 'whisper_model') else None
+from fluenc_web.wsgi import application
 
-# This is a fallback to check if the model is still not loaded
+whisper_model = getattr(application, "whisper_model", None)
 if whisper_model is None:
     try:
         org_config.whisper_model = whisper.load_model("base")
         whisper_model = org_config.whisper_model
-        print("Whisper model loaded successfully.")
+        print("Whisper model loaded loaded locally.")
     except Exception as e:
         print(f"Error loading Whisper model: {e}")
         whisper_model = None
-
 lock = threading.Lock()
 
 def download_file(url, file_path):
@@ -1436,7 +1428,7 @@ def student_audio_transcription(request):
  
                 # Transcribe audio
                 with transcription_lock:
-                    transcription_result = whisper_model.transcribe(audio=samples, fp16=True, language="en")
+                    transcription_result = whisper_model.transcribe(audio=samples, fp16=False, language="en")
                 transcription_text = transcription_result.get("text", "").strip()
                 if isEnglish(transcription_text):
                     regex = r"(\.{1,5})"
@@ -1462,90 +1454,7 @@ def student_audio_transcription(request):
         else:
             logger.error(serializer.errors)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
-# @api_view(["GET", "POST"])
-# @parser_classes([FormParser, MultiPartParser])
-# def student_audio_transcription(request):
-#     student = Student.objects.get(user=request.user)
-
-#     if request.method == "GET":
-#         file_uploads = StuFileUpload.objects.filter(student=student)
-#         serializer = StuFileUploadSerializer(file_uploads, many=True)
-#         return Response(serializer.data)
-
-#     elif request.method == "POST":
-#         serializer = StuNewFileUploadSerializer(data=request.data)
-#         if serializer.is_valid():
-#             with transaction.atomic():
-#                 file_data = serializer.validated_data.pop("file_data")
-#                 file_upload = StuFileUpload(
-#                     student=student, **serializer.validated_data
-#                 )
-#                 file_upload.upload_audio_file(file_data)
-
-#                 # Get the audio file URL
-#                 audio_url = file_upload.get_file_path()
-
-#                 try:
-#                     if settings.USE_SPACES:
-#                         # Stream audio content from the cloud
-#                         response = requests.get(audio_url, stream=True)
-#                         if response.status_code != 200:
-#                             return Response(
-#                                 {"error": "Failed to retrieve file from cloud storage."},
-#                                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
-#                             )
-#                         audio_stream = BytesIO(response.content)
-#                     else:
-#                         # For local storage, open the file directly
-#                         audio_stream = open(audio_url, 'rb')
-#                 except Exception as e:
-#                     logger.error(f"Failed to process file: {str(e)}")
-#                     return Response(
-#                         {"error": f"Failed to process file: {str(e)}"},
-#                         status=status.HTTP_500_INTERNAL_SERVER_ERROR,
-#                     )
-
-#                 try:
-#                     # Convert audio stream to a format compatible with Whisper
-#                     audio = AudioSegment.from_file(audio_stream)
-#                     audio = audio.set_channels(1)  # Convert to mono
-#                     audio = audio.set_frame_rate(16000)  # Set frame rate to 16kHz
-
-#                     # Convert the audio to a NumPy array
-#                     samples = np.array(audio.get_array_of_samples(), dtype=np.float32) / (2 ** 15)  # Normalize
-#                     sample_rate = audio.frame_rate
-
-#                     # Transcribe the audio using Whisper
-#                     with transcription_lock:
-#                         transcription_result = whisper_model.transcribe(audio=samples, fp16=False)
-#                     transcription_text = transcription_result.get("text", "")
-#                     if isEnglish(transcription_text):
-#                         regex = r"(\.{1,5})"
-#                         transcription_text = re.sub(regex, ".", transcription_text)
-#                     else:
-#                         transcription_text = ""
-#                 except Exception as e:
-#                     logger.error(f"Transcription failed: {str(e)}")
-#                     return Response(
-#                         {"error": f"Transcription failed: {str(e)}"},
-#                         status=status.HTTP_500_INTERNAL_SERVER_ERROR,
-#                     )
-#                 finally:
-#                     # Ensure stream is closed
-#                     if isinstance(audio_stream, BytesIO):
-#                         audio_stream.close()
-#                     gc.collect()
-#                 # Serialize and return response
-#                 new_serializer = StuFileUploadSerializer(file_upload)
-#                 response_data = new_serializer.data
-#                 response_data["transcription"] = transcription_text
-
-#                 return Response(response_data, status=status.HTTP_201_CREATED)
-#         else:
-#             logger.error(serializer.errors)
-#             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-        
+      
 # used
 @api_view(["GET", "POST"])
 @parser_classes([FormParser, MultiPartParser])
@@ -4738,56 +4647,82 @@ def send_sms_with_callback_token(user, mobile_token, **kwargs):
         # return False
         raise Exception("no_student_assoc")
  
-    mobile_no = ""
-    if user.mobile.startswith("+91") and len(user.mobile) == 13:
-        mobile_no = user.mobile[3:]
-    elif user.mobile.startswith("91") and len(user.mobile) == 12:
-        mobile_no = user.mobile[2:]
-    else:
-        mobile_no = user.mobile
+    mobile_no = user.mobile
  
     assert mobile_no
-    # Skipping the SMS sending logic
-    # ............................................
-    app_hash = settings.APP_HASH
     
-    api_url = settings.SMS_API_URL
-    params = {
-        "username": settings.SMS_API_USERNAME,
-        "apikey": settings.SMS_API_KEY,
-        "sender": settings.SMS_API_SENDER,
-        "TemplateID": settings.SMS_API_TMPLID,
-        "apirequest": "Text",
-        "mobile": mobile_no,  # user.mobile.replace("+", ""),
-        # "message": f"Use this code to log in: {mobile_token}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
-        "message": f"Your OTP for logging in to FluenC App is {mobile_token}. Valid for the next 10 min. Do not share with anyone. {app_hash}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
-        "route": "TRANS",
-        "format": "JSON",
-    }
-    print(mobile_token)
-    enc_params = urllib.parse.urlencode(params)
- 
-    logger.debug(enc_params)
- 
-    try:
-        r = requests.get(f"{api_url}?{enc_params}")
- 
-        logger.debug("json response --%s", r.json())
- 
-        json_resp = r.json()
- 
-        # {"status":"success","message-id":["7263-635-b7d8-b1c1"],"message":"SMS Sent Successfully"}
-        if json_resp.get("status") == "success":
-            return True
-        elif r.text:
-            logger.error("json response --%s", r.json())
+    app_hash = settings.APP_HASH
+    if mobile_no.startswith("+91") :
+        # print("SMS from the sms provider")
+        # mobile_no = ""
+        if mobile_no.startswith("+91") and len(mobile_no) == 13:
+            mobile_no = user.mobile[3:]
+        elif mobile_no.startswith("91") and len(mobile_no) == 12:
+            mobile_no = user.mobile[2:]
+        api_url = settings.SMS_API_URL
+        params = {
+            "username": settings.SMS_API_USERNAME,
+            "apikey": settings.SMS_API_KEY,
+            "sender": settings.SMS_API_SENDER,
+            "TemplateID": settings.SMS_API_TMPLID,
+            "apirequest": "Text",
+            "mobile": mobile_no,  # user.mobile.replace("+", ""),
+            # "message": f"Use this code to log in: {mobile_token}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
+            "message": f"Your OTP for logging in to FluenC App is {mobile_token}. Valid for the next 10 min. Do not share with anyone. {app_hash}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
+            "route": "TRANS",
+            "format": "JSON",
+        }
+    
+        enc_params = urllib.parse.urlencode(params)
+    
+        logger.debug(enc_params)
+    
+        try:
+            r = requests.get(f"{api_url}?{enc_params}")
+    
+            logger.debug("json response --%s", r.json())
+    
+            json_resp = r.json()
+    
+            # {"status":"success","message-id":["7263-635-b7d8-b1c1"],"message":"SMS Sent Successfully"}
+            if json_resp.get("status") == "success":
+                return True
+            elif r.text:
+                logger.error("json response --%s", r.json())
+                return False
+    
+        except Exception as e:
+            # raise e
+            logger.exception("error while sending sms.")
             return False
- 
-    except Exception as e:
-        # raise e
-        logger.exception("error while sending sms.")
-        return False
-    # ...................................................................
+    else :
+        # print("SMS from Twilio")
+        # Twilio Client Initialization
+        client = Client(settings.TWILIO_ACCOUNT_SID, settings.TWILIO_AUTH_TOKEN)
+
+        # SMS Message
+        message_body = (
+            f"Your OTP for logging in to FluenC App is {mobile_token}. "
+            f"Valid for the next 10 min. Do not share with anyone. {app_hash}"
+        )
+        print(mobile_token)
+        try:
+            # Send SMS via Twilio
+            message = client.messages.create(
+                body=message_body,
+                from_=settings.TWILIO_PHONE_NUMBER,
+                to= mobile_no 
+                # "+18777804236"
+                # mobile_no
+            )
+
+            logger.debug("Twilio SMS sent with SID: %s", message.sid)
+            return True
+        except Exception as e:
+            logger.exception("Error while sending SMS via Twilio.")
+            return False 
+    # 
+    # # ...................................................................
     
     # Assume the SMS was sent successfully without actually sending it
     return False
@@ -9821,62 +9756,37 @@ def prepare_data_dump():
     )
 
     return scores
-
-# email otp code
-
-@api_view(["POST"])
-@permission_classes([AllowAny])
-def send_otp(request):
-    if request.method == "POST":
-        serializer = Sendotp(data=request.data)
-        if serializer.is_valid():
-            try:
-                user = serializer.send_otp()
-                email_service = EmailService()
-                student_email = Student.objects.get(id=user)
-                otp = email_service.generate_otp()
-                # Store the OTP and its timestamp in the Student model
-                student_email.otp = otp
-                student_email.otp_timestamp = timezone.now()
-                student_email.save(update_fields=['otp', 'otp_timestamp'])
-                to_email = student_email.email.lower().strip()
-                subject = "Your OTP for FluenC App login"
-                html_body = f"""
+# email otp feature
+def send_email_with_callback_token(user, mobile_token, **kwargs):
+        try:
+            student_email = Student.objects.get(
+                user=user
+            ) 
+            email_service = EmailService()
+            to_email = student_email.email.lower().strip()
+            subject = "Your OTP for FluenC App login"
+            html_body = f"""
                     <p>Dear {student_email.full_name},</p> 
-                    <p>Please use the OTP <b>{otp}</b> to log into the FluenC App.</p> 
+                    <p>Please use the OTP <b>{mobile_token}</b> to log into the FluenC App.</p> 
                     <p>Note - the OTP is valid for only 15 minutes, and can be used only once.</p> 
                     <p>Regards,<br>Team FluenC</p>
-                """
+            """
                 
-                body = "Dear " +student_email.full_name + "\n\nPlease use the OTP " + otp + " to log into the FluenC App." + "\n\nNote - the OTP is valid for only 15 minutes, and can be used only once." + "\n\nRegards,\nTeam FluenC"
-                email_service.send_email(to_email,subject,body, html_body=html_body)
-                return Response({"message": "OTP sent to your registered Email Id"}, status=status.HTTP_200_OK)
-            except serializers.ValidationError as e:
-                return Response({"error": [str(e.detail[0])]}, status=status.HTTP_400_BAD_REQUEST)
-        else:
-            # Collect all serializer errors
-            error_messages = [str(error[0]) for error in serializer.errors.values()]
-            return Response({"error": error_messages}, status=status.HTTP_400_BAD_REQUEST)
-
-@api_view(["POST"])
-@permission_classes([AllowAny])   
-def verify_otp(request):
-    if request.method == "POST":
-        serializer = verifyotp(data=request.data)
-        if serializer.is_valid():
-            try:
-                user = serializer.verify_otp()
-                student_email = Student.objects.get(id=user["student"])
-                if student_email:
-                    student_email.otp = None
-                    student_email.otp_timestamp = None
-                    student_email.save(update_fields=['otp', 'otp_timestamp'])  
-                    return Response({"success": "otp verified successfully."})
-            except serializers.ValidationError as e:
-                return Response({"error": [str(e.detail[0])]}, status=status.HTTP_400_BAD_REQUEST)
-        else:
-            error_messages = [str(error[0]) for error in serializer.errors.values()]
-            return Response({"error": error_messages}, status=status.HTTP_400_BAD_REQUEST)
+            # body = "Dear " + {student_email.full_name }+ "\n\nPlease use the OTP " + {mobile_token} + " to log into the FluenC App." + "\n\nNote - the OTP is valid for only 15 minutes, and can be used only once." + "\n\nRegards,\nTeam FluenC"
+            body = (
+                f"Dear {student_email.full_name},\n\n"
+                f"Please use the OTP {mobile_token} to log into the FluenC App.\n\n"
+                "Note - the OTP is valid for only 15 minutes, and can be used only once.\n\n"
+                "Regards,\nTeam FluenC"
+            )
+            email_service.send_email(to_email,subject,body, html_body=html_body)
+            return Response({"message": "OTP sent to your registered Email Id"}, status=status.HTTP_200_OK)
+        except Student.DoesNotExist:
+            logger.error("No Student associated with this user - %s.", user.email)
+            raise Exception("no_student_assoc")
+        except:
+            logger.exception("Error while sending email via aws.")
+            return False
         
 @api_view(["POST"])   
 def device_token(request):

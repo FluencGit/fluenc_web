@@ -38,7 +38,6 @@ class AbstractBaseAliasAuthenticationSerializer(serializers.Serializer):
 
     def validate(self, attrs):
         alias = attrs.get(self.alias_type)
-
         if alias:
             # Create or authenticate a user
             # Return THem
@@ -57,23 +56,40 @@ class AbstractBaseAliasAuthenticationSerializer(serializers.Serializer):
                     user = User.objects.get(**{self.alias_type + "__iexact": alias})
                 except User.DoesNotExist:
                     user = None
-
                 # validate student data against appdeviceid
                 from org.models import Student
 
                 app_deviceid = attrs.get("app_deviceid")
                 mobile = attrs.get("mobile")
-
-                try:
-                    stu = Student.objects.get(ph=mobile)
-                    if stu.app_deviceid:
-                        if stu.app_deviceid != app_deviceid:
-                            msg = _("DeviceId and mobile combination is not matching.")
+                email = attrs.get("email")
+                if self.alias_type == "email":
+                    try:
+                        stu = Student.objects.get(email=email)
+                        if stu.app_deviceid:
+                            if stu.app_deviceid != app_deviceid:
+                                msg = _("DeviceId and email combination is not matching.")
+                                raise serializers.ValidationError(msg)
+                        else:
+                            msg = _("No account is associated with this alias.")
                             raise serializers.ValidationError(msg)
-                except Student.DoesNotExist:
-                    # raise e
-                    msg = _("No account is associated with this alias.")
-                    raise serializers.ValidationError(msg)
+                    except Student.DoesNotExist:
+                        # raise e
+                        msg = _("No account is associated with this alias.")
+                        raise serializers.ValidationError(msg)
+                else:
+                    try:
+                        stu = Student.objects.get(ph=mobile)
+                        if stu.app_deviceid:
+                            if stu.app_deviceid != app_deviceid:
+                                msg = _("DeviceId and mobile combination is not matching.")
+                                raise serializers.ValidationError(msg)
+                        else:
+                            msg = _("No account is associated with this alias.")
+                            raise serializers.ValidationError(msg)
+                    except Student.DoesNotExist:
+                        # raise e
+                        msg = _("No account is associated with this alias.")
+                        raise serializers.ValidationError(msg)
 
             if user:
                 if not user.is_active:
@@ -95,9 +111,9 @@ class EmailAuthSerializer(AbstractBaseAliasAuthenticationSerializer):
     @property
     def alias_type(self):
         return "email"
-
+    
     email = serializers.EmailField()
-
+    app_deviceid = serializers.CharField(validators=[], max_length=250)
 
 class MobileAuthSerializer(AbstractBaseAliasAuthenticationSerializer):
     @property

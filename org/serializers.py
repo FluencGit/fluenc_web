@@ -648,44 +648,6 @@ class UpdatePaymentErrSerializer(serializers.ModelSerializer):
         Order.objects.filter(student=student, txn_id=txn_id).update(
             **self.validated_data
         )
-class Sendotp(serializers.Serializer):
-    email = serializers.CharField(max_length=100)
-    app_deviceid = serializers.CharField(max_length=200)
-    def send_otp(self):
-        try:
-            email = self.validated_data['email'].strip().lower()
-            app_deviceid = self.validated_data['app_deviceid']
-            student = Student.objects.get(email__iexact = email)
-            if student.app_deviceid and student.app_deviceid != app_deviceid:
-                msg = _("DeviceId and Email combination is not matching.")
-                raise serializers.ValidationError(msg)
-            return student.id
-        except Student.DoesNotExist:
-            msg = _("No student found with this email.")
-            raise serializers.ValidationError(msg)
-        
-class verifyotp(serializers.Serializer):
-    email = serializers.CharField(max_length=100)
-    otp = serializers.CharField(max_length=100)
-    def verify_otp(self):
-        try:
-            email = self.validated_data['email'].strip().lower()
-            otp = self.validated_data['otp']
-            student = Student.objects.get(email__iexact = email)
-            if student.otp != otp:
-                msg = _("Invalid OTP.")
-                raise serializers.ValidationError(msg)
-            # Check if OTP has expired
-            if timezone.now() > student.otp_timestamp + timedelta(minutes=15):
-                student.otp = None  # Clear expired OTP
-                student.otp_timestamp = None
-                student.save(update_fields=['otp', 'otp_timestamp'])
-                msg = _("OTP has expired.")
-                raise serializers.ValidationError(msg)
-            return {"student" : student.id, "otp": otp}
-        except Student.DoesNotExist:
-            msg = _("No student found with this email number.")
-            raise serializers.ValidationError(msg)
         
 class devicetoken(serializers.Serializer):
     device_token = serializers.CharField(max_length=255)

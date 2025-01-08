@@ -1121,7 +1121,7 @@ class StudentAdmin(admin.ModelAdmin):
     list_select_related = ("user", "institution", "dept")
 
     # Exclude only the fields you want to hide
-    exclude = ("device_token","otp", "otp_timestamp")
+    exclude = ("device_token",)
 
     def save_model(self, request, obj, form, change):
         super().save_model(request, obj, form, change)

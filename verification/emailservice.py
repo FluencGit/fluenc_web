@@ -5,8 +5,6 @@ import boto3
 from botocore.exceptions import ClientError
 from dotenv import load_dotenv
 class EmailService():
-    def generate_otp(self):
-        return str(random.randint(100000, 999999))
     def __init__(self):
         self.ses_client = boto3.client('ses', region_name=os.getenv("AWS_SES_REGION"),
             aws_access_key_id=os.getenv("AWS_ACCESS_KEY"),
