@@ -9218,7 +9218,7 @@ def download_cert(request, pk):
                         <img src={img01_png} class="img-fluid borderNone" alt="">
                     </div>
                     <div class="col4" style="height: 90px;">
-                        <img src={inst_logo} style="border: none;float: inline-end;height: inherit; object-fit: contain;width: initial;" alt="">
+                        <img src={inst_logo} style="border: none;float: inline-end;height: inherit; object-fit: contain; max-width: 250px;" alt="">
                     </div>                              
                 </div>
             </div>
