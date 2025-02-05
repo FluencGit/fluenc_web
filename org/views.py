@@ -467,17 +467,16 @@ def student_detail(request):
 
     return Response(serializer.data)
 import gc 
-from fluenc_web.wsgi import application
-
-whisper_model = getattr(application, "whisper_model", None)
-if whisper_model is None:
-    try:
-        org_config.whisper_model = whisper.load_model("base")
-        whisper_model = org_config.whisper_model
-        print("Whisper model loaded loaded locally.")
-    except Exception as e:
-        print(f"Error loading Whisper model: {e}")
-        whisper_model = None
+# from fluenc_web.wsgi import application
+# whisper_model = getattr(application, "whisper_model", None)
+# if whisper_model is None:
+#     try:
+#         org_config.whisper_model = whisper.load_model("base")
+#         whisper_model = org_config.whisper_model
+#         print("Whisper model loaded loaded locally.")
+#     except Exception as e:
+#         print(f"Error loading Whisper model: {e}")
+#         whisper_model = None
 lock = threading.Lock()
 
 def download_file(url, file_path):
@@ -528,8 +527,9 @@ def student_convertaudiototext(request):
             try:
                 # Use lock to ensure thread-safe transcription
                 with lock:
-                    if whisper_model is None:
-                        return JsonResponse({"error": "Whisper model not initialized"}, status=500)
+                    # if whisper_model is None:
+                    #     return JsonResponse({"error": "Whisper model not initialized"}, status=500)
+                    whisper_model = whisper.load_model("base")
                     transcription = whisper_model.transcribe(temp_audio_path, fp16=False)
                     result = transcription["text"]
                     if isEnglish(result):
@@ -1404,56 +1404,127 @@ import soundfile as sf
 from threading import Lock
 transcription_lock = Lock()
 
+LEMONFOX_API_URL = os.getenv("LEMONFOX_API_URL")
+LEMONFOX_API_KEY = os.getenv("LEMONFOX_API_KEY")
+
 @api_view(["GET", "POST"])
 @parser_classes([FormParser, MultiPartParser])
 def student_audio_transcription(request):
     student = Student.objects.get(user=request.user)
- 
+
     if request.method == "GET":
-        file_uploads = StuFileUpload.objects.filter(student=student)
+        file_uploads = StuFileUpload.objects.filter(student=student).order_by("-created")
         serializer = StuFileUploadSerializer(file_uploads, many=True)
         return Response(serializer.data)
- 
+
     elif request.method == "POST":
         serializer = StuNewFileUploadSerializer(data=request.data)
         if serializer.is_valid():
             validated_data = serializer.validated_data
             file_data = validated_data.pop("file_data")
+            audio_stream = None
             try:
-                # Decode and process audio
+                # Decode the audio file once
                 audio_bytes = base64.b64decode(file_data.split(",")[1])
                 audio_stream = BytesIO(audio_bytes)
-                audio = AudioSegment.from_file(audio_stream).set_channels(1).set_frame_rate(16000)
-                samples = np.array(audio.get_array_of_samples(), dtype=np.float32) / (2 ** 15)
- 
-                # Transcribe audio
-                with transcription_lock:
-                    transcription_result = whisper_model.transcribe(audio=samples, fp16=False, language="en")
-                transcription_text = transcription_result.get("text", "").strip()
-                if isEnglish(transcription_text):
-                    regex = r"(\.{1,5})"
-                    transcription_text = re.sub(regex, ".", transcription_text)
+
+                # Send the audio to LemonFox API for transcription
+                headers = {"Authorization": f"Bearer {LEMONFOX_API_KEY}"}
+                response = requests.post(
+                    LEMONFOX_API_URL,
+                    headers=headers,
+                    files={"file": ("audio.aac", audio_stream, "audio/aac")},
+                    data={"language": "english"},
+                    timeout=120,
+                )
+
+                if response.status_code == 200:
+                    transcription_result = response.json()
+                    transcription_text = transcription_result.get("text", "").strip()
+
+                    # Validate transcription language
+                    if isEnglish(transcription_text):
+                        transcription_text = re.sub(r"(\.{1,5})", ".", transcription_text)
+                    else:
+                        transcription_text = ""
                 else:
-                    transcription_text = ""
- 
+                    logger.error(f"LemonFox API Error: {response.status_code} {response.text}")
+                    return Response({"error": "Transcription failed via API"}, status=500)
+
             except Exception as e:
                 logger.error(f"Transcription failed: {str(e)}")
                 return Response({"error": "Transcription failed"}, status=500)
+
             finally:
-                audio_stream.close()
- 
-            # Save file upload
+                # Close the audio stream
+                if audio_stream:
+                    audio_stream.close()
+
+            # Save the file upload with minimal DB interactions
             file_upload = StuFileUpload(student=student, **validated_data)
-            file_upload.upload_audio_file(file_data)
+            file_upload.upload_audio_file(audio_bytes, file_data)
             file_upload.save()
- 
-            # Prepare response
+
+            # Prepare the response
             response_data = StuFileUploadSerializer(file_upload).data
             response_data["transcription"] = transcription_text
             return Response(response_data, status=201)
         else:
             logger.error(serializer.errors)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        
+# single api by loading the model in our server
+# @api_view(["GET", "POST"])
+# @parser_classes([FormParser, MultiPartParser])
+# def student_audio_transcription(request):
+#     student = Student.objects.get(user=request.user)
+ 
+#     if request.method == "GET":
+#         file_uploads = StuFileUpload.objects.filter(student=student)
+#         serializer = StuFileUploadSerializer(file_uploads, many=True)
+#         return Response(serializer.data)
+ 
+#     elif request.method == "POST":
+#         serializer = StuNewFileUploadSerializer(data=request.data)
+#         if serializer.is_valid():
+#             validated_data = serializer.validated_data
+#             file_data = validated_data.pop("file_data")
+#             try:
+#                 # Decode and process audio
+#                 audio_bytes = base64.b64decode(file_data.split(",")[1])
+#                 audio_stream = BytesIO(audio_bytes)
+#                 audio = AudioSegment.from_file(audio_stream).set_channels(1).set_frame_rate(16000)
+#                 samples = np.array(audio.get_array_of_samples(), dtype=np.float32) / (2 ** 15)
+ 
+#                 # Transcribe audio
+#                 with transcription_lock:
+                    #   whisper_model = whisper.load_model("base")
+#                     transcription_result = whisper_model.transcribe(audio=samples, fp16=False, language="en")
+#                 transcription_text = transcription_result.get("text", "").strip()
+#                 if isEnglish(transcription_text):
+#                     regex = r"(\.{1,5})"
+#                     transcription_text = re.sub(regex, ".", transcription_text)
+#                 else:
+#                     transcription_text = ""
+ 
+#             except Exception as e:
+#                 logger.error(f"Transcription failed: {str(e)}")
+#                 return Response({"error": "Transcription failed"}, status=500)
+#             finally:
+#                 audio_stream.close()
+ 
+#             # Save file upload
+#             file_upload = StuFileUpload(student=student, **validated_data)
+#             file_upload.upload_audio_file(file_data)
+#             file_upload.save()
+ 
+#             # Prepare response
+#             response_data = StuFileUploadSerializer(file_upload).data
+#             response_data["transcription"] = transcription_text
+#             return Response(response_data, status=201)
+#         else:
+#             logger.error(serializer.errors)
+#         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
       
 # used
 @api_view(["GET", "POST"])
@@ -3350,8 +3421,8 @@ def detail_institution(request, pk):
     }
     return render(request, "org/detail_institution.html", context)
 
-
 class StudentForm(forms.ModelForm):
+    country_code = forms.CharField(max_length=5,required=True)  
     class Meta:
         model = Student
         fields = (
@@ -3368,37 +3439,48 @@ class StudentForm(forms.ModelForm):
             "paid_ind",
             "start_dt",
         )
-
-    def clean_ph(self):
-        ph = self.cleaned_data["ph"]
-
-        ph_pat = re.compile(r"(\d{10})|(\+91\d{10})|(\+91\s{1}\d{10})|(\+\d{1,3}\s?\d{4,14})")
-        if not ph_pat.fullmatch(ph):
-            raise forms.ValidationError(
-                "Invalid Phone number. Valid formats are: xxxxxxxxxx (India), +91xxxxxxxxxx, +91 xxxxxxxxxx, or international formats such as +<CountryCode> <Number>."
-            )
-
-        # assuming india phone nums only
-        if ph:
-            ph = ph.strip()
-            # if len(ph) <= 10 and not ph.startswith("+91"):
-            #     ph = "+91{}".format(ph)
-            # elif ph.startswith("+91"):
-            #     # skip if country code already present
-            #     pass
-
-        return ph
-
+ 
+    def clean(self):
+        cleaned_data = super().clean()
+        
+        ph = self.cleaned_data["ph"].strip()
+        country_code = self.cleaned_data.get("country_code", "").strip()
+ 
+        # ph_pat = re.compile(r"(\d{10})|(\+91\d{10})|(\+91\s{1}\d{10})|(\+\d{1,3}\s?\d{4,14})")
+        # if not ph_pat.fullmatch(ph):
+        #     raise forms.ValidationError(
+        #         "Invalid Phone number. Valid formats are: xxxxxxxxxx (India), +91xxxxxxxxxx, +91 xxxxxxxxxx, or international formats such as +<CountryCode> <Number>."
+        #     )
+ 
+        if not country_code:
+            self.add_error("country_code", "")
+ 
+        if not ph:
+            self.add_error("ph", "'ph' is required")
+ 
+        if not ph.isdigit():
+            self.add_error("ph", "Invalid phone number")
+ 
+        if not country_code.startswith("+"):
+            country_code = f"+{country_code}"
+ 
+        cleaned_data["ph"] = f"{country_code}{ph}"  # Store formatted phone number
+ 
+        # Remove 'country_code' from cleaned_data
+        cleaned_data.pop("country_code", None)
+ 
+        return cleaned_data
+ 
     def clean_start_dt(self):
         start_dt = self.cleaned_data["start_dt"]
-
+ 
         logger.debug("start dt: %s", start_dt)
-
+ 
         return start_dt
-
+ 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
+ 
         all_flds = (
             "full_name",
             "email",
@@ -3413,7 +3495,7 @@ class StudentForm(forms.ModelForm):
             "paid_ind",
             "start_dt",
         )
-
+ 
         req_flds = [
             "full_name",
             "email",
@@ -3428,25 +3510,122 @@ class StudentForm(forms.ModelForm):
             # "paid_ind",
             # "start_dt",
         ]
-
+ 
         for fld in all_flds:
             if fld in req_flds:
                 self.fields[fld].required = True
             else:
                 self.fields[fld].required = False
-
+ 
         self.fields["start_dt"].input_formats = ["%d-%m-%Y"]
-
+ 
         self.fields["gender"].error_messages[
             "invalid_choice"
         ] = "Select a valid choice. valid choices- 'm','f','o'"
         self.fields["age_range"].error_messages[
             "invalid_choice"
         ] = "Select a valid choice. valid choices- '11-15', '16-20', '21-25', '26-30', '31-35', '36-40', '40+'"
-
+ 
         self.fields["start_dt"].error_messages[
             "invalid"
         ] = "Enter a valid date in format dd-mm-yyyy"
+
+# class StudentForm(forms.ModelForm):
+#     class Meta:
+#         model = Student
+#         fields = (
+#             "full_name",
+#             "email",
+#             "ph",
+#             "gender",
+#             "age_range",
+#             "year_of_study",
+#             "roll_no",
+#             # "institution",
+#             "dept",
+#             "agreed_to_terms",
+#             "paid_ind",
+#             "start_dt",
+#         )
+
+#     def clean_ph(self):
+#         ph = self.cleaned_data["ph"]
+
+#         ph_pat = re.compile(r"(\d{10})|(\+91\d{10})|(\+91\s{1}\d{10})|(\+\d{1,3}\s?\d{4,14})")
+#         if not ph_pat.fullmatch(ph):
+#             raise forms.ValidationError(
+#                 "Invalid Phone number. Valid formats are: xxxxxxxxxx (India), +91xxxxxxxxxx, +91 xxxxxxxxxx, or international formats such as +<CountryCode> <Number>."
+#             )
+
+#         # assuming india phone nums only
+#         if ph:
+#             ph = ph.strip()
+#             # if len(ph) <= 10 and not ph.startswith("+91"):
+#             #     ph = "+91{}".format(ph)
+#             # elif ph.startswith("+91"):
+#             #     # skip if country code already present
+#             #     pass
+
+#         return ph
+
+#     def clean_start_dt(self):
+#         start_dt = self.cleaned_data["start_dt"]
+
+#         logger.debug("start dt: %s", start_dt)
+
+#         return start_dt
+
+#     def __init__(self, *args, **kwargs):
+#         super().__init__(*args, **kwargs)
+
+#         all_flds = (
+#             "full_name",
+#             "email",
+#             "ph",
+#             "gender",
+#             "age_range",
+#             "year_of_study",
+#             "roll_no",
+#             # "institution",
+#             "dept",
+#             "agreed_to_terms",
+#             "paid_ind",
+#             "start_dt",
+#         )
+
+#         req_flds = [
+#             "full_name",
+#             "email",
+#             "ph",
+#             "gender",
+#             # "age_range",
+#             # "year_of_study",
+#             "roll_no",
+#             # "institution",
+#             # "dept",
+#             # "agreed_to_terms",
+#             # "paid_ind",
+#             # "start_dt",
+#         ]
+
+#         for fld in all_flds:
+#             if fld in req_flds:
+#                 self.fields[fld].required = True
+#             else:
+#                 self.fields[fld].required = False
+
+#         self.fields["start_dt"].input_formats = ["%d-%m-%Y"]
+
+#         self.fields["gender"].error_messages[
+#             "invalid_choice"
+#         ] = "Select a valid choice. valid choices- 'm','f','o'"
+#         self.fields["age_range"].error_messages[
+#             "invalid_choice"
+#         ] = "Select a valid choice. valid choices- '11-15', '16-20', '21-25', '26-30', '31-35', '36-40', '40+'"
+
+#         self.fields["start_dt"].error_messages[
+#             "invalid"
+#         ] = "Enter a valid date in format dd-mm-yyyy"
 
 
 def get_course_duration(inst):
@@ -4632,7 +4811,6 @@ def update_dept_pricing(request, inst, dept):
     }
     return render(request, "org/update_pricing.html", context)
 
-
 def send_sms_with_callback_token(user, mobile_token, **kwargs):
     today = datetime.now().date()
  
@@ -4653,8 +4831,6 @@ def send_sms_with_callback_token(user, mobile_token, **kwargs):
     
     app_hash = settings.APP_HASH
     if mobile_no.startswith("+91") :
-        # print("SMS from the sms provider")
-        # mobile_no = ""
         if mobile_no.startswith("+91") and len(mobile_no) == 13:
             mobile_no = user.mobile[3:]
         elif mobile_no.startswith("91") and len(mobile_no) == 12:
@@ -4696,16 +4872,12 @@ def send_sms_with_callback_token(user, mobile_token, **kwargs):
             logger.exception("error while sending sms.")
             return False
     else :
-        # print("SMS from Twilio")
-        # Twilio Client Initialization
         client = Client(settings.TWILIO_ACCOUNT_SID, settings.TWILIO_AUTH_TOKEN)
 
         # SMS Message
         message_body = (
-            f"Your OTP for logging in to FluenC App is {mobile_token}. "
-            f"Valid for the next 10 min. Do not share with anyone. {app_hash}"
+            f"Your OTP for logging in to FluenC App is {mobile_token}. Valid for the next 10 min. Do not share with anyone."
         )
-        print(mobile_token)
         try:
             # Send SMS via Twilio
             message = client.messages.create(
@@ -5952,6 +6124,7 @@ def create_inv(request, inst):
                                 in [
                                     "full_name",
                                     "email",
+                                    "country_code",
                                     "ph",
                                     "gender",
                                     "age_range",
@@ -9768,7 +9941,7 @@ def send_email_with_callback_token(user, mobile_token, **kwargs):
             html_body = f"""
                     <p>Dear {student_email.full_name},</p> 
                     <p>Please use the OTP <b>{mobile_token}</b> to log into the FluenC App.</p> 
-                    <p>Note - the OTP is valid for only 15 minutes, and can be used only once.</p> 
+                    <p>Note - the OTP is valid for only 10 minutes, and can be used only once.</p> 
                     <p>Regards,<br>Team FluenC</p>
             """
                 
@@ -9776,7 +9949,7 @@ def send_email_with_callback_token(user, mobile_token, **kwargs):
             body = (
                 f"Dear {student_email.full_name},\n\n"
                 f"Please use the OTP {mobile_token} to log into the FluenC App.\n\n"
-                "Note - the OTP is valid for only 15 minutes, and can be used only once.\n\n"
+                "Note - the OTP is valid for only 10 minutes, and can be used only once.\n\n"
                 "Regards,\nTeam FluenC"
             )
             email_service.send_email(to_email,subject,body, html_body=html_body)
@@ -9816,11 +9989,13 @@ def verify_qrcode_payment(request):
         if response.status_code != 200:
             return Response({"error": "Error fetching payment details from Razorpay"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
         payments = response.json()
+        print("successs")
         successful_payment = next(
             (p for p in payments.get("items", []) if p.get("status") == "captured"), None
         )
 
         if successful_payment:
+            print("if condition")
             payment_id = successful_payment.get("id")
             amount = successful_payment.get("amount") / 100  # Convert paise to INR
             # Update database records based on successful payment
@@ -9846,7 +10021,7 @@ def verify_qrcode_payment(request):
             # Close the QR code after successful payment
             close_qr_code(qr_id)
             return Response({"status": "success", "message": "Payment verified and QR code closed."}, status=status.HTTP_200_OK)
-        return Response({"error": "The payment is still pending please complete."}, status=status.HTTP_400_BAD_REQUEST)
+        return Response({"error": "The payment is still pending and has not been completed yet."}, status=status.HTTP_400_BAD_REQUEST)
 
     except razorpay.errors.BadRequestError as e:
         return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)

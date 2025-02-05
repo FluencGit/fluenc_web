@@ -40,7 +40,7 @@ from django.http import JsonResponse
 from django.utils.html import format_html
 import logging
 logger = logging.getLogger(__name__)
-from datetime import datetime
+from datetime import datetime, timezone
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 cred = None
@@ -183,7 +183,7 @@ def send_notification(request):
                             "message": message,
                             "image_url": image_url,
                             "read_status": False,
-                            "date_and_time": datetime.now(),
+                            "date_and_time": datetime.now(timezone.utc),
                         }
                     }
                     logger.info(f"Storing notification data: {data} for user: {user}")

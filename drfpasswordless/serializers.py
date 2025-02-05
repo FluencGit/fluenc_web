@@ -10,6 +10,7 @@ from rest_framework.exceptions import ValidationError
 from drfpasswordless.models import CallbackToken
 from drfpasswordless.settings import api_settings
 from drfpasswordless.utils import validate_token_age, verify_user_alias
+from django.utils import timezone
 
 logger = logging.getLogger(__name__)
 User = get_user_model()
@@ -254,7 +255,13 @@ class CallbackTokenAuthSerializer(AbstractBaseCallbackTokenSerializer):
                     "is_active": True,
                 }
             )
-
+            # Check if the token is expired
+            token_age = (timezone.now() - token.created_at).total_seconds()
+            if token_age > api_settings.PASSWORDLESS_TOKEN_EXPIRE_TIME:
+                token.is_active = False
+                token.save()
+                msg = _("Token has expired.")
+                raise serializers.ValidationError(msg)
             if token.user == user:
                 # Check the token type for our uni-auth method.
                 # authenticates and checks the expiry of the callback token.
@@ -273,7 +280,10 @@ class CallbackTokenAuthSerializer(AbstractBaseCallbackTokenSerializer):
                     if success is False:
                         msg = _("Error validating user alias.")
                         raise serializers.ValidationError(msg)
-
+                # Deactivate the token after successful use
+                token.is_active = False
+                token.save()
+                
                 attrs["user"] = user
                 return attrs
 

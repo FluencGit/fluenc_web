@@ -976,11 +976,32 @@ class StuFileUpload(TimeStampedModel):
     mod_uniq_id = models.CharField(max_length=20)
     topic_uniq_id = models.CharField(max_length=20)
     section_uniq_id = models.CharField(max_length=20, blank=True, null=True)
-    def upload_audio_file(self, file_data):
-        import base64
+    # previous logic for file uploading
+    # def upload_audio_file(self, file_data):
+    #     import base64
+    #     from django.core.files.base import ContentFile
+
+    #     fmt, audio_str = file_data.split(";base64,")
+    #     ext = fmt.split("/")[-1]
+    #     parts = [
+    #         self.student.roll_no,
+    #         self.mod_uniq_id,
+    #         self.topic_uniq_id,
+    #         self.section_uniq_id,
+    #         str(self.seq),
+    #     ]
+    #     file_path = "_".join([p for p in parts if p])
+    #     file_name = f"{file_path}.{ext}"
+    #     audio_file = ContentFile(base64.b64decode(audio_str), name=file_name)
+    #     self.audio.save(file_name, audio_file)
+    #     self.save()
+    def upload_audio_file(self, audio_bytes, file_data):
         from django.core.files.base import ContentFile
 
-        fmt, audio_str = file_data.split(";base64,")
+        """
+        Saves the decoded audio file to the specified location.
+        """
+        fmt, _ = file_data.split(";base64,")
         ext = fmt.split("/")[-1]
         parts = [
             self.student.roll_no,
@@ -991,7 +1012,7 @@ class StuFileUpload(TimeStampedModel):
         ]
         file_path = "_".join([p for p in parts if p])
         file_name = f"{file_path}.{ext}"
-        audio_file = ContentFile(base64.b64decode(audio_str), name=file_name)
+        audio_file = ContentFile(audio_bytes, name=file_name)
         self.audio.save(file_name, audio_file)
         self.save()
         
