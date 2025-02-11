@@ -650,7 +650,7 @@ class UpdatePaymentErrSerializer(serializers.ModelSerializer):
         )
         
 class devicetoken(serializers.Serializer):
-    device_token = serializers.CharField(max_length=255)
+    device_token = serializers.CharField(max_length=255, allow_null=True)
     def device_token_serializer(self,user):
         try:
             device_token = self.validated_data['device_token']

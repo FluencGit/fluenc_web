@@ -9205,33 +9205,48 @@ def download_cert(request, pk):
     from django.template import Context, Template
     from django.templatetags.static import static
 
-    # Institution logo on certificate
     if inst_logo:
         img_tag = (
             f"""
-            <div class="panel04">
-                <div class="row">                              
-                    <div class="col4 empty-div">
-                        null block
-                    </div>
-                    <div class="col4">
-                        <img src={img01_png} class="img-fluid borderNone" alt="">
-                    </div>
-                    <div class="col4" style="height: 90px;">
-                        <img src={inst_logo} style="border: none;float: inline-end;height: inherit; object-fit: contain; max-width: 250px;" alt="">
-                    </div>                              
-                </div>
+            <div>
+                <img src="{inst_logo}" class="inst_image">
             </div>
             """
         )
     else:
         img_tag = (
         f"""
-            <div style="padding: 20px 0px;">
-                <img src="{img01_png}"  alt="">
-            </div>
+            <div style="height: 90px;width: 100%;"></div>
         """
     )
+        
+    # Institution logo on certificate
+    # if inst_logo:
+    #     img_tag = (
+    #         f"""
+    #         <div class="panel04">
+    #             <div class="row">                              
+    #                 <div class="col4 empty-div">
+    #                     null block
+    #                 </div>
+    #                 <div class="col4">
+    #                     <img src={img01_png} class="img-fluid borderNone" alt="">
+    #                 </div>
+    #                 <div class="col4" style="height: 90px;">
+    #                     <img src={inst_logo} style="border: none;float: inline-end;height: inherit; object-fit: contain; max-width: 250px;" alt="">
+    #                 </div>                              
+    #             </div>
+    #         </div>
+    #         """
+    #     )
+    # else:
+    #     img_tag = (
+    #     f"""
+    #         <div style="padding: 20px 0px;">
+    #             <img src="{img01_png}"  alt="">
+    #         </div>
+    #     """
+    # )
 
     # Load the template and replace the placeholder with the image tag
     tmpl_with_image = cert_tmpl.tmpl.replace("<!-- IMAGE_PLACEHOLDER -->", img_tag)

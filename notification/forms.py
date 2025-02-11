@@ -7,6 +7,7 @@ from .models import UserNotification
 from django import forms
 from org.models import Institution, Student
 from django.utils import timezone
+from django.core.validators import MaxLengthValidator 
 # class UserNotificationForm(ModelForm):
 #     class Meta:
 #         model = UserNotification
@@ -52,7 +53,7 @@ class UserNotificationForm(forms.ModelForm):
         self.fields["title"].required = True
         self.fields["message"].required = True
         self.fields["institution"].required = True
-
+        self.fields["message"].validators.append(MaxLengthValidator(500))
         for fld in self.fields:
             if isinstance(self.fields[fld].widget, forms.widgets.Textarea):
                 self.fields[fld].widget.attrs.update({"class": "border mt-1 rounded px-4 w-full bg-gray-50"})

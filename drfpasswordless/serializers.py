@@ -70,9 +70,6 @@ class AbstractBaseAliasAuthenticationSerializer(serializers.Serializer):
                             if stu.app_deviceid != app_deviceid:
                                 msg = _("DeviceId and email combination is not matching.")
                                 raise serializers.ValidationError(msg)
-                        else:
-                            msg = _("No account is associated with this alias.")
-                            raise serializers.ValidationError(msg)
                     except Student.DoesNotExist:
                         # raise e
                         msg = _("No account is associated with this alias.")
@@ -84,9 +81,6 @@ class AbstractBaseAliasAuthenticationSerializer(serializers.Serializer):
                             if stu.app_deviceid != app_deviceid:
                                 msg = _("DeviceId and mobile combination is not matching.")
                                 raise serializers.ValidationError(msg)
-                        else:
-                            msg = _("No account is associated with this alias.")
-                            raise serializers.ValidationError(msg)
                     except Student.DoesNotExist:
                         # raise e
                         msg = _("No account is associated with this alias.")
