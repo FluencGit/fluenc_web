@@ -45,6 +45,7 @@ from .models import (
     CertTmpl,
     ChangeNotify,
     SuAdmChangeNotify,
+    CashPayments,
 )
 
 from .resource import (
@@ -1068,7 +1069,7 @@ class StudentAdminForm(forms.ModelForm):
             return self.instance.payment_amount or payment_amount
 
 # admin.py
-class StudentAdmin(admin.ModelAdmin):
+class StudentAdmin(ImportExportModelAdmin,admin.ModelAdmin):
     form = StudentAdminForm  
 
     class Media:
@@ -1141,46 +1142,45 @@ class StudentAdmin(admin.ModelAdmin):
                 else:
                     # Default to Cash if no razorpay_payment_id is found
                     obj.payment_type = 'cash'
+    
+            if obj.payment_type == 'cash' and obj.payment_amount:
+                cash_payment, created = CashPayments.objects.update_or_create(
+                    student=obj, 
+                    defaults={
+                    'amount': obj.payment_amount,
+                    'full_name': obj.full_name,
+                    'email': obj.email,
+                    'ph': obj.ph,
+                    'roll_no': obj.roll_no,
+                }
+                )
+
             # Save the updated object with payment_type
             obj.save(update_fields=['payment_type'])
-            if obj.payment_type in ["cash", "razorpay"]:
-                # Update or create order
-                if obj.payment_type=="cash":
-                    order, created = Order.objects.update_or_create(
-                        student=obj,
-                        defaults={
-                            'dt': timezone.now(),
-                            'price': obj.payment_amount or 0,
-                            'final_price': obj.payment_amount or 0,
-                            'full_name': obj.full_name,
-                            'email': obj.email,
-                            'ph': obj.ph,
-                            'pg_order_resp':None,
-                            'qr_id' : None
-                        }
-                    )
-                else:
-                    order, created = Order.objects.update_or_create(
-                        student=obj,
-                        defaults={
-                            'dt': timezone.now(),
-                            'price': obj.payment_amount or 0,
-                            'final_price': obj.payment_amount or 0,
-                            'full_name': obj.full_name,
-                            'email': obj.email,
-                            'ph': obj.ph,
-                        }
-                    )
-
-
-                    if created:
-                        self.message_user(request, f'Order created for {obj.full_name}.')
-                    else:
-                        self.message_user(request, f'Order updated for {obj.full_name}.')
-        else:
-            Order.objects.filter(student=obj).delete()
-            self.message_user(request, f'Order deleted for {obj.full_name} due to payment status.')
-
 admin.site.unregister(Student)
 admin.site.register(Student, StudentAdmin)
+
+class CashAdmin(admin.ModelAdmin):
+    list_display=(
+        "id",
+        "created_at",
+        "student",
+        "amount",
+        "full_name",
+        "email",
+        "ph",
+        "roll_no"
+    )
+    search_fields = [
+        "full_name",
+        "roll_no",
+        "ph",
+        "email",
+    ]
+    list_filter = (
+        "created_at",
+        "ph",
+    )
+admin.site.register(CashPayments,CashAdmin)
+
 

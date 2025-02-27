@@ -98,6 +98,7 @@ from .models import (
     SuAdmChangeNotify,
     ChangeNotify,
     Pricing,
+    CashPayments,
 )
 from . import serializers
 from .serializers import (
@@ -5230,29 +5231,33 @@ def home_page(request):
             pass
         
         # Order amount added to revenue (converted from paise to rupees)
-        ord_qs = Order.objects.filter(
-            student__institution__status="onboarded", student__paid_ind="pp"
-        )
-        if limit_inst:
-            ord_qs = ord_qs.filter(student__institution_id__in=inst_ids)
-        ord_sum = sum(
-            [
-                o.pg_order_resp.get("amount", 0) / decimal.Decimal("100")
-                for o in ord_qs
-                if o.pg_order_resp and o.pg_order_resp.get("status", "") == "created"
-            ]
-        )
+
+        # ord_qs = Order.objects.filter(
+        #     student__institution__status="onboarded", student__paid_ind="pp"
+        # )
+        # if limit_inst:
+        #     ord_qs = ord_qs.filter(student__institution_id__in=inst_ids)
+        # ord_sum = sum(
+        #     [
+        #         o.pg_order_resp.get("amount", 0) / decimal.Decimal("100")
+        #         for o in ord_qs
+        #         if o.pg_order_resp and o.pg_order_resp.get("status", "") == "created"
+        #     ]
+        # )
+        
+        razorpay_orders = Order.objects.filter(razorpay_payment_id__isnull=False)
+        ord_sum = razorpay_orders.aggregate(total_sum=Sum("final_price"))["total_sum"] or 0
+        revenue += ord_sum
 
         revenue += ord_sum
 
         # Add cash payment_amount for revenue
-        stu_cash=Order.objects.filter(razorpay_payment_id__isnull=True).filter(Q(student__paid_ind="pp") | Q(student__isnull=True))
-        stu_cash_sum=stu_cash.aggregate(Sum("final_price"))
+        cash_payments_sum = CashPayments.objects.aggregate(Sum("amount"))
         try:
-            revenue += stu_cash_sum.get("final_price__sum", 0)
+            revenue += cash_payments_sum.get("amount__sum", 0) or 0
         except:
             pass
-        
+
     # inst *******
     inst_qs = Institution.objects.all()
     if limit_inst:
@@ -5322,7 +5327,6 @@ def home_page(request):
         "expiry_in_30days": expiry_in_30days,
     }
     return render(request, "org/home.html", context)
-
 
 # sales crud ********
 @permission_required("hostorg.view_sales", raise_exception=True)
@@ -10070,5 +10074,4 @@ def close_qrcode(request):
             logger.error(f"Failed to close QR code {qr_id}. Response: {close_response.json()}")
             return Response({"status": "error", "warning": "QR code could not be closed."}, status=status.HTTP_500_OK)
     except Exception as e:
-        return Response({"error": "Something went wrong. " + str(e)},status=status.HTTP_500_INTERNAL_SERVER_ERROR)    
-        
+        return Response({"error": "Something went wrong. " + str(e)},status=status.HTTP_500_INTERNAL_SERVER_ERROR)

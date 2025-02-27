@@ -310,5 +310,3 @@ FIREBASE_JSON = {
     "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-y1dzk%40fluenc-84539.iam.gserviceaccount.com",
     "universe_domain": "googleapis.com",
 }
-# cred = credentials.Certificate(FIREBASE_JSON)
-# firebase_admin.initialize_app(cred)

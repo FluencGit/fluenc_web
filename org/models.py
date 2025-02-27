@@ -24,6 +24,7 @@ import os
 from django.core.exceptions import ValidationError
 from django.core.validators import FileExtensionValidator
 from PIL import Image
+from django.utils.timezone import now
 
 logger = logging.getLogger(__name__)
 
@@ -585,6 +586,15 @@ class StudentManager(models.Manager):
 
         return len(new_stus), len(fin_upd_stus)
 
+class CashPayments(models.Model):
+    student = models.ForeignKey('Student', on_delete=models.SET_NULL, null=True, blank=True,related_name="cash_payments")
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    created_at = models.DateTimeField(default=now)
+    full_name = models.CharField(max_length=255)
+    email = models.EmailField(blank=True, null=True)
+    ph = models.CharField(max_length=50, blank=True, null=True, unique=True)
+    roll_no = models.CharField(max_length=50, blank=True, null=True)
+    
 
 class Student(TimeStampedModel):
     objects = StudentManager()
