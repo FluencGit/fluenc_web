@@ -301,12 +301,18 @@ class OrderResource(resources.ModelResource):
     dept = fields.Field()
 
     def dehydrate_roll_no(self, obj):
+        if not obj.student:
+            return ""  
         return obj.student.roll_no
 
     def dehydrate_institution(self, obj):
+        if not obj.student:
+            return "" 
         return obj.student.institution.title
 
     def dehydrate_dept(self, obj):
+        if not obj.student:
+            return ""  
         return obj.student.dept.title
 
     class Meta:
