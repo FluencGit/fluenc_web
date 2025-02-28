@@ -5249,7 +5249,6 @@ def home_page(request):
         ord_sum = razorpay_orders.aggregate(total_sum=Sum("final_price"))["total_sum"] or 0
         revenue += ord_sum
 
-        revenue += ord_sum
 
         # Add cash payment_amount for revenue
         cash_payments_sum = CashPayments.objects.aggregate(Sum("amount"))
@@ -5257,6 +5256,7 @@ def home_page(request):
             revenue += cash_payments_sum.get("amount__sum", 0) or 0
         except:
             pass
+
 
     # inst *******
     inst_qs = Institution.objects.all()
