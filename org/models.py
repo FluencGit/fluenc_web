@@ -364,6 +364,7 @@ class Dept(TitleSlugDescriptionModel, TimeStampedModel):
         blank=True,
         null=True,
     )
+    duration_in_days = models.PositiveSmallIntegerField(default=0)
     history = HistoricalRecords()
 
     class Meta:
@@ -594,6 +595,9 @@ class CashPayments(models.Model):
     email = models.EmailField(blank=True, null=True)
     ph = models.CharField(max_length=50, blank=True, null=True, unique=True)
     roll_no = models.CharField(max_length=50, blank=True, null=True)
+    class Meta:
+        verbose_name = "Cash Payment"
+        verbose_name_plural = "Cash Payments" 
     
 
 class Student(TimeStampedModel):
@@ -693,6 +697,14 @@ class Student(TimeStampedModel):
     )
 
     history = HistoricalRecords()
+
+    def save(self, *args, **kwargs):
+        """Automatically calculate and store the duration in days."""
+        if self.start_dt and self.end_dt:
+            self.duration_in_days = (self.end_dt - self.start_dt).days
+        else:
+            self.duration_in_days = 0  
+        super().save(*args, **kwargs)
 
     def prepare_upload(self, course_duration):
         today = datetime.now().date()

@@ -4,6 +4,7 @@ from django import forms
 from django.utils import timezone
 from django.db import IntegrityError
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext_lazy as _
 
 from .models import (
     HistoricalInstSeqId,
@@ -1068,6 +1069,24 @@ class StudentAdminForm(forms.ModelForm):
         else :
             return self.instance.payment_amount or payment_amount
 
+class DepartmentFilter(admin.SimpleListFilter):
+    title = _('Dept')
+    parameter_name = 'dept'
+
+    def lookups(self, request, model_admin):
+        institution_id = request.GET.get('institution__id__exact')
+        if institution_id:
+            departments = Dept.objects.filter(institution_id=institution_id)
+        else:
+            departments = Dept.objects.all()
+        return [(dept.id, dept.title) for dept in departments]
+
+    def queryset(self, request, queryset):
+        if self.value():
+            filtered_queryset = queryset.filter(dept_id=self.value())
+            return filtered_queryset
+        return queryset
+  
 # admin.py
 class StudentAdmin(ImportExportModelAdmin,admin.ModelAdmin):
     form = StudentAdminForm  
@@ -1114,8 +1133,10 @@ class StudentAdmin(ImportExportModelAdmin,admin.ModelAdmin):
     )
     list_filter = (
         "institution",
-        "dept",
+        # "dept",
+        DepartmentFilter,
         "start_dt",
+        "end_dt",
         "paid_ind",
     )
     raw_id_fields = ("user", "institution", "dept")

@@ -778,7 +778,7 @@ def getregisteredstudentinfo(request):
                     order_status.razorpay_payment_id=payment_id
                     order_status.save()
                     inst = Institution.objects.get(id=stu.institution_id)
-                    dur = get_course_duration(inst)
+                    dur = get_course_duration(inst,stu.dept)
                     # logger.info(f"{dur}")
                     today = datetime.now().date()
                     end_dt = today + timedelta(days=dur)
@@ -1847,11 +1847,11 @@ def update_payment_details(request):
     serializer = UpdatePaymentSerializer(data=request.data)
     if serializer.is_valid():
         razorpay_id=serializer.validated_data.get('razorpay_order_id')
-        print(razorpay_id)
         # Verify the payment signature
         if razorpay_client.utility.verify_payment_signature(request.data):
             inst = Institution.objects.get(id=student.institution_id)
-            dur = get_course_duration(inst)
+            dept = Dept.objects.get(title=student.dept, institution=student.institution)
+            dur = get_course_duration(inst,dept)
             order = Order.objects.get(pg_order_id=razorpay_id)
             # Save the payment details
             serializer.save(student=student, duration_in_days=dur, final_price=order.final_price)
@@ -3629,10 +3629,16 @@ class StudentForm(forms.ModelForm):
 #         ] = "Enter a valid date in format dd-mm-yyyy"
 
 
-def get_course_duration(inst):
+def get_course_duration(inst,dept_title):
     dur = 0
-    dur_qs = CourseDuration.objects.filter(Q(institution=None) | Q(institution=inst))
+    try:
+        dept = Dept.objects.get(title=dept_title, institution=inst)
+        if dept.duration_in_days > 0:
+            return dept.duration_in_days 
+    except Dept.DoesNotExist:
+        pass  
 
+    dur_qs = CourseDuration.objects.filter(Q(institution=None) | Q(institution=inst))
     dur_recs = list(dur_qs)
     assert dur_recs, "Please setup Course Duration!"
 
@@ -4849,6 +4855,7 @@ def send_sms_with_callback_token(user, mobile_token, **kwargs):
             "route": "TRANS",
             "format": "JSON",
         }
+        print(mobile_token,"mmmmmmmmmmmmmmmmmmmmmmm")
     
         enc_params = urllib.parse.urlencode(params)
     
@@ -4901,6 +4908,39 @@ def send_sms_with_callback_token(user, mobile_token, **kwargs):
     return False
 
 # course duration ***********
+class DeptCourseDurationForm(forms.Form):
+    department = forms.ChoiceField(
+        choices=[('', 'Select Department')],
+        required=True,
+        label="Department",
+    )
+    duration_in_days = forms.IntegerField(required=True)
+
+    def clean_duration_in_days(self):
+        dept_dur = self.cleaned_data.get("duration_in_days")
+        if dept_dur <= 0:
+            raise forms.ValidationError("Department Duration should be > 0.")
+        return dept_dur
+
+    def __init__(self, *args,institution=None ,**kwargs):
+        super().__init__(*args, **kwargs)
+
+        if institution:
+            self.fields['department'].choices += [
+                (dept.id, dept.title) for dept in Dept.objects.filter(institution_id=institution)
+            ]
+        self.fields['department'].widget.attrs.update({"id": "id_department"})
+        self.fields['duration_in_days'].widget.attrs.update({"id": "id_duration"})
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
 
 
 class CourseDurationForm(forms.Form):
@@ -4986,6 +5026,7 @@ def update_inst_coursedur(request, inst):
 
     qs = CourseDuration.objects.filter(Q(institution=inst_obj) | Q(institution=None))
     students = Student.objects.filter(institution=inst)
+    departments = Dept.objects.filter(institution=inst_obj) 
     if qs:
         tmp_qs = list(filter(lambda x: x.institution is not None, qs))
         if tmp_qs:
@@ -5018,6 +5059,10 @@ def update_inst_coursedur(request, inst):
                         student.end_dt = student.start_dt + timezone.timedelta(days=new_duration)
                         student.duration_in_days = new_duration
                         student.save()
+                #Set if institution course then department durations should be 0 
+                for dept in departments:
+                    dept.duration_in_days = 0
+                    dept.save()
  
                 messages.success(request, "Course Duration updated successfully.")
                 return HttpResponseRedirect(
@@ -5043,8 +5088,123 @@ def update_inst_coursedur(request, inst):
     }
     return render(request, "org/create_coursedur.html", context)
 
+def get_department_duration(request):
+    dept_id = request.GET.get("dept_id")
+    
+    if dept_id:
+        department = get_object_or_404(Dept, id=dept_id)
+        
+        institution = department.institution
+        institution_duration = 0  
 
-# pass percentage
+        qs = CourseDuration.objects.filter(Q(institution=institution) | Q(institution=None))
+        if qs:
+            tmp_qs = list(filter(lambda x: x.institution is not None, qs))
+            if tmp_qs:
+                course_dur_inst = tmp_qs[0]
+
+            tmp_qs = list(filter(lambda x: x.institution is None, qs))
+            if tmp_qs:
+                course_dur_platform = tmp_qs[0]
+
+            if course_dur_inst:
+                course_dur = course_dur_inst.duration_in_days
+            elif course_dur_platform:
+                course_dur = course_dur_platform.duration_in_days
+        if course_dur:
+            institution_duration = course_dur
+
+        return JsonResponse({
+            "duration_in_days": department.duration_in_days,
+            "institution_duration": institution_duration
+        })
+    
+    return JsonResponse({"error": "Invalid department ID"}, status=400)
+
+@permission_required("org.change_dept_courseduration", raise_exception=True)
+@login_required
+def update_dept_coursedur(request, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+
+    duration = 0
+
+    students = Student.objects.filter(institution=inst)
+    qs = CourseDuration.objects.filter(Q(institution=inst_obj) | Q(institution=None))
+    if qs:
+        tmp_qs = list(filter(lambda x: x.institution is not None, qs))
+        if tmp_qs:
+            course_dur_inst = tmp_qs[0]
+
+        tmp_qs = list(filter(lambda x: x.institution is None, qs))
+        if tmp_qs:
+            course_dur_platform = tmp_qs[0]
+
+        if course_dur_inst:
+            course_dur = course_dur_inst.duration_in_days
+        elif course_dur_platform:
+            course_dur = course_dur_platform.duration_in_days
+
+    # Fetch departments and their course durations
+    departments = Dept.objects.filter(institution=inst_obj).values("id", "title","duration_in_days")
+
+    department_durations = [
+        {
+            "id": dept["id"],
+            "title": dept["title"],
+            "duration": dept["duration_in_days"] if dept["duration_in_days"]!=0 else course_dur
+        }
+        for dept in departments
+    ]
+
+    if request.method == "POST":
+        form = DeptCourseDurationForm(request.POST,institution=inst_obj)
+        if form.is_valid():
+            department_id = form.cleaned_data.get('department')
+            dept_duration = form.cleaned_data['duration_in_days']
+            try:
+                # Update the course duration for all currently enrolled students
+                if department_id:
+                    students = students.filter(dept_id=department_id)
+                    new_duration = dept_duration
+
+                    dept_obj = Dept.objects.get(id=department_id, institution=inst_obj)
+                    dept_obj.duration_in_days = dept_duration
+                    dept_obj.save()
+                
+                for student in students:
+                    if student.start_dt:
+                        student.end_dt = student.start_dt + timezone.timedelta(days=new_duration)
+                        student.duration_in_days = new_duration
+                        student.save()
+ 
+                messages.success(request, "Course Duration department level updated successfully.")
+                return HttpResponseRedirect(
+                    reverse("detail_institution", kwargs={"pk": inst_obj.id})
+                )
+            except Exception as e:
+                logger.exception("Error updating Department course duration.")
+                messages.error(request, f"Error updating Department course duration - {e}")
+ 
+        else:
+            logger.debug(form.errors)
+    else:
+        initial = {"duration_in_days": duration}
+        form = DeptCourseDurationForm(initial=initial,institution=inst_obj)
+
+    context = {
+        "form": form,
+        "inst_obj": inst_obj,
+        "department_durations": department_durations,
+        "institution_duration": course_dur,
+        "cancel_url": reverse("detail_institution", kwargs={"pk": inst_obj.id}),
+        "curr_tab": "update_dept_coursedur",
+    }
+    return render(request, "org/update_dept_courseduration.html", context)
+
 
 
 class PassPercentForm(forms.Form):
@@ -6406,7 +6566,7 @@ def update_inv(request, inst, pk):
                             raise StuOnboardError()
 
                     if update_stu_coursedur:
-                        course_duration = get_course_duration(inst_obj)
+                        course_duration = get_course_duration(inst_obj,dept)
                         today = datetime.now().date()
                         start_dt = today
                         end_dt = start_dt + timedelta(days=course_duration)
@@ -10075,3 +10235,168 @@ def close_qrcode(request):
             return Response({"status": "error", "warning": "QR code could not be closed."}, status=status.HTTP_500_OK)
     except Exception as e:
         return Response({"error": "Something went wrong. " + str(e)},status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+    
+# Load API key from environment variables
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
+
+import anthropic
+
+# Prompt for checking topic relevance
+RELEVANCE_PROMPT_TEMPLATE = """
+You are a language expert. Determine if the following sentence is relevant to the given topic.
+
+Topic: "{topic}"
+Sentence: "{input_sentence}"
+
+Respond ONLY with "Relevant" or "Not Relevant". Do NOT provide any explanation.
+"""
+
+# Prompt for vocabulary correction
+CORRECTION_PROMPT_TEMPLATE = """
+You are an expert editor tasked with identifying and correcting vocabulary errors in English text.
+1. Identify incorrect word usage, homophones, or grammar mistakes.
+2. Correct the sentence and return it in a structured JSON format.
+
+### JSON Output Format:
+{{
+    "corrected_sentence": "Updated sentence",
+    "changes": [
+        {{
+            "original": "word/phrase",
+            "corrected": "word/phrase",
+            "explanation": "Brief explanation"
+        }}
+    ]
+}}
+
+Here is the input text:
+"{input_sentence}"
+
+Ensure the response is **valid JSON format** with no extra text.
+"""
+
+@api_view(["POST"])
+@permission_classes((AllowAny,))
+def analyze_text(request):
+    if request.method == "POST":
+        try:
+            # Parse input data
+            data = json.loads(request.body)
+            input_sentence = data.get("input_sentence", "").strip()
+            topic = data.get("topic", "").strip()
+
+            if not input_sentence or not topic:
+                return JsonResponse({"success": False, "error": "Both topic and input_sentence are required."}, status=400)
+
+            # Initialize Anthropic client
+            client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
+
+            # Step 1: Check Topic Relevance
+            relevance_prompt = RELEVANCE_PROMPT_TEMPLATE.format(topic=topic, input_sentence=input_sentence)
+
+            relevance_response = client.messages.create(
+                model="claude-3-5-sonnet-20240620",
+                max_tokens=100,
+                temperature=0,
+                system="Determine relevance with precision. Reply ONLY with 'Relevant' or 'Not Relevant'.",
+                messages=[{"role": "user", "content": relevance_prompt}]
+            )
+
+            relevance_result = relevance_response.content[0].text.strip()
+            logger.info(f"Relevance Check Response: {relevance_result}")
+
+            # If the topic is NOT relevant, return a message without corrections
+            if relevance_result.lower() == "not relevant":
+                return JsonResponse({"success": False, "message": "The input sentence is not relevant to the topic."})
+
+            # Step 2: Correct Sentence if Relevant
+            correction_prompt = CORRECTION_PROMPT_TEMPLATE.format(input_sentence=input_sentence)
+
+            correction_response = client.messages.create(
+                model="claude-3-5-sonnet-20240620",
+                max_tokens=1000,
+                temperature=0,
+                system="You are a precise and formal English vocabulary corrector. STRICTLY return JSON.",
+                messages=[{"role": "user", "content": correction_prompt}]
+            )
+
+            # Log raw response from Claude before parsing
+            raw_response = correction_response.content[0].text.strip()
+            # logger.info(f"Raw Correction Response: {raw_response}")
+
+            # Try parsing the JSON response
+            try:
+                corrections = json.loads(raw_response)
+            except json.JSONDecodeError:
+                logger.error("Claude returned invalid JSON format!")
+                return JsonResponse({"success": False, "error": "Claude AI returned an invalid JSON response."}, status=500)
+
+            # Return structured response
+            return JsonResponse({
+                "corrected_text": corrections["corrected_sentence"],
+                "corrections": corrections["changes"]
+            })
+
+        except Exception as e:
+            logger.error(f"Unexpected Error: {str(e)}")
+            return JsonResponse({"error": str(e)}, status=500)
+
+    return JsonResponse({"error": "Only POST method is allowed"}, status=405)
+
+import openai
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+openai_client = openai.Client(api_key=OPENAI_API_KEY)
+@api_view(["POST"])
+@permission_classes((AllowAny,))
+def analyze_text_gpt(request):
+    if request.method == "POST":
+        try:
+            # Parse input data
+            data = json.loads(request.body)
+            input_sentence = data.get("input_sentence", "").strip()
+            topic = data.get("topic", "").strip()
+
+            if not input_sentence or not topic:
+                return JsonResponse({"success": False, "error": "Both topic and input_sentence are required."}, status=400)
+
+            # Step 1: Check Topic Relevance
+            relevance_prompt = RELEVANCE_PROMPT_TEMPLATE.format(topic=topic, input_sentence=input_sentence)
+
+            relevance_response = openai_client.chat.completions.create(
+                model="gpt-3.5-turbo",
+                messages=[{"role": "user", "content": relevance_prompt}],
+                max_tokens=100,
+                temperature=0
+            )
+
+            relevance_result = relevance_response.choices[0].message.content.strip()
+
+            if relevance_result.lower() == "not relevant":
+                return JsonResponse({"success": False, "message": "The input sentence is not relevant to the topic."})
+
+            # Step 2: Correct Grammar if Relevant
+            correction_prompt = CORRECTION_PROMPT_TEMPLATE.format(input_sentence=input_sentence)
+
+            correction_response = openai_client.chat.completions.create(
+                model="gpt-3.5-turbo",
+                messages=[{"role": "user", "content": correction_prompt}],
+                max_tokens=1000,
+                temperature=0
+            )
+
+            # Extract response content
+            correction_text = correction_response.choices[0].message.content.strip()
+
+            # Ensure the response is valid JSON
+            try:
+                correction_json = json.loads(correction_text)
+            except json.JSONDecodeError:
+                return JsonResponse({"error": "Failed to parse correction response."}, status=500)
+
+            return JsonResponse({"corrected_text": correction_json["corrected_sentence"],
+                "corrections": correction_json["changes"]})
+
+        except Exception as e:
+            return JsonResponse({"error": str(e)}, status=500)
+
+    return JsonResponse({"error": "Only POST method is allowed"}, status=405)

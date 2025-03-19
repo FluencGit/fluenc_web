@@ -190,6 +190,12 @@ urlpatterns = [
         views.update_inst_coursedur,
         name="update_inst_coursedur",
     ),
+    path(
+        "inst/<str:inst>/deptcoursedur/",
+        views.update_dept_coursedur,
+        name="update_dept_coursedur",
+    ),
+    path('get-department-duration/', views.get_department_duration, name='get_department_duration'),
     #
     path("passpercent/", views.update_passpercent, name="update_passpercent"),
     path(
@@ -264,4 +270,7 @@ urlpatterns = [
     path("cert/download/<int:pk>/", views.download_cert, name="download_cert"),
     path("verify_qrcode_payment/", views.verify_qrcode_payment, name="verify_qrcode_payment"),
     path("close_qrcode/", views.close_qrcode, name="close_qrcode"),
+
+    path("claude_ai_analyze_text/", views.analyze_text, name="analyze_text"),
+    path("gpt_ai_analyze_text/", views.analyze_text_gpt, name="analyze_text_gpt"),
 ]

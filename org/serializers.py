@@ -608,7 +608,16 @@ class UpdatePaymentSerializer(serializers.ModelSerializer):
     def save(self, **kwargs):
         # update course duration and payment status ***
         student = kwargs.get("student")
-        duration_in_days = kwargs.get("duration_in_days")
+        duration_in_days = 0
+        try:
+            dept = Dept.objects.get(title=student.dept, institution=student.institution)
+            if dept.duration_in_days > 0:
+                duration_in_days= dept.duration_in_days 
+            else:
+                duration_in_days=kwargs.get("duration_in_days")
+        except Dept.DoesNotExist:
+            pass
+
         final_price = kwargs.get("final_price")
         today = datetime.now().date()
         end_dt = today + timedelta(days=duration_in_days)
