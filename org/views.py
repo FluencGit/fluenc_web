@@ -9792,7 +9792,7 @@ def data_dump(request):
             ]
             row1 = fixed_cols + flatten(
                 [
-                    (mod.upper(), mod.upper(), mod.upper(), mod.upper())
+                    (mod.upper(), mod.upper(), mod.upper(), mod.upper(),mod.upper(),mod.upper())
                     for mod in scores.get("uniq_mods", [])
                 ]
             )
@@ -9800,6 +9800,8 @@ def data_dump(request):
             row2 = ["" for c in fixed_cols] + flatten(
                 [
                     (
+                        "START DATE",
+                        "END DATE",
                         "STU MOD PROG",
                         "LS MA SCORE",
                         "RW MA SCORE",
@@ -9856,6 +9858,8 @@ def data_dump(request):
             ] + flatten(
                 [
                     (
+                        try_get(s,["start_date"]),
+                        try_get(s,["end_date"]),
                         try_get(s, ["prog", "value"]),
                         try_get(s, ["prog", "rwscore"]),
                         try_get(s, ["prog", "lsscore"]),
@@ -10014,6 +10018,14 @@ def prepare_data_dump():
         "os_name",
         "os_version",
         "user_id",  # started course
+        {
+            "mod_progs":[
+                "created",
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "section_uniq_id",
+            ]
+        }
     ]
     # today = datetime.now().date()
 
@@ -10051,6 +10063,7 @@ def prepare_data_dump():
     for s in scores.get("scores"):
         # build curr prog
         s["m_prog_dict"] = {}
+        s["module_dates"] = {}
         for m in s.get("mod_topic_progs", []):
             if m.get("mod_uniq_id"):
                 curr_prog = s["m_prog_dict"].get(m.get("mod_uniq_id"))
@@ -10059,11 +10072,27 @@ def prepare_data_dump():
                 else:
                     if m.get("value", 0) > curr_prog:
                         s["m_prog_dict"][m.get("mod_uniq_id")] = m.get("value")
+        
+        for m in s.get("mod_progs", []):
+            mod_id = m.get("mod_uniq_id")
+            topic_id = m.get("topic_uniq_id")
+            created_date = m.get("created")
+
+            if mod_id:
+                if mod_id not in s["module_dates"]:
+                    s["module_dates"][mod_id] = {"start_date": None, "end_date": None}
+
+                if topic_id.endswith("t1") and topic_id.startswith(mod_id) and s["module_dates"][mod_id]["start_date"] is None:
+                    s["module_dates"][mod_id]["start_date"] = created_date.date()
+
+                if topic_id.endswith("as") and topic_id.startswith(mod_id):
+                    s["module_dates"][mod_id]["end_date"] = created_date.date()
 
         # rows to cols -- mod assess and score
         s["m_dict"] = {}
         for m in filter(
-            lambda x: x.get("topic_uniq_id").endswith("as"),
+            # lambda x: x.get("topic_uniq_id").endswith("as"),
+            lambda x: x.get("topic_uniq_id") and x.get("topic_uniq_id").endswith("as"),     
             s.get("mod_topic_progs", []),
         ):
             if m.get("mod_uniq_id"):
@@ -10071,7 +10100,7 @@ def prepare_data_dump():
 
     uniq_mod_set = set()
     for s in scores.get("scores"):
-        for m in s.get("mod_topic_progs", []):
+        for m in s.get("mod_progs", []):
             if m.get("mod_uniq_id"):
                 uniq_mod_set.add(m.get("mod_uniq_id"))
 
@@ -10089,7 +10118,13 @@ def prepare_data_dump():
 
         # mod assess and prog
         s["reorder_scores"] = [
-            {"mod": uniq_mod_id, "prog": {}} for uniq_mod_id in uniq_mods
+            {
+                "mod": uniq_mod_id,
+                "prog": s["m_dict"].get(uniq_mod_id, {}),
+                "start_date": s["module_dates"].get(uniq_mod_id, {}).get("start_date"),
+                "end_date": s["module_dates"].get(uniq_mod_id, {}).get("end_date"),
+            }
+            for uniq_mod_id in uniq_mods
         ]
         for mod_score in s["reorder_scores"]:
             if s["m_dict"].get(mod_score["mod"]):
