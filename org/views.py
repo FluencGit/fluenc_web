@@ -9792,7 +9792,7 @@ def data_dump(request):
             ]
             row1 = fixed_cols + flatten(
                 [
-                    (mod.upper(), mod.upper(), mod.upper(), mod.upper(),mod.upper(),mod.upper())
+                    (mod.upper(), mod.upper(), mod.upper(), mod.upper(),mod.upper(),mod.upper(),mod.upper())
                     for mod in scores.get("uniq_mods", [])
                 ]
             )
@@ -9806,6 +9806,7 @@ def data_dump(request):
                         "LS MA SCORE",
                         "RW MA SCORE",
                         "MODULE ASSESSMENT SCORE",
+                        "RETAKE COUNT"
                     )
                     for mod in scores.get("uniq_mods", [])
                 ]
@@ -9858,12 +9859,13 @@ def data_dump(request):
             ] + flatten(
                 [
                     (
-                        try_get(s,["start_date"]),
-                        try_get(s,["end_date"]),
+                        try_get(s, ["start_date"]),
+                        try_get(s, ["end_date"]),
                         try_get(s, ["prog", "value"]),
-                        try_get(s, ["prog", "rwscore"]),
                         try_get(s, ["prog", "lsscore"]),
+                        try_get(s, ["prog", "rwscore"]),
                         try_get(s, ["prog", "score"]),
+                        try_get(s, ["retake_count"]),
                     )
                     for s in score.get("reorder_scores", [])
                 ]
@@ -10025,6 +10027,13 @@ def prepare_data_dump():
                 "topic_uniq_id",
                 "section_uniq_id",
             ]
+        },
+        {
+            "mod_assess":[
+                "uniq_id",
+                "assess_uniq_id",
+                "assess",
+            ]
         }
     ]
     # today = datetime.now().date()
@@ -10084,15 +10093,36 @@ def prepare_data_dump():
 
                 if topic_id.endswith("t1") and topic_id.startswith(mod_id) and s["module_dates"][mod_id]["start_date"] is None:
                     s["module_dates"][mod_id]["start_date"] = created_date.date()
-
+                # For module assessments
                 if topic_id.endswith("as") and topic_id.startswith(mod_id):
                     s["module_dates"][mod_id]["end_date"] = created_date.date()
+                # For final assessments  
+                if topic_id == mod_id:
+                    s["module_dates"][mod_id]["start_date"] = created_date.date()
+    
+        for m in s.get("mod_assess", []):
+            
+            mod_id = m.get("uniq_id")
+            assess_id = m.get("assess_uniq_id")
+            ass = m.get("assess")
 
-        # rows to cols -- mod assess and score
+            # Ensure s["mod_assess"] is a dictionary
+            if not isinstance(s.get("mod_assess"), dict):
+                s["mod_assess"] = {}
+
+            if mod_id:
+                if mod_id not in s["mod_assess"]:
+                    s["mod_assess"][mod_id] = {"retaken": None, "retakeCount": 0}
+                
+                if assess_id and assess_id.endswith("as") and assess_id.startswith(mod_id):
+                    if isinstance(ass, dict):  
+                        s["mod_assess"][mod_id]["retaken"] = ass.get("retaken")
+                        if "retakeCount" in ass and ass["retakeCount"] is not None:
+                            s["mod_assess"][mod_id]["retakeCount"] = ass["retakeCount"]
+
         s["m_dict"] = {}
         for m in filter(
-            # lambda x: x.get("topic_uniq_id").endswith("as"),
-            lambda x: x.get("topic_uniq_id") and x.get("topic_uniq_id").endswith("as"),     
+            lambda x: x.get("topic_uniq_id").endswith("as"),    
             s.get("mod_topic_progs", []),
         ):
             if m.get("mod_uniq_id"):
@@ -10116,6 +10146,8 @@ def prepare_data_dump():
         pp = inst_pp_dict.get(s["institution"]["id"], 0)
         s["pass_percent"] = pp
 
+        if not isinstance(s.get("mod_assess"), dict):
+            s["mod_assess"] = {}
         # mod assess and prog
         s["reorder_scores"] = [
             {
@@ -10123,6 +10155,7 @@ def prepare_data_dump():
                 "prog": s["m_dict"].get(uniq_mod_id, {}),
                 "start_date": s["module_dates"].get(uniq_mod_id, {}).get("start_date"),
                 "end_date": s["module_dates"].get(uniq_mod_id, {}).get("end_date"),
+                "retake_count":s["mod_assess"].get(uniq_mod_id, {}).get("retakeCount")
             }
             for uniq_mod_id in uniq_mods
         ]

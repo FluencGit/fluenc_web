@@ -55,6 +55,13 @@
 
         <div><span class="font-medium">Title</span>: {{m_assess.assess.title}} </div>
         <div><span class="font-medium">Retaken</span>: {{m_assess.assess.retaken|yesno}} </div>
+        <div><span class="font-medium">Retaken Count</span>: 
+          {% if m_assess.assess.retakeCount == None %}
+            0
+          {% else %}
+            {{ m_assess.assess.retakeCount }}
+          {% endif %}
+        </div>
         <div><span class="font-medium">Uniq Id</span>: {{m_assess.assess.uniq_id}} </div>
         <div><span class="font-medium">Total Mark</span>: {{m_assess.assess.totalMark}}</div>
         <div><span class="font-medium">Assignment</span>: {{m_assess.assess.assignment|yesno}}</div>
