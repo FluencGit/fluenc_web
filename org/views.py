@@ -293,8 +293,8 @@ def stumodassess_list(request):
         assess_uniq_id = request.GET["assess_uniq_id"]
         progs = StuModAssess.objects.filter(
             student=student, uniq_id=uniq_id, assess_uniq_id=assess_uniq_id
-        ).order_by("-created")
-        serializer = StuModAssessSerializer(progs, many=True)
+        ).order_by("-created").first()
+        serializer = StuModAssessSerializer(progs)
         return Response(serializer.data)
 
     elif request.method == "POST":
@@ -308,16 +308,24 @@ def stumodassess_list(request):
                 uniq_id = serializer.validated_data["uniq_id"]
                 assess_uniq_id = serializer.validated_data["assess_uniq_id"]
                 # student = serializer.validated_data["student"]
-                StuModAssess.objects.get_or_create(
+                # StuModAssess.objects.get_or_create(
+                #     uniq_id=uniq_id,
+                #     assess_uniq_id=assess_uniq_id,
+                #     student=student,
+                #     defaults={
+                #         "assess": serializer.validated_data["assess"],
+                #         "score": serializer.validated_data["score"],
+                #         "percentage": serializer.validated_data["percentage"],
+                #     },
+                # )
+                StuModAssess.objects.create(
                     uniq_id=uniq_id,
                     assess_uniq_id=assess_uniq_id,
                     student=student,
-                    defaults={
-                        "assess": serializer.validated_data["assess"],
-                        "score": serializer.validated_data["score"],
-                        "percentage": serializer.validated_data["percentage"],
-                    },
-                )
+                    assess=serializer.validated_data["assess"],
+                    score=serializer.validated_data["score"],
+                    percentage=serializer.validated_data["percentage"],
+                    )
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -337,8 +345,8 @@ def stumodassess(request):
         uniq_id = request.query_params["uniq_id"]
         progs = StuModAssess.objects.filter(student=student, uniq_id=uniq_id).order_by(
             "-created"
-        )
-        serializer = StuModAssessSerializer(progs, many=True)
+        ).first()
+        serializer = StuModAssessSerializer(progs)
         return Response(serializer.data)
 
 
@@ -10117,10 +10125,11 @@ def prepare_data_dump():
                     s["mod_assess"][mod_id] = {"retaken": None, "retakeCount": 0}
                 
                 if assess_id and assess_id.endswith("as") and assess_id.startswith(mod_id):
-                    if isinstance(ass, dict):  
-                        s["mod_assess"][mod_id]["retaken"] = ass.get("retaken")
-                        if "retakeCount" in ass and ass["retakeCount"] is not None:
-                            s["mod_assess"][mod_id]["retakeCount"] = ass["retakeCount"]
+                    if isinstance(ass, dict): 
+                        new_retake_count = ass.get("retakeCount", 0)
+
+                        if new_retake_count > s["mod_assess"][mod_id]["retakeCount"]:
+                            s["mod_assess"][mod_id]["retakeCount"] = new_retake_count
 
         s["m_dict"] = {}
         for m in filter(
