@@ -530,15 +530,30 @@ def student_convertaudiototext(request):
                 with lock:
                     # if whisper_model is None:
                     #     return JsonResponse({"error": "Whisper model not initialized"}, status=500)
-                    whisper_model = whisper.load_model("base")
-                    transcription = whisper_model.transcribe(temp_audio_path, fp16=False)
-                    result = transcription["text"]
-                    if isEnglish(result):
-                        regex = r"(\.{1,5})"
-                        result = re.sub(regex, ".", result)
-                        result = result
+                    # whisper_model = whisper.load_model("base")
+                    # transcription = whisper_model.transcribe(temp_audio_path, fp16=False)
+                    # result = transcription["text"]
+                    headers = {"Authorization": f"Bearer {LEMONFOX_API_KEY}"}
+                    response = requests.post(
+                        LEMONFOX_API_URL,
+                        headers=headers,
+                        files={"file": ("audio.wav", open(temp_audio_path, "rb"), "audio/wav")},
+                        data={"language": "english"},
+                        timeout=120,
+                    )
+                    if response.status_code == 200:
+                        transcription_result = response.json()
+                        result = transcription_result.get("text", "").strip()
+
+                        if isEnglish(result):
+                            regex = r"(\.{1,5})"
+                            result = re.sub(regex, ".", result)
+                            result = result
+                        else:
+                            result = ""
                     else:
-                        result = ""
+                        logger.error(f"LemonFox API Error: {response.status_code} {response.text}")
+                        return Response({"error": "Transcription failed via API"}, status=500)
             except Exception as e:
                 logger.exception("Error during transcription")
                 return Response({"error": "Failed to transcribe audio file"}, status=500)
