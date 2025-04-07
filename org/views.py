@@ -293,10 +293,42 @@ def stumodassess_list(request):
         assess_uniq_id = request.GET["assess_uniq_id"]
         progs = StuModAssess.objects.filter(
             student=student, uniq_id=uniq_id, assess_uniq_id=assess_uniq_id
-        ).order_by("-created").first()
-        serializer = StuModAssessSerializer(progs)
+        ).order_by("-created")
+        success_progs = [prog for prog in progs if prog.assess.get("assignmentStatus") == "success" or "assignmentStatus" not in prog.assess] 
+        serializer = StuModAssessSerializer(success_progs, many=True)
         return Response(serializer.data)
 
+    # elif request.method == "POST":
+    #     # created, modified will not be passed
+    #     serializer = NewStuModAssessSerializer(data=request.data)
+    #     if serializer.is_valid():
+    #         # serializer.save()
+
+    #         with transaction.atomic():
+    #             logger.debug(serializer.validated_data)
+    #             uniq_id = serializer.validated_data["uniq_id"]
+    #             assess_uniq_id = serializer.validated_data["assess_uniq_id"]
+    #             # student = serializer.validated_data["student"]
+    #             # StuModAssess.objects.get_or_create(
+    #             #     uniq_id=uniq_id,
+    #             #     assess_uniq_id=assess_uniq_id,
+    #             #     student=student,
+    #             #     defaults={
+    #             #         "assess": serializer.validated_data["assess"],
+    #             #         "score": serializer.validated_data["score"],
+    #             #         "percentage": serializer.validated_data["percentage"],
+    #             #     },
+    #             # )
+    #             StuModAssess.objects.create(
+    #                 uniq_id=uniq_id,
+    #                 assess_uniq_id=assess_uniq_id,
+    #                 student=student,
+    #                 assess=serializer.validated_data["assess"],
+    #                 score=serializer.validated_data["score"],
+    #                 percentage=serializer.validated_data["percentage"],
+    #                 )
+    #         return Response(serializer.data, status=status.HTTP_201_CREATED)
+    #     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     elif request.method == "POST":
         # created, modified will not be passed
         serializer = NewStuModAssessSerializer(data=request.data)
@@ -307,25 +339,34 @@ def stumodassess_list(request):
                 logger.debug(serializer.validated_data)
                 uniq_id = serializer.validated_data["uniq_id"]
                 assess_uniq_id = serializer.validated_data["assess_uniq_id"]
-                # student = serializer.validated_data["student"]
-                # StuModAssess.objects.get_or_create(
-                #     uniq_id=uniq_id,
-                #     assess_uniq_id=assess_uniq_id,
-                #     student=student,
-                #     defaults={
-                #         "assess": serializer.validated_data["assess"],
-                #         "score": serializer.validated_data["score"],
-                #         "percentage": serializer.validated_data["percentage"],
-                #     },
-                # )
-                StuModAssess.objects.create(
-                    uniq_id=uniq_id,
-                    assess_uniq_id=assess_uniq_id,
-                    student=student,
-                    assess=serializer.validated_data["assess"],
-                    score=serializer.validated_data["score"],
-                    percentage=serializer.validated_data["percentage"],
+                assignmentStatus = serializer.validated_data["assess"]["assignmentStatus"]
+
+                if assignmentStatus=="success":
+                    exists = StuModAssess.objects.filter(
+                        uniq_id=uniq_id, assess_uniq_id=assess_uniq_id, student=student ,assess__assignmentStatus=assignmentStatus
+                    ).exists()
+
+                    if not exists:  
+                        StuModAssess.objects.create(
+                            uniq_id=uniq_id,
+                            assess_uniq_id=assess_uniq_id,
+                            student=student,
+                            assess=serializer.validated_data["assess"],
+                            score=serializer.validated_data["score"],
+                            percentage=serializer.validated_data["percentage"],
+                        )
+                else: 
+                    obj, created = StuModAssess.objects.update_or_create(
+                        uniq_id=uniq_id,
+                        assess_uniq_id=assess_uniq_id,
+                        student=student,
+                        defaults={
+                            "assess": serializer.validated_data["assess"],
+                            "score": serializer.validated_data["score"],
+                            "percentage": serializer.validated_data["percentage"],
+                        },
                     )
+
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -345,8 +386,9 @@ def stumodassess(request):
         uniq_id = request.query_params["uniq_id"]
         progs = StuModAssess.objects.filter(student=student, uniq_id=uniq_id).order_by(
             "-created"
-        ).first()
-        serializer = StuModAssessSerializer(progs)
+        )
+        success_progs = [prog for prog in progs if prog.assess.get("assignmentStatus") == "success" or "assignmentStatus" not in prog.assess]
+        serializer = StuModAssessSerializer(success_progs, many=True)
         return Response(serializer.data)
 
 
