@@ -10202,7 +10202,7 @@ def verify_qrcode_payment(request):
             student = Student.objects.get(user=request.user)
             if student.paid_ind =="np":
                 inst = Institution.objects.get(id=student.institution_id)
-                dur = get_course_duration(inst)
+                dur = get_course_duration(inst,student.dept)
                 # logger.info(f"{dur}")
                 today = datetime.now().date()
                 end_dt = today + timedelta(days=dur)
