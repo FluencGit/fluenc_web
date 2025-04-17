@@ -4870,7 +4870,6 @@ def send_sms_with_callback_token(user, mobile_token, **kwargs):
             "route": "TRANS",
             "format": "JSON",
         }
-        print(mobile_token,"mmmmmmmmmmmmmmmmmmmmmmm")
     
         enc_params = urllib.parse.urlencode(params)
     
@@ -10235,21 +10234,44 @@ def close_qrcode(request):
         return Response({"error": "qr_id is required."}, status=status.HTTP_400_BAD_REQUEST)
     try:
         logger.info(f"Received qr_id: {qr_id}")
-        close_response = close_qr_code(qr_id)
-        # return Response({"status": "success"}, status=status.HTTP_200_OK)
-        if close_response.status_code == 200:
-            response_data = close_response.json()
-            payments_amount_received = response_data.get("payments_amount_received", 0)
+        response = validate_qr_payment(qr_id)
+        if response.status_code != 200:
+            return Response({"error": "Error fetching payment details from Razorpay"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+        payments = response.json()
+        print("successs")
+        successful_payment = next(
+            (p for p in payments.get("items", []) if p.get("status") == "captured"), None
+        )
 
-            if payments_amount_received > 1:
-                logger.info(f"QR code {qr_id} successfully closed., Response: {close_response.json()}")
-                return Response({"status" : "success","amount": "paid", "message": "The payment has been received, and the QR code has been successfully closed."}, status=status.HTTP_200_OK)
-            else:
-                logger.error(f"Failed to close QR code {qr_id}. Response: {close_response.json()}")
-                return Response({"status" : "success", "amount": "not paid", "message": "The QR code has been successfully closed, but no payment was received."}, status=status.HTTP_200_OK)
+        if successful_payment:
+            payment_id = successful_payment.get("id")
+            amount = successful_payment.get("amount") / 100  # Convert paise to INR
+            # Update database records based on successful payment
+            Order.objects.filter(qr_id=qr_id).update(
+                pg_payment_state="captured",
+                razorpay_payment_id=payment_id,
+            )
+            student = Student.objects.get(user=request.user)
+            if student.paid_ind =="np":
+                inst = Institution.objects.get(id=student.institution_id)
+                dur = get_course_duration(inst,student.dept)
+                # logger.info(f"{dur}")
+                today = datetime.now().date()
+                end_dt = today + timedelta(days=dur)
+                Student.objects.filter(id=student.id).update(
+                    start_dt=today,
+                    end_dt=end_dt,
+                    duration_in_days=dur,
+                    paid_ind="pp",
+                    payment_type = "scanner",
+                    payment_amount = amount,
+                )
+            # Close the QR code after successful payment
+            close_qr_code(qr_id)
+            return Response({"status" : "success","amount": "paid", "message": "The payment has been received, and the QR code has been successfully closed."}, status=status.HTTP_200_OK)
         else:
-            logger.error(f"Failed to close QR code {qr_id}. Response: {close_response.json()}")
-            return Response({"status": "error", "warning": "QR code could not be closed."}, status=status.HTTP_500_OK)
+            logger.error(f"Failed to close QR code {qr_id}. Response: {payments}")
+            return Response({"status" : "success", "amount": "not paid", "message": "The QR code has been successfully closed, but no payment was received."}, status=status.HTTP_200_OK)
     except Exception as e:
         return Response({"error": "Something went wrong. " + str(e)},status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
