@@ -294,9 +294,41 @@ def stumodassess_list(request):
         progs = StuModAssess.objects.filter(
             student=student, uniq_id=uniq_id, assess_uniq_id=assess_uniq_id
         ).order_by("-created")
-        serializer = StuModAssessSerializer(progs, many=True)
+        success_progs = [prog for prog in progs if prog.assess.get("assignmentStatus") == "success" or "assignmentStatus" not in prog.assess] 
+        serializer = StuModAssessSerializer(success_progs, many=True)
         return Response(serializer.data)
 
+    # elif request.method == "POST":
+    #     # created, modified will not be passed
+    #     serializer = NewStuModAssessSerializer(data=request.data)
+    #     if serializer.is_valid():
+    #         # serializer.save()
+
+    #         with transaction.atomic():
+    #             logger.debug(serializer.validated_data)
+    #             uniq_id = serializer.validated_data["uniq_id"]
+    #             assess_uniq_id = serializer.validated_data["assess_uniq_id"]
+    #             # student = serializer.validated_data["student"]
+    #             # StuModAssess.objects.get_or_create(
+    #             #     uniq_id=uniq_id,
+    #             #     assess_uniq_id=assess_uniq_id,
+    #             #     student=student,
+    #             #     defaults={
+    #             #         "assess": serializer.validated_data["assess"],
+    #             #         "score": serializer.validated_data["score"],
+    #             #         "percentage": serializer.validated_data["percentage"],
+    #             #     },
+    #             # )
+    #             StuModAssess.objects.create(
+    #                 uniq_id=uniq_id,
+    #                 assess_uniq_id=assess_uniq_id,
+    #                 student=student,
+    #                 assess=serializer.validated_data["assess"],
+    #                 score=serializer.validated_data["score"],
+    #                 percentage=serializer.validated_data["percentage"],
+    #                 )
+    #         return Response(serializer.data, status=status.HTTP_201_CREATED)
+    #     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     elif request.method == "POST":
         # created, modified will not be passed
         serializer = NewStuModAssessSerializer(data=request.data)
@@ -307,17 +339,46 @@ def stumodassess_list(request):
                 logger.debug(serializer.validated_data)
                 uniq_id = serializer.validated_data["uniq_id"]
                 assess_uniq_id = serializer.validated_data["assess_uniq_id"]
-                # student = serializer.validated_data["student"]
-                StuModAssess.objects.get_or_create(
-                    uniq_id=uniq_id,
-                    assess_uniq_id=assess_uniq_id,
-                    student=student,
-                    defaults={
-                        "assess": serializer.validated_data["assess"],
-                        "score": serializer.validated_data["score"],
-                        "percentage": serializer.validated_data["percentage"],
-                    },
-                )
+                assignmentStatus = serializer.validated_data["assess"]["assignmentStatus"]
+
+                previous_qs = StuModAssess.objects.filter(uniq_id=uniq_id,assess_uniq_id=assess_uniq_id,student=student)
+                if previous_qs.exists():
+                    last_record = previous_qs.first()
+                    retakeCount = last_record.assess["retakeCount"] + 1
+                    retaken = True
+                else:
+                    retakeCount = 0
+                    retaken = False
+                assess_data = serializer.validated_data["assess"]
+                assess_data["retakeCount"] = retakeCount
+                assess_data["retaken"] = retaken
+
+                if assignmentStatus=="success":
+                    exists = StuModAssess.objects.filter(
+                        uniq_id=uniq_id, assess_uniq_id=assess_uniq_id, student=student ,assess__assignmentStatus=assignmentStatus
+                    ).exists()
+
+                    if not exists:  
+                        StuModAssess.objects.create(
+                            uniq_id=uniq_id,
+                            assess_uniq_id=assess_uniq_id,
+                            student=student,
+                            assess=assess_data,
+                            score=serializer.validated_data["score"],
+                            percentage=serializer.validated_data["percentage"],
+                        )
+                else: 
+                    obj, created = StuModAssess.objects.update_or_create(
+                        uniq_id=uniq_id,
+                        assess_uniq_id=assess_uniq_id,
+                        student=student,
+                        defaults={
+                            "assess": assess_data,
+                            "score": serializer.validated_data["score"],
+                            "percentage": serializer.validated_data["percentage"],
+                        },
+                    )
+
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -338,7 +399,8 @@ def stumodassess(request):
         progs = StuModAssess.objects.filter(student=student, uniq_id=uniq_id).order_by(
             "-created"
         )
-        serializer = StuModAssessSerializer(progs, many=True)
+        success_progs = [prog for prog in progs if prog.assess.get("assignmentStatus") == "success" or "assignmentStatus" not in prog.assess]
+        serializer = StuModAssessSerializer(success_progs, many=True)
         return Response(serializer.data)
 
 
@@ -9808,7 +9870,7 @@ def data_dump(request):
             ]
             row1 = fixed_cols + flatten(
                 [
-                    (mod.upper(), mod.upper(), mod.upper(), mod.upper())
+                    (mod.upper(), mod.upper(), mod.upper(), mod.upper(),mod.upper(),mod.upper(),mod.upper())
                     for mod in scores.get("uniq_mods", [])
                 ]
             )
@@ -9816,10 +9878,13 @@ def data_dump(request):
             row2 = ["" for c in fixed_cols] + flatten(
                 [
                     (
+                        "START DATE",
+                        "END DATE",
                         "STU MOD PROG",
                         "LS MA SCORE",
                         "RW MA SCORE",
                         "MODULE ASSESSMENT SCORE",
+                        "RETAKE COUNT"
                     )
                     for mod in scores.get("uniq_mods", [])
                 ]
@@ -9872,10 +9937,13 @@ def data_dump(request):
             ] + flatten(
                 [
                     (
+                        try_get(s, ["start_date"]),
+                        try_get(s, ["end_date"]),
                         try_get(s, ["prog", "value"]),
-                        try_get(s, ["prog", "rwscore"]),
                         try_get(s, ["prog", "lsscore"]),
+                        try_get(s, ["prog", "rwscore"]),
                         try_get(s, ["prog", "score"]),
+                        try_get(s, ["retake_count"]),
                     )
                     for s in score.get("reorder_scores", [])
                 ]
@@ -10030,6 +10098,21 @@ def prepare_data_dump():
         "os_name",
         "os_version",
         "user_id",  # started course
+        {
+            "mod_progs":[
+                "created",
+                "mod_uniq_id",
+                "topic_uniq_id",
+                "section_uniq_id",
+            ]
+        },
+        {
+            "mod_assess":[
+                "uniq_id",
+                "assess_uniq_id",
+                "assess",
+            ]
+        }
     ]
     # today = datetime.now().date()
 
@@ -10067,6 +10150,7 @@ def prepare_data_dump():
     for s in scores.get("scores"):
         # build curr prog
         s["m_prog_dict"] = {}
+        s["module_dates"] = {}
         for m in s.get("mod_topic_progs", []):
             if m.get("mod_uniq_id"):
                 curr_prog = s["m_prog_dict"].get(m.get("mod_uniq_id"))
@@ -10075,11 +10159,49 @@ def prepare_data_dump():
                 else:
                     if m.get("value", 0) > curr_prog:
                         s["m_prog_dict"][m.get("mod_uniq_id")] = m.get("value")
+        
+        for m in s.get("mod_progs", []):
+            mod_id = m.get("mod_uniq_id")
+            topic_id = m.get("topic_uniq_id")
+            created_date = m.get("created")
 
-        # rows to cols -- mod assess and score
+            if mod_id:
+                if mod_id not in s["module_dates"]:
+                    s["module_dates"][mod_id] = {"start_date": None, "end_date": None}
+
+                if topic_id.endswith("t1") and topic_id.startswith(mod_id) and s["module_dates"][mod_id]["start_date"] is None:
+                    s["module_dates"][mod_id]["start_date"] = created_date.date()
+                # For module assessments
+                if topic_id.endswith("as") and topic_id.startswith(mod_id):
+                    s["module_dates"][mod_id]["end_date"] = created_date.date()
+                # For final assessments  
+                if topic_id == mod_id:
+                    s["module_dates"][mod_id]["start_date"] = created_date.date()
+    
+        for m in s.get("mod_assess", []):
+            
+            mod_id = m.get("uniq_id")
+            assess_id = m.get("assess_uniq_id")
+            ass = m.get("assess")
+
+            # Ensure s["mod_assess"] is a dictionary
+            if not isinstance(s.get("mod_assess"), dict):
+                s["mod_assess"] = {}
+
+            if mod_id:
+                if mod_id not in s["mod_assess"]:
+                    s["mod_assess"][mod_id] = {"retaken": None, "retakeCount": 0}
+                
+                if assess_id and assess_id.endswith("as") and assess_id.startswith(mod_id):
+                    if isinstance(ass, dict): 
+                        new_retake_count = ass.get("retakeCount", 0)
+
+                        if new_retake_count > s["mod_assess"][mod_id]["retakeCount"]:
+                            s["mod_assess"][mod_id]["retakeCount"] = new_retake_count
+
         s["m_dict"] = {}
         for m in filter(
-            lambda x: x.get("topic_uniq_id").endswith("as"),
+            lambda x: x.get("topic_uniq_id").endswith("as"),    
             s.get("mod_topic_progs", []),
         ):
             if m.get("mod_uniq_id"):
@@ -10087,7 +10209,7 @@ def prepare_data_dump():
 
     uniq_mod_set = set()
     for s in scores.get("scores"):
-        for m in s.get("mod_topic_progs", []):
+        for m in s.get("mod_progs", []):
             if m.get("mod_uniq_id"):
                 uniq_mod_set.add(m.get("mod_uniq_id"))
 
@@ -10103,9 +10225,18 @@ def prepare_data_dump():
         pp = inst_pp_dict.get(s["institution"]["id"], 0)
         s["pass_percent"] = pp
 
+        if not isinstance(s.get("mod_assess"), dict):
+            s["mod_assess"] = {}
         # mod assess and prog
         s["reorder_scores"] = [
-            {"mod": uniq_mod_id, "prog": {}} for uniq_mod_id in uniq_mods
+            {
+                "mod": uniq_mod_id,
+                "prog": s["m_dict"].get(uniq_mod_id, {}),
+                "start_date": s["module_dates"].get(uniq_mod_id, {}).get("start_date"),
+                "end_date": s["module_dates"].get(uniq_mod_id, {}).get("end_date"),
+                "retake_count":s["mod_assess"].get(uniq_mod_id, {}).get("retakeCount")
+            }
+            for uniq_mod_id in uniq_mods
         ]
         for mod_score in s["reorder_scores"]:
             if s["m_dict"].get(mod_score["mod"]):
