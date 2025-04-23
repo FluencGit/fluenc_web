@@ -341,6 +341,18 @@ def stumodassess_list(request):
                 assess_uniq_id = serializer.validated_data["assess_uniq_id"]
                 assignmentStatus = serializer.validated_data["assess"]["assignmentStatus"]
 
+                previous_qs = StuModAssess.objects.filter(uniq_id=uniq_id,assess_uniq_id=assess_uniq_id,student=student)
+                if previous_qs.exists():
+                    last_record = previous_qs.first()
+                    retakeCount = last_record.assess["retakeCount"] + 1
+                    retaken = True
+                else:
+                    retakeCount = 0
+                    retaken = False
+                assess_data = serializer.validated_data["assess"]
+                assess_data["retakeCount"] = retakeCount
+                assess_data["retaken"] = retaken
+
                 if assignmentStatus=="success":
                     exists = StuModAssess.objects.filter(
                         uniq_id=uniq_id, assess_uniq_id=assess_uniq_id, student=student ,assess__assignmentStatus=assignmentStatus
@@ -351,7 +363,7 @@ def stumodassess_list(request):
                             uniq_id=uniq_id,
                             assess_uniq_id=assess_uniq_id,
                             student=student,
-                            assess=serializer.validated_data["assess"],
+                            assess=assess_data,
                             score=serializer.validated_data["score"],
                             percentage=serializer.validated_data["percentage"],
                         )
@@ -361,7 +373,7 @@ def stumodassess_list(request):
                         assess_uniq_id=assess_uniq_id,
                         student=student,
                         defaults={
-                            "assess": serializer.validated_data["assess"],
+                            "assess": assess_data,
                             "score": serializer.validated_data["score"],
                             "percentage": serializer.validated_data["percentage"],
                         },

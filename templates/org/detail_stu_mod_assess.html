@@ -37,7 +37,7 @@
 
   {% for m_assess in student.mod_assess  %}
 
-    <div class="w-full p-4 bg-white border border-gray-200 rounded-lg shadow sm:p-8 dark:bg-gray-800 dark:border-gray-700 mb-8">
+    <div class="w-full p-4 {% if m_assess.assess.assignmentStatus == 'failed' %}bg-red-50{% else %}bg-white{% endif %} border border-gray-200 rounded-lg shadow sm:p-8 dark:border-gray-700 mb-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
 
         <div><span class="font-medium">Uniq Id</span>: <span class="font-semibold">{{m_assess.uniq_id}}</span></div>
@@ -60,6 +60,13 @@
             0
           {% else %}
             {{ m_assess.assess.retakeCount }}
+          {% endif %}
+        </div>
+        <div><span class="font-medium">Assignment Status</span>: 
+          {% if m_assess.assess.assignmentStatus == "failed" %}
+            <span class="bg-red-100 text-red-800">Failed</span>
+          {% else %}
+            <span class="bg-green-100 text-green-800">Success</span>
           {% endif %}
         </div>
         <div><span class="font-medium">Uniq Id</span>: {{m_assess.assess.uniq_id}} </div>
