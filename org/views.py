@@ -2739,6 +2739,8 @@ def detail_stu_mod_assess(request, pk, inst):
                                                             part.get("value", "")
                                                         )
                                         q["user_ans_fmt"] = user_ans_fmt
+                                if q.get("user_audio_final_url"):
+                                    q["user_audio_final_url"] = q["user_audio_final_url"].split("?")[0]
 
     context = {
         "student": student,
@@ -10406,6 +10408,33 @@ def close_qrcode(request):
     except Exception as e:
         return Response({"error": "Something went wrong. " + str(e)},status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
+def grammar_correction(input_sentence):
+    correction_prompt = f"""
+                You are an expert editor tasked with identifying and correcting vocabulary errors in English text.
+                1. Identify incorrect word usage, homophones, or grammar mistakes.
+                2. Count the **total number of words** in the sentence.
+                3. Count the **total number of grammar errors** found.
+                4. Correct the sentence while highlighting the corrected words using the following format:
+                - Wrap each corrected word in `<span style="background-color: yellow; color: red;">corrected_word</span>`.
+                5. Return the response in **valid JSON format**.
+                ### JSON Output Format:
+                {{
+                    "total_words": <total_word_count>,
+                    "total_errors": <total_error_count>,
+                    "corrected_sentence": "Updated sentence with highlighted corrections",
+                    # "changes": [
+                    #     {{
+                    #         "original": "word/phrase",
+                    #         "corrected": "word/phrase",
+                    #         "explanation": "Brief explanation",
+                    #     }}
+                    # ]
+                }}
+                Here is the input text:
+                "{input_sentence}"
+                Ensure the response is **valid JSON format** with no extra text.
+                """
+    return correction_prompt
 # Load API key from environment variables
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 import anthropic
@@ -10417,52 +10446,33 @@ def analyze_text(request):
             data = json.loads(request.body)
             input_sentence = data.get("input_sentence", "").strip()
             topic = data.get("topic", "").strip()
-            if not input_sentence or not topic:
-                return JsonResponse({"success": False, "error": "Both topic and input_sentence are required."}, status=400)
             client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
-            # Step 1: Check Topic Relevance
-            relevance_prompt = f"""
-            You are a language expert. Determine if the following sentence is relevant to the given topic.
-            Topic: "{topic}"
-            Sentence: "{input_sentence}"
-            Respond ONLY with "Relevant" or "Not Relevant". Do NOT provide any explanation.
-            """
-            relevance_response = client.messages.create(
-                model="claude-3-5-sonnet-20240620",
-                max_tokens=100,
-                temperature=0,
-                system="Determine relevance with precision. Reply ONLY with 'Relevant' or 'Not Relevant'.",
-                messages=[{"role": "user", "content": relevance_prompt}]
-            )
-            relevance_result = relevance_response.content[0].text.strip()
-            if relevance_result.lower() == "not relevant":
-                return JsonResponse({"success": False, "message": "The input sentence is not relevant to the topic."})
-            # Step 2: Correct Sentence with Highlighted Words
-            correction_prompt = f"""
-            You are an expert editor tasked with identifying and correcting vocabulary errors in English text.
-            1. Identify incorrect word usage, homophones, or grammar mistakes.
-            2. Count the **total number of words** in the sentence.
-            3. Count the **total number of grammar errors** found.
-            4. Correct the sentence while highlighting the corrected words using the following format:
-               - Wrap each corrected word in `<span style="background-color: yellow; color: red;">corrected_word</span>`.
-            5. Return the response in **valid JSON format**.
-            ### JSON Output Format:
-            {{
-                "total_words": <total_word_count>,
-                "total_errors": <total_error_count>,
-                "corrected_sentence": "Updated sentence with highlighted corrections",
-                # "changes": [
-                #     {{
-                #         "original": "word/phrase",
-                #         "corrected": "word/phrase",
-                #         "explanation": "Brief explanation",
-                #     }}
-                # ]
-            }}
-            Here is the input text:
-            "{input_sentence}"
-            Ensure the response is **valid JSON format** with no extra text.
-            """
+
+            if input_sentence and not topic:   
+                correction_prompt = grammar_correction(input_sentence)         
+            else:                              
+                if not input_sentence or not topic:
+                    return JsonResponse({"success": False, "error": "Both topic and input_sentence are required."}, status=400)
+                # Step 1: Check Topic Relevance
+                relevance_prompt = f"""
+                You are a language expert. Determine if the following sentence is relevant to the given topic.
+                Topic: "{topic}"
+                Sentence: "{input_sentence}"
+                Respond ONLY with "Relevant" or "Not Relevant". Do NOT provide any explanation.
+                """
+                relevance_response = client.messages.create(
+                    model="claude-3-5-sonnet-20240620",
+                    max_tokens=100,
+                    temperature=0,
+                    system="Determine relevance with precision. Reply ONLY with 'Relevant' or 'Not Relevant'.",
+                    messages=[{"role": "user", "content": relevance_prompt}]
+                )
+                relevance_result = relevance_response.content[0].text.strip()
+                if relevance_result.lower() == "not relevant":
+                    return JsonResponse({"success": False, "message": "The input sentence is not relevant to the topic."})
+                # Step 2: Correct Sentence with Highlighted Words
+                correction_prompt = grammar_correction(input_sentence)
+
             correction_response = client.messages.create(
                 model="claude-3-5-sonnet-20240620",
                 max_tokens=1000,
