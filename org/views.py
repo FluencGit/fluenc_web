@@ -10435,6 +10435,23 @@ def grammar_correction(input_sentence):
                 Ensure the response is **valid JSON format** with no extra text.
                 """
     return correction_prompt
+def arrayCorrection(instruction,array):
+    correction_prompt = f"""
+                You are a precise evaluator with a specific task.
+                Analyze each item in this array: {array}
+                For each item, determine:
+                {instruction}
+
+                Return ONLY a JSON array of boolean values where each element is true ONLY if the corresponding item meets ALL criteria specified above, otherwise false.
+
+                Example desired output format: [true, false, ...]
+                {{
+                        "total_words": <total_word_count>,
+                        "total_errors": <total_error_count>,
+                        "corrected_sentence" : [true, false, ...]
+                }}
+                """
+    return correction_prompt
 # Load API key from environment variables
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 import anthropic
@@ -10444,12 +10461,14 @@ def analyze_text(request):
     if request.method == "POST":
         try:
             data = json.loads(request.body)
-            input_sentence = data.get("input_sentence", "").strip()
-            topic = data.get("topic", "").strip()
+            input_sentence = data.get("input_sentence", "")
+            topic = data.get("topic", "")
             client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
 
             if input_sentence and not topic:   
-                correction_prompt = grammar_correction(input_sentence)         
+                correction_prompt = grammar_correction(input_sentence)   
+            elif isinstance(input_sentence,list):
+                correction_prompt = arrayCorrection(topic,input_sentence) 
             else:                              
                 if not input_sentence or not topic:
                     return JsonResponse({"success": False, "error": "Both topic and input_sentence are required."}, status=400)
