@@ -10467,11 +10467,46 @@ def analyze_text(request):
 
             if input_sentence and not topic:   
                 correction_prompt = grammar_correction(input_sentence)   
-            elif isinstance(input_sentence,list):
+            elif isinstance(input_sentence,list) and not isinstance(topic, list):
                 correction_prompt = arrayCorrection(topic,input_sentence) 
+            elif isinstance(input_sentence,list) and isinstance(topic, list):
+                try:
+                    if isinstance(topic, list) and len(topic) == len(input_sentence):
+                        results = []
+                        total_errors = 0
+                        total_words = len(input_sentence)
+                        for t, s in zip(topic, input_sentence):
+                            relevance_prompt = f"""
+                            You are a language expert. Determine if the following sentence is relevant to the given instruction.
+                            Instruction: "{t}"
+                            Text: "{s}"
+                            Respond ONLY with "Relevant" or "Not Relevant". No extra explanation.
+                            """
+                            relevance_response = client.messages.create(
+                                model="claude-3-5-sonnet-20240620",
+                                max_tokens=100,
+                                temperature=0,
+                                system="Strictly respond with 'Relevant' or 'Not Relevant'.",
+                                messages=[{"role": "user", "content": relevance_prompt}]
+                            )
+                            result_text = relevance_response.content[0].text.strip().lower()
+                            results.append(result_text == "relevant")
+                            if result_text != "relevant":
+                                total_errors +=1
+
+                        return JsonResponse({
+                            "total_words": total_words,
+                            "total_errors": total_errors,
+                            "error_percentage": round((total_errors / total_words) * 100, 2) if total_words > 0 else 0.0,
+                            "corrected_text": results, 
+                        })
+                    else:
+                        return JsonResponse({"success": False,"error": "Both topic and input_sentence length should be equal."},status=400)
+                except Exception as e:
+                    return JsonResponse({"error": str(e)}, status=500)
             else:                              
-                if not input_sentence or not topic:
-                    return JsonResponse({"success": False, "error": "Both topic and input_sentence are required."}, status=400)
+                if not input_sentence:
+                    return JsonResponse({"success": False, "error": "input_sentence is required."}, status=400)
                 # Step 1: Check Topic Relevance
                 relevance_prompt = f"""
                 You are a language expert. Determine if the following sentence is relevant to the given topic.
