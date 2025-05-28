@@ -152,3 +152,12 @@ class ModuleMedia(TimeStampedModel):
 
     def __str__(self):
         return f"{self.mod_uniq_id}-{self.topic_uniq_id}"
+
+class ModQues(models.Model):
+    uniq_id = models.CharField(max_length=255, unique=True)
+    file_name = models.CharField(max_length=255)
+    data = models.JSONField()
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.uniq_id} ({self.file_name})"
