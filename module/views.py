@@ -499,11 +499,6 @@ def modtmpl_detail(request, pk):
     stu = Student.objects.get(user=request.user)
     inst = stu.institution
 
-    try:
-        mods = ModQues.objects.get(uniq_id=pk)
-        mods_data = mods.data
-    except Exception as e:
-        print(e,"eeeeee")
 
     inst_mod_qs = InstModMap.objects.filter(institution=inst)
     if not inst_mod_qs:
@@ -536,77 +531,117 @@ def modtmpl_detail(request, pk):
     if 'assess' in tmpl_data['tmpl']:
         tmpl_data['tmpl']['assess']['pass_weightage'] = module_pass_percent
     # e197b8c3f5eabe2a
-
     try:
+        mods = ModQues.objects.get(uniq_id=pk)
+        mods_data = mods.data
         sections = tmpl_data["tmpl"]["assess"]["sections"]
+        
         for section in sections:
-            section_type = section.get("type")
-
+            section_type =  section.get("type").strip()
+            
             if section_type == "radiobox_checkbox_q_a":
-                mod_questions = mods_data.get("radiobox_checkbox_q_a", [])
+                mod_questions = mods_data.get("radiobox_checkbox_q_a")
             elif section_type == "speak_now":
-                mod_questions = mods_data.get("speak_now", [])
+                mod_questions = mods_data.get("speak_now")
             elif section_type == "rearrange-sentence":
-                mod_questions = mods_data.get("rearrange-sentence",[])
+                mod_questions = mods_data.get("rearrange-sentence")
             elif section_type == "listen_and_answer_questions":
-                mod_questions = mods_data.get("listen_and_answer_questions",[])
-            else:
-                continue
-
-            if section_type == "listen_and_answer_questions":
-                for chunk in section.get("chunks",[]):
-                    for content_block in chunk.get("content",[]):
-                        if content_block == "question_passage":
-                            print("yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy")
-
-
-            for chunk in section.get("chunks", []):
-                for content_block in chunk.get("content", []):
-                    for tmpl_q in content_block.get("questions", []):
-                        if mod_questions:
-                            mod_q = random.choice(mod_questions)
-                            # print(mod_q,"qqqqqqqqqqqqqqqqqqqqqqqq")
-
-                            if section_type == "radiobox_checkbox_q_a":
-                                print("aaaaaaaaaaaaaa")
-                                mod_questions_true = [q for q in mod_questions if q.get("multiple_ans", False) == True]
-                                mod_questions_false = [q for q in mod_questions if q.get("multiple_ans", False) == False]
-                                random.shuffle(mod_questions_true)
-                                random.shuffle(mod_questions_false)
-                                multiple_ans = tmpl_q.get("multiple_ans",False)
-                                print(multiple_ans,"multiple ans")
-                                if multiple_ans:
-                                    tmpl_q["instructions_as_text"] = mod_questions_true[0].get("question")
-                                    tmpl_q["ans"] = mod_questions_true[0].get("ans")
-                                    tmpl_q["options"] = mod_questions_true[0].get("options")
-                                    mod_questions.remove(mod_questions_true[0])
-                                else:
-                                    tmpl_q["question"] = mod_questions_false[0].get("question")
-                                    tmpl_q["ans"] = mod_questions_false[0].get("ans")
-                                    tmpl_q["options"] = mod_questions_false[0].get("options")
-                                    mod_questions.remove(mod_questions_false[0])
-
-                            elif section_type == "speak_now":
-                                print("bbbbbbbbbbbbbbb")
-                                tmpl_q["question"] = mod_q.get("question", tmpl_q.get("question"))
-                                tmpl_q["claude_instruction"] = mod_q.get("claude_instruction", tmpl_q.get("claude_instruction", ""))
-                                mod_questions.remove(mod_q)
-                            
-                            elif section_type == "rearrange-sentence":
-                                print("ccccccccccccccccc")
-                                tmpl_q["question"] = mod_q.get("question", tmpl_q.get("question"))
-                                tmpl_q["ans"] = mod_q.get("ans", tmpl_q.get("ans", []))
-                            
-                            # elif section_type == "listen_and_answer_questions":
-                            #     print("dddddddddddddddddddd")
-                            #     tmpl_q["question"] = mod_q.get("question", tmpl_q.get("question"))
-                            #     tmpl_q["ans"] = mod_q.get("ans", tmpl_q.get("ans", []))
-                            #     tmpl_q["options"] = mod_q.get("options", tmpl_q.get("options", []))
-                            
-                            # print(len(mod_questions),"hhhhhhhhhhhhhh")
-                            
+                mod_questions = mods_data.get("listen_and_answer_questions")
+            elif section_type == "fill_in_blanks_ans":
+                mod_questions = mods_data.get("fill_in_blanks_ans")
+            elif section_type == "form_story":
+                mod_questions = mods_data.get("form_story")
+            elif section_type == "read-write-corrected-version":
+                mod_questions = mods_data.get("read-write-corrected-version")
+            elif section_type == "fill_in_blanks_ans":
+                mod_questions = mods_data.get("fill_in_blanks_ans")
+            elif section_type == "speaking-on-a-topic":
+                mod_questions = mods_data.get("speaking-on-a-topic")
+            elif section_type == "fill_in_blanks_match_ans":
+                mod_questions = mods_data.get("fill_in_blanks_match_ans")
+            elif section_type == "q_ans_drop_down":
+                mod_questions = mods_data.get("q_ans_drop_down")
+            elif section_type == "form_story_using_words":
+                mod_questions = mods_data.get("form_story_using_words")
+            
+            
+            try:
+                if mod_questions:
+                    mod_q = random.choice(mod_questions)
+                    section["chunks"]= mod_q["chunks"]
+            except Exception as e:
+                print("dynamic questions are not needed for the type: ",section_type)
+                
     except Exception as e:
-        print("Error overriding questions from mods:", e)
+        print("error: ",e)
     return Response(tmpl_data)
     # serializer = ModTmplSerializer(tmpl)
     # return Response(serializer.data)
+
+
+
+    # try:
+    #     sections = tmpl_data["tmpl"]["assess"]["sections"]
+    #     for section in sections:
+    #         section_type = section.get("type")
+
+    #         if section_type == "radiobox_checkbox_q_a":
+    #             mod_questions = mods_data.get("radiobox_checkbox_q_a", [])
+    #         elif section_type == "speak_now":
+    #             mod_questions = mods_data.get("speak_now", [])
+    #         elif section_type == "rearrange-sentence":
+    #             mod_questions = mods_data.get("rearrange-sentence",[])
+    #         elif section_type == "listen_and_answer_questions":
+    #             mod_questions = mods_data.get("listen_and_answer_questions",[])
+    #         else:
+    #             continue
+
+
+    #         for chunk in section.get("chunks", []):
+    #             for content_block in chunk.get("content", []):
+    #                 for tmpl_q in content_block.get("questions", []):
+    #                     if mod_questions:
+    #                         mod_q = random.choice(mod_questions)
+    #                         # print(mod_q,"qqqqqqqqqqqqqqqqqqqqqqqq")
+
+    #                         if section_type == "radiobox_checkbox_q_a":
+    #                             print("aaaaaaaaaaaaaa")
+    #                             mod_questions_true = [q for q in mod_questions if q.get("multiple_ans", False) == True]
+    #                             mod_questions_false = [q for q in mod_questions if q.get("multiple_ans", False) == False]
+    #                             random.shuffle(mod_questions_true)
+    #                             random.shuffle(mod_questions_false)
+    #                             multiple_ans = tmpl_q.get("multiple_ans",False)
+    #                             print(multiple_ans,"multiple ans")
+    #                             if multiple_ans:
+    #                                 tmpl_q["instructions_as_text"] = mod_questions_true[0].get("question")
+    #                                 tmpl_q["ans"] = mod_questions_true[0].get("ans")
+    #                                 tmpl_q["options"] = mod_questions_true[0].get("options")
+    #                                 mod_questions.remove(mod_questions_true[0])
+    #                             else:
+    #                                 tmpl_q["question"] = mod_questions_false[0].get("question")
+    #                                 tmpl_q["ans"] = mod_questions_false[0].get("ans")
+    #                                 tmpl_q["options"] = mod_questions_false[0].get("options")
+    #                                 mod_questions.remove(mod_questions_false[0])
+
+    #                         elif section_type == "speak_now":
+    #                             print("bbbbbbbbbbbbbbb")
+    #                             tmpl_q["question"] = mod_q.get("question", tmpl_q.get("question"))
+    #                             tmpl_q["claude_instruction"] = mod_q.get("claude_instruction", tmpl_q.get("claude_instruction", ""))
+    #                             mod_questions.remove(mod_q)
+                            
+    #                         elif section_type == "rearrange-sentence":
+    #                             print("ccccccccccccccccc")
+    #                             tmpl_q["question"] = mod_q.get("question", tmpl_q.get("question"))
+    #                             tmpl_q["ans"] = mod_q.get("ans", tmpl_q.get("ans", []))
+                            
+    #                         # elif section_type == "listen_and_answer_questions":
+    #                         #     print("dddddddddddddddddddd")
+    #                         #     tmpl_q["question"] = mod_q.get("question", tmpl_q.get("question"))
+    #                         #     tmpl_q["ans"] = mod_q.get("ans", tmpl_q.get("ans", []))
+    #                         #     tmpl_q["options"] = mod_q.get("options", tmpl_q.get("options", []))
+                            
+    #                         # print(len(mod_questions),"hhhhhhhhhhhhhh")
+                            
+    # except Exception as e:
+    #     print("Error overriding questions from mods:", e)
+    

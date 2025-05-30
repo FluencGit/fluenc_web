@@ -78,7 +78,7 @@ def import_yaml_files(files):
             # print(dir(file))
             if "_pv" in file.name or "_topic" in file.name:
                 mod_json["topics"].extend(tmp_json["topics"])
-            else:
+            elif "_questions" not in file.name:
                 mod_json.update(tmp_json)
 
             # ⬇️ Process "question" YAML files and save to ModQues
