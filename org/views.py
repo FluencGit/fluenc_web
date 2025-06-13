@@ -10411,12 +10411,21 @@ def close_qrcode(request):
 def grammar_correction(input_sentence):
     correction_prompt = f"""
                 You are an expert editor tasked with identifying and correcting vocabulary errors in English text.
+                # 1. Identify incorrect word usage, homophones, or grammar mistakes.
+                # 2. Count the **total number of words** in the sentence.
+                # 3. Count the **total number of grammar errors** found.
+                # 4. Correct the sentence while highlighting the corrected words using the following format:
+                # - Wrap each corrected word in `<span style="background-color: yellow; color: red;">corrected_word</span>`.
+                # 5. Return the response in **valid JSON format**.
+
                 1. Identify incorrect word usage, homophones, or grammar mistakes.
-                2. Count the **total number of words** in the sentence.
-                3. Count the **total number of grammar errors** found.
-                4. Correct the sentence while highlighting the corrected words using the following format:
-                - Wrap each corrected word in `<span style="background-color: yellow; color: red;">corrected_word</span>`.
-                5. Return the response in **valid JSON format**.
+                2. Also correct **sentence formation issues**, such as improper word order, misplaced phrases, or awkward constructions — treat these as grammar corrections.
+                3. Count the **total number of words** in the sentence.
+                4. Count the **total number of grammar errors**, including vocabulary errors and sentence formation issues.
+                5. Correct the sentence while highlighting the corrected words or phrases using the following format:
+                - Wrap each corrected word or phrase in `<span style="background-color: yellow; color: red;">corrected_word_or_phrase</span>`.
+                6. If a sentence is **restructured for clarity or correctness**, highlight the entire corrected phrase or clause.
+                7. Return the response in **valid JSON format**.
                 ### JSON Output Format:
                 {{
                     "total_words": <total_word_count>,
