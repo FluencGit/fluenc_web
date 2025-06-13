@@ -553,8 +553,6 @@ def modtmpl_detail(request, pk):
                 mod_questions = mods_data.get("form_story")
             elif section_type == "read-write-corrected-version":
                 mod_questions = mods_data.get("read-write-corrected-version")
-            elif section_type == "fill_in_blanks_ans":
-                mod_questions = mods_data.get("fill_in_blanks_ans")
             elif section_type == "speaking-on-a-topic":
                 mod_questions = mods_data.get("speaking-on-a-topic")
             elif section_type == "fill_in_blanks_match_ans":
@@ -570,8 +568,9 @@ def modtmpl_detail(request, pk):
                     mod_q = random.choice(mod_questions)
                     section["chunks"]= mod_q["chunks"]
             except Exception as e:
-                print("dynamic questions are not needed for the type: ",section_type)
-                
+                print("Dynamic questions are not needed for the type: ",section_type)
+    except ModQues.DoesNotExist:
+        print(f"Dynamic questions for the {pk} has not implemented")            
     except Exception as e:
         print("error: ",e)
     return Response(tmpl_data)
