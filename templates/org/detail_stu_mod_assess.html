@@ -11,39 +11,77 @@
 
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
-      <div><span class="font-semibold">Institution:</span> {{inst_obj.title}}</div>
-      <div><span class="font-semibold">Id:</span> {{inst_obj.uniq_id}}</div>
-      <div><span class="font-semibold">Dept: </span>{{student.dept.title}} </div>
+      <div><span class="font-semibold">Institution Name:</span> {{inst_obj.title}}</div>
+      <div><span class="font-semibold">Institution Id:</span> {{inst_obj.uniq_id}}</div>
+      <div><span class="font-semibold">Department: </span>{{student.dept.title}} </div>
       <div><span class="font-semibold">Domain: </span>{{student.dept.domain.title}} </div>
+      <div><span class="font-semibold">Institution Pass Percentage: </span>{{inst_passPercent_obj.percent|default_if_none:""}} </div>
     </div>
 
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4">
       <div><span class="font-semibold">Name: </span>{{student.full_name|default_if_none:""}}</div>
-      <div><span class="font-semibold">Id: </span>{{student.id}}</div>
-      <div><span class="font-semibold">Rollno: </span>{{student.roll_no|default_if_none:""}}</div>
-
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
+      <!-- <div><span class="font-semibold">Id: </span>{{student.id}}</div>
+      <div><span class="font-semibold">Rollno: </span>{{student.roll_no|default_if_none:""}}</div> -->
       <div><span class="font-semibold">Final Assessment Unique Id: </span>{{fas_mod_uniq_id|default_if_none:""}}</div>
       <div><span class="font-semibold">Final Assessment Score: </span>{{fas_score|default_if_none:""}}</div>
 
     </div>
 
+    <!-- <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
+      <div><span class="font-semibold">Final Assessment Unique Id: </span>{{fas_mod_uniq_id|default_if_none:""}}</div>
+      <div><span class="font-semibold">Final Assessment Score: </span>{{fas_score|default_if_none:""}}</div>
+
+    </div> -->
+
 
   </div>
+  
+<h2 class="text-lg font-semibold mb-2 mt-5">Module Assessment Filter</h2>
+
+<div class="flex flex-wrap gap-4 mb-4">
+  <div>
+    <!-- <label for="modSelect" class="block text-sm font-medium">Select Module</label> -->
+    <select id="modSelect" class="border rounded px-2 py-1">
+      <option value="">-- Select Module --</option>
+      {% for mod in mod_uniq_ids %}
+        <option value="{{ mod }}">{{ mod }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div>
+    <!-- <label for="statusSelect" class="block text-sm font-medium">Assignment Status</label> -->
+    <select id="statusSelect" class="border rounded px-2 py-1">
+      <option value="">-- Select Status --</option>
+      <option value="success">Success</option>
+      <option value="failed">Failed</option>
+    </select>
+  </div>
+
+  <div class="flex items-end">
+    <button id="clearFiltersBtn" class="bg-gray-200 hover:bg-gray-300 text-sm font-medium text-black py-1 px-3 rounded">
+      Clear Filters
+    </button>
+  </div>
+</div>
+<div id="assessmentResults" class="mt-4">
+  <p class="text-gray-500"></p>
+</div>
+
   <h5 class="mt-2 font-semibold">Module Assessments:</h5>
 
   {% for m_assess in student.mod_assess  %}
 
-    <div class="w-full p-4 {% if m_assess.assess.assignmentStatus == 'failed' %}bg-red-50{% else %}bg-white{% endif %} border border-gray-200 rounded-lg shadow sm:p-8 dark:border-gray-700 mb-8">
+    <div class="assessment-card w-full p-4 {% if m_assess.assess.assignmentStatus == 'failed' %}bg-red-50{% else %}bg-white{% endif %} border border-gray-200 rounded-lg shadow sm:p-8 dark:border-gray-700 mb-8" data-module-id="{{ m_assess.uniq_id }}" data-status="{{ m_assess.assess.assignmentStatus }}">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
 
+        <div><span class="font-medium">Module</span>: <span class="font-semibold">{{m_assess.ModuleNum}}</span></div>
         <div><span class="font-medium">Uniq Id</span>: <span class="font-semibold">{{m_assess.uniq_id}}</span></div>
-        <div><span class="font-medium">Assess Uniq Id</span>: <span class="font-semibold">{{m_assess.assess_uniq_id}}</span></div>
-        <div><span class="font-medium">Answer</span>: {{m_assess.answer|default_if_none:""}}</div>
-        <div><span class="font-medium">Is Correct</span>: {{m_assess.is_correct|yesno}}
+        <!-- <div><span class="font-medium">Assess Uniq Id</span>: <span class="font-semibold">{{m_assess.assess_uniq_id}}</span></div> -->
+        <!-- <div><span class="font-medium">Answer</span>: {{m_assess.answer|default_if_none:""}}</div> -->
+        <!-- <div><span class="font-medium">Is Correct</span>: {{m_assess.is_correct|yesno}} -->
+        <div><span class="font-medium">Module Pass Percentage</span>: {{inst_passPercent_obj.module_pass_percent|default_if_none:""}}
 
         </div>
         <div><span class="font-medium">Score</span>: {{m_assess.score}}</div>
@@ -62,7 +100,7 @@
             {{ m_assess.assess.retakeCount }}
           {% endif %}
         </div>
-        <div><span class="font-medium">Assignment Status</span>: 
+        <div><span class="font-medium">Assessment Status</span>: 
           {% if m_assess.assess.assignmentStatus == "failed" %}
             <span class="bg-red-100 text-red-800">Failed</span>
           {% else %}
@@ -238,5 +276,57 @@
   {% endfor %}
 
 
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const modSelect = document.getElementById("modSelect");
+    const statusSelect = document.getElementById("statusSelect");
+    const clearFiltersBtn = document.getElementById("clearFiltersBtn");
+    const cards = document.querySelectorAll(".assessment-card");
+    const resultDiv = document.getElementById("assessmentResults");
 
+    function filterResults() {
+      const selectedMod = modSelect.value;
+      const selectedStatus = statusSelect.value;
+      let anyVisible = false;
+
+      cards.forEach(card => {
+        const cardModId = card.getAttribute("data-module-id");
+        const cardStatus = card.getAttribute("data-status");
+
+        // Conditions:
+        const modMatches = !selectedMod || cardModId === selectedMod;
+        const statusMatches = !selectedStatus || cardStatus === selectedStatus;
+
+        const shouldShow =
+          (selectedMod && !selectedStatus && modMatches) ||  // Only mod filter
+          (!selectedMod && selectedStatus && statusMatches) || // Only status filter
+          (selectedMod && selectedStatus && modMatches && statusMatches); // Both
+        
+        if (!selectedMod && !selectedStatus) {
+          card.style.display = "none";  // Hide all if no filter
+        } else if (shouldShow) {
+          card.style.display = "block";
+          anyVisible = true;
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      resultDiv.innerHTML = anyVisible
+        ? ""
+        : "<p class='text-gray-500'>No results found for selected filters.</p>";
+    }
+
+    modSelect.addEventListener("change", filterResults);
+    statusSelect.addEventListener("change", filterResults);
+
+    clearFiltersBtn.addEventListener("click", function () {
+      modSelect.value = "";
+      statusSelect.value = "";
+      cards.forEach(card => (card.style.display = "block"));
+    });
+  });
+</script>
+
+  
 {% endblock content %}
