@@ -76,20 +76,33 @@
     <div class="assessment-card w-full p-4 {% if m_assess.assess.assignmentStatus == 'failed' %}bg-red-50{% else %}bg-white{% endif %} border border-gray-200 rounded-lg shadow sm:p-8 dark:border-gray-700 mb-8" data-module-id="{{ m_assess.uniq_id }}" data-status="{{ m_assess.assess.assignmentStatus }}">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
 
+        <div><span class="font-medium">Assessment Status</span>: <span class="font-semibold">
+          {% if m_assess.assess.assignmentStatus == "failed" %}
+            <span class="bg-red-100 text-red-800">Failed</span>
+          {% else %}
+            <span class="bg-green-100 text-green-800">Success</span>
+          {% endif %}
+        </span></div>
         <div><span class="font-medium">Module</span>: <span class="font-semibold">{{m_assess.ModuleNum}}</span></div>
         <div><span class="font-medium">Uniq Id</span>: <span class="font-semibold">{{m_assess.uniq_id}}</span></div>
         <!-- <div><span class="font-medium">Assess Uniq Id</span>: <span class="font-semibold">{{m_assess.assess_uniq_id}}</span></div> -->
         <!-- <div><span class="font-medium">Answer</span>: {{m_assess.answer|default_if_none:""}}</div> -->
         <!-- <div><span class="font-medium">Is Correct</span>: {{m_assess.is_correct|yesno}} -->
-        <div><span class="font-medium">Module Pass Percentage</span>: {{inst_passPercent_obj.module_pass_percent|default_if_none:""}}
-
-        </div>
-        <div><span class="font-medium">Score</span>: {{m_assess.score}}</div>
-        <div><span class="font-medium">Percentage</span>: {{m_assess.percentage}}</div>
+        <div><span class="font-medium">Module Pass Percentage</span>: <span class="font-semibold">{{m_assess.assess.pass_weightage}}</span></div>
+        <div><span class="font-medium">Total Marks</span>: <span class="font-semibold">{{m_assess.assess.totalMark}}</span></div>
+        <div><span class="font-medium">Retaken Count</span>: <span class="font-semibold">
+          {% if m_assess.assess.retakeCount == None %}
+            0
+          {% else %}
+            {{ m_assess.assess.retakeCount }}
+          {% endif %}
+        </span></div>
+        <!-- <div><span class="font-medium">Score</span>: {{m_assess.score}}</div>
+        <div><span class="font-medium">Percentage</span>: {{m_assess.percentage}}</div> -->
       </div>
       <hr>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
+      <!-- <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
 
         <div><span class="font-medium">Title</span>: {{m_assess.assess.title}} </div>
         <div><span class="font-medium">Retaken</span>: {{m_assess.assess.retaken|yesno}} </div>
@@ -112,41 +125,60 @@
         <div><span class="font-medium">Assignment</span>: {{m_assess.assess.assignment|yesno}}</div>
         <div><span class="font-medium">Already taken</span>: {{m_assess.assess.alreadytaken|yesno}}</div>
         <div><span class="font-medium">Pass Weightage</span>: {{m_assess.assess.pass_weightage}}</div>
-      </div>
+        <div><span class="font-medium">Uniq Id</span>: {{m_assess.assess.uniq_id}} </div>
+      </div> -->
 
-      <hr>
+      <!-- <hr> -->
 
       {% for sec in m_assess.assess.sections  %}
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
-          {% if sec.meta %}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-3">
+          <!-- {% if sec.meta %}
 
             <div><span class="font-medium">Meta</span>: {{sec.meta}}</div>
-          {% endif %}
+          {% endif %} -->
 
-          <div><span class="font-medium">Tech</span>: {{sec.tech}}</div>
+          <!-- <div><span class="font-medium">Tech</span>: {{sec.tech}}</div>
           <div><span class="font-medium">Type</span>: {{sec.type}}</div>
-          <div><span class="font-medium">Title</span>: {{sec.title}}</div>
+          <div><span class="font-medium">Title</span>: {{sec.title}}</div> -->
+          <div><span class="font-medium">Type</span>: {{sec.title}}</div>
+          <div><span class="font-medium">Score Weightage</span>:  {{sec.score_weightage}}</div>
+          <div><span class="font-medium">Score Obtained</span>:{{sec.passvalue}}</div>
 
-          {% if sec.audio_url %}
+          <!-- {% if sec.audio_url %}
             <div><span class="font-medium">Audio Url</span>: {{sec.audio_url}}</div>
             <div><span class="font-medium">Voiceover</span>: {{sec.voiceover}}</div>
             <div><span class="font-medium">Listen Now</span>: {{sec.listen_now}}</div>
 
-          {% endif %}
+          {% endif %} -->
 
 
-          <div><span class="font-medium">Uniq Id</span>: {{sec.uniq_id}}</div>
+          <!-- <div><span class="font-medium">Uniq Id</span>: {{sec.uniq_id}}</div>
           <div><span class="font-medium">Passvalue</span>: {{sec.passvalue}}</div>
           <div><span class="font-medium">Capture Q &amp; A</span>: {{sec.capture_q_a}}</div>
           <div><span class="font-medium">Alreadytaken</span>: {{sec.alreadytaken}}</div>
           <div><span class="font-medium">Score Obtained</span>: {{sec.score_obtained}}</div>
-          <div><span class="font-medium">Score Weightage</span>: {{sec.score_weightage}}</div>
+          <div><span class="font-medium">Score Weightage</span>: {{sec.score_weightage}}</div> -->
         </div>
 
-        <div>
+        <div class="mt-5">
           {% for chunk in sec.chunks  %}
 
-            <div>Instructions As Text: <span class="font-semibold">{{chunk.instructions_as_text|default_if_none:""|safe}}</span></div>
+            {% if chunk.question_passage %}
+              <div>
+                <span class="font-semibold">Question Passage: </span>
+                <span class="font-medium">{{ chunk.question_passage|linebreaksbr }}</span>
+              </div>
+            {% endif %}
+
+            <div><span class="font-semibold">Instructions As Text: </span><span class="font-medium">
+              {% if chunk.instructions_as_text %}
+                {{chunk.instructions_as_text|striptags}}
+              {% elif chunk.content.0.instructions_as_text %}
+                {{chunk.content.0.instructions_as_text|striptags}}
+              {% elif sec.instructions_as_text %}
+                {{sec.instructions_as_text|striptags}}
+              {% endif %}
+            </span></div>
 
             {% for content in chunk.content  %}
 
@@ -171,7 +203,9 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 mt-2">
-                      <div><span class="font-semibold">User Ans</span>:
+                      <div><span class="font-semibold">User Ans</span>:<br>
+                        
+
                         {% if q.user_ans|get_type == "str" %}
                           {{q.user_ans}}
                         {% else %}
@@ -191,27 +225,39 @@
 
                         {% endif %}
                       </div>
-                      <div><span class="font-medium">Ans:</span>
-                        <ul>
 
-                          {% for ans in q.ans %}
-                            <li>{{ans}}</li>
-                          {% endfor %}
-                        </ul>
-                      </div>
-                      <div>  <span class="font-semibold">Grammar Checked Ans:</span>
+                      {% if q.ans %}
+                        <div><span class="font-medium">Ans:</span>
+                          <ul>
+
+                            {% for ans in q.ans %}
+                              <li>{{ans}}</li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      {% else %}
+                        <div></div>
+                      {% endif %}
+
+                      
+                      <div><span class="font-semibold">Is Correct</span>:
                         {% autoescape off %}
                           {{q.grammar_checked_ans}}
                         {% endautoescape %}
-                      </div>
-                      <div><span class="font-semibold">Is Correct</span>:
+
+                        {% autoescape off %}
+                          {{q.grammar_corrected_ans}}
+                        {% endautoescape %}
 
                         {% if q.is_correct %}
 
                           <span class="bg-green-100 text-green-800">{{q.is_correct|yesno}}</span>
                         {% else %}
-
-                          <span class="bg-red-100 text-red-800">{{q.is_correct|yesno}}</span>
+                          {% if q.grammar_corrected_ans or q.grammar_checked_ans %}
+                            <span class="bg-red-100 text-red-800">{{q.is_correct}}</span>
+                          {% else %}
+                            <span class="bg-red-100 text-red-800">{{q.is_correct|yesno}}</span>
+                          {% endif %}
                         {% endif %}
 
                       </div>
@@ -221,47 +267,49 @@
                   </div>
 
 
-                  <div class="grid grid-cols-1 md:grid-cols-4 gap-y-4 mt-2">
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-y-4 mt-2">
 
-                    <div><span class="font-medium">Multiple Ans</span>: {{q.multiple_ans|yesno}}</div>
+                    <!-- <div><span class="font-medium">Multiple Ans</span>: {{q.multiple_ans|yesno}}</div>
                     <div><span class="font-medium">Speak Now</span>: {{q.speak_now|yesno}}</div>
                     <div><span class="font-medium">Write Here</span>: {{q.write_here|yesno}}</div>
                     <div><span class="font-medium">Grammar Check</span>: {{q.grammar_check|yesno}}</div>
-                    <div><span class="font-medium">No Of Retries</span>: {{q.no_of_retries}}</div>
-                    {% if q.errorPercentage %}
+                    <div><span class="font-medium">No Of Retries</span>: {{q.no_of_retries}}</div> -->
+                    <!-- {% if q.errorPercentage %}
 
                       <div><span class="font-medium">Error Percentage</span>: {{q.errorPercentage|floatformat:0}}%</div>
                     {% endif %}
-                    <div><span class="font-medium">No Of Sentences</span>: {{q.no_of_sentences}}</div>
-                    {% if q.user_audio_1_url %}
+                    <div><span class="font-medium">No Of Sentences</span>: {{q.no_of_sentences}}</div> -->
+                    {% if q.no_times_recorded %}
+                    
+                      {% if q.user_audio_1_url %}
 
-                      <div><span class="font-medium">User Audio 1 Url</span>: {{q.user_audio_1_url}}</div>
+                        <div><span class="font-medium">User Audio 1 Url</span>: {{q.user_audio_1_url}}</div>
+                      {% endif %}
+                      {% if q.user_audio_2_url %}
+
+                        <div><span class="font-medium">User Audio 2 Url</span>: {{q.user_audio_2_url}}</div>
+                      {% endif %}
+                      {% if q.user_audio_3_url %}
+
+                        <div><span class="font-medium">User Audio 3 Url</span>: {{q.user_audio_3_url}}</div>
+                      {% endif %}
+                      <div><span class="font-medium">No Times Recorded</span>: {{q.no_times_recorded}}</div>
+                      <div><span class="font-medium">Record Time Limit In Mins</span>: {{q.record_time_limit_in_mins}}</div>
+                      {% if q.user_audio_final_url %}
+                        <div>User Audio Final Url:
+
+                          <a class="text-blue-600 visited:text-purple-600" href="{{q.user_audio_final_url}}">click for audio</a>
+                        </div>
+                      {% endif %}
+
+
                     {% endif %}
-                    {% if q.user_audio_2_url %}
-
-                      <div><span class="font-medium">User Audio 2 Url</span>: {{q.user_audio_2_url}}</div>
-                    {% endif %}
-                    {% if q.user_audio_3_url %}
-
-                      <div><span class="font-medium">User Audio 3 Url</span>: {{q.user_audio_3_url}}</div>
-                    {% endif %}
-                    {% if q.user_audio_final_url %}
-                      <div>User Audio Final Url:
-
-                        <a class="text-blue-600 visited:text-purple-600" href="{{q.user_audio_final_url}}">click for audio</a>
-                      </div>
-                    {% endif %}
-
-                    <div><span class="font-medium">No Times Recorded</span>: {{q.no_times_recorded}}</div>
-                    <div><span class="font-medium">Record Time Limit In Mins</span>: {{q.record_time_limit_in_mins}}</div>
-
-
                   </div>
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 mt-2">
+                  <!-- <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 mt-2">
 
                     <div><span class="font-medium">User Audio Final To Text</span>: {{q.user_audio_final_to_text}}
                     </div>
-                  </div>
+                  </div> -->
                 </div>
               {% endfor %}
             {% endfor %}
