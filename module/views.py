@@ -564,9 +564,14 @@ def modtmpl_detail(request, pk):
             
             
             try:
-                if mod_questions:
-                    mod_q = random.choice(mod_questions)
-                    section["chunks"]= mod_q["chunks"]
+                if section_type == "radiobox_checkbox_q_a" and mod_questions:
+                   for chunk_index,chunk in enumerate(section.get("chunks")):
+                       mod_q = random.choice(mod_questions[chunk_index])
+                       section["chunks"][chunk_index] = mod_q                                       
+                else:
+                    if mod_questions:
+                        mod_q = random.choice(mod_questions)
+                        section["chunks"]= mod_q["chunks"]
             except Exception as e:
                 print("Dynamic questions are not needed for the type: ",section_type)
     except ModQues.DoesNotExist:
