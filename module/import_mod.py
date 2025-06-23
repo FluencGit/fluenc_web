@@ -15,6 +15,7 @@ from module.models import (  # Module,; ModAssess,; Topic,; Section,; TopicAsses
     Industry,
     IntroVideo,
     ModTmpl,
+    ModQues,
 )
 
 # yaml
@@ -77,8 +78,24 @@ def import_yaml_files(files):
             # print(dir(file))
             if "_pv" in file.name or "_topic" in file.name:
                 mod_json["topics"].extend(tmp_json["topics"])
-            else:
+            elif "_questions" not in file.name:
                 mod_json.update(tmp_json)
+
+            # ⬇️ Process "question" YAML files and save to ModQues
+            if "questions" in file.name.lower():
+                print(file.name,"nnnnnameeee")
+                uniq_id = tmp_json.get("uniq_id")
+                if uniq_id:
+                    ModQues.objects.update_or_create(
+                        uniq_id=uniq_id,
+                        defaults={
+                            "file_name": file.name,
+                            "data": tmp_json,
+                        },
+                    )
+                    msgs.append(f"ModQues updated for {uniq_id} from {file.name}")
+                else:
+                    msgs.append(f"Skipped {file.name}: 'uniq_id' not found.")
         try:
             mod_json["topics"] = sorted(mod_json["topics"], key=lambda d: d["order"])
         except Exception as e:
