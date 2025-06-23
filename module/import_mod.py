@@ -83,7 +83,6 @@ def import_yaml_files(files):
 
             # ⬇️ Process "question" YAML files and save to ModQues
             if "questions" in file.name.lower():
-                print(file.name,"nnnnnameeee")
                 uniq_id = tmp_json.get("uniq_id")
                 if uniq_id:
                     ModQues.objects.update_or_create(
