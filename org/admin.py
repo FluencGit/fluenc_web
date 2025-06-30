@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
 from django.contrib import admin
+from django import forms
+from django.utils import timezone
+from django.db import IntegrityError
+from django.core.exceptions import ValidationError
 
 from .models import (
     HistoricalInstSeqId,
@@ -41,6 +45,7 @@ from .models import (
     CertTmpl,
     ChangeNotify,
     SuAdmChangeNotify,
+    CashPayments,
 )
 
 from .resource import (
@@ -363,52 +368,55 @@ class HistoricalStudentAdmin(ImportExportModelAdmin):
 
 
 @admin.register(Student)
-class StudentAdmin(ImportExportModelAdmin):
-    search_fields = [
-        "full_name",
-        "roll_no",
-        "ph",
-        "email",
-        "institution__title",
-        "dept__title",
-    ]
-    date_hierarchy = "end_dt"
-    resource_classes = [StudentResource]
-    list_display = (
-        "id",
-        "created",
-        "modified",
-        "full_name",
-        "email",
-        "ph",
-        "gender",
-        "age_range",
-        "user",
-        "year_of_study",
-        "roll_no",
-        "institution",
-        "dept",
-        "agreed_to_terms",
-        "app_deviceid",
-        "os_name",
-        "os_version",
-        "model_num",
-        "brand_name",
-        "playerid",
-        "paid_ind",
-        "start_dt",
-        "end_dt",
-        "duration_in_days",
-    )
-    list_filter = (
-        "institution",
-        "dept",
-        "start_dt",
-        "paid_ind",
-    )
-    raw_id_fields = ("user", "institution", "dept")
+# class StudentAdmin(ImportExportModelAdmin):
+#     search_fields = [
+#         "full_name",
+#         "roll_no",
+#         "ph",
+#         "email",
+#         "institution__title",
+#         "dept__title",
+#     ]
+#     date_hierarchy = "end_dt"
+#     resource_classes = [StudentResource]
+#     list_display = (
+#         "id",
+#         "created",
+#         "modified",
+#         "full_name",
+#         "email",
+#         "ph",
+#         "gender",
+#         "age_range",
+#         "user",
+#         "year_of_study",
+#         "roll_no",
+#         "institution",
+#         "dept",
+#         "agreed_to_terms",
+#         "app_deviceid",
+#         "os_name",
+#         "os_version",
+#         "model_num",
+#         "brand_name",
+#         "playerid",
+#         "paid_ind",
+#         "start_dt",
+#         "end_dt",
+#         "duration_in_days",
+#     )
+#     list_filter = (
+#         "institution",
+#         "dept",
+#         "start_dt",
+#         "paid_ind",
+#     )
+#     raw_id_fields = ("user", "institution", "dept")
 
-    list_select_related = ("user", "institution", "dept")
+    # list_select_related = ("user", "institution", "dept")
+    # Exclude only the fields you want to hide
+    # exclude = ("device_token","otp", "otp_timestamp")
+#     list_select_related = ("user", "institution", "dept")
 
 
 @admin.register(HistoricalStuModProg)
@@ -1004,3 +1012,176 @@ class InvApprovalDocAdmin(admin.ModelAdmin):
 admin.site.register(CertTmpl)
 admin.site.register(ChangeNotify)
 admin.site.register(SuAdmChangeNotify)
+
+class StudentAdminForm(forms.ModelForm):
+    class Meta:
+        model = Student
+        fields = '__all__'
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        # Disable the payment_amount and payment_type fields by default
+        self.fields['payment_amount'].widget.attrs['disabled'] = 'disabled'
+        self.fields['payment_type'].widget.attrs['disabled'] = 'disabled'
+
+        if self.instance and self.instance.pk:  # Ensure we are working with an existing student record
+            # Fetch the related order for this student, if it exists
+            order = Order.objects.filter(student=self.instance).first()
+
+            # Apply logic based on the student's paid_ind status
+            if self.instance.paid_ind == 'pp':
+                # Case 1: If stu_onboard is present, enable fields for cheque/netbanking
+                if self.instance.stu_onboard is not None:
+                    self.fields['payment_amount'].widget.attrs.pop('disabled', None)
+                    self.fields['payment_type'].widget.attrs.pop('disabled', None)
+                    self.fields['payment_type'].initial = 'cheque_netbanking'
+
+                # Case 2: If stu_onboard is None, determine payment type based on Order
+                elif self.instance.stu_onboard is None:
+                    # Enable payment_amount field and set default payment_type to cash
+                    self.fields['payment_amount'].widget.attrs.pop('disabled', None)
+                    self.fields['payment_type'].initial = 'cash'
+
+                    if order and order.razorpay_payment_id:
+                        if order.qr_id:
+                            self.fields['payment_type'].initial = 'scanner'
+                        else :
+                            self.fields['payment_type'].initial = 'razorpay'
+                        # If razorpay_payment_id is found, set payment_type to Razorpay
+                        self.fields['payment_type'].widget.attrs.pop('disabled', None)
+                        self.fields['payment_amount'].widget.attrs.pop('disabled', None)
+                        self.fields['payment_amount'].initial = order.final_price 
+                        
+            # Pre-populate fields with data from the model instance
+            self.fields['payment_type'].initial = self.instance.payment_type
+
+
+    def clean_payment_amount(self):
+        payment_amount = self.cleaned_data.get('payment_amount')
+        if payment_amount is not None:
+            if payment_amount <= 0:
+                raise ValidationError("Payment amount must be greater than 0.")
+            return payment_amount
+        if self.instance.payment_type == 'cash' and payment_amount is None:
+            return payment_amount
+        else :
+            return self.instance.payment_amount or payment_amount
+
+  
+# admin.py
+class StudentAdmin(ImportExportModelAdmin,admin.ModelAdmin):
+    form = StudentAdminForm  
+
+    class Media:
+        js = ('org/js/student_admin.js',)
+
+    search_fields = [
+        "full_name",
+        "roll_no",
+        "ph",
+        "email",
+        "institution__title",
+        "dept__title",
+    ]
+    date_hierarchy = "end_dt"
+    resource_classes = [StudentResource]
+    list_display = (
+        "id",
+        "created",
+        "modified",
+        "full_name",
+        "email",
+        "ph",
+        "gender",
+        "age_range",
+        "user",
+        "year_of_study",
+        "roll_no",
+        "institution",
+        "dept",
+        "agreed_to_terms",
+        "app_deviceid",
+        "os_name",
+        "os_version",
+        "model_num",
+        "brand_name",
+        "playerid",
+        "paid_ind",
+        "payment_amount",
+        "start_dt",
+        "end_dt",
+        "duration_in_days",
+    )
+    list_filter = (
+        "institution",
+        "dept",
+        "start_dt",
+        "paid_ind",
+    )
+    raw_id_fields = ("user", "institution", "dept")
+    list_select_related = ("user", "institution", "dept")
+
+    # Exclude only the fields you want to hide
+    exclude = ("device_token",)
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        if obj.paid_ind == 'pp':
+            # Determine the payment type based on conditions
+            if obj.stu_onboard is not None:
+                obj.payment_type = 'cheque_netbanking'
+            elif obj.stu_onboard is None:
+                order = Order.objects.filter(student=obj).first()
+                if order and order.razorpay_payment_id:
+                    if order.qr_id:
+                        obj.payment_type  = 'scanner'
+                    else:
+                        # Set payment_type to Razorpay if razorpay_payment_id is present
+                        obj.payment_type = 'razorpay'
+                    obj.payment_amount = order.final_price
+                else:
+                    # Default to Cash if no razorpay_payment_id is found
+                    obj.payment_type = 'cash'
+    
+            if obj.payment_type == 'cash' and obj.payment_amount:
+                cash_payment, created = CashPayments.objects.update_or_create(
+                    student=obj, 
+                    defaults={
+                    'amount': obj.payment_amount,
+                    'full_name': obj.full_name,
+                    'email': obj.email,
+                    'ph': obj.ph,
+                    'roll_no': obj.roll_no,
+                }
+                )
+
+            # Save the updated object with payment_type
+            obj.save(update_fields=['payment_type'])
+admin.site.unregister(Student)
+admin.site.register(Student, StudentAdmin)
+
+class CashAdmin(admin.ModelAdmin):
+    list_display=(
+        "id",
+        "created_at",
+        "student",
+        "amount",
+        "full_name",
+        "email",
+        "ph",
+        "roll_no"
+    )
+    search_fields = [
+        "full_name",
+        "roll_no",
+        "ph",
+        "email",
+    ]
+    list_filter = (
+        "created_at",
+        "ph",
+    )
+admin.site.register(CashPayments,CashAdmin)
+
+

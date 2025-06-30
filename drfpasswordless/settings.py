@@ -15,7 +15,7 @@ DEFAULTS = {
     'PASSWORDLESS_VERIFY_PREFIX': 'auth/verify/',
 
     # Amount of time that tokens last, in seconds
-    'PASSWORDLESS_TOKEN_EXPIRE_TIME': 15 * 60,
+    'PASSWORDLESS_TOKEN_EXPIRE_TIME': 10 * 60,
 
     # The user's email field name
     'PASSWORDLESS_USER_EMAIL_FIELD_NAME': 'email',

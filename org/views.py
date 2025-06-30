@@ -12,7 +12,7 @@ from django_fsm import TransitionNotAllowed
 import pdfkit
 from rest_framework.renderers import BaseRenderer
 from rest_framework.decorators import action, api_view, authentication_classes
-
+from rest_framework.exceptions import ValidationError 
 import collections
 import csv
 import decimal
@@ -71,6 +71,7 @@ from hostorg.models import (
 from module.models import Industry
 from firebase_admin import auth
 from .forms import DeptFormset, CreateInstForm, UpdateInstForm, DeptMdlForm
+# , GenerateScannerForm
 from .models import (
     CourseDuration,
     PassPercent,
@@ -96,6 +97,8 @@ from .models import (
     StuOnboardStatus,
     SuAdmChangeNotify,
     ChangeNotify,
+    Pricing,
+    CashPayments,
 )
 from . import serializers
 from .serializers import (
@@ -120,27 +123,28 @@ from .serializers import (
     UpdatePaymentSerializer,
     ManualSerializer,
     CourseSummSerializer,
+    devicetoken,
 )
 
 from drfpasswordless.models import CallbackToken
 from verification.models import NewUser
 from firebase_admin import auth as firebase_auth
 from django.contrib.auth import authenticate, login
-# from verification.emailservice import EmailService
+from verification.emailservice import EmailService
 import time
+from twilio.rest import Client
 from requests.auth import HTTPBasicAuth
 import mimetypes
 import os
 import threading
 import tempfile
 CUST_USER = get_user_model()
-
+from django.apps import apps
 import logging
 
 logger = logging.getLogger(__name__)
 
 from fluenc_web.utils import get_inst_by_role
-
 
 class InvalidStatusTransition(Exception):
     pass
@@ -317,7 +321,6 @@ def stumodassess_list(request):
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-
 # used
 @api_view(["GET"])
 def stumodassess(request):
@@ -441,7 +444,19 @@ def student_detail(request):
         pass_percent = get_pass_percent(student.institution)
 
         serializer = StudentSerializer(student, context={"pass_percent": pass_percent})
-        return Response(serializer.data)
+        inst_id = serializer.data.get('institution_id')
+        inst_logo = None
+        if inst_id:
+            try:
+                inst = Institution.objects.get(id=inst_id)
+                if inst.logo:
+                    inst_logo = inst.logo.url.split("?")[0]  
+            except Institution.DoesNotExist:
+                inst_logo = None
+
+        response_data = serializer.data
+        response_data["institution_logo"] = inst_logo
+        return Response(response_data)
     elif request.method == "PUT":
         serializer = StudentSerializer(student, data=request.data)
         if serializer.is_valid():
@@ -451,55 +466,17 @@ def student_detail(request):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     return Response(serializer.data)
-
-
-# used
-# @api_view(["POST"])
-# def student_convertaudiototext(request):
-#     path = request.POST["path"].strip()
-#     # print(path)
-#     filename = request.POST["filename"].strip()
-#     # print(filename)
-
-#     audio_file_path = f"/tmp/{filename}.ogg"
-
-#     try:
-#         r = requests.get(path)
-#         with open(audio_file_path, "wb") as f:
-#             f.write(r.content)
-
-#     except Exception as e:
-#         logger.exception(
-#             f"error saving uploaded audio file on server -{audio_file_path}"
-#         )
-#         # need to return a error response to client
-#         raise e
-
-#     result = None
-
-#     try:
-#         # print("Writing")
-#         speech = whisper.load_model("base")
-#         whisp = speech.transcribe(audio_file_path, fp16=False)
-#         result = whisp["text"]
-
-#         if isEnglish(result):
-#             regex = r"(\.{1,5})"
-#             result = re.sub(regex, ".", result)
-#             result = result
-#         else:
-#             result = ""
-#         logger.debug(result)
-#     except Exception as e:
-#         logger.exception(f"error transcribing speech to text.")
-#         # need to return a error response to client
-#         raise e
-
-#     return Response(result)
 import gc 
-# Load Whisper model globally
-whisper_model = whisper.load_model("base")
-# Use a threading lock to ensure thread-safe access to the Whisper model.
+# from fluenc_web.wsgi import application
+# whisper_model = getattr(application, "whisper_model", None)
+# if whisper_model is None:
+#     try:
+#         org_config.whisper_model = whisper.load_model("base")
+#         whisper_model = org_config.whisper_model
+#         print("Whisper model loaded loaded locally.")
+#     except Exception as e:
+#         print(f"Error loading Whisper model: {e}")
+#         whisper_model = None
 lock = threading.Lock()
 
 def download_file(url, file_path):
@@ -550,14 +527,32 @@ def student_convertaudiototext(request):
             try:
                 # Use lock to ensure thread-safe transcription
                 with lock:
-                    transcription = whisper_model.transcribe(temp_audio_path, fp16=False)
-                    result = transcription["text"]
-                    if isEnglish(result):
-                        regex = r"(\.{1,5})"
-                        result = re.sub(regex, ".", result)
-                        result = result
+                    # if whisper_model is None:
+                    #     return JsonResponse({"error": "Whisper model not initialized"}, status=500)
+                    # whisper_model = whisper.load_model("base")
+                    # transcription = whisper_model.transcribe(temp_audio_path, fp16=False)
+                    # result = transcription["text"]
+                    headers = {"Authorization": f"Bearer {LEMONFOX_API_KEY}"}
+                    response = requests.post(
+                        LEMONFOX_API_URL,
+                        headers=headers,
+                        files={"file": ("audio.wav", open(temp_audio_path, "rb"), "audio/wav")},
+                        data={"language": "english"},
+                        timeout=120,
+                    )
+                    if response.status_code == 200:
+                        transcription_result = response.json()
+                        result = transcription_result.get("text", "").strip()
+
+                        if isEnglish(result):
+                            regex = r"(\.{1,5})"
+                            result = re.sub(regex, ".", result)
+                            result = result
+                        else:
+                            result = ""
                     else:
-                        result = ""
+                        logger.error(f"LemonFox API Error: {response.status_code} {response.text}")
+                        return Response({"error": "Transcription failed via API"}, status=500)
             except Exception as e:
                 logger.exception("Error during transcription")
                 return Response({"error": "Failed to transcribe audio file"}, status=500)
@@ -578,6 +573,48 @@ def student_convertaudiototext(request):
 
     return Response(result)
 
+# previous audio to text code
+# @api_view(["POST"])
+# def student_convertaudiototext(request):
+#     path = request.data.get("path", "").strip()
+#     filename = request.data.get("filename", "").strip()
+#     # path = request.POST["path"].strip()
+#     # filename = request.POST["filename"].strip()
+#     audio_file_path = f"/tmp/{filename}.ogg"
+
+#     try:
+#         r = requests.get(path)
+#         with open(audio_file_path, "wb") as f:
+#             f.write(r.content)
+
+#     except Exception as e:
+#         logger.exception(
+#             f"error saving uploaded audio file on server -{audio_file_path}"
+#         )
+#         # need to return a error response to client
+#         raise e
+
+#     result = None
+
+#     try:
+#         # print("Writing")
+        #    speech = whisper.load_model("base")
+#         whisp = speech.transcribe(audio_file_path, fp16=False)
+#         result = whisp["text"]
+
+#         if isEnglish(result):
+#             regex = r"(\.{1,5})"
+#             result = re.sub(regex, ".", result)
+#             result = result
+#         else:
+#             result = ""
+#         logger.debug(result)
+#     except Exception as e:
+#         logger.exception(f"error transcribing speech to text.")
+#         # need to return a error response to client
+#         raise e
+
+#     return Response(result)
 def isEnglish(s):
     return s.isascii()
 
@@ -732,7 +769,46 @@ def getregisteredstudentinfo(request):
                 upper_roll_no=Upper('roll_no')).get(
             institution_id=inst.id, upper_roll_no=rollno
         )
+        order_status = Order.objects.filter(student_id=stu.id).first()
+        if order_status and order_status.qr_id:
+            if stu.paid_ind == "np":
+                logger.info("entering to the verify payment method.")
+                response = requests.get(
+                    f"https://api.razorpay.com/v1/payments/qr_codes/{order_status.qr_id}/payments",
+                    auth=HTTPBasicAuth(key_id, key_secret)
+                )
+                if response.status_code != 200:
+                    return Response({"error": "Error fetching payment details from Razorpay"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+                payments = response.json()
+                successful_payment = next(
+                    (p for p in payments.get("items", []) if p.get("status") == "captured"), None
+                )
 
+                if successful_payment:
+                    payment_id = successful_payment.get("id")
+                    amount = successful_payment.get("amount") / 100  # Convert paise to INR
+                    # Update database records based on successful payment
+                    order_status.pg_payment_state="captured"
+                    order_status.razorpay_payment_id=payment_id
+                    order_status.save()
+                    inst = Institution.objects.get(id=stu.institution_id)
+                    dur = get_course_duration(inst,stu.dept)
+                    # logger.info(f"{dur}")
+                    today = datetime.now().date()
+                    end_dt = today + timedelta(days=dur)
+                    stu.start_dt=today
+                    stu.end_dt=end_dt
+                    stu.duration_in_days=dur
+                    stu.paid_ind="pp"
+                    stu.payment_type = "scanner"
+                    stu.payment_amount = amount
+                    stu.save()
+                    logger.info("student paid ind was updated.")
+                    # Close the QR code after successful payment
+                    close_response = requests.post(
+                        f"https://api.razorpay.com/v1/payments/qr_codes/{order_status.qr_id}/close",
+                        auth=HTTPBasicAuth(key_id, key_secret)
+                    )
         # check student is via student onboarding
         if stu.stu_onboard:
             if stu.stu_onboard.status == "onboarded":
@@ -764,8 +840,9 @@ def getregisteredstudentinfo(request):
 
             json_object = json.dumps(data, indent=4)
             return HttpResponse(json_object, content_type="application/json")
-
+        
         data = {}
+        inst_logo = None
         data["id"] = stu.id
         data["full_name"] = stu.full_name
         data["email"] = stu.email
@@ -781,6 +858,9 @@ def getregisteredstudentinfo(request):
         data["app_deviceid"] = stu.app_deviceid
         data["institution_id"] = inst.id
         data["is_intro_video"] = stu.is_intro_video
+        if inst.logo:
+            inst_logo = inst.logo.url.split("?")[0]
+        data["institution_logo"] = inst_logo
         json_object = json.dumps(data, indent=4)
 
         return HttpResponse(json_object, content_type="application/json")
@@ -841,6 +921,7 @@ def getunregisteredstudentinfo(request):
         stu = None
     if stu is None:
         data = {}
+        inst_logo = None
         data["full_name"] = ""
         data["email"] = ""
         data["ph"] = ""
@@ -854,6 +935,9 @@ def getunregisteredstudentinfo(request):
         data["year_of_study"] = ""
         data["is_intro_video"] = ""
         data["institution_id"] = industry.id
+        if industry.logo:
+            inst_logo = industry.logo.url.split("?")[0]
+        data["institution_logo"] = inst_logo
         json_object = json.dumps(data, indent=4)
         return HttpResponse(json_object, content_type="application/json")
     else:
@@ -944,6 +1028,7 @@ def insertstudentinfo(request):
             obj["status"] = "Your device is already registered with us. Please login with correct details."
             json_object = json.dumps(obj, indent=4)
             return HttpResponse(json_object, content_type="application/json")
+
     # unique constraint for email
     studentcount = Student.objects.filter(email=request.data.get("email")).count()
 
@@ -1212,16 +1297,28 @@ def getpricing(request):
     try:
         pricing = Pricing.objects.filter(institution_id=id)
         logger.debug("Pricing!!!!!!!!!!!" + str(pricing))
-    except Pricing.DoesNotExist:
-        pricing = None
-    if pricing is None:
-        data = {}
-        json_object = json.dumps(data, indent=4)
-        return HttpResponse(
-            "Invalid Value, Pass Correct Institution ID",
-            content_type="application/json",
-        )
-    else:
+        # Fallback to a record with institution_id=None if no match is found
+        if not pricing.exists():
+            logger.debug("No pricing found for institution_id. Falling back to null record.")
+            pricing = Pricing.objects.filter(institution_id=None)
+
+        if not pricing.exists():  # No fallback record exists
+            logger.debug("No pricing found for null institution_id.")
+            return JsonResponse(
+                {"error": "Pricing not found for the given institution ID or fallback."},
+                status=404,
+            )
+
+    # except Pricing.DoesNotExist:
+    #     pricing = None
+    # if pricing is None:
+    #     data = {}
+    #     json_object = json.dumps(data, indent=4)
+    #     return HttpResponse(
+    #         "Invalid Value, Pass Correct Institution ID",
+    #         content_type="application/json",
+    #     )
+    # else:
         data = {}
         for p in pricing:
             data["id"] = p.id
@@ -1268,7 +1365,9 @@ def getpricing(request):
             data["department"] = p.dept_id
         json_object = json.dumps(data, indent=4)
         return HttpResponse(json_object, content_type="application/json")
-
+    except Exception as e:
+        logger.error(f"Error processing pricing data: {str(e)}")
+        return JsonResponse({"error": "An unexpected error occurred."}, status=500)
 
 # used -- after payment -- need to remove-- move to updatepaymentserializer
 @api_view(["PUT"])
@@ -1301,8 +1400,147 @@ def terms(request):
 
     serializer = TermsSerializer(terms)
     return Response(serializer.data)
+from multiprocessing import Pool
+from django.core.files.storage import default_storage
+import shutil
+from concurrent.futures import ThreadPoolExecutor
+import concurrent.futures
+from io import BytesIO
+import base64
+import numpy as np
+from pydub import AudioSegment
+import io
+from tempfile import NamedTemporaryFile
+from django.core.files.uploadedfile import TemporaryUploadedFile, InMemoryUploadedFile
+from threading import Thread
+        
+# its working but taking time of 7-8 sec
+import soundfile as sf
+from threading import Lock
+transcription_lock = Lock()
 
+LEMONFOX_API_URL = os.getenv("LEMONFOX_API_URL")
+LEMONFOX_API_KEY = os.getenv("LEMONFOX_API_KEY")
 
+@api_view(["GET", "POST"])
+@parser_classes([FormParser, MultiPartParser])
+def student_audio_transcription(request):
+    student = Student.objects.get(user=request.user)
+
+    if request.method == "GET":
+        file_uploads = StuFileUpload.objects.filter(student=student).order_by("-created")
+        serializer = StuFileUploadSerializer(file_uploads, many=True)
+        return Response(serializer.data)
+
+    elif request.method == "POST":
+        serializer = StuNewFileUploadSerializer(data=request.data)
+        if serializer.is_valid():
+            validated_data = serializer.validated_data
+            file_data = validated_data.pop("file_data")
+            audio_stream = None
+            try:
+                # Decode the audio file once
+                audio_bytes = base64.b64decode(file_data.split(",")[1])
+                audio_stream = BytesIO(audio_bytes)
+
+                # Send the audio to LemonFox API for transcription
+                headers = {"Authorization": f"Bearer {LEMONFOX_API_KEY}"}
+                response = requests.post(
+                    LEMONFOX_API_URL,
+                    headers=headers,
+                    files={"file": ("audio.aac", audio_stream, "audio/aac")},
+                    data={"language": "english"},
+                    timeout=120,
+                )
+
+                if response.status_code == 200:
+                    transcription_result = response.json()
+                    transcription_text = transcription_result.get("text", "").strip()
+
+                    # Validate transcription language
+                    if isEnglish(transcription_text):
+                        transcription_text = re.sub(r"(\.{1,5})", ".", transcription_text)
+                    else:
+                        transcription_text = ""
+                else:
+                    logger.error(f"LemonFox API Error: {response.status_code} {response.text}")
+                    return Response({"error": "Transcription failed via API"}, status=500)
+
+            except Exception as e:
+                logger.error(f"Transcription failed: {str(e)}")
+                return Response({"error": "Transcription failed"}, status=500)
+
+            finally:
+                # Close the audio stream
+                if audio_stream:
+                    audio_stream.close()
+
+            # Save the file upload with minimal DB interactions
+            file_upload = StuFileUpload(student=student, **validated_data)
+            file_upload.upload_audio_file(audio_bytes, file_data)
+            file_upload.save()
+
+            # Prepare the response
+            response_data = StuFileUploadSerializer(file_upload).data
+            response_data["transcription"] = transcription_text
+            return Response(response_data, status=201)
+        else:
+            logger.error(serializer.errors)
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        
+# single api by loading the model in our server
+# @api_view(["GET", "POST"])
+# @parser_classes([FormParser, MultiPartParser])
+# def student_audio_transcription(request):
+#     student = Student.objects.get(user=request.user)
+ 
+#     if request.method == "GET":
+#         file_uploads = StuFileUpload.objects.filter(student=student)
+#         serializer = StuFileUploadSerializer(file_uploads, many=True)
+#         return Response(serializer.data)
+ 
+#     elif request.method == "POST":
+#         serializer = StuNewFileUploadSerializer(data=request.data)
+#         if serializer.is_valid():
+#             validated_data = serializer.validated_data
+#             file_data = validated_data.pop("file_data")
+#             try:
+#                 # Decode and process audio
+#                 audio_bytes = base64.b64decode(file_data.split(",")[1])
+#                 audio_stream = BytesIO(audio_bytes)
+#                 audio = AudioSegment.from_file(audio_stream).set_channels(1).set_frame_rate(16000)
+#                 samples = np.array(audio.get_array_of_samples(), dtype=np.float32) / (2 ** 15)
+ 
+#                 # Transcribe audio
+#                 with transcription_lock:
+                    #   whisper_model = whisper.load_model("base")
+#                     transcription_result = whisper_model.transcribe(audio=samples, fp16=False, language="en")
+#                 transcription_text = transcription_result.get("text", "").strip()
+#                 if isEnglish(transcription_text):
+#                     regex = r"(\.{1,5})"
+#                     transcription_text = re.sub(regex, ".", transcription_text)
+#                 else:
+#                     transcription_text = ""
+ 
+#             except Exception as e:
+#                 logger.error(f"Transcription failed: {str(e)}")
+#                 return Response({"error": "Transcription failed"}, status=500)
+#             finally:
+#                 audio_stream.close()
+ 
+#             # Save file upload
+#             file_upload = StuFileUpload(student=student, **validated_data)
+#             file_upload.upload_audio_file(file_data)
+#             file_upload.save()
+ 
+#             # Prepare response
+#             response_data = StuFileUploadSerializer(file_upload).data
+#             response_data["transcription"] = transcription_text
+#             return Response(response_data, status=201)
+#         else:
+#             logger.error(serializer.errors)
+#         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+      
 # used
 @api_view(["GET", "POST"])
 @parser_classes([FormParser, MultiPartParser])
@@ -1331,7 +1569,6 @@ def student_audio_list(request):
             logger.error(serializer.errors)
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
 
 # ??
 @api_view(["GET"])
@@ -1433,66 +1670,50 @@ key_secret = settings.RAZORPAY_KEYSECRET
 razorpay_client = razorpay.Client(auth=(key_id, key_secret))
 razorpay_client.set_app_details({"title": "Fluenc", "version": "1.0"})
 
+# Helper functions
+def create_qr_code(data):
+    """
+    Create a QR code using Razorpay API.
+    """
+    response = requests.post(
+        "https://api.razorpay.com/v1/payments/qr_codes",
+        auth=HTTPBasicAuth(key_id, key_secret),
+        json=data,
+    )
+    return response
 
-# used
+def close_qr_code(qr_id):
+    """
+    Close an existing QR code using Razorpay API.
+    """
+    response = requests.post(
+        f"https://api.razorpay.com/v1/payments/qr_codes/{qr_id}/close",
+        auth=HTTPBasicAuth(key_id, key_secret),
+    )
+    return response
+
+def fetch_qr_status(qr_id):
+    """
+    Fetch the status of an existing QR code.
+    """
+    response = requests.get(
+        f"https://api.razorpay.com/v1/payments/qr_codes/{qr_id}",
+        auth=HTTPBasicAuth(key_id, key_secret),
+    )
+    return response
+
+def validate_qr_payment(qr_id):
+    """
+    Validate payment status for a QR code.
+    """
+    response = requests.get(
+        f"https://api.razorpay.com/v1/payments/qr_codes/{qr_id}/payments",
+        auth=HTTPBasicAuth(key_id, key_secret),
+    )
+    return response
+RAZORPAY_QR_EXPIRY_SECONDS = 300
 @api_view(["POST"])
 def place_order(request):
-    """
-    register student/ signup -- get/post
-    /stureg/?college=&roll_no=
-    normal flow
-        paid
-        agree to terms
-    alternate flow
-        if not paid or student rec does not exist--
-        create student
-        create user
-        associate dept
-        place order -- payment gateway integration
-        agree to terms
-
-    import razorpay
-    client = razorpay.Client(auth=("YOUR_ID", "YOUR_SECRET"))
-
-    client.order.create({
-      "amount": 50000,
-      "currency": "INR",
-      "receipt": "receipt#1",
-      "notes": {
-        "key1": "value3",
-        "key2": "value2"
-      }
-    })
-    razorpay order api responses:
-    success resp:
-    {
-      "id": "order_EKwxwAgItmmXdp",
-      "entity": "order",
-      "amount": 50000,
-      "amount_paid": 0,
-      "amount_due": 50000,
-      "currency": "INR",
-      "receipt": "receipt#1",
-      "offer_id": null,
-      "status": "created",
-      "attempts": 0,
-      "notes": [],
-      "created_at": 1582628071
-    }
-    error resp:
-    {
-      "error": {
-        "code": "BAD_REQUEST_ERROR",
-        "description": "The amount must be atleast INR 1.00",
-        "source": "business",
-        "step": "payment_initiation",
-        "reason": "input_validation_failed",
-        "metadata": {},
-        "field": "amount"
-      }
-    }
-
-    """
     student = Student.objects.get(user=request.user)
 
     # print("data", request.data)
@@ -1525,6 +1746,42 @@ def place_order(request):
                 return Response("error calling razorpay order api", status=500)
             else:
                 pg_order_resp = resp
+                payment_type = serializer.validated_data.get("payment_type")
+                qr_id, qrcode_url = None, None
+                if payment_type == "qrcode":
+                    qr_data = {
+                        "type": "upi_qr",
+                        "name": f"Payment for {student.full_name}",     
+                        "usage": "single_use",
+                        "fixed_amount": True,
+                        "payment_amount": data["amount"],
+                        "description": f"Payment for order {pg_order_resp['id']}",
+                        "close_by": int(time.time()) + RAZORPAY_QR_EXPIRY_SECONDS,
+                        "notes": {
+                            "purpose": "QR Code"
+                        }
+                    }
+                    order = Order.objects.filter(student_id=student.id).first()
+                    if order and order.qr_id :
+                        qr_status_resp = fetch_qr_status(order.qr_id).json()
+                        created_at = datetime.fromtimestamp(qr_status_resp.get("created_at", 0))
+                        if (qr_status_resp.get("payments_count_received", 0) > 0 or (datetime.now() - created_at).total_seconds() < RAZORPAY_QR_EXPIRY_SECONDS):
+                            if qr_status_resp.get("payments_count_received", 0) > 0:
+                                close_qr_code(order.qr_id)
+                            qrcode_url = qr_status_resp.get("image_url")
+                            qr_id = order.qr_id
+                        else:
+                            close_qr_code(order.qr_id)
+                            qr_response = create_qr_code(qr_data)
+                            qr_response_data = qr_response.json()
+                            qrcode_url = qr_response_data.get("image_url")
+                            qr_id = qr_response_data.get("id")
+                    else:
+                        qr_response = create_qr_code(qr_data)
+                        qr_response_data = qr_response.json()
+                        qrcode_url = qr_response_data.get("image_url")
+                        qr_id = qr_response_data.get("id")
+                payment_type = serializer.validated_data.pop("payment_type", None)
                 serializer.save(
                     student=student,
                     txn_id=txn_id,
@@ -1532,10 +1789,13 @@ def place_order(request):
                     pg_order_err_resp=pg_order_err_resp,
                     pg_order_id=pg_order_resp["id"],
                     pg_order_state=pg_order_resp["status"],
+                    qr_id = qr_id,
                 )
                 # print(serializer.data)
-
-                return Response(serializer.data, status=status.HTTP_201_CREATED)
+                response_data = serializer.data
+                if qrcode_url:
+                    response_data = {**response_data, "qrcode_url": qrcode_url}
+                return Response(response_data, status=status.HTTP_201_CREATED)
 
         except Exception as e:
             logger.exception("error saving order.")
@@ -1594,36 +1854,27 @@ def get_order_amount(request):
 @api_view(["POST"])
 def update_payment_details(request):
     """
-    client.utility.verify_payment_signature({
-       'razorpay_order_id': razorpay_order_id,
-       'razorpay_payment_id': razorpay_payment_id,
-       'razorpay_signature': razorpay_signature
-       })
+    Verify payment details and update the student record with the payment type.
     """
     student = Student.objects.get(user=request.user)
 
     serializer = UpdatePaymentSerializer(data=request.data)
     if serializer.is_valid():
+        razorpay_id=serializer.validated_data.get('razorpay_order_id')
+        # Verify the payment signature
         if razorpay_client.utility.verify_payment_signature(request.data):
             inst = Institution.objects.get(id=student.institution_id)
-            dur = get_course_duration(inst)
-
-            # today = datetime.now().date()
-            # end_dt = today + timedelta(days=dur)
-            # duration_in_days = dur
-
-            serializer.save(student=student, duration_in_days=dur)
-
-            # print(serializer.data)
-
+            dept = Dept.objects.get(title=student.dept, institution=student.institution)
+            dur = get_course_duration(inst,dept)
+            order = Order.objects.get(pg_order_id=razorpay_id)
+            # Save the payment details
+            serializer.save(student=student, duration_in_days=dur, final_price=order.final_price)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         else:
             return Response(
                 "Payment Signature did not match", status=status.HTTP_400_BAD_REQUEST
             )
-
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
 
 # used
 
@@ -3185,8 +3436,8 @@ def detail_institution(request, pk):
     }
     return render(request, "org/detail_institution.html", context)
 
-
 class StudentForm(forms.ModelForm):
+    country_code = forms.CharField(max_length=5,required=True)  
     class Meta:
         model = Student
         fields = (
@@ -3203,37 +3454,48 @@ class StudentForm(forms.ModelForm):
             "paid_ind",
             "start_dt",
         )
-
-    def clean_ph(self):
-        ph = self.cleaned_data["ph"]
-
-        ph_pat = re.compile(r"(\d{10})|(\+91\d{10})|(\+91\s{1}\d{10})|(\+\d{1,3}\s?\d{4,14})")
-        if not ph_pat.fullmatch(ph):
-            raise forms.ValidationError(
-                "Invalid Phone number. Valid formats are: xxxxxxxxxx (India), +91xxxxxxxxxx, +91 xxxxxxxxxx, or international formats such as +<CountryCode> <Number>."
-            )
-
-        # assuming india phone nums only
-        if ph:
-            ph = ph.strip()
-            # if len(ph) <= 10 and not ph.startswith("+91"):
-            #     ph = "+91{}".format(ph)
-            # elif ph.startswith("+91"):
-            #     # skip if country code already present
-            #     pass
-
-        return ph
-
+ 
+    def clean(self):
+        cleaned_data = super().clean()
+        
+        ph = self.cleaned_data["ph"].strip()
+        country_code = self.cleaned_data.get("country_code", "").strip()
+ 
+        # ph_pat = re.compile(r"(\d{10})|(\+91\d{10})|(\+91\s{1}\d{10})|(\+\d{1,3}\s?\d{4,14})")
+        # if not ph_pat.fullmatch(ph):
+        #     raise forms.ValidationError(
+        #         "Invalid Phone number. Valid formats are: xxxxxxxxxx (India), +91xxxxxxxxxx, +91 xxxxxxxxxx, or international formats such as +<CountryCode> <Number>."
+        #     )
+ 
+        if not country_code:
+            self.add_error("country_code", "")
+ 
+        if not ph:
+            self.add_error("ph", "'ph' is required")
+ 
+        if not ph.isdigit():
+            self.add_error("ph", "Invalid phone number")
+ 
+        if not country_code.startswith("+"):
+            country_code = f"+{country_code}"
+ 
+        cleaned_data["ph"] = f"{country_code}{ph}"  # Store formatted phone number
+ 
+        # Remove 'country_code' from cleaned_data
+        cleaned_data.pop("country_code", None)
+ 
+        return cleaned_data
+ 
     def clean_start_dt(self):
         start_dt = self.cleaned_data["start_dt"]
-
+ 
         logger.debug("start dt: %s", start_dt)
-
+ 
         return start_dt
-
+ 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
+ 
         all_flds = (
             "full_name",
             "email",
@@ -3248,7 +3510,7 @@ class StudentForm(forms.ModelForm):
             "paid_ind",
             "start_dt",
         )
-
+ 
         req_flds = [
             "full_name",
             "email",
@@ -3263,31 +3525,134 @@ class StudentForm(forms.ModelForm):
             # "paid_ind",
             # "start_dt",
         ]
-
+ 
         for fld in all_flds:
             if fld in req_flds:
                 self.fields[fld].required = True
             else:
                 self.fields[fld].required = False
-
+ 
         self.fields["start_dt"].input_formats = ["%d-%m-%Y"]
-
+ 
         self.fields["gender"].error_messages[
             "invalid_choice"
         ] = "Select a valid choice. valid choices- 'm','f','o'"
         self.fields["age_range"].error_messages[
             "invalid_choice"
         ] = "Select a valid choice. valid choices- '11-15', '16-20', '21-25', '26-30', '31-35', '36-40', '40+'"
-
+ 
         self.fields["start_dt"].error_messages[
             "invalid"
         ] = "Enter a valid date in format dd-mm-yyyy"
 
+# class StudentForm(forms.ModelForm):
+#     class Meta:
+#         model = Student
+#         fields = (
+#             "full_name",
+#             "email",
+#             "ph",
+#             "gender",
+#             "age_range",
+#             "year_of_study",
+#             "roll_no",
+#             # "institution",
+#             "dept",
+#             "agreed_to_terms",
+#             "paid_ind",
+#             "start_dt",
+#         )
 
-def get_course_duration(inst):
+#     def clean_ph(self):
+#         ph = self.cleaned_data["ph"]
+
+#         ph_pat = re.compile(r"(\d{10})|(\+91\d{10})|(\+91\s{1}\d{10})|(\+\d{1,3}\s?\d{4,14})")
+#         if not ph_pat.fullmatch(ph):
+#             raise forms.ValidationError(
+#                 "Invalid Phone number. Valid formats are: xxxxxxxxxx (India), +91xxxxxxxxxx, +91 xxxxxxxxxx, or international formats such as +<CountryCode> <Number>."
+#             )
+
+#         # assuming india phone nums only
+#         if ph:
+#             ph = ph.strip()
+#             # if len(ph) <= 10 and not ph.startswith("+91"):
+#             #     ph = "+91{}".format(ph)
+#             # elif ph.startswith("+91"):
+#             #     # skip if country code already present
+#             #     pass
+
+#         return ph
+
+#     def clean_start_dt(self):
+#         start_dt = self.cleaned_data["start_dt"]
+
+#         logger.debug("start dt: %s", start_dt)
+
+#         return start_dt
+
+#     def __init__(self, *args, **kwargs):
+#         super().__init__(*args, **kwargs)
+
+#         all_flds = (
+#             "full_name",
+#             "email",
+#             "ph",
+#             "gender",
+#             "age_range",
+#             "year_of_study",
+#             "roll_no",
+#             # "institution",
+#             "dept",
+#             "agreed_to_terms",
+#             "paid_ind",
+#             "start_dt",
+#         )
+
+#         req_flds = [
+#             "full_name",
+#             "email",
+#             "ph",
+#             "gender",
+#             # "age_range",
+#             # "year_of_study",
+#             "roll_no",
+#             # "institution",
+#             # "dept",
+#             # "agreed_to_terms",
+#             # "paid_ind",
+#             # "start_dt",
+#         ]
+
+#         for fld in all_flds:
+#             if fld in req_flds:
+#                 self.fields[fld].required = True
+#             else:
+#                 self.fields[fld].required = False
+
+#         self.fields["start_dt"].input_formats = ["%d-%m-%Y"]
+
+#         self.fields["gender"].error_messages[
+#             "invalid_choice"
+#         ] = "Select a valid choice. valid choices- 'm','f','o'"
+#         self.fields["age_range"].error_messages[
+#             "invalid_choice"
+#         ] = "Select a valid choice. valid choices- '11-15', '16-20', '21-25', '26-30', '31-35', '36-40', '40+'"
+
+#         self.fields["start_dt"].error_messages[
+#             "invalid"
+#         ] = "Enter a valid date in format dd-mm-yyyy"
+
+
+def get_course_duration(inst,dept_title):
     dur = 0
-    dur_qs = CourseDuration.objects.filter(Q(institution=None) | Q(institution=inst))
+    try:
+        dept = Dept.objects.get(title=dept_title, institution=inst)
+        if dept.duration_in_days > 0:
+            return dept.duration_in_days 
+    except Dept.DoesNotExist:
+        pass  
 
+    dur_qs = CourseDuration.objects.filter(Q(institution=None) | Q(institution=inst))
     dur_recs = list(dur_qs)
     assert dur_recs, "Please setup Course Duration!"
 
@@ -4467,7 +4832,6 @@ def update_dept_pricing(request, inst, dept):
     }
     return render(request, "org/update_pricing.html", context)
 
-
 def send_sms_with_callback_token(user, mobile_token, **kwargs):
     today = datetime.now().date()
  
@@ -4482,62 +4846,114 @@ def send_sms_with_callback_token(user, mobile_token, **kwargs):
         # return False
         raise Exception("no_student_assoc")
  
-    mobile_no = ""
-    if user.mobile.startswith("+91") and len(user.mobile) == 13:
-        mobile_no = user.mobile[3:]
-    elif user.mobile.startswith("91") and len(user.mobile) == 12:
-        mobile_no = user.mobile[2:]
-    else:
-        mobile_no = user.mobile
+    mobile_no = user.mobile
  
     assert mobile_no
- 
-    # Skipping the SMS sending logic
-    # ............................................
+    
     app_hash = settings.APP_HASH
- 
-    api_url = settings.SMS_API_URL
-    params = {
-        "username": settings.SMS_API_USERNAME,
-        "apikey": settings.SMS_API_KEY,
-        "sender": settings.SMS_API_SENDER,
-        "TemplateID": settings.SMS_API_TMPLID,
-        "apirequest": "Text",
-        "mobile": mobile_no,  # user.mobile.replace("+", ""),
-        # "message": f"Use this code to log in: {mobile_token}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
-        "message": f"Your OTP for logging in to FluenC App is {mobile_token}. Valid for the next 10 min. Do not share with anyone. {app_hash}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
-        "route": "TRANS",
-        "format": "JSON",
-    }
-    print(mobile_token)
-    enc_params = urllib.parse.urlencode(params)
- 
-    logger.debug(enc_params)
- 
-    try:
-        r = requests.get(f"{api_url}?{enc_params}")
- 
-        logger.debug("json response --%s", r.json())
- 
-        json_resp = r.json()
- 
-        # {"status":"success","message-id":["7263-635-b7d8-b1c1"],"message":"SMS Sent Successfully"}
-        if json_resp.get("status") == "success":
-            return True
-        elif r.text:
-            logger.error("json response --%s", r.json())
+    if mobile_no.startswith("+91") :
+        if mobile_no.startswith("+91") and len(mobile_no) == 13:
+            mobile_no = user.mobile[3:]
+        elif mobile_no.startswith("91") and len(mobile_no) == 12:
+            mobile_no = user.mobile[2:]
+        api_url = settings.SMS_API_URL
+        params = {
+            "username": settings.SMS_API_USERNAME,
+            "apikey": settings.SMS_API_KEY,
+            "sender": settings.SMS_API_SENDER,
+            "TemplateID": settings.SMS_API_TMPLID,
+            "apirequest": "Text",
+            "mobile": mobile_no,  # user.mobile.replace("+", ""),
+            # "message": f"Use this code to log in: {mobile_token}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
+            "message": f"Your OTP for logging in to FluenC App is {mobile_token}. Valid for the next 10 min. Do not share with anyone. {app_hash}",  # Your OTP is {#var#} for Login to account. Thanks WEB TEXT
+            "route": "TRANS",
+            "format": "JSON",
+        }
+    
+        enc_params = urllib.parse.urlencode(params)
+    
+        logger.debug(enc_params)
+    
+        try:
+            r = requests.get(f"{api_url}?{enc_params}")
+    
+            logger.debug("json response --%s", r.json())
+    
+            json_resp = r.json()
+    
+            # {"status":"success","message-id":["7263-635-b7d8-b1c1"],"message":"SMS Sent Successfully"}
+            if json_resp.get("status") == "success":
+                return True
+            elif r.text:
+                logger.error("json response --%s", r.json())
+                return False
+    
+        except Exception as e:
+            # raise e
+            logger.exception("error while sending sms.")
             return False
- 
-    except Exception as e:
-        # raise e
-        logger.exception("error while sending sms.")
-        return False
-    # ...................................................................
+    else :
+        client = Client(settings.TWILIO_ACCOUNT_SID, settings.TWILIO_AUTH_TOKEN)
+
+        # SMS Message
+        message_body = (
+            f"Your OTP for logging in to FluenC App is {mobile_token}. Valid for the next 10 min. Do not share with anyone."
+        )
+        try:
+            # Send SMS via Twilio
+            message = client.messages.create(
+                body=message_body,
+                from_=settings.TWILIO_PHONE_NUMBER,
+                to= mobile_no 
+                # "+18777804236"
+                # mobile_no
+            )
+
+            logger.debug("Twilio SMS sent with SID: %s", message.sid)
+            return True
+        except Exception as e:
+            logger.exception("Error while sending SMS via Twilio.")
+            return False 
+    # 
+    # # ...................................................................
     
     # Assume the SMS was sent successfully without actually sending it
     return False
 
 # course duration ***********
+class DeptCourseDurationForm(forms.Form):
+    department = forms.ChoiceField(
+        choices=[('', 'Select Department')],
+        required=True,
+        label="Department",
+    )
+    duration_in_days = forms.IntegerField(required=True)
+
+    def clean_duration_in_days(self):
+        dept_dur = self.cleaned_data.get("duration_in_days")
+        if dept_dur <= 0:
+            raise forms.ValidationError("Department Duration should be > 0.")
+        return dept_dur
+
+    def __init__(self, *args,institution=None ,**kwargs):
+        super().__init__(*args, **kwargs)
+
+        if institution:
+            self.fields['department'].choices += [
+                (dept.id, dept.title) for dept in Dept.objects.filter(institution_id=institution)
+            ]
+        self.fields['department'].widget.attrs.update({"id": "id_department"})
+        self.fields['duration_in_days'].widget.attrs.update({"id": "id_duration"})
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
 
 
 class CourseDurationForm(forms.Form):
@@ -4623,6 +5039,7 @@ def update_inst_coursedur(request, inst):
 
     qs = CourseDuration.objects.filter(Q(institution=inst_obj) | Q(institution=None))
     students = Student.objects.filter(institution=inst)
+    departments = Dept.objects.filter(institution=inst_obj) 
     if qs:
         tmp_qs = list(filter(lambda x: x.institution is not None, qs))
         if tmp_qs:
@@ -4655,6 +5072,10 @@ def update_inst_coursedur(request, inst):
                         student.end_dt = student.start_dt + timezone.timedelta(days=new_duration)
                         student.duration_in_days = new_duration
                         student.save()
+                #Set if institution course then department durations should be 0 
+                for dept in departments:
+                    dept.duration_in_days = 0
+                    dept.save()
  
                 messages.success(request, "Course Duration updated successfully.")
                 return HttpResponseRedirect(
@@ -4680,8 +5101,123 @@ def update_inst_coursedur(request, inst):
     }
     return render(request, "org/create_coursedur.html", context)
 
+def get_department_duration(request):
+    dept_id = request.GET.get("dept_id")
+    
+    if dept_id:
+        department = get_object_or_404(Dept, id=dept_id)
+        
+        institution = department.institution
+        institution_duration = 0  
 
-# pass percentage
+        qs = CourseDuration.objects.filter(Q(institution=institution) | Q(institution=None))
+        if qs:
+            tmp_qs = list(filter(lambda x: x.institution is not None, qs))
+            if tmp_qs:
+                course_dur_inst = tmp_qs[0]
+
+            tmp_qs = list(filter(lambda x: x.institution is None, qs))
+            if tmp_qs:
+                course_dur_platform = tmp_qs[0]
+
+            if course_dur_inst:
+                course_dur = course_dur_inst.duration_in_days
+            elif course_dur_platform:
+                course_dur = course_dur_platform.duration_in_days
+        if course_dur:
+            institution_duration = course_dur
+
+        return JsonResponse({
+            "duration_in_days": department.duration_in_days,
+            "institution_duration": institution_duration
+        })
+    
+    return JsonResponse({"error": "Invalid department ID"}, status=400)
+
+@permission_required("org.change_dept_courseduration", raise_exception=True)
+@login_required
+def update_dept_coursedur(request, inst):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    if limit_inst and not (int(inst) in inst_ids):
+        raise PermissionDenied
+
+    inst_obj = Institution.objects.get(pk=inst)
+
+    duration = 0
+
+    students = Student.objects.filter(institution=inst)
+    qs = CourseDuration.objects.filter(Q(institution=inst_obj) | Q(institution=None))
+    if qs:
+        tmp_qs = list(filter(lambda x: x.institution is not None, qs))
+        if tmp_qs:
+            course_dur_inst = tmp_qs[0]
+
+        tmp_qs = list(filter(lambda x: x.institution is None, qs))
+        if tmp_qs:
+            course_dur_platform = tmp_qs[0]
+
+        if course_dur_inst:
+            course_dur = course_dur_inst.duration_in_days
+        elif course_dur_platform:
+            course_dur = course_dur_platform.duration_in_days
+
+    # Fetch departments and their course durations
+    departments = Dept.objects.filter(institution=inst_obj).values("id", "title","duration_in_days")
+
+    department_durations = [
+        {
+            "id": dept["id"],
+            "title": dept["title"],
+            "duration": dept["duration_in_days"] if dept["duration_in_days"]!=0 else course_dur
+        }
+        for dept in departments
+    ]
+
+    if request.method == "POST":
+        form = DeptCourseDurationForm(request.POST,institution=inst_obj)
+        if form.is_valid():
+            department_id = form.cleaned_data.get('department')
+            dept_duration = form.cleaned_data['duration_in_days']
+            try:
+                # Update the course duration for all currently enrolled students
+                if department_id:
+                    students = students.filter(dept_id=department_id)
+                    new_duration = dept_duration
+
+                    dept_obj = Dept.objects.get(id=department_id, institution=inst_obj)
+                    dept_obj.duration_in_days = dept_duration
+                    dept_obj.save()
+                
+                for student in students:
+                    if student.start_dt:
+                        student.end_dt = student.start_dt + timezone.timedelta(days=new_duration)
+                        student.duration_in_days = new_duration
+                        student.save()
+ 
+                messages.success(request, "Course Duration department level updated successfully.")
+                return HttpResponseRedirect(
+                    reverse("detail_institution", kwargs={"pk": inst_obj.id})
+                )
+            except Exception as e:
+                logger.exception("Error updating Department course duration.")
+                messages.error(request, f"Error updating Department course duration - {e}")
+ 
+        else:
+            logger.debug(form.errors)
+    else:
+        initial = {"duration_in_days": duration}
+        form = DeptCourseDurationForm(initial=initial,institution=inst_obj)
+
+    context = {
+        "form": form,
+        "inst_obj": inst_obj,
+        "department_durations": department_durations,
+        "institution_duration": course_dur,
+        "cancel_url": reverse("detail_institution", kwargs={"pk": inst_obj.id}),
+        "curr_tab": "update_dept_coursedur",
+    }
+    return render(request, "org/update_dept_courseduration.html", context)
+
 
 
 class PassPercentForm(forms.Form):
@@ -4857,6 +5393,7 @@ def home_page(request):
     revenue_role_set = set(["super_admin", "finance", "sales", "sales_external"])
     show_revenue = user_role_set & revenue_role_set
     if show_revenue or request.user.is_superuser:
+        # Invoice Approval amount added to revenue
         inv_qs = InvoiceApproval.objects.filter(status="onboarded")
         if limit_inst:
             inv_qs = inv_qs.filter(institution_id__in=inst_ids)
@@ -4865,21 +5402,34 @@ def home_page(request):
             revenue += inv.get("amount__sum", 0)
         except:
             pass
-        # print(revenue)
-        # in razorpay --amount is in paise --so div by 100
-        ord_qs = Order.objects.filter(
-            student__institution__status="onboarded", student__paid_ind="pp"
-        )
-        if limit_inst:
-            ord_qs = ord_qs.filter(student__institution_id__in=inst_ids)
-        ord_sum = sum(
-            [
-                o.pg_order_resp.get("amount", 0) / decimal.Decimal("100")
-                for o in ord_qs
-                if o.pg_order_resp and o.pg_order_resp.get("status", "") == "created"
-            ]
-        )
+        
+        # Order amount added to revenue (converted from paise to rupees)
+
+        # ord_qs = Order.objects.filter(
+        #     student__institution__status="onboarded", student__paid_ind="pp"
+        # )
+        # if limit_inst:
+        #     ord_qs = ord_qs.filter(student__institution_id__in=inst_ids)
+        # ord_sum = sum(
+        #     [
+        #         o.pg_order_resp.get("amount", 0) / decimal.Decimal("100")
+        #         for o in ord_qs
+        #         if o.pg_order_resp and o.pg_order_resp.get("status", "") == "created"
+        #     ]
+        # )
+        
+        razorpay_orders = Order.objects.filter(razorpay_payment_id__isnull=False)
+        ord_sum = razorpay_orders.aggregate(total_sum=Sum("final_price"))["total_sum"] or 0
         revenue += ord_sum
+
+
+        # Add cash payment_amount for revenue
+        cash_payments_sum = CashPayments.objects.aggregate(Sum("amount"))
+        try:
+            revenue += cash_payments_sum.get("amount__sum", 0) or 0
+        except:
+            pass
+
 
     # inst *******
     inst_qs = Institution.objects.all()
@@ -4895,10 +5445,9 @@ def home_page(request):
         dom_qs = dom_qs.filter(dept__id__in=dept_ids)
     dom_set = set([d.title for d in dom_qs])
     dom_count = len(dom_set)
-    # dom_count = dom_qs.count()
     doms = dom_qs.annotate(Count("dept__stu_dept"))
 
-    #
+    # departments
     dept_qs = Dept.objects.all()
     if limit_inst:
         dept_qs = dept_qs.filter(institution_id__in=inst_ids)
@@ -4906,7 +5455,7 @@ def home_page(request):
         dept_qs = dept_qs.filter(id__in=dept_ids)
     dept_count = dept_qs.count()
 
-    #
+    # students
     stu_qs = Student.objects.all()
     if limit_inst:
         stu_qs = stu_qs.filter(institution_id__in=inst_ids)
@@ -4934,6 +5483,7 @@ def home_page(request):
         expiry_qs = expiry_qs.filter(dept_id__in=dept_ids)
     expiry_in_30days = expiry_qs.count()
 
+    # Earnings from Order
     earnings = Order.objects.exclude(pg_order_resp=None).aggregate(Sum("final_price"))
 
     context = {
@@ -4950,7 +5500,6 @@ def home_page(request):
         "expiry_in_30days": expiry_in_30days,
     }
     return render(request, "org/home.html", context)
-
 
 # sales crud ********
 @permission_required("hostorg.view_sales", raise_exception=True)
@@ -5752,6 +6301,7 @@ def create_inv(request, inst):
                                 in [
                                     "full_name",
                                     "email",
+                                    "country_code",
                                     "ph",
                                     "gender",
                                     "age_range",
@@ -5912,10 +6462,6 @@ def update_inv(request, inst, pk):
     stu_errors = []
 
     inv_docs = InvApprovalDoc.objects.filter(inv_approval=inv_obj)
-    # print(type(inv_docs))
-
-    # for doc in inv_docs:
-    #     print(type(doc), type(doc.tax_inv), doc.tax_inv.url)
 
     TaxInvFormSet = modelformset_factory(
         InvApprovalDoc, fields=["tax_inv"], can_delete=True, extra=3
@@ -5941,22 +6487,22 @@ def update_inv(request, inst, pk):
                         )
                     cd = form.cleaned_data
 
-                    # tax_invs = cd.pop("tax_invs")
                     status2 = cd.pop("status2")
-                    # for csv upload *******
                     dept = cd.get("dept")
                     stu_csv_file = cd.get("stu_csv_file")
-                    upload_csv = isinstance(
-                        stu_csv_file,
-                        InMemoryUploadedFile,
-                    )
+                    upload_csv = isinstance(stu_csv_file, InMemoryUploadedFile)
+
                     if stu_csv_file:
                         csv_text = stu_csv_file.read().decode("utf-8")
+                    rows=csv_text.strip().split("\n")
+                    total_rows=len(rows)-1
 
-                    # save
+                    # Save invoice object changes
                     inv_obj2 = form.save(commit=False)
 
-                    # status transition here
+                    student_price=(inv_obj2.amount)/total_rows
+
+                    # Handle status transition
                     if status2 != inv_obj.status:
                         if status2 == "new":
                             raise InvalidStatusTransition()
@@ -5975,13 +6521,19 @@ def update_inv(request, inst, pk):
                             ):
                                 inv_obj2.stuonboard_onboard()
                                 update_stu_coursedur = True
+
+                                # Automatically update the payment type of associated students
+                                Student.objects.filter(stu_onboard=inv_obj2).update(
+                                    paid_ind="pp",  # Set to Paid
+                                    payment_type="cheque_netbanking",  # Set payment type to cheque/netbanking
+                                    payment_amount=student_price
+                                )
                             else:
                                 raise NotEnoughPermission()
 
-                    # save stu onboarding
                     inv_obj2.save()
-                    # for doc in tax_invs:
-                    #     InvApprovalDoc(tax_inv=doc, inv_approval=inv_obj2).save()
+
+                    # Save document changes
                     docs = formset.save(commit=False)
                     for doc in docs:
                         doc.inv_approval = inv_obj2
@@ -5995,9 +6547,7 @@ def update_inv(request, inst, pk):
                             row_copy = {
                                 k: v
                                 for k, v in row.items()
-                                if row
-                                and k
-                                in [
+                                if row and k in [
                                     "full_name",
                                     "email",
                                     "ph",
@@ -6017,61 +6567,46 @@ def update_inv(request, inst, pk):
                                 logger.debug(stu_form.errors)
                                 stu_errors.append((row_copy, stu_form.errors))
                         if not stu_errors:
-                            (
-                                no_stu_created,
-                                no_stu_updated,
-                            ) = Student.objects.upload_students(
+                            no_stu_created, no_stu_updated = Student.objects.upload_students(
                                 stu_cleaned_data,
                                 inst=inst_obj,
                                 stu_onboard=inv_obj2,
                                 dept=form.cleaned_data["dept"],
-                                # course_duration=course_duration,
                             )
-                            messages.success(
-                                request, f"{no_stu_created} Student records created."
-                            )
-                            messages.success(
-                                request, f"{no_stu_updated} Student records updated."
-                            )
+                            messages.success(request, f"{no_stu_created} Student records created.")
+                            messages.success(request, f"{no_stu_updated} Student records updated.")
                         else:
                             raise StuOnboardError()
 
-                    #
-
                     if update_stu_coursedur:
-                        course_duration = get_course_duration(inst_obj)
+                        course_duration = get_course_duration(inst_obj,dept)
                         today = datetime.now().date()
                         start_dt = today
                         end_dt = start_dt + timedelta(days=course_duration)
                         duration_in_days = course_duration
+
+                        # Update the course duration and start/end dates
                         Student.objects.filter(stu_onboard=inv_obj2).update(
                             paid_ind="pp",
                             start_dt=start_dt,
                             end_dt=end_dt,
                             duration_in_days=duration_in_days,
+                            payment_type="cheque_netbanking",  # Automatically set payment type
+                            payment_amount=student_price
                         )
 
-                    messages.success(
-                        request, "Student onboarding form created successfully."
-                    )
-                    # raise Exception("asdf")
-                    return HttpResponseRedirect(
-                        reverse("list_inv", kwargs={"inst": inst})
-                    )
+                    messages.success(request, "Student onboarding form created successfully.")
+                    return HttpResponseRedirect(reverse("list_inv", kwargs={"inst": inst}))
+
             except NoEditAllowedError as e2:
                 messages.error(request, str(e2))
             except (TransitionNotAllowed, InvalidStatusTransition):
-                messages.error(request, "Invalid status transition !")
+                messages.error(request, "Invalid status transition!")
             except StuOnboardError:
-                messages.error(
-                    request,
-                    "Please correct below errors related to student csv upload.",
-                )
-                # raise
+                messages.error(request, "Please correct below errors related to student CSV upload.")
             except Exception as e:
                 logger.exception("Error creating Student onboarding form.")
-                messages.error(request, f"Error creating Student onboarding form -{e}")
-                # raise
+                messages.error(request, f"Error creating Student onboarding form - {e}")
 
         else:
             logger.debug(form.errors)
@@ -6079,10 +6614,7 @@ def update_inv(request, inst, pk):
         form = UpdateStuOnboardForm(
             instance=inv_obj,
             inst_id=inst,
-            initial={
-                "status2": inv_obj.status,
-                # "tax_invs": [doc.tax_inv for doc in inv_docs],
-            },
+            initial={"status2": inv_obj.status},
         )
         formset = TaxInvFormSet(queryset=inv_docs)
 
@@ -6096,7 +6628,6 @@ def update_inv(request, inst, pk):
         "cancel_url": reverse("list_inv", kwargs={"inst": inst}),
     }
     return render(request, "org/create_inv.html", context)
-
 
 def normalize_mod_name(x):
     if x.endswith("fas"):
@@ -8771,7 +9302,6 @@ def download_cert(request, pk):
             appr_tmpl = qs[1]
         else:
             part_tmpl = qs[1]
-
     fas_qs = StuModTopicProg.objects.filter(student=stu, mod_uniq_id__endswith="fas")
     if not fas_qs:
         return Response(
@@ -8812,18 +9342,18 @@ def download_cert(request, pk):
     img09_png = None
 
     if cert_tmpl.sig01_png:
-        sig01_png = cert_tmpl.sig01_png.url
+        sig01_png = re.sub(r'_[^_]+\.', '.',cert_tmpl.sig01_png.url.split("?")[0])
     if cert_tmpl.sig02_png:
-        sig02_png = cert_tmpl.sig02_png.url
+        sig02_png = re.sub(r'_[^_]+\.', '.', cert_tmpl.sig02_png.url.split("?")[0])
     if cert_tmpl.logo01_png:
-        logo01_png = cert_tmpl.logo01_png.url
+        logo01_png = re.sub(r'_[^_]+\.', '.', cert_tmpl.logo01_png.url.split("?")[0])
     if cert_tmpl.bg_cover_png:
-        bg_cover_png = cert_tmpl.bg_cover_png.url.split("?")[0]
+        bg_cover_png = re.sub(r'_[^_]+\.', '.',cert_tmpl.bg_cover_png.url.split("?")[0])
 
     if cert_tmpl.img01_png:
-        img01_png = cert_tmpl.img01_png.url
+        img01_png = re.sub(r'_[^_]+\.', '.',cert_tmpl.img01_png.url.split("?")[0])
     if cert_tmpl.img02_png:
-        img02_png = cert_tmpl.img02_png.url
+        img02_png = re.sub(r'_[^_]+\.', '.',cert_tmpl.img02_png.url.split("?")[0])
     if cert_tmpl.img03_png:
         img03_png = cert_tmpl.img03_png.url
     if cert_tmpl.img04_png:
@@ -8838,6 +9368,11 @@ def download_cert(request, pk):
         img08_png = cert_tmpl.img08_png.url
     if cert_tmpl.img09_png:
         img09_png = cert_tmpl.img09_png.url
+    
+    inst=Institution.objects.get(title=stu.institution)
+    inst_logo = None
+    if inst.logo:
+        inst_logo=inst.logo.url
 
     #
     #
@@ -8847,8 +9382,58 @@ def download_cert(request, pk):
     from django.template import Context, Template
     from django.templatetags.static import static
 
+    if inst_logo:
+        img_tag = (
+            f"""
+            <div>
+                <img src="{inst_logo}" class="inst_image">
+            </div>
+            """
+        )
+    else:
+        img_tag = (
+        f"""
+            <div style="height: 90px;width: 100%;"></div>
+        """
+    )
+        
+    # Institution logo on certificate
+    # if inst_logo:
+    #     img_tag = (
+    #         f"""
+    #         <div class="panel04">
+    #             <div class="row">                              
+    #                 <div class="col4 empty-div">
+    #                     null block
+    #                 </div>
+    #                 <div class="col4">
+    #                     <img src={img01_png} class="img-fluid borderNone" alt="">
+    #                 </div>
+    #                 <div class="col4" style="height: 90px;">
+    #                     <img src={inst_logo} style="border: none;float: inline-end;height: inherit; object-fit: contain; max-width: 250px;" alt="">
+    #                 </div>                              
+    #             </div>
+    #         </div>
+    #         """
+    #     )
+    # else:
+    #     img_tag = (
+    #     f"""
+    #         <div style="padding: 20px 0px;">
+    #             <img src="{img01_png}"  alt="">
+    #         </div>
+    #     """
+    # )
+
+    # Load the template and replace the placeholder with the image tag
+    tmpl_with_image = cert_tmpl.tmpl.replace("<!-- IMAGE_PLACEHOLDER -->", img_tag)
+
+    # Render the template with the context data
+    t = Template(tmpl_with_image)
+
+
     # t = Template(tmpl)
-    t = Template(cert_tmpl.tmpl)
+    # t = Template(cert_tmpl.tmpl)
     d = {
         "stu_name": stu.full_name,
         "stu_score": score,
@@ -8858,6 +9443,8 @@ def download_cert(request, pk):
         "sig01_png": sig01_png,
         "logo01_png": logo01_png,
         "sig02_png": sig02_png,
+        "inst_logo":inst_logo,
+        "img02_png": img02_png,
     }
     # d = {
     #     "stu_name": stu.full_name,
@@ -8870,21 +9457,20 @@ def download_cert(request, pk):
     #     "sig02_png": static("sig02.png"),
     # }
     html = t.render(Context(d))
-
     # print(html)
+
 
     # html to pdf **************
 
     filepath = f"/tmp/cert_{stu.id}.pdf"
+    # filepath= "cert.pdf"
 
-    # css_file = settings.BASE_DIR / "static" / "tailwind.min.css"
-    # pdfkit.from_string(html, filepath, css=[css_file], verbose=True)
 
     pdfkit.from_string(
         html,
         filepath,
         options={
-            "page-height": "6in",
+            "page-height": "6.2in",
             "page-width": "8.27in",
         },
     )
@@ -8898,7 +9484,7 @@ def download_cert(request, pk):
             headers={
                 "Content-Disposition": f'attachment; filename="cert_{stu.id}.pdf"'
             },
-            content_type="application/pdf",
+            content_type="application/pdf", 
         )
 
 
@@ -8931,7 +9517,6 @@ def gen_cert(request, pk):
             part_tmpl = qs[1].tmpl
         else:
             appr_tmpl = qs[1].tmpl
-
     score = 70
     if score >= pp.percent:
         tmpl = appr_tmpl
@@ -9372,7 +9957,6 @@ def calc_price(p):
 
     return price
 
-
 def prepare_data_dump():
     # prcing
     p_qs = Pricing.objects.all()
@@ -9537,3 +10121,154 @@ def prepare_data_dump():
     )
 
     return scores
+# email otp feature
+def send_email_with_callback_token(user, mobile_token, **kwargs):
+        try:
+            student_email = Student.objects.get(
+                user=user
+            ) 
+            email_service = EmailService()
+            to_email = student_email.email.lower().strip()
+            subject = "Your OTP for FluenC App login"
+            html_body = f"""
+                    <p>Dear {student_email.full_name},</p> 
+                    <p>Please use the OTP <b>{mobile_token}</b> to log into the FluenC App.</p> 
+                    <p>Note - the OTP is valid for only 10 minutes, and can be used only once.</p> 
+                    <p>Regards,<br>Team FluenC</p>
+            """
+                
+            # body = "Dear " + {student_email.full_name }+ "\n\nPlease use the OTP " + {mobile_token} + " to log into the FluenC App." + "\n\nNote - the OTP is valid for only 15 minutes, and can be used only once." + "\n\nRegards,\nTeam FluenC"
+            body = (
+                f"Dear {student_email.full_name},\n\n"
+                f"Please use the OTP {mobile_token} to log into the FluenC App.\n\n"
+                "Note - the OTP is valid for only 10 minutes, and can be used only once.\n\n"
+                "Regards,\nTeam FluenC"
+            )
+            email_service.send_email(to_email,subject,body, html_body=html_body)
+            return Response({"message": "OTP sent to your registered Email Id"}, status=status.HTTP_200_OK)
+        except Student.DoesNotExist:
+            logger.error("No Student associated with this user - %s.", user.email)
+            raise Exception("no_student_assoc")
+        except:
+            logger.exception("Error while sending email via aws.")
+            return False
+        
+@api_view(["POST"])   
+def device_token(request):
+    if request.method == "POST":
+        serializer = devicetoken(data=request.data)
+        if serializer.is_valid():
+            try:
+                response_data = serializer.device_token_serializer(user=request.user)
+                return Response({"success": "Device token updated successfully."}, status=status.HTTP_200_OK)
+            except serializers.ValidationError as e:
+                return Response({"error": [str(e.detail[0])]}, status=status.HTTP_400_BAD_REQUEST)
+        else:
+            error_messages = [str(error[0]) for error in serializer.errors.values()]
+            return Response({"error": error_messages}, status=status.HTTP_400_BAD_REQUEST)
+
+@api_view(["POST", "GET"])
+def verify_qrcode_payment(request):
+    """
+    Verify payment status using Razorpay's inbuilt methods.
+    """
+    qr_id = request.query_params.get("qr_id") if request.method == "GET" else request.data.get("qr_id")
+    if not qr_id:
+        return Response({"error": "qr_id is required."}, status=status.HTTP_400_BAD_REQUEST)
+    try:
+        logger.info(f"Received qr_id: {qr_id}")
+        response = validate_qr_payment(qr_id)
+        if response.status_code != 200:
+            return Response({"error": "Error fetching payment details from Razorpay"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+        payments = response.json()
+        print("successs")
+        successful_payment = next(
+            (p for p in payments.get("items", []) if p.get("status") == "captured"), None
+        )
+
+        if successful_payment:
+            print("if condition")
+            payment_id = successful_payment.get("id")
+            amount = successful_payment.get("amount") / 100  # Convert paise to INR
+            # Update database records based on successful payment
+            Order.objects.filter(qr_id=qr_id).update(
+                pg_payment_state="captured",
+                razorpay_payment_id=payment_id,
+            )
+            student = Student.objects.get(user=request.user)
+            if student.paid_ind =="np":
+                inst = Institution.objects.get(id=student.institution_id)
+                dur = get_course_duration(inst,student.dept)
+                # logger.info(f"{dur}")
+                today = datetime.now().date()
+                end_dt = today + timedelta(days=dur)
+                Student.objects.filter(id=student.id).update(
+                    start_dt=today,
+                    end_dt=end_dt,
+                    duration_in_days=dur,
+                    paid_ind="pp",
+                    payment_type = "scanner",
+                    payment_amount = amount,
+                )
+            # Close the QR code after successful payment
+            close_qr_code(qr_id)
+            return Response({"status": "success", "message": "Payment verified and QR code closed."}, status=status.HTTP_200_OK)
+        return Response({"error": "The payment is still pending and has not been completed yet."}, status=status.HTTP_400_BAD_REQUEST)
+
+    except razorpay.errors.BadRequestError as e:
+        return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+    except Exception as e:
+        return Response({"error": "Something went wrong. " + str(e)},status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+        # dashboard total revenue : 327
+        
+@api_view(["POST"])
+def close_qrcode(request):
+    """
+    Close QR code 
+    """
+    qr_id = request.data.get("qr_id")
+    if not qr_id:
+        return Response({"error": "qr_id is required."}, status=status.HTTP_400_BAD_REQUEST)
+    try:
+        logger.info(f"Received qr_id: {qr_id}")
+        response = validate_qr_payment(qr_id)
+        if response.status_code != 200:
+            return Response({"error": "Error fetching payment details from Razorpay"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+        payments = response.json()
+        print("successs")
+        successful_payment = next(
+            (p for p in payments.get("items", []) if p.get("status") == "captured"), None
+        )
+
+        if successful_payment:
+            payment_id = successful_payment.get("id")
+            amount = successful_payment.get("amount") / 100  # Convert paise to INR
+            # Update database records based on successful payment
+            Order.objects.filter(qr_id=qr_id).update(
+                pg_payment_state="captured",
+                razorpay_payment_id=payment_id,
+            )
+            student = Student.objects.get(user=request.user)
+            if student.paid_ind =="np":
+                inst = Institution.objects.get(id=student.institution_id)
+                dur = get_course_duration(inst,student.dept)
+                # logger.info(f"{dur}")
+                today = datetime.now().date()
+                end_dt = today + timedelta(days=dur)
+                Student.objects.filter(id=student.id).update(
+                    start_dt=today,
+                    end_dt=end_dt,
+                    duration_in_days=dur,
+                    paid_ind="pp",
+                    payment_type = "scanner",
+                    payment_amount = amount,
+                )
+            # Close the QR code after successful payment
+            close_qr_code(qr_id)
+            return Response({"status" : "success","amount": "paid", "message": "The payment has been received, and the QR code has been successfully closed."}, status=status.HTTP_200_OK)
+        else:
+            logger.error(f"Failed to close QR code {qr_id}. Response: {payments}")
+            return Response({"status" : "success", "amount": "not paid", "message": "The QR code has been successfully closed, but no payment was received."}, status=status.HTTP_200_OK)
+    except Exception as e:
+        return Response({"error": "Something went wrong. " + str(e)},status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+    

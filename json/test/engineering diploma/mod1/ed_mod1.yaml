@@ -1,0 +1,38 @@
+mod: Module 1
+uniq_id: edm1
+title: Communicate with Confidence
+intro_video:
+  uniq_id: edm1in
+  url: m1/FluenC_Mod_1.mp4
+  voiceover: |
+    Can I really speak fluent English?
+    Many learners ask this question, and the answer would be the same each time, that is yes. You can definitely speak fluent English.
+    The question is, how will you and by when?
+    This depends on your motivation and commitment, as well as your flexibility and willingness to learn. How you speak is a very personal issue. And changing it may make you uncomfortable for a while, as you may feel that changing your speech is changing YOU.
+    How long does it take?
+    Generally speaking, you will start to see a change after about two – three days, definitely by two – three months.
+    Sorry, if you were hoping to hear ten minutes! You can speak fluent ENGLISH, but it won't happen overnight. People often expect instant results and give up too soon. You can speak very good English if you are willing to put some effort into it.
+    There are no easy ways to learn a language. Language study requires hard work, and most of all diligence. Work on it each day and you will see amazing results.
+    This module takes us in to three topics –
+    o   Smart tips to fluent English
+    o   Introduce yourself with confidence
+    o   Meetings and Greetings in Communication
+
+chunks:
+- content: |
+    <p><b>Topics in this module</b></p>
+
+    <ol>
+     <li>Smart tips to fluent English</li>
+     <li>Introduce yourself with confidence</li>
+     <li>Meetings and Greetings</li></ol>
+
+    <p><b>Important points to understand in this module</b></p>
+    <ul>
+     <li>Communicate with confidence</li>
+     <li>How to meet and greet in different situations</li></ul>
+
+closing : |
+  <p>Thank you.</p>
+  <p>We will now move on to Topic 1 in this module.</p>
+  <p>Happy learning!</p>

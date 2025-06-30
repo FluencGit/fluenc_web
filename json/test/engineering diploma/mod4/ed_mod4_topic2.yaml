@@ -1,0 +1,533 @@
+mod: Module 4
+uniq_id: edm4
+topics:
+  - name: Topic 2
+    order: 2
+    title: Descriptions and Comparisons
+    uniq_id: edm4t2
+    video:
+      url: m4/m4t2/M4T2.mp4
+      uniq_id: edm4t2in
+      voiceover: |
+
+        'Linda walked through the garden wearing a dress'  definitely sounds less interesting than 'Linda walked slowly through the lush green garden wearing a beautiful red dress'.
+
+        Right?
+
+        What makes speaking or writing a story or incident interesting is using descriptive words - words that add detail and colour to writing. They help to paint a picture of what is being described in the mind of the listener. These descriptive words are called adjectives. They are an important tool for effective communication, as they allow speakers and writers to convey their thoughts and ideas more precisely, making it easier for their audience to understand what they are talking about.
+
+        For example, a description of a person's appearance might be followed by a comparison to another person in order to highlight similarities or differences between them. Similarly, a description of a product might be followed by a comparison to a competing product in order to help consumers make an informed choice.
+        Descriptors or Adjectives are words that describe,
+        The qualities, specific traits, features or states of nouns like - big, attractive, silly, intelligent, fun, serious.
+        They can also describe the quantity of nouns - many, few, some, hundreds, ten.
+        The three articles used to discuss the specific or nonspecific - a, an, and the
+        Colours and numbers - Purple, red, ten, hundred
+
+        So, adjectives are basically descriptive words that describe or modify other words, making your writing and speaking much more specific, and a whole lot more interesting.
+
+    sections:
+      - title: Read
+        uniq_id: edm4t2r1
+        type: text-reading
+        instructions_as_text: Adjectives
+        chunks:
+          - content:
+            - image_url: ed4/m4t2/Adjectives_new_image_1.jpeg
+              text: |
+                <br>Adjectives describe nouns or pronouns by giving more details about them, such as their size, color, or quality.<br>
+                For example: 
+                <ul><li>"The blue car is fast." (Here, "blue" tells us about the car's color.)</li></ul>
+                <br>Usually, adjectives come before the noun:
+                <ul><li>"A tall tower."</li></ul>
+                <br>But sometimes, they come after the noun:
+                <ul><li>"The machine, powerful and efficient."</li></ul>
+          - content:
+              - |
+                <br><b>Using Multiple Adjectives:</b><br>
+                When using more than one adjective, we follow a specific order to make it sound natural.<br>
+                for example:
+                <ul><li>"A strong old steel bridge" is correct, but "an old strong steel bridge" sounds odd.</li></ul><br>
+                Easy Rule for Order:<br>
+                Opinion → Size → Age → Color → Material
+                Examples:
+                <ul><li>"A reliable small new red tool."</li>
+                    <li>"An impressive large old white robot."</li></ul><br>
+                <b>You can remember it as OSACM (Opinion, Size, Age, Color, Material).</b>
+
+          - content:
+              - instructions_as_text: Degress of comparison
+              - image_url: ed4/m4t2/Degrees_of_comparison_new_image_4.jpeg 
+              - |
+                <br>When we compare two or more things, we change the adjective to show the difference. This is called the comparative and superlative form of the adjective.<br>
+                For example,
+                  <ul><li>Jaggery is sweet, honey is sweeter but sugar is the sweetest.</li></ul>
+                <br>Here, we use:
+                <ul><li>Sweet to describe one thing.</li>
+                    <li>Sweeter to compare two things.</li>
+                    <li>Sweetest to show the highest level among three or more things.</li></ul>
+                
+          - content: 
+              - |
+                <br><i>Let's learn more about these forms.</i><br>
+              - image_url: ed4/m4t2/positive_new_image.jpg
+
+              - |
+                <br><b><u>Positive Form</u></b><br>
+                These are the simple adjectives that describe the noun without comparing it to another.<br>
+                Example - big, sweet, clean
+                <ul><li>She has a <b>big</b>  lunch bag.</li>
+                    <li>He is a <b>sweet</b> boy.</li>
+                    <li>The school is <b>clean.</b></li></ul>
+
+          - content:
+              - image_url: ed4/m4t2/Comparative_new_image_2.jpeg
+                text: |
+                  <br><b><u>Comparative Form</u></b><br>
+                  We use special forms of adjectives to compare two things and show which one has more or less of a quality.<br>
+                  Example - bigger, sweeter, cleaner<br>
+                  Examples in sentences:<br>
+                  <ul><li>My bike is fast, but his is faster.</li>
+                      <li>This welding machine is stronger than the old one.</li>
+                      <li>The new toolbox is heavier than the old one.</li> </ul>
+
+          - content:
+              - image_url: ed4/m4t2/Superlative_new_image_1.jpeg
+                text: |
+                  <br><b><u>Superlative Form</u></b><br>
+                  We use this form of adjectives to compare three or more things. It shows which one has the most of a quality. We also use ‘the’ before this form.<br>
+                  Example - biggest, sweetest, cleanest
+                  Examples in sentences:<br>
+                  <ul><li>She has the biggest toolbox in the workshop.</li>
+                      <li>He is the fastest runner in the class.</li>
+                      <li>This is the strongest machine in the lab.</li> </ul>
+
+          - content: 
+              - |
+                <br><b>Making Comparatives and Superlatives</b>
+                <ul><li>When we make comparatives and superlatives, there are some rules to follow.</li><br>
+                    <li>Not all adjectives follow the same pattern, and some are irregular and change completely.</li></ul>
+
+                <b><u>SINGLE SYLLABLE ADJECTIVES</u></b><br>
+                We use '-er' to make the comparative and '-est' to make the superlative in small words.
+
+              - table:
+                -
+                  - <b>Positive</b>
+                  - <b>Comparative</b>
+                  - <b>Superlative</b>
+
+                -
+                  - Tall
+                  - Tall<b>er</b>
+                  - Tall<b>est</b>
+
+                -
+                  - Big
+                  - Bigg<b>er</b>
+                  - Bigg<b>est</b>
+
+                -
+                  - Hot
+                  - Hott<b>er</b>
+                  - Hott<b>est</b>
+
+          - content: 
+              - |
+                <br><b><u>TWO SYLLABLE ADJECTIVES</u></b><br>
+                  Adjectives with two syllables can form the comparative either by adding '-er' or by preceding the adjective with 'more'. These adjectives form the superlative either by adding '-est' or by preceding the adjective with 'most'.
+
+              - table:
+                -
+                  - <b>Positive</b>
+                  - <b>Comparative</b>
+                  - <b>Superlative</b>
+
+                -
+                  - Happy
+                  - Happ<b>ier</b>
+                  - Happ<b>iest</b>
+
+                -
+                  - Famous
+                  - <b>More</b> famous
+                  - <b>Most</b> famous
+
+                -
+                  - Tangled
+                  - <b>More</b> tangled
+                  - <b>Most</b> tangled
+
+          - content: 
+              - |
+                <br><b><u>THREE OR MORE SYLLABLES</u></b><br>
+                  Adjectives with three or more syllables form the comparative by putting 'more' in front of the adjective, and the superlative by putting 'most' in front.
+
+              - table:
+                -
+                  - <b>Positive</b>
+                  - <b>Comparative</b>
+                  - <b>Superlative</b>
+
+                -
+                  - Important
+                  - <b>More</b> important
+                  - <b>Most</b> important
+
+                -
+                  - Expensive
+                  - <b>More</b> expensive
+                  - <b>Most</b> expensive
+
+          - content: 
+              - |
+                <br><b><u>IRREGULAR COMPARATIVES AND SUPERLATIVES</u></b><br>
+                  The following very common adjectives have completely irregular comparative and superlative forms.
+
+              - table:
+                -
+                  - <b>Positive</b>
+                  - <b>Comparative</b>
+                  - <b>Superlative</b>
+
+                -
+                  - Good
+                  - Better
+                  - Best
+
+                -
+                  - Much
+                  - More
+                  - Most
+
+                -
+                  - Old
+                  - Older
+                  - Oldest
+
+      - title: Read
+        subtitle: Practice 1
+        type: table_fill_in_blanks
+        uniq_id: edm4t2p1
+        tech: Tech instructions - The users must be able to write in the empty spaces. After final submission, correct answers can be highlighted in green and wrong answers can be highlighted in red.
+        instructions_as_text: You can see 8 rows of words with degrees of comparison below. Either one of the three degrees is missing. Write the correct form in the blanks based on the examples you learnt.
+        chunks:
+          - content:
+              - questions:
+                  - user_ans: []
+                    is_correct: ''
+                    question: 
+                    table:
+                      -
+                        - <b>Positive</b>
+                        - <b>Comparative</b>
+                        - <b>Superlative</b>
+                      -
+                        - Pretty
+                        - $blank$
+                        - Prettiest
+                      -
+                        - Safe
+                        - Safer
+                        - $blank$
+                      -
+                        - Bad
+                        - $blank$
+                        - Worst
+                      -
+                        - $blank$
+                        - More careful
+                        - Most careful
+                      -
+                        - Bright
+                        - Brighter
+                        - $blank$
+                      -
+                        - Useful
+                        - $blank$
+                        - Most useful
+                      -
+                        - $blank$
+                        - Less
+                        - Least
+                      -
+                        - Careless
+                        - More careless
+                        - $blank$
+                    ans:
+                      -
+                        - <b>Positive</b>
+                        - <b>Comparative</b>
+                        - <b>Superlative</b>
+                      -
+                        - Pretty
+                        - Prettier
+                        - Prettiest
+                      -
+                        - Safe
+                        - Safer
+                        - Safest
+                      -
+                        - Bad
+                        - Worse
+                        - Worst
+                      -
+                        - Careful
+                        - More careful
+                        - Most careful
+                      -
+                        - Bright
+                        - Brighter
+                        - Brightest
+                      -
+                        - Useful
+                        - More Useful
+                        - Most Useful
+                      -
+                        - Little
+                        - Less
+                        - Least
+                      -
+                        - Careless
+                        - More Careless
+                        - Most Careless
+                    bold_ans:
+                      -
+                        - <b>Positive</b>
+                        - <b>Comparative</b>
+                        - <b>Superlative</b>
+                      -
+                        - Pretty
+                        - <span style="background:lightgreen;">Prettier</span>
+                        - Prettiest
+                      -
+                        - Safe
+                        - Safer
+                        - <span style="background:lightgreen;">Safest</span>
+                      -
+                        - Bad
+                        - <span style="background:lightgreen;">Worse</span>
+                        - Worst
+                      -
+                        - <span style="background:lightgreen;">Careful</span>
+                        - More careful
+                        - Most careful
+                      -
+                        - Bright
+                        - Brighter
+                        - <span style="background:lightgreen;">Brightest</span>
+                      -
+                        - Useful
+                        - <span style="background:lightgreen;">More useful</span>
+                        - Most useful
+                      -
+                        - <span style="background:lightgreen;">Little</span>
+                        - Less
+                        - Least
+                      -
+                        - Careless
+                        - More careless
+                        - <span style="background:lightgreen;">Most careless</span>
+    
+      - title: Write
+        subtitle: Practice 2
+        type: highlighted-rearrange-sentence
+        uniq_id: edm4t2wp2
+        tech: |
+          Tech instructions - Drag and drop. After final submission, correct answers can be highlighted in green and wrong answers can be highlighted in red."
+        instructions_as_text: Rearrange the following statements with the highlighted adjectives in the correct positions by drag and drop.
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  
+                  - question: 1. She was looking for a \ <b>plastic</b> \ <b>red</b> \ bag.
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                      - She was looking for a red plastic bag.
+
+                  - question: 2. A \ <b>10-year-old</b> \ <b>young,</b> \ <b>girl</b> \ won the race.
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                      - A young 10-year-old girl won the race.
+
+                  - question: 3. They need \ <b>leather</b> \ <b>waterproof</b> \ jackets for the trip.
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                      - They need waterproof leather jackets for the trip.
+
+                  - question: 4. An \ <b>small</b> \ <b>/energy-efficient</b> \ fan was installed.
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                      - An energy-efficient small fan was installed.
+
+                  - question: 5. <b>metal</b> \ <b>Rust-resistant</b> \ plates were used.
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                      - Rust-resistant metal plates were used.
+
+                  - question: 6. It has a \ <b>pointed</b> \ <b>long,</b> \ stem.
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                      - It has a sharp thin blade.
+
+                  - question: 7. It is a \ <b>thin</b> \ <b>sharp</b> \ blade.
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                      - It is a small sturdy wooden box.
+
+                  - question: 8. It is a \ <b>sturdy</b> \ <b>small</b> \ wooden box.
+
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                      - The doors are in wide metal sliding frames.
+                  - question: 9. The doors are in \ <b>sliding</b> \ <b>wide metal</b> \  frames.
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                      - The modern advanced system improved productivity.
+                  - question: 10. The \ <b>public</b> \ <b>new</b> \ library is open.
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                      - The  new public library is open.
+
+      - title: Listen
+        subtitle: Practice 3
+        tech: |
+          Tech instructions - They can listen to the audio clip multiple times and once they say next – the questions appear. Correct answers given below."
+        instructions_as_text_and_voiceover: Listen to the audio clip and answer the questions.
+        listen_now: yes
+        uniq_id: edm4t2lp3
+        type: listen-ans-q
+        chunks:
+          - title: Conversation 1
+            audio_url: em4/em4t2/EM4_T2_R2.mp3
+            content:
+              - question_passage: |
+                  <p><b>Sam:</b> "Hey, did you hear about our annual college event?"<br>
+                    <b>Atif:</b> "Yes! I heard that there will be many exciting fun-filled activities in the event."<br>
+                    <b>Sam:</b> "Yeah, and they've lined up speakers from renowned organisations."<br>
+                    <b>Atif:</b> "Wow, that's even more exciting! I'm sure it will be better than the last event."<br>
+                    <b>Sam:</b> "Definitely! I'm really looking forward to it!"</p>
+              - questions:
+                  - question: How did Atif describe the activities of the college event?
+                    ans:
+                      - Exciting and Fun filled
+                    grammar_check: yes 
+
+                    user_ans: []
+                    is_correct: ''
+                  - question: What is the one word adjective that Sam used to describe the organisations?
+                    ans:
+                      - Renowned
+                    grammar_check: yes
+                    
+                    user_ans: []
+                    is_correct: ''
+                  - question: What is the comparative form of the adjective "exciting"?
+                    ans:
+                      - More Exciting
+                    grammar_check: yes
+                    
+                    user_ans: []
+                    is_correct: ''
+      - title: Listen
+        subtitle: Practice 3
+        tech: |
+          Tech instructions - They can listen to the audio clip multiple times and once they say next – the questions appear. Correct answers given below."
+        instructions_as_text_and_voiceover: Listen to the audio clip and answer the questions.
+        listen_now: yes
+        uniq_id: edm4t2lp3a
+        type: listen-ans-q
+        chunks:
+          - title: Conversation 2
+            audio_url: em4/em4t2/EM4_T2_R3.mp3
+            score: 0
+          - content:
+              - question_passage: |
+                  <p><b>Laura:</b> "Hey, how's the development of the new mobile app going?"<br>
+                    <b>Preethi:</b> "It's going really well! We've implemented an intuitive user interface and it looks fantastic."<br>
+                    <b>Laura:</b> "That's impressive! How about the performance and scalability?"<br>
+                    <b>Preethi:</b> "The performance and scalability of the app are exceptional. We've optimised the codebase for efficient execution."<br>
+                    <b>Laura:</b> "That's even more impressive."</p>
+
+              - questions:
+                  - question: What is the superlative form of the adjective "efficient"?
+                    ans:
+                      - Most Efficient
+                    grammar_check: yes
+
+                    user_ans: []
+                    is_correct: ''
+                  - question: How did Preethi describe the new mobile app's user interface?
+                    ans:
+                      - Fantastic
+
+                    grammar_check: yes
+                    user_ans: []
+                    is_correct: ''
+                  - question: Laura responded with the same adjective twice. What is that?
+                    ans:
+                      - Impressive
+                    grammar_check: yes
+                    
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Speak
+        subtitle: Practice 4
+        uniq_id: edm4t2sp4
+        tech: |
+          Tech instructions – Grammar check.
+        instructions_as_text_and_voiceover: 
+          There are 3 topics below and a list of adjectives connected to each topic. Choose any one topic and speak for 60 seconds using at least 5 of the connected adjectives provided. You can write before you speak out the same.
+        type: speaking-on-a-topic
+        chunks:
+          - content:
+              - questions:
+                  - question: 
+                      
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    user_selected_topic: ""
+                    is_correct: '' 
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 8
+                    no_of_words_desc: 5
+                    multi_word_phrases: true
+                    record_time_limit_in_mins: 1
+                    grammar_checked_ans: []
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    words_desc:
+                    words:
+                    topics:
+                      - topic: My favourite food
+                        topic_words_desc: Tasty, More delicious, Spicy, Sweet, Sour, Healthy, Most nutritious, Fresh, Crispy, bitter
+
+                      - topic: Best trip of my life
+                        topic_words_desc: Exciting, Fun, More cold, happier, Special, Warm, Enjoyable, Most active, Colorful
+
+                      - topic: My college
+                        topic_words_desc: Most beautiful, Large, Quiet, More friendly, Modern, Clean, Big, Comfortable, Bright, Small
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 2.</b><br>
+        <b>All the best for Topic 3!</b>
+      </p>

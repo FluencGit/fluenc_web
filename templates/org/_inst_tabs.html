@@ -111,6 +111,22 @@
 
       </li>
     {% endif %}
+
+    {% if perms.org.change_dept_courseduration%}
+
+      <li class="me-2">
+        {% if curr_tab == "update_dept_coursedur" %}
+
+          <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Update Department Course Duration</a>
+
+        {% else %}
+
+          <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'update_dept_coursedur' inst=inst.id %}">Update Department Course Duration</a>
+        {% endif %}
+
+      </li>
+    {% endif %}
+    
     {% if perms.org.add_passpercent or perms.org.change_passpercent %}
 
       <li class="me-2">

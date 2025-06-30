@@ -8,9 +8,10 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 import os
 from pathlib import Path
-
+# import whisper
 from dotenv import load_dotenv
-
+# import firebase_admin
+# from firebase_admin import credentials
 load_dotenv()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -200,6 +201,10 @@ PASSWORDLESS_AUTH = {
         "PASSWORDLESS_EMAIL_NOREPLY_ADDRESS", "noreply@test.test"
     ),
     "PASSWORDLESS_SMS_CALLBACK": "org.views.send_sms_with_callback_token",
+    "PASSWORDLESS_EMAIL_CALLBACK": "org.views.send_email_with_callback_token",
+    "PASSWORDLESS_EMAIL_VERIFICATION_SUBJECT" : "Your OTP for FluenC App login",
+    "PASSWORDLESS_EMAIL_VERIFICATION_PLAINTEXT_MESSAGE" : "Dear %s \n\nPlease use the OTP %s to log into the FluenC App. \n\nNote - the OTP is valid for only 15 minutes, and can be used only once. \n\nRegards,\nTeam FluenC",
+    "PASSWORDLESS_EMAIL_VERIFICATION_TOKEN_HTML_TEMPLATE_NAME" : "Dear %s \n\nPlease use the OTP %s to log into the FluenC App. \n\nNote - the OTP is valid for only 15 minutes, and can be used only once. \n\nRegards,\nTeam FluenC",
     "PASSWORDLESS_USER_MOBILE_FIELD_NAME": "mobile",
     # Your twilio number that sends the callback tokens.
     "PASSWORDLESS_MOBILE_NOREPLY_NUMBER": None,
@@ -277,6 +282,10 @@ SMS_API_USERNAME = os.getenv("SMS_API_USERNAME")
 SMS_API_SENDER = os.getenv("SMS_API_SENDER")
 SMS_API_TMPLID = os.getenv("SMS_API_TMPLID")
 
+# Twilio api integration
+TWILIO_ACCOUNT_SID = os.getenv("TWILIO_ACCOUNT_SID")
+TWILIO_AUTH_TOKEN = os.getenv("TWILIO_AUTH_TOKEN")
+TWILIO_PHONE_NUMBER = os.getenv("TWILIO_PHONE_NUMBER")
 
 DATE_INPUT_FORMATS = ["%d-%m-%Y"]
 
@@ -284,6 +293,9 @@ APP_HASH = os.getenv("APP_HASH")
 
 RAZORPAY_KEYID = os.getenv("RAZORPAY_KEYID")
 RAZORPAY_KEYSECRET = os.getenv("RAZORPAY_KEYSECRET")
+# WHISPER_MODEL = whisper.load_model("base")
+# settings.py
+# WHISPER_MODEL = None  # This can be safely left empty by default, it will be loaded dynamically.
 
 FIREBASE_JSON = {
     "type": "service_account",

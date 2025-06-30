@@ -3,7 +3,7 @@ uniq_id: em9
 topics:
   - name: Topic 3
     uniq_id: em9t3
-    title: Listening skills and familiar expressions for listeners
+    title: Reporting in communication
     order: 3    
     video:
       url: m9/m9t3/M9T3.mp4
@@ -261,7 +261,7 @@ topics:
                   - question: |
                       1. Listen to the following conversation between Raghu and Diksha. Imagine that you have to give a gist of it to Param. Convert to indirect speech and then speak it out.
 
-                      <span><b>Raghu:</b> "I have designed a new software program that can increase the efficiency of our production line."</span>
+                      <span<b>Raghu:</b> "I have designed a new software program that can increase the efficiency of our production line."</span>
 
                       <span><b>Diksha:</b> "That sounds interesting. Can you give me more details about how it works?"</span>
 

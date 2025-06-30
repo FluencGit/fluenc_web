@@ -1,0 +1,460 @@
+mod: Module 5
+uniq_id: eim5
+topics:
+  - name: Topic 1
+    uniq_id: eim5t1
+    order: 1  
+    title: Global vs Local, Common errors in English
+    video:
+      uniq_id: eim5t1in
+      url: im5/m5t1/I_M5T1.mp4
+
+      voiceover: |
+        Global English refers to the standard English language that is commonly used in international communication, such as in business, education, and politics. It is often characterised by a neutral accent and a simplified vocabulary and grammar. 
+
+        On the other hand, local English refers to the variety of English that is spoken in a particular region or country, which may include slang, idioms, and unique expressions that are not commonly understood outside of that area.
+
+        Jargon is a type of language that is specific to certain groups, like doctors or scientists. It allows them to communicate complicated ideas more easily with people in their field. However, jargon can be difficult for people outside of that group to understand.
+
+    sections:
+      - title: Read
+        subtitle: 
+        type: text-reading
+        uniq_id: eim5t1r1
+        chunks:
+          - content: 
+              - |
+                <b><u>Global vs local - common native colloquialisms</u></b><br>
+
+              - image_url: m10/m10t1/Global_vs_local_-_common_native_colloquialisms.png
+
+              - |
+                <br>Global colloquialisms are commonly understood phrases that transcend cultural and regional boundaries.<br>
+                Local colloquialisms, on the other hand, are more specific to a particular region or community and may not be easily understood outside of that group.<br>
+                Understanding and using global colloquialisms can help facilitate communication across cultures, while being aware of local colloquialisms can build rapport within specific communities.<br>
+                <b>Let us look at some examples for Local vs Global</b>
+                <ul><li>Incorrect - Let's meet at 5:30am in the morning.<br>
+                        Correct -  Let's meet at 5:30am.</li>
+      
+                    <li>Incorrect - His native place is Goa.<br>
+                        Correct - He is from Goa.</li>
+      
+                    <li>Incorrect -  I went there three years back.<br>
+                        Correct - I visited there three years ago.</li>
+      
+                    <li>Incorrect - What is your good name?<br>
+                        Correct - What is your name?</li></ul>
+          - content: 
+              - |
+                <b><u>Jargon</u></b><br>
+              - image_url: m10/m10t1/Jargon.png
+              - |
+                Jargon can be found in fields such as medicine, law, engineering, science, and technology, among others. It is important to be aware of jargon when communicating with people outside of your profession or industry and to try to explain technical terms in simpler language to promote better understanding.
+                Jargon is often not understood to those outside the group that uses it.
+                <br><b>Some examples,</b>
+                 <ul>
+                  <li>Medical jargon: CT scan, MRI, ECG, EEG, biopsy, hypertension, diabetes mellitus</li>
+                  <li>Legal jargon: habeas corpus, ex parte, voir dire, subpoena, writ of certiorari, precedent</li>
+                  <li>Business jargon: ROI, KPI, SWOT analysis, synergy, paradigm shift, leverage</li>
+                  <li>Technology jargon: API, UX, UI, blockchain, algorithm, metadata</li>
+                  <li>Management jargon: KPI, SWOT analysis, ROI, Synergy, Stakeholder</li>
+                  <li>HR Jargon -  HR (human resources) ,Onboarding,Employee Engagement,360-Degree Feedback,Succession Planning,Talent Acquisition</li></ul>
+                
+          - content: 
+              - |
+                <b><u>Common errors</u></b><br> 
+              - image_url: m10/m10t1/Common_errors.png
+              - |
+                <br>Common errors in communicative English include grammatical errors, spelling errors, pronunciation errors, vocabulary errors, idiomatic errors, and register errors. To improve communication skills, it is important to be aware of these errors and practice using the language in different contexts. Reading, listening to, and speaking English regularly can also help reduce errors and improve communication.<br>
+                <b>Present and Past Tense Error </b><br>
+                  For example: 
+                  <ul>
+                    <li>Incorrect:  I am going to  visa office for the last three days.<br>
+                        Correct: I have been going to the visa office for the last three days.</li>
+
+                    <li>Incorrect: I have came to office for a meeting.<br>
+                        Correct: I have come to office for a meeting.</li></ul>
+                <b>Confusions with Your and You're</b><br>
+                    "Your" indicates a possession – and defines that something belongs to you.<br>
+                    "You're" is short for "You are".
+                <br>For example:
+                  <ul>
+                    <li>Incorrect: <i>Your late.</i> <br>
+                      Correct:<i> You're late.</i> </li>
+
+                    <li>Incorrect: <i>Do you know when your going?</i> <br> 
+                     Correct: <i>Do you know when you're going?</i></li>
+
+                    <li>Incorrect: <i>Can I have you're pen drive?</i> <br> 
+                      Correct: <i>Can I have your pen drive?</i> </li></ul></p>
+          - content: 
+              - |
+                <b>Confusions with There, Their and They're</b> 
+                 <ul>
+                  <li><i>"There" to refer to a place that isn't here, for example, "Over there."</i></li> 
+                  <li><i>"Their" refers to how one owns something – showing that something belongs to that person.</i></li> 
+                  <li><i>"They're" is a shortened version of "They are".</i></li></ul> 
+                For example:
+                  <ul><li>Incorrect: <i>Their going to be here soon.</i><br> 
+                         Correct: <i>They're going to be here soon.</i> </li>
+
+                    <li>Incorrect: <i>We should contact they're friend.</i><br>
+                         Correct: <i>We should contact their friend.</i></li>  
+
+                    <li>Incorrect: <i>Can we use there cubicle?</i> <br>
+                         Correct: <i>Can we use their cubicle?</i></li> 
+
+                    <li>Incorrect: <i>They’re is an argument that says it's easy to get rid of an internet addiction.</i><br> 
+                         Correct: <i> There is an argument that says  it's easy to get rid of an internet addiction.</i></li></ul>
+          - content:
+              - |
+                <b>Using incomplete comparisons</b><br>
+              - image_url: m10/m10t1/Using_incomplete_comparisons.png
+              - |
+                <br>Many words in the English language imply a comparison – and using them without "completing the comparison" is a common grammatical mistake.
+                <br>Here's an example of an incomplete comparison:<br>
+                  "It is much hotter today."<br>
+                To make this example grammatically correct, you would need to complete this comparison. Here's one way you could do that:<br>
+                  "It is much hotter today than yesterday."
+
+          - content:        
+              - |
+                <b>Getting adjectives and adverbs confused</b><br>
+              - image_url: m10/m10t1/Getting_adjectives_and_adverbs_confused.png 
+              - |
+                <br>Confusing your adjectives and adverbs often results in speech or writing that comes off as very informal, and even uneducated – and it's a great way of infuriating many English teachers.<br>
+                Often, you'll notice this issue happening with words that end in "-ly."<br>
+                For example:
+                  <ul><li>Incorrect: "It is a real nice day today."<br>
+                          Correct: "It is a really nice day today."</li>
+
+                      <li>Incorrect: "I ran quick to the conference room."<br>
+                          Correct: "I ran quickly to the conference room."</li></ul>
+          
+          - content:
+              - |
+                <b>Falling into pronoun disagreement</b><br>
+              - image_url: m10/m10t1/Falling_into_pronoun_disagreement_.png 
+     
+              - |
+                <br>A common grammatical mistake for English learners is for their pronouns and nouns to disagree, when dealing with singular and plural examples. The straightforward rule is that singular pronouns must go with singular nouns, and plural pronouns must go with plural nouns.<br>
+                For example:<br>
+                  "Every boy must sign in when they arrive" is incorrect. "Boy" is singular, and "they" is plural. <br>
+                  "Every boy must sign in when he arrives" is correct.<br> 
+                          
+          - content:
+              - |
+                <b>Incorrect Use of Preposition</b><br>
+              - image_url: m10/m10t1/Incorrect_Use_of_Preposition.png 
+              - |
+                <br>For example:
+                <ul>
+                  <li>Incorrect: We are going to site on bus.<br>
+                      Correct: We are going to site by bus.</li>
+
+                  <li>Incorrect: I am good in coding.<br>
+                      Correct: I am good at coding.</li>
+
+                  <li>Incorrect: We are going to a canteen on dinner.<br>
+                      Correct: We are going to a canteen for dinner.</li>
+
+                  <li>Incorrect: We are working in the project.<br>
+                      Correct: We are working on the project.</li></ul>
+
+          - content:            
+              - |
+                <b>Incorrect Use of Articles in a Sentence</b>
+              - image_url: m10/m10t1/Incorrect_Use_of_Articles_in_a_Sentence.jpg 
+
+              - |
+                <br>Incorrect: The India is a very beautiful country.<br>
+                Correct: India is a beautiful country.
+              
+      - title: Write
+        subtitle: Practice 1
+        tech: |
+          Tech - After final submission, highlight correct answers in green and wrong answers in red and then display the correct version.
+        uniq_id: eim5t1p1
+        type: fill_in_blanks_match_ans
+        compare_sentence: yes
+        chunks:
+          - instructions_as_text: |
+              Read the passage and choose the correct forms.
+            content:
+              - questions:                 
+                  - question: |
+                      Tara and Suhana were (two/too) $blank$ colleagues who were always there (for/to) $blank$ each other and (they're/their) $blank$ professional friendship had grown stronger over the years. Tara was always passionate about her family business while Suhana was (deep/deeply) $blank$ interested in technology and completed masters in Computer Science. Though they had different academic interests they had a lot of similarities (too/two) $blank$ . Whenever Tara needed someone to talk to, Suhana was (there/their) $blank$ to listen. And when Suhana needed help with her projects, Tara was always willing to lend (the/a) $blank$ hand. Though they had their (fair/fare) $blank$ share of disagreements, they always found a way to (bear/bare) $blank$ their souls and make up. Tara and Suhana's friendship was a shining example of how two people can be the best of friends, no matter what life (throughs/throws) $blank$ their way.
+                    ans:
+                    - Tara and Suhana were two colleagues who were always there for each other and their professional friendship had grown stronger over the years. Tara was always passionate about her family business while Suhana was deeply interested in technology and completed masters in Computer Science. Though they had different academic interests they had a lot of similarities too . Whenever Tara needed someone to talk to, Suhana was there to listen. And when Suhana needed help with her projects, Tara was always willing to lend a hand. Though they had their fair share of disagreements, they always found a way to bare their souls and make up. Tara and Suhana's friendship was a shining example of how two people can be the best of friends, no matter what life throws their way.
+                    bold_ans:
+                    - Tara and Suhana were <span style="background:lightgreen;">two</span> colleagues who were always there <span style="background:lightgreen;">for</span> each other and <span style="background:lightgreen;">their</span> professional friendship had grown stronger over the years. Tara was always passionate about her family business while Suhana was <span style="background:lightgreen;">deeply</span> interested in technology and completed masters in Computer Science. Though they had different academic interests they had a lot of similarities <span style="background:lightgreen;">too</span> . Whenever Tara needed someone to talk to, Suhana was <span style="background:lightgreen;">there</span> to listen. And when Suhana needed help with her projects, Tara was always willing to lend <span style="background:lightgreen;">a</span> hand. Though they had their <span style="background:lightgreen;">fair</span> share of disagreements, they always found a way to <span style="background:lightgreen;">bare</span> their souls and make up. Tara and Suhana’s friendship was a shining example of how two people can be the best of friends, no matter what life <span style="background:lightgreen;">throws</span> their way.  
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Write 
+        subtitle: Practice 2
+        uniq_id: eim5t1wp2
+        tech: |
+            Tech - After final submission, highlight correct answers in green and wrong answers in red and then display the correct version.
+        type: q_ans_drop_down
+        chunks:
+          - instructions_as_text: Make the right choice of words in the sentences.
+            content:
+              - questions:
+
+                  - question: 1. The team had to $select$ their approach after noticing a significant change in their productivity metrics.  
+                    ans:
+                    - The team had to alter their approach after noticing a significant change in their productivity metrics.
+                    bold_ans:
+                    - The team had to <span style="background:lightgreen;">alter</span> their approach after noticing a significant change in their productivity metrics.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - alter
+                    - altar
+
+                  - question: 2. During the $select$ meeting, they discussed the need to introduce a new channel through the existing communication platforms.
+                    ans:
+                    - During the board meeting, they discussed the need to introduce a new channel through the existing communication platforms.
+                    bold_ans:
+                    - During the left <span style="background:lightgreen;">board</span> meeting, they discussed the need to introduce a new channel through the existing communication platforms.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - board
+                    - bored
+
+                  - question: 3. The team analysed the $select$ of the new material on the structural integrity of the product.
+                    ans:
+                    - The team analysed the effect of the new material on the structural integrity of the product.
+                    bold_ans:
+                    - The team analysed the <span style="background:lightgreen;">effect</span> of the new material on the structural integrity of the product.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - affect
+                    - effect  
+
+                  - question: 4. The manager's $select$  helped the employee find more members to support the new project.
+                    ans:
+                    - The manager's counsel helped the employee find more members to support the new project.
+                    bold_ans:
+                    - The manager's <span style="background:lightgreen;">counsel</span> helped the employee find more members to support the new project. 
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - counsel 
+                    - council
+
+                  - question: 5. $select$ important to test the new software before implementing it.
+                    ans:
+                    - It's important to test the new software before implementing it.
+                    bold_ans:
+                    - <span style="background:lightgreen;">It's</span> important to test the new software before implementing it.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - It's
+                    - Its
+
+                  - question: 6. The laptop is $select$ the shelf next to the workstation.
+                    ans:
+                    - The laptop is on the shelf next to the window.
+                    bold_ans:
+                    - The laptop is <span style="background:lightgreen;">on</span> the shelf next to the window.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - in
+                    - "on"
+
+                  - question: 7. She needed to $select$  her idea to the clients to ensure it would be accepted.
+                    ans:
+                    - She needed to sell her idea to the clients to ensure it would be accepted.
+                    bold_ans:
+                    - She needed to <span style="background:lightgreen;">sell</span> her idea to the clients to ensure it would be accepted.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - sell
+                    - cell
+
+                  - question: 8. After the project $select$ they assessed the performance of every team member.
+                    ans:
+                    - After the project ceased, they assessed the performance of every team member.
+                    bold_ans:
+                    - After the project <span style="background:lightgreen;">You're</span>, they assessed the performance of every team member.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - ceased
+                    - seized
+
+                  - question: 9. The technician disassembled the device and inspected each $select$ for defects.
+                    ans:
+                    - The technician disassembled the device and inspected each piece for defects.
+                    bold_ans:
+                    - The technician disassembled the device and inspected each <span style="background:lightgreen;">piece</span> for defects.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - peace
+                    - piece  
+
+                  - question: 10. The testing results show that the issue lies $select$, in the software algorithm.
+                    ans:
+                    - The testing results show that the issue lies here, in the software algorithm.
+                    bold_ans:
+                    - The testing results show that the issue lies <span style="background:lightgreen;">here</span>, in the software algorithm.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - here
+                    - hear 
+
+      - title: Listen 
+        subtitle: Practice 3
+        uniq_id: eim5t1lp3
+        tech: |
+          Tech - Provide space for users to write. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version. 
+        type: listen-ans-q
+        instructions_as_text: Listen to the following local colloquialisms and write the global versions.
+        chunks:          
+          - listen_now: yes
+            audio_url: em10/em10t1/EM10_T1_R2.mp3
+            content:
+              - questions:
+                  - question: 1. Let's meet at 5:30 am in the morning.
+                    ans:
+                    - Let's meet at 5.30 am.
+                    grammar_check: yes 
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 2. The rain is going to come.
+                    ans:
+                    - It is going to rain.
+                    grammar_check: yes 
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 3. You should have got good communication skills.
+                    ans:
+                    - You should have good communication skills.
+                    grammar_check: yes 
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 4. Are you brother of Ravi?
+                    ans:
+                    - Are you Ravi's brother?
+                    grammar_check: yes 
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 5.  You're not in correct mental state.
+                    ans:
+                    - You're not in the right state of mind.
+                    grammar_check: yes 
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Speak
+        subtitle: Practice 4.1
+        uniq_id: eim5t1sp4
+        tech: |
+          Tech instructions - Grammar check 
+        capture_q_a: yes
+        type: speaking-on-a-topic
+        chunks:
+          - instructions_as_text: |
+              Let us explore Jargon. Speak about each of the topics given below with the help of jargon given for 60 seconds/8-10 sentences. Try to use at least 5 of the jargon given. 
+            content:
+              - questions:
+                  - question: |
+                      <b>Topic: A mobile gaming application</b></br>
+                      Jargon to use - 
+
+                    words:
+                    - design pattern 
+                    - User Interface(UI) 
+                    - prototype 
+                    - deployment 
+                    - bugs 
+                    - programming language 
+                    - algorithm 
+                    - database 
+                    - back-end 
+                    - push notifications 
+
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []                    
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 8
+                    no_of_words: 5
+                    multi_word_phrases: true
+                    record_time_limit_in_mins: 1
+
+      - title: Speak
+        subtitle: Practice 4.2
+        uniq_id: eim5t1sp4a
+        tech: |
+          Tech instructions - Grammar check 
+        capture_q_a: yes
+        type: speaking-on-a-topic
+        chunks:
+          - instructions_as_text: |
+              Let us explore Jargon. Speak about each of the topics given below with the help of jargon given for 60 seconds/8-10 sentences. Try to use at least 5 of the jargon given. 
+            content:
+              - questions:
+                  - question: |
+                      <b>Topic: Work -life balance</b><br>
+                      Jargon to use - 
+
+                    words:
+                    - Burnout 
+                    - Flextime 
+                    - Telecommuting 
+                    - Sabbatical 
+                    - Wellness Program 
+                    - Remote Work 
+                    - Core Hours 
+                    - Time Off 
+                    - Ergonomics 
+                    - Mindfulness
+                    
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []                    
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 8
+                    no_of_words: 5
+                    multi_word_phrases: true
+                    record_time_limit_in_mins: 1
+
+
+    closing:
+      <p>
+        <b>You have successfully completed Topic 1.<br>
+           All the best for Topic 2!</b></p>
+
+
+
+

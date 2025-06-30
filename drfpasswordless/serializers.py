@@ -10,6 +10,7 @@ from rest_framework.exceptions import ValidationError
 from drfpasswordless.models import CallbackToken
 from drfpasswordless.settings import api_settings
 from drfpasswordless.utils import validate_token_age, verify_user_alias
+from django.utils import timezone
 
 logger = logging.getLogger(__name__)
 User = get_user_model()
@@ -38,7 +39,6 @@ class AbstractBaseAliasAuthenticationSerializer(serializers.Serializer):
 
     def validate(self, attrs):
         alias = attrs.get(self.alias_type)
-
         if alias:
             # Create or authenticate a user
             # Return THem
@@ -57,23 +57,34 @@ class AbstractBaseAliasAuthenticationSerializer(serializers.Serializer):
                     user = User.objects.get(**{self.alias_type + "__iexact": alias})
                 except User.DoesNotExist:
                     user = None
-
                 # validate student data against appdeviceid
                 from org.models import Student
 
                 app_deviceid = attrs.get("app_deviceid")
                 mobile = attrs.get("mobile")
-
-                try:
-                    stu = Student.objects.get(ph=mobile)
-                    if stu.app_deviceid:
-                        if stu.app_deviceid != app_deviceid:
-                            msg = _("DeviceId and mobile combination is not matching.")
-                            raise serializers.ValidationError(msg)
-                except Student.DoesNotExist:
-                    # raise e
-                    msg = _("No account is associated with this alias.")
-                    raise serializers.ValidationError(msg)
+                email = attrs.get("email")
+                if self.alias_type == "email":
+                    try:
+                        stu = Student.objects.get(email=email)
+                        if stu.app_deviceid:
+                            if stu.app_deviceid != app_deviceid:
+                                msg = _("DeviceId and email combination is not matching.")
+                                raise serializers.ValidationError(msg)
+                    except Student.DoesNotExist:
+                        # raise e
+                        msg = _("No account is associated with this alias.")
+                        raise serializers.ValidationError(msg)
+                else:
+                    try:
+                        stu = Student.objects.get(ph=mobile)
+                        if stu.app_deviceid:
+                            if stu.app_deviceid != app_deviceid:
+                                msg = _("DeviceId and mobile combination is not matching.")
+                                raise serializers.ValidationError(msg)
+                    except Student.DoesNotExist:
+                        # raise e
+                        msg = _("No account is associated with this alias.")
+                        raise serializers.ValidationError(msg)
 
             if user:
                 if not user.is_active:
@@ -95,9 +106,9 @@ class EmailAuthSerializer(AbstractBaseAliasAuthenticationSerializer):
     @property
     def alias_type(self):
         return "email"
-
+    
     email = serializers.EmailField()
-
+    app_deviceid = serializers.CharField(validators=[], max_length=250)
 
 class MobileAuthSerializer(AbstractBaseAliasAuthenticationSerializer):
     @property
@@ -238,7 +249,13 @@ class CallbackTokenAuthSerializer(AbstractBaseCallbackTokenSerializer):
                     "is_active": True,
                 }
             )
-
+            # Check if the token is expired
+            token_age = (timezone.now() - token.created_at).total_seconds()
+            if token_age > api_settings.PASSWORDLESS_TOKEN_EXPIRE_TIME:
+                token.is_active = False
+                token.save()
+                msg = _("Token has expired.")
+                raise serializers.ValidationError(msg)
             if token.user == user:
                 # Check the token type for our uni-auth method.
                 # authenticates and checks the expiry of the callback token.
@@ -257,7 +274,10 @@ class CallbackTokenAuthSerializer(AbstractBaseCallbackTokenSerializer):
                     if success is False:
                         msg = _("Error validating user alias.")
                         raise serializers.ValidationError(msg)
-
+                # Deactivate the token after successful use
+                token.is_active = False
+                token.save()
+                
                 attrs["user"] = user
                 return attrs
 

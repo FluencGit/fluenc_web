@@ -8,7 +8,7 @@ from module.models import Industry
 from hostorg.models import StateProv
 
 
-from .models import Dept, Institution, InstSeqId, InstStatus, Sales
+from .models import Dept, Institution, InstSeqId, InstStatus, Sales, Student
 
 
 class CreateInstForm(forms.ModelForm):
@@ -162,3 +162,14 @@ class DeptForm(forms.Form):
 
 
 DeptFormset = formset_factory(DeptForm, extra=5)
+
+# class CustomModelChoiceField(forms.ModelChoiceField):
+#     def label_from_instance(self, student):
+#         return f"{student.roll_no} - {student.full_name}"
+    
+# class GenerateScannerForm(forms.Form):
+#     roll_no = CustomModelChoiceField(
+#         queryset=Student.objects.filter(paid_ind="np"),  # Fetch student roll numbers
+#         empty_label="Select a roll number",  # Default option
+#         widget=forms.Select(attrs={'class': 'form-control'}),
+#     )

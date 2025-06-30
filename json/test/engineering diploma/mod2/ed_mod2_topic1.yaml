@@ -1,0 +1,382 @@
+mod: Module 2
+uniq_id: edm2
+topics:
+- uniq_id: edm2t1
+  order: 1
+  name: Topic 1
+  title: Story of English- English vs other languages
+  tech: |
+    Topic starts with these three questions popping up one after the other. No video on this topic. The users will have to write the answer. Once they are done the right answers will be shown
+  sections:
+  - uniq_id: edm2t1q1
+    tech: display the questions after they answer with the correct answers
+    instructions_as_text: Answer these simple questions about English?
+    type: question_ans_freeflow
+    title: Read
+    capture_q_a: no
+    chunks:
+      - content:
+          - questions:
+
+              - question: <b>Which is the easiest language in the world?</b>
+                ans: 
+                - Spanish is the easiest language to learn in the world, the second being English.
+                user_ans: []
+              - question: <b>Where did English originate?</b>
+                ans: 
+                - West Germany
+                user_ans: []
+              - question: <b>Why do you think English is difficult?</b>
+                ans: 
+                - Let us listen to the story of English to decide whether English is easy or not.
+                user_ans: []
+  
+  - uniq_id: edm2t1in
+    title: Story of English
+    type: intro_video
+    chunks:
+      - video_url: m2/m2t1/M2T1.mp4
+        voiceover: |
+      
+  - uniq_id: edm2t1r2
+    type: text-reading
+    title: Read
+    subtitle:
+    tech: Tech - Coloured boxes
+    instructions_as_text: Basic components of Language
+    chunks:
+
+      - content:
+
+          - table:
+              -
+                - image_url: ed2/m2t1/Grammar_image_2.jpeg
+                  text: <b>Grammar</b>
+                - image_url: ed2/m2t1/Vocabulary_image_1.jpeg
+                  text: <b>Vocabulary</b>
+
+                - image_url: ed2/m2t1/Vocal_Articulation_image_2.jpeg
+                  text: <b>Vocal Articulation</b>
+
+          - |
+            <ul>
+             <li>Learning a language begins with using grammar correctly. This helps you share your message clearly and avoid mistakes. To do this, you need to know parts of speech, tenses, and articles.</li>
+             <li>Vocabulary is important because it helps you say what you want. In writing, it is even more important because it is permanent. You can grow your vocabulary by learning one new word every day, understanding its meaning, and making sentences with it. Start practicing with friends and family, then use it regularly.</li>
+             <li>Grammar and vocabulary are the basics, but speaking clearly is also important. What you say and how you say it matters. This includes how you pronounce words, your tone and volume.</li>
+             <li>Start with simple sentences and practice. Step by step, you will improve.</li>
+             <li><em>This means we have to understand sentence syntax and expression first.</em></li></ul>
+
+      - content:  
+          - image_url: ed2/m2t1/sentence_image_1.jpeg
+            text: |
+              <p><b>Sentence Syntax</b>
+              <ul>
+               <li>A group of words that makes complete sense, is called a sentence.</li>
+               <li>Syntax is the way in which words and punctuation are used and arranged to form sentences.</li>
+               <li>Syntax in English is how words and phrases are arranged to give a certain meaning.</li></ul>
+              Changing the position of even one word, changes the meaning of the entire sentence. 
+              <br>              
+              <b>For example:</b>
+              <ul><li>Only Kavitha speaks Kannada.</li>
+                  <li>Kavitha speaks only Kannada.</li></ul>
+              Do you see how the meaning changes?</p>
+
+      - content:
+         - text: |
+            <ul><li><b>Every Sentence has two parts:</b></li>
+                <ul><li>The part which names the person or the thing we are speaking about is called the Subject of the sentence.</li>
+                    <li>The part that tells something about the subject is called the Object of the sentence.</li>
+                    <li>The Subject usually comes first but occasionally it is put after Object.</li>
+                    <li>The Verb denotes action in a sentence.</li></ul></ul>
+            <p><b>In English the basic syntax is</b>
+              <ul><li>SVO – Subject-Verb-Object</li></ul>
+              <b>In most other languages it is</b>
+              <ul><li>SOV – Subject-Object-Verb</li></ul></p>
+
+      - content:
+         - text: |
+            <br>
+            <b>These basic rules of syntax are important for constructing simple sentences correctly.</b>
+            <ol>
+             <li>Most sentences require a subject and a verb. However, there are exceptions that you will soon learn.</li>
+             <li>Any sentence has one main idea. If there are two then they should become two sentences.</li>
+             <li>Remember, Subject, verb and then object.</li></ol>
+            <b>Basic English Sentence Pattern:</b>
+            <br>
+            <i>Subject + Verb + Object pattern</i>
+        
+        
+      - content:
+
+          - image_url: ed2/m2t1/Karthik_hit_Babu_image_1.jpeg
+            text: |
+              <br>
+              <b>Examples:</b>
+              <br>
+              Karthik hit Babu.
+              <ul>
+               <li>Subject = Karthik</li>
+               <li>Verb = hit</li>
+               <li>Object = Babu</li></ul>
+      - content:    
+          - image_url: ed2/m2t1/Ruby_eats_oranges_image_3.jpeg
+            text: |
+              <br>
+              Ruby eats oranges.
+              <ul>
+               <li>Subject = Ruby</li>
+               <li>Verb = eats</li>
+               <li>Object = oranges</li></ul>
+               Some verbs can be followed by two objects without an ‘and' connecting them. One of these objects is called the ‘direct object' and the other the ‘indirect object'.
+
+      - content:
+         - text: |
+            <br>
+            <b>Sentence containing both direct object and indirect object the pattern:</b> 
+            <br>
+            <i>Subject + Verb + Indirect Object + Direct Object</i>
+            <br>
+            <p><b>Example:</b><br>
+               I gave my friend a birthday present
+            <ul>
+             <li>Subject = I</li>
+             <li>Verb = gave</li>
+             <li>Indirect Object = my friend</li>
+             <li>Direct Object = a birthday present</li></ul>
+            So every complete sentence contains two parts: a subject and a predicate. The subject is what (or whom) the sentence is about. The predicate tells something about the subject. The predicate of the sentence contains the verb.          
+            <b>Example:</b> 
+            <ol>
+             <li>The sun (subject) / was shining brightly (predicate).</li>
+             <li>The dogs (subject) / were barking loudly (predicate).</li></ol></p>
+
+  - uniq_id: edm2t1p1
+    title: Write
+    subtitle: Practice 1
+    instructions_as_text: Identify the Subject and Predicate by dragging and dropping into the correct boxes.
+    tech: Users can colour the subject in green and predicate in blue
+    type: identify-subject-predicate
+    capture_q_a: yes
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. The students / worked on a robotics project.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - subject: The students
+                  predicate: worked on a robotics project.
+              - question: 2. The engineering team /  presented their prototype to the professor.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - subject: The engineering team
+                  predicate:  presented their prototype to the professor.
+              - question: 3. Ravi / discussed circuit designs with his friends.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - subject: Ravi 
+                  predicate: discussed circuit designs with his friends.
+              - question: 4. Niveditha / studied the blueprint for her mechanical project.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - subject: Niveditha
+                  predicate: studied the blueprint for her mechanical project.
+              - question: 5. The group / tested the software for bugs.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - subject: The group
+                  predicate: tested the software for bugs.
+              - question: 6. High soared / the drone prototype
+                user_ans: []
+                is_correct: ''
+                ans:
+                - subject: the drone prototype
+                  predicate: High soared 
+              - question: 7. The teacher / explained the lesson clearly.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - subject: The teacher
+                  predicate: explained the lesson clearly.
+              - question: 8. The sun / shines brightly in the morning.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - subject: The sun
+                  predicate: shines brightly in the morning.
+              - question: 9. The children / played football in the park.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - subject: The children
+                  predicate: played football in the park.
+              - question: 10. On the table lay / the project report
+                user_ans: []
+                is_correct: ''
+                ans:
+                - subject: the project report
+                  predicate: On the table lay
+  - uniq_id: edm2t1wp2
+    title: Write
+    subtitle: Practice 2
+    instructions_as_text: Rearrange the words using drag and drop in correct order to make complete sentences.
+    tech: Drag and drop and once done highlight errors and show right version
+    type: rearrange-sentence
+    capture_q_a: yes
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. electrical systems. / Mark designs / and develops
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Mark designs and develops electrical systems.
+              - question: 2. the robbers yesterday. / The police / caught
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The police caught the robbers yesterday.
+              - question: 3. our teacher. / like / We
+                user_ans: []
+                is_correct: ''
+                ans:
+                - We like our teacher.
+              - question: 4. company. / in an EdTech / works / Ratan
+                user_ans: []
+                is_correct: ''
+                ans:
+                -  Ratan works in an EdTech company.
+              - question: 5. called a meeting. / manager / The project
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The project manager called a meeting.
+              - question: 6. The students / the / problems. / have solved
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The students have solved the problems.
+              - question: 7. an IOS app. / Ram / has developed
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Ram has developed an IOS APP.
+              - question: 8. share market. / My boss / follows the
+                user_ans: []
+                is_correct: ''
+                ans:
+                - My boss follows the share market.
+              - question: 9. technical / Nancy / has designed / products.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Nancy has designed technical products.
+              - question: 10. The team / the review. / has updated
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The team has updated the review.
+  - uniq_id: edm2t1lp3
+    title: Listen
+    subtitle: Practice 3
+    type: complete-story
+    tech: Once the user clicks on the listen button they can listen to the story. They listen more than once. After one listen, the complete story here box below pops up. They can write there and submit. Any grammatical errors will be highlighted and it will remain there in red for a few seconds. Then it will auto correct and the correct version will pop up.
+    score: 0
+    chunks:
+    - instructions_as_text: |
+        Listen to the story being narrated. It is incomplete. Use at least five correct sentences based on what you have learnt and complete the story. You can listen multiple times. Make sure that you use the right syntax.
+      audio_url: em2/em2t1/EM2_T1_R2.mp3
+      type: listen_now
+      listen_now: yes
+      voiceover: |
+        Once upon a time, there was a small village nestled in the midst of a beautiful valley. The village was home to a group of people who were known for their simple and self-sustaining life. One day, a traveller happened to wander into the village. The traveller was a curious person who loved to explore new places and learn about the people and their way of life. As the traveller entered the village, he was greeted warmly by the villagers. As the days went on, the traveller noticed that the village had an unusual ritual. Every night, as the sun set behind the mountains, the villagers would gather around a big fire.
+    - instructions_as_text:
+      capture_audio: yes
+      content:
+
+        - questions:
+            - question: Write here to complete the story in your own words.
+              ans: []
+              user_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []
+              is_correct: ''
+              write_here: yes
+              no_of_sentences: 5
+              grammar_check: yes
+              
+  - uniq_id: edm2t1sp4
+    tech: |
+      show the words in boxes of 5 at one time with scrolling, give them a space to write before they speak. Allow 3 to 4 practice before final submission. Any grammatical errors will be highlighted and it will remain there in red for a few seconds. Then it will auto correct and the correct version will pop up
+    title: Speak
+    subtitle: Practice 4
+    type: speaking-on-a-topic
+    capture_audio: yes
+    capture_q_a: yes
+    score: 0
+    instructions_as_text_and_voiceover: |
+      Read the words listed below. Once you are ready, you have to speak about any topic of your choice for 60 seconds using at least 10 of the 25 words listed. Make sure you use the space below to write down before you speak.
+      Click on the speak now button to record your speech. You can practice 3 times and listen to your voice, before the final submission. 
+
+    chunks:
+      - content:
+          - questions:
+              - question:
+                write_here: yes
+                speak_now: yes
+                grammar_check: yes
+                record_time_limit_in_mins: 1
+                no_of_retries: 3
+                no_of_words: 10
+                multi_word_phrases: true
+                no_times_recorded: 0
+                words:
+                - Class
+                - Assignment
+                - Exam
+                - Notes
+                - Teacher
+                - Group
+                - Study
+                - Break
+                - Lunch
+                - Friend
+                - Topic
+                - Doubt
+                - Lecture
+                - Homework
+                - Question
+                - Answer
+                - Practice
+                - Time
+                - Schedule
+                - Help
+                - Library
+                - Session
+                - Discussion
+                - Presentation
+                - Problem
+
+                ans: []
+                user_ans: []
+                user_audio_1_url: ''
+                user_audio_2_url: ''
+                user_audio_3_url: ''
+                user_audio_final_url: ''
+                user_audio_final_to_text: []
+                grammar_checked_ans: []
+                is_correct: ''
+
+  closing: |
+    <p>
+      <b>You have successfully completed Topic 1.</b><br>
+      <b>All the best for Topic 2!</br></b></p>

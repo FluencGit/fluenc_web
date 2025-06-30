@@ -20,6 +20,11 @@ from hostorg.models import Sales, StateProv, Taxclass, Gst, HostAdm
 from module.models import Industry
 
 import logging
+import os
+from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator
+from PIL import Image
+from django.utils.timezone import now
 
 logger = logging.getLogger(__name__)
 
@@ -168,7 +173,7 @@ class Institution(TitleSlugDescriptionModel, TimeStampedModel):
     # phone number field
     ph = models.CharField(max_length=50, blank=True, null=True)
     # custom path
-    logo = models.ImageField(upload_to="inst_logo/", blank=True, null=True)
+    logo = models.ImageField(upload_to="inst_logo/", blank=True, null=True, validators=[FileExtensionValidator(allowed_extensions=["jpg","jpeg", "png", "webp"])])
     domains = models.ManyToManyField(Industry, blank=True)
     uniq_id = models.CharField(max_length=50, blank=True, null=True, unique=True)
 
@@ -314,6 +319,25 @@ class Institution(TitleSlugDescriptionModel, TimeStampedModel):
         self.domains.set(domains)
 
         self.logo.save(logo.name, logo)
+    
+    def clean(self):
+        super().clean()
+
+        if self.logo:
+            max_file_size = 204800  # 200 KB (200 * 1024 = 204800 bytes)
+            if self.logo.size > max_file_size:
+                raise ValidationError(f"Logo size must not exceed 200 KB. Current size: {self.logo.size // 1024} KB.")
+
+            try:
+                image = Image.open(self.logo)
+                width, height = image.size
+                if width > 720 or height > 240:
+                    raise ValidationError(
+                        f"Logo dimensions must not exceed 720×240 px. Current dimensions: {width}×{height} px."
+                    )
+            except Exception as e:
+                raise ValidationError(f"Invalid image file. Ensure the logo is a valid image format. Error: {e}")
+
 
     class Meta:
         verbose_name = "Institution"
@@ -340,6 +364,7 @@ class Dept(TitleSlugDescriptionModel, TimeStampedModel):
         blank=True,
         null=True,
     )
+    duration_in_days = models.PositiveSmallIntegerField(default=0)
     history = HistoricalRecords()
 
     class Meta:
@@ -562,6 +587,18 @@ class StudentManager(models.Manager):
 
         return len(new_stus), len(fin_upd_stus)
 
+class CashPayments(models.Model):
+    student = models.ForeignKey('Student', on_delete=models.SET_NULL, null=True, blank=True,related_name="cash_payments")
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    created_at = models.DateTimeField(default=now)
+    full_name = models.CharField(max_length=255)
+    email = models.EmailField(blank=True, null=True)
+    ph = models.CharField(max_length=50, blank=True, null=True, unique=True)
+    roll_no = models.CharField(max_length=50, blank=True, null=True)
+    class Meta:
+        verbose_name = "Cash Payment"
+        verbose_name_plural = "Cash Payments" 
+    
 
 class Student(TimeStampedModel):
     objects = StudentManager()
@@ -621,7 +658,7 @@ class Student(TimeStampedModel):
     playerid = models.CharField(max_length=250, blank=True, null=True)
     is_sim_verified = models.BooleanField(default=False, blank=True, null=True)
     is_intro_video = models.BooleanField(default=False, blank=True, null=True)
-    # device_token = models.CharField(max_length=255, null=True, blank=True)  # FCM token
+    device_token = models.CharField(max_length=255, null=True, blank=True)  # FCM token
     # on placing order, update this to pp
     paid_ind = models.CharField(
         choices=[
@@ -633,24 +670,22 @@ class Student(TimeStampedModel):
         null=True,
         default="np",
     )
-    # PAYMENT_TYPE_CHOICES = [
-    #     ('none', 'None'),
-    #     ('cash', 'Cash'),
-    #     ('razorpay', 'Razorpay'),
-    #     ('cheque_netbanking', 'Cheque/Netbanking'),
-    #     ('scanner', 'Scanner')
-    # ]
+    PAYMENT_TYPE_CHOICES = [
+        ('none', 'None'),
+        ('cash', 'Cash'),
+        ('razorpay', 'Razorpay'),
+        ('cheque_netbanking', 'Cheque/Netbanking'),
+        ('scanner', 'Scanner')
+    ]
     
-    # payment_type = models.CharField(
-    #     choices=PAYMENT_TYPE_CHOICES,
-    #     max_length=20,
-    #     default='none',
-    #     blank=True,
-    #     null=True
-    # )
-    # payment_amount = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)    # otp fields
-    # otp = models.CharField(max_length=6, null=True, blank=True)
-    # otp_timestamp = models.DateTimeField(null=True, blank=True)
+    payment_type = models.CharField(
+        choices=PAYMENT_TYPE_CHOICES,
+        max_length=20,
+        default='none',
+        blank=True,
+        null=True
+    )
+    payment_amount = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)    # otp fields
     # course duration
     start_dt = models.DateField(blank=True, null=True)
     end_dt = models.DateField(blank=True, null=True)
@@ -662,6 +697,14 @@ class Student(TimeStampedModel):
     )
 
     history = HistoricalRecords()
+
+    def save(self, *args, **kwargs):
+        """Automatically calculate and store the duration in days."""
+        if self.start_dt and self.end_dt:
+            self.duration_in_days = (self.end_dt - self.start_dt).days
+        else:
+            self.duration_in_days = 0  
+        super().save(*args, **kwargs)
 
     def prepare_upload(self, course_duration):
         today = datetime.now().date()
@@ -907,7 +950,7 @@ class Order(TimeStampedModel):
         blank=True,
         null=True,
     )
-    # qr_id = models.CharField(max_length=50, blank=True, null=True)
+    qr_id = models.CharField(max_length=50, blank=True, null=True)
     class Meta:
         verbose_name = "Order"
         verbose_name_plural = "Orders"
@@ -955,12 +998,32 @@ class StuFileUpload(TimeStampedModel):
     mod_uniq_id = models.CharField(max_length=20)
     topic_uniq_id = models.CharField(max_length=20)
     section_uniq_id = models.CharField(max_length=20, blank=True, null=True)
+    # previous logic for file uploading
+    # def upload_audio_file(self, file_data):
+    #     import base64
+    #     from django.core.files.base import ContentFile
 
-    def upload_audio_file(self, file_data):
-        import base64
+    #     fmt, audio_str = file_data.split(";base64,")
+    #     ext = fmt.split("/")[-1]
+    #     parts = [
+    #         self.student.roll_no,
+    #         self.mod_uniq_id,
+    #         self.topic_uniq_id,
+    #         self.section_uniq_id,
+    #         str(self.seq),
+    #     ]
+    #     file_path = "_".join([p for p in parts if p])
+    #     file_name = f"{file_path}.{ext}"
+    #     audio_file = ContentFile(base64.b64decode(audio_str), name=file_name)
+    #     self.audio.save(file_name, audio_file)
+    #     self.save()
+    def upload_audio_file(self, audio_bytes, file_data):
         from django.core.files.base import ContentFile
 
-        fmt, audio_str = file_data.split(";base64,")
+        """
+        Saves the decoded audio file to the specified location.
+        """
+        fmt, _ = file_data.split(";base64,")
         ext = fmt.split("/")[-1]
         parts = [
             self.student.roll_no,
@@ -971,10 +1034,14 @@ class StuFileUpload(TimeStampedModel):
         ]
         file_path = "_".join([p for p in parts if p])
         file_name = f"{file_path}.{ext}"
-        audio_file = ContentFile(base64.b64decode(audio_str), name=file_name)
+        audio_file = ContentFile(audio_bytes, name=file_name)
         self.audio.save(file_name, audio_file)
         self.save()
-
+        
+    def get_file_path(self):
+        if settings.USE_SPACES:
+            return self.audio.url  # URL for cloud storage
+        return self.audio.path  # Local file path
     class Meta:
         verbose_name = "Student File Upload"
         verbose_name_plural = "Student File Uploads"
@@ -1304,7 +1371,7 @@ UserMdl = get_user_model()
 class ChangeNotify(TimeStampedModel):
     # desc = models.CharField(max_length=255)
     desc = models.TextField()
-    user = models.ForeignKey(UserMdl, on_delete=models.PROTECT)
+    user = models.ForeignKey(UserMdl, on_delete=models.CASCADE)
 
     class Meta:
         verbose_name = "Change Notify"
@@ -1321,7 +1388,7 @@ class SuAdmChangeNotify(TimeStampedModel):
         default="new",
     )
 
-    notify = models.ForeignKey(ChangeNotify, on_delete=models.PROTECT)
+    notify = models.ForeignKey(ChangeNotify, on_delete=models.CASCADE)
     host_adm = models.ForeignKey(HostAdm, on_delete=models.PROTECT)
 
     class Meta:

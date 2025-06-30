@@ -1,0 +1,262 @@
+mod: Module 2
+uniq_id: eim2
+topics:
+- uniq_id: eim2pv
+  order: 4
+  title: Pronunciation and Vocabulary
+  name: Pronunciation & Vocabulary
+  sections:
+  - uniq_id: eim2pvr1
+    type: text-reading
+    title: Pronunciation tip
+    chunks:
+    - instructions_as_text: Tone and expression of words
+      content: |
+        <p>
+        Tone - It's not what you say but how you say it.<br>
+        For a linguist,  TONE is the quality of sound.<br>
+        But in general terms Tone, is an attitude toward a subject or an audience.<br>
+        Tone is generally conveyed through the choice of words, intonation or the viewpoint of the speaker on a particular subject.<br>
+        Your tone can convey Anger, Impatience, Dominance, Enthusiasm and many more emotions.
+        <br>
+        A tone is an attitude that is immediately apparent. In writing it is only through your words and style that you can convey the right tone. For example words like happy, laughter,
+        Tones can be...Light hearted, Ironic, Serious, Flippant, Threatening, Pessimistic and more…</p>
+
+    - audio_url: em3/em3pv/EM3_PVR1.mp3
+      listen_now: yes
+      voiceover: |
+        <p>Let's see how the same word 'hello' is pronounced in different tones depending on the situation.
+
+        <ul><li>Hello-[stereotype as in a telephonic greeting]</li>
+                <li>Hello- [Is anyone there?]</li>
+                <li>Hello- [I've found it]</li>
+                <li>Hello- [here we go again]</li>
+                <li>Hello- [Surprised to meet someone]</li>
+                <li>Hello- [greeting a friend]</li></ul></p>
+
+  - title: Pronunciation tip
+    uniq_id: eim2pvr2
+    instructions_as_text: Pitch and Volume of a speech
+    type: text-reading
+    chunks:
+      - content: |
+          <br>Let us understand Pitch and Volume of a speech by understanding the differences between them.              
+          <ul>
+            <li>Pitch refers to the high or low sound of your voice, while volume refers to how loud or soft you speak.</li>
+            <li>By changing your pitch and volume, you can highlight specific words, express various emotions, and make your speech more interesting.</li>
+            <li>Pitch is determined by how quickly or slowly your vocal cords vibrate, while volume is affected by the size of the sound waves you create.</li>
+            <li>It can affect the impact of your message and the way it is perceived by others.</li>
+            <li>Loud sounds have larger sound waves and are typically associated with strong emotions or emphasis, while soft sounds have smaller sound waves and may suggest calmness or<br> subtlety.</li>
+            <li>The volume of your speech can be adjusted to suit the situation, convey the appropriate tone, and maintain the listener's interest.</li></ul>
+
+                
+  - uniq_id: eim2pvr3 
+    title: Pronunciation tip
+    type: audio_bytes
+    chunks:
+
+      - instructions_as_text: Lets see some example for pitch and volume of a sentence and the outcome of it
+        audio_url: em5/em5pv/EM5_PVR1.mp3
+        listen_now: yes
+        voiceover: |
+              <ul>
+               <li>High pitch - "Saritha spoke in a high voice to show how excited she was about her upcoming trip to Paris."</li>
+               <li>Low Pitch - "Salman lowered his voice to sound more powerful and in control while he was giving his presentation."</li>
+               <li>Low Volume - "Prema spoke very quietly so that only her friend could hear her secret."</li>
+               <li>High Volume - "When he saw the fire spreading, he yelled at the top of his lungs so that everyone could hear and evacuate the building immediately."</li>
+               <li>Increased volume - "She talked in a flat voice but got louder to make sure everyone understood the urgency of the situation."</li></ul>
+
+
+  - title: Vocabulary Tip
+    uniq_id: eim2pvr5
+    instructions_as_text: Context Cues
+
+    type: text-reading
+    capture_q_a: yes
+    chunks:
+      - content: |
+          <br>Context clues are hints found within a sentence, paragraph, or passage that a reader can use to<br> understand the meanings of new or unfamiliar words. By paying attention to these clues, we can<br> understand what the speaker means even if we don't know every word they use.
+
+          <br>They can be in form of,
+          <ul>
+            <li><u>Definition</u> - The word may be defined in the sentence.<br>
+              Example: The speaker's words were <b>intelligible,</b> easy to understand, and crisp.<br>
+              The word "intelligible" is defined here as "easy to understand".</li>
+
+            <li><u>Example</u> - To protect our network from unauthorised access, we installed a robust <b>firewall</b> that blocks suspicious traffic and allows only trusted connections.<br>
+              Here the meaning of the word  ‘‘Firewall’’ is easy to understand with the help of example/explanation of ‘‘block suspicious traffic, allow trusted connection’’.</li>
+
+            <li><u>Synonym</u> - There may be a clue word that means the same in the sentence or paragraph<br>
+              Example: To ensure the security of sensitive data, the IT department uses <b>encryption, or scrambling techniques</b> to make the information unreadable to unauthorised users.<br>
+              The word “Encryptions” means “Scrambling techniques.”</li>
+
+            <li><u>Antonym</u> - There may be an opposite word that means the same in the sentence or<br> paragraph to help the reader<br>
+              Example: The project manager set a strict <b>deadline</b> or the completion of the proposal, but due to unforeseen circumstances, they had to request an <b>extension</b> to ensure thorough preparation.<br>
+              Here the word “extension” means the opposite of “deadline.”</li>
+          </ul>
+
+  - uniq_id: eim2pvr4
+    title: Vocabulary Tip
+    type: text-reading
+    chunks:
+      - instructions_as_text: What is a root word?
+        content:
+
+          - |
+            <p>A basic word to which affixes (prefixes and suffixes) are added is called a root word because it forms the basis of a new word. The root word is also a word in its own right. For example, the word ‘lovely' consists of the word ‘love' and the suffix ‘ly'.
+            <b>Refer examples given below:</b></p>
+          - table:
+              -
+                - |
+                  <b>Auto</b>
+                  Automatic
+                  Autosave
+                - |
+
+                  Deepa owns an automatic car.
+                  This program is autosaved.
+              -
+                - |
+                  <b>Act</b>
+                  Action
+                  React
+                - |
+
+                  Rahul decided that the project situation demanded immediate action.
+                  Shruthi’s seniors advised her not to react to negative comments at her work place.
+              -
+                - |
+                  <b>Tele</b>
+                  Telecommute
+                  Teleconference
+                - |
+
+                  Due to the new company policy, employees are encouraged to telecommute at least two days a week to reduce office congestion.
+                  The team set up a teleconference with the client to discuss the project updates and address any concerns
+              -
+                - |
+                  <b>Mech</b>
+                  Mechanism
+                  Mechatronics
+                - |
+
+                  The team is working on improving the mechanism of the new product to enhance its efficiency and durability. 
+                  The field of mechatronics is used to develop advanced systems such as robots
+
+      - instructions_as_text: What is a word tree?
+        tech: |
+          Tech - Create a word tree UI, refer the image given below
+        content:
+          - image_url: m3/m3pv/Word_tree_PV_Module3.png
+
+            text: |
+              <p>A Word Tree is a handy graphic organiser designed to generate words that include a Latin root. Prefixes, roots and suffixes can be combined in multiple ways to create new words.
+              <br>Example: Multi
+              <ul><li>Multi -tiered -The company implemented a multi-tiered approach to customer support, ensuring that inquiries are handled efficiently at various levels of complexity.</li>
+              <li>Multi-skilled-"His role as a multi-skilled technician requires him to troubleshoot, repair, and maintain a wide range of equipment."</li>
+              <li>Multinational -  Faizal's dream is to work as an engineer in a multinational company.</li>
+              <li> Multi-disciplinary- She manages a multi-disciplinary team consisting of engineers, designers, and analysts to deliver comprehensive solutions to clients.</li></ul></p>
+      - instructions_as_text: How do we use root words to improve our vocabulary?
+        content: |
+          <p>Root words can help you to break down large, new words into smaller units to discover their meanings. Learning just one root word can help you understand several words in English. So, by learning just 20 or 30 root words, you can expand your English vocabulary to include hundreds of new words.</p>
+
+
+  - uniq_id: eim2pvp1
+    title: Vocabulary Tip
+    instructions_as_text: |
+      Create three more new words using the roots given below. Two words have been provided for your reference.
+    type: form_words_from_root
+    chunks:
+      - content:
+          - questions:
+              - question:
+                card:
+                  Word_1: Tracer
+                  Word_2: Extract
+                  Word_3: $input$
+                  Word_4: $input$
+                  Word_5: $input$
+                  Root_word: trac
+                  
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                grammar_check: yes
+
+
+              - question:
+                card:                  
+                  Word_1: Electronics
+                  Word_2: Electrode
+                  Word_3: $input$
+                  Word_4: $input$
+                  Word_5: $input$
+                  Root_word: Electr
+
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                grammar_check: yes
+
+              - question:
+                card:                  
+                  Word_1: Binary
+                  Word_2: Bilingual
+                  Word_3: $input$
+                  Word_4: $input$
+                  Word_5: $input$
+                  Root_word: Bi
+
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                grammar_check: yes
+
+              - question:
+                card:                  
+                  Word_1: Collaborate
+                  Word_2: Coexist
+                  Word_3: $input$
+                  Word_4: $input$
+                  Word_5: $input$
+                  Root_word: Co
+
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                grammar_check: yes
+
+
+  - uniq_id: eim2pvd
+    instructions_as_text: |
+      Look at these words below. Let's first learn the meaning and then pronounce them correctly.
+    tech: |
+      Highlight the background of each particular row for 5 seconds when a specific word is being spoken.
+    type: dictionary
+    title: Listen
+    chunks:
+      - content:
+          - cards:
+              - word: Circuit
+                meaning: Path for electric current to flow through a system or device.
+                pronun:
+                  audio_url: m3/m3pv/E_M3_PV_Word_2.mp3
+                  text: |
+                    <b>Cir</b>cuit
+                ex: Circuit board is a crucial component of the electronic device.
+
+              - word: Equation
+                meaning: A mathematical statement that shows the equality of two expressions.
+                pronun:
+                  audio_url: m3/m3pv/E_M3_PV_Word_3.mp3
+                  text: |
+                    E<b>qua</b>tion
+                ex: Jonita solves all the equations with ease.
+
+              - word: Flippant
+                meaning: Not showing a serious or respectful attitude.
+                pronun:
+                  audio_url: m3/m3pv/E_M3_PV_Word_1.mp3
+                  text: |
+                    <b>Flip</b>pant
+                ex: Ram gave him a flippant answer.

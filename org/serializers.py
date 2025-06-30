@@ -1,9 +1,9 @@
 from datetime import datetime, timedelta
 from django.db import transaction
 from rest_framework import serializers
-
+from rest_framework.exceptions import ValidationError
 from hostorg.models import StateProv, Taxclass, TermsAndCond, Manual
-
+from django.db.models.functions import JSONObject, Upper, Lower
 from .models import (
     Dept,
     Institution,
@@ -17,7 +17,10 @@ from .models import (
     StuTopicAssess,
 )
 
-
+from rest_framework.exceptions import ValidationError
+from django.utils.translation import gettext_lazy as _
+from datetime import timedelta
+from django.utils import timezone
 class ManualSerializer(serializers.ModelSerializer):
     class Meta:
         model = Manual
@@ -222,6 +225,8 @@ class StudentSerializer(serializers.ModelSerializer):
             "start_dt",
             "end_dt",
             "paid_ind",
+            "payment_type",
+            "payment_amount",
             "duration_in_days",
             "is_intro_video",
             "created",
@@ -471,7 +476,7 @@ class OrderTaxLineSerializer(serializers.ModelSerializer):
 
 class PlaceOrderSerializer(serializers.ModelSerializer):
     shp_same_as_blg = serializers.BooleanField(default=False)
-
+    payment_type = serializers.CharField(required=False, allow_null=True, write_only=True)
     blg_line2 = serializers.CharField(required=False, allow_blank=True)
     shp_line1 = serializers.CharField(required=False)
     shp_line2 = serializers.CharField(required=False, allow_blank=True)
@@ -517,6 +522,8 @@ class PlaceOrderSerializer(serializers.ModelSerializer):
             "razorpay_payment_id",
             "razorpay_signature",
             "tax_split",
+            "payment_type",
+            "qr_id",
         ]
         read_only_fields = [
             "student",
@@ -529,6 +536,8 @@ class PlaceOrderSerializer(serializers.ModelSerializer):
             "razorpay_order_id",
             "razorpay_payment_id",
             "razorpay_signature",
+            "paid_ind",
+            "qr_id"
         ]
 
     @transaction.atomic
@@ -552,7 +561,18 @@ class PlaceOrderSerializer(serializers.ModelSerializer):
         splits = self.validated_data.pop("tax_split")
         # print("splits", splits)
 
-        order = Order.objects.create(**self.validated_data)
+        # order = Order.objects.create(**self.validated_data)
+        # Check if an order exists for this student
+        student = self.validated_data.get("student")
+        order, created = Order.objects.update_or_create(
+            student=student,
+            defaults=self.validated_data
+        )
+
+        # Clear and re-add order tax lines if updating
+        if not created:
+            order.tax_split.all().delete()  # Assuming a related_name of 'tax_split' in Order model for tax lines
+
 
         # print("validated_data", self.validated_data)
 
@@ -584,12 +604,21 @@ class UpdatePaymentSerializer(serializers.ModelSerializer):
             "razorpay_signature",
             # "razorpay_payment_err",
         ]
-
     @transaction.atomic
     def save(self, **kwargs):
         # update course duration and payment status ***
         student = kwargs.get("student")
-        duration_in_days = kwargs.get("duration_in_days")
+        duration_in_days = 0
+        try:
+            dept = Dept.objects.get(title=student.dept, institution=student.institution)
+            if dept.duration_in_days > 0:
+                duration_in_days= dept.duration_in_days 
+            else:
+                duration_in_days=kwargs.get("duration_in_days")
+        except Dept.DoesNotExist:
+            pass
+
+        final_price = kwargs.get("final_price")
         today = datetime.now().date()
         end_dt = today + timedelta(days=duration_in_days)
         Student.objects.filter(id=student.id).update(
@@ -597,8 +626,9 @@ class UpdatePaymentSerializer(serializers.ModelSerializer):
             end_dt=end_dt,
             duration_in_days=duration_in_days,
             paid_ind="pp",
+            payment_type = "razorpay",
+            payment_amount = final_price
         )
-
         txn_id = self.validated_data.pop("txn_id")
         Order.objects.filter(student=student, txn_id=txn_id).update(
             **self.validated_data
@@ -627,3 +657,20 @@ class UpdatePaymentErrSerializer(serializers.ModelSerializer):
         Order.objects.filter(student=student, txn_id=txn_id).update(
             **self.validated_data
         )
+        
+class devicetoken(serializers.Serializer):
+    device_token = serializers.CharField(max_length=255, allow_null=True)
+    def device_token_serializer(self,user):
+        try:
+            device_token = self.validated_data['device_token']
+            student = Student.objects.get(user=user)
+            # Update the student's device token
+            student.device_token = device_token
+            student.save(update_fields=['device_token'])
+            return {"student" : student}
+        except Student.DoesNotExist:
+            msg = _("Student not found.")
+            raise serializers.ValidationError(msg)
+        except Exception as e:
+            msg = _(e)
+            raise serializers.ValidationError(msg)

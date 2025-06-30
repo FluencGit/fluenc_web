@@ -20,6 +20,21 @@
     {% endif %}
 
   </h1>
+  {% include "org/_non_fld_err.html" with form_non_fld_errors=form.non_field_errors %}
+
+  {% if stu_errors %}
+    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400 mt-4" role="alert">
+
+      <ul>
+
+        {% for row,err in stu_errors  %}
+          <li>{{row|default_if_none:""}} - {{err}}</li>
+
+        {% endfor %}
+      </ul>
+    </div>
+
+  {% endif %}
 
 
   <form action="" method="post" novalidate="novalidate" enctype="multipart/form-data">
@@ -81,7 +96,6 @@
         </div>
       </fieldset>
 
-      <fieldset>{% include "org/_fld.html" with fld=form.logo %}</fieldset>
 
       <fieldset>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -90,6 +104,19 @@
 
         </div>
       </fieldset>
+
+      <fieldset>
+        {% include "org/_fld.html" with fld=form.logo %}
+        <div class="mt-2 text-gray-600 text-sm bg-gray-100 p-4 rounded-lg">
+          <p><strong>User Guidelines for Uploads:</strong></p>
+          <ul class="list-disc list-inside">
+            <li>Recommended dimensions: <strong>720×240 px</strong></li>
+            <li>Accepted formats: <strong>JPG,JPEG, PNG, WebP</strong></li>
+            <li>Maximum file size: <strong>200 KB</strong></li>
+          </ul>
+        </div>
+      </fieldset>
+
       <fieldset>
         <legend class="text-xl font-medium">Sales</legend>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -1,0 +1,461 @@
+mod: Module 1
+topics:
+- uniq_id: eim1t3
+  order: 3
+  name: Topic 3
+  title: Meetings and Greetings
+  video:
+    uniq_id: eim1t3in
+    url: m1/m1t3/M1T3_V1.mp4
+    code: IN EIM1T3VR
+    voiceover: |
+      • We all already know that "Hello", "How are you?", "How are you doing?" are all common forms of greetings.
+      • However, there is more to greetings than this.
+      • We can also use many other English greetings and expressions to convey slightly different things.
+      • You can also use such English greetings to sound more natural, and also to express yourself more clearly and precisely.
+      • When greeting someone, it's important to use the right level of formality for each situation.
+      • Let's learn how to use some other simple formal and informal English greetings, as well as some expressions that people around the world use to greet each other.
+  sections:
+  - uniq_id: eim1t3r1
+    tech: Sentences on scrolling.
+    title: Read
+    type: text-reading
+    instructions_as_text: |
+        Formal greetings
+
+    chunks:
+      - content:
+          - |
+            <br>
+            Native English speakers use different kinds of English greetings and expressions. It depends on who they are meeting and the time of the day. We will learn how to use these in formal and informal situations.<br>
+            <b>Read through the formal situations below.</b><br>
+          - image_url: m1/m1t3/Formal_greetings.jpg
+
+          - |
+            <br>
+            There are many situations in which we may need a more formal , business or professional language in English. Some common examples include:
+            <ul>
+             <li>Team meetings</li>
+             <li>Client meeting</li>
+             <li>Performance review and feedback</li>
+             <li>Networking and professional events</li>
+             <li>Brainstorming and Innovation meetings</li>
+             <li>Project progress meetings with seniors</li>
+             <li>Presentations</li>
+              </ul>
+
+      - content:
+          - |
+            <br>
+            <b>Here are some greetings that we commonly use at different times of the day.</b>
+            <ul>
+             <li>Good morning! Good afternoon! Good evening!</li>
+             <li>These are three phrases that we can use commonly to greet people in a formal situation instead of "Hello".</li>
+             <li>These greetings change depending on the time of day.</li>
+             <li>"Good night" is used when we end the day and means "Goodbye,".</li>
+             <li>While meeting someone, formally in the evening, start with "Good evening".</li>
+             <li>These are the most common forms of greetings in a formal situation and can be used at different times of the day with colleagues, clients, people you do not know very well etc. You can use names with these greetings too.</li></ul>
+
+      - content:
+          - |
+            <br>
+            <b>Examples of formal greetings </b><br>
+          - image_url: m1/m1t3/Examples_of_formal_greetings.jpg
+          - |
+            <ol>
+             <li>Hello Mr. Ashok, how have you been?</li>
+             <li>Good morning. How do you do? I’m Karan, working with Blue Bell Technologies.</li>
+             <li>Hello, Asha, nice to meet you. Have a wonderful day.</li>
+             <li>Good afternoon! How are you today?</li>
+             <li>Good evening Mrs .Gupta, it’s a pleasure to have you here for the product launch.</li></ol>
+
+      - content:
+          - |
+            <br>
+            <b>Formal responses </b><br>
+          - image_url: m1/m1t3/Formal_responses.png
+          - |
+            <ul>
+             <li>Hello. How do you do? This is used when meeting someone for the first time and is very formal.</li>
+             <li>This is not really a "How are you?" question.</li>
+             <li>It is really a simple greeting and has a similar meaning to "Nice to meet you.</li>
+             <li>It should be answered with a "How do you do?" repeated.</li>
+             <li>This can be followed with a - Nice to meet you/ Pleased to meet you.</li>
+             <li>This is a common reply in formal situation</li></ul>
+
+      - content:
+          - |
+            <br>
+            <b>Here is how you end the conversations formally or take leave.</b>
+            <ul>
+             <li>It was a pleasure discussing this with you. Thank you.</li>
+
+             <li>Feel free to contact me if there’s anything else I can help with.</li>
+
+             <li>I look forward to working together. Goodbye.</li>
+
+             <li>It was a privilege to spend time with you.</li>
+
+             <li>Thank you again for your time. Have a great day.</li></ul>
+
+  - uniq_id: eim1t3r2
+    type: conversation
+    title: Read 
+    instructions_as_text: Read the formal conversations given below.
+    image_url: m1/m1t3/Read_the_formal_conversations_given_below..png
+    chunks:
+      - type: conversion
+        title: Conversation 1
+        content:
+         - |
+            <span><b>Neil( a new joiner)</b> : Good morning, Ananth. My name is Neil, and I’ve just joined the engineering team. It’s a pleasure to meet you</span>
+            <span><b>Ananth(Team Lead)</b> : Good morning, Neil. Welcome to the team. It’s great to have you on board. How has your first day been so far?</span>
+            <span><b>Neil</b> : Thank you, Ananth. It’s been quite informative. I’ve completed the onboarding process and started familiarising myself with the current projects.</span>
+            <span><b>Ananth</b> :That’s good to hear. If you have any questions or need assistance with anything, please feel free to reach out to me. Our team values collaboration, and I’m here to help you settle in smoothly.</span>
+            <span><b>Neil</b> :  I appreciate that, Ananth. I do have a few questions about the project we’re working on. Could we schedule some time to discuss it in more detail?</span>
+            <span><b>Ananth</b> :  Of course, Neil. Let’s schedule a meeting for tomorrow morning at 10 AM. I’ll send you a calendar invite. Does that work for you?</span>
+            <span><b>Neil</b> : That works perfectly, thank you. I look forward to our discussion.</span>
+            <span><b>Ananth</b> :  Great. Once again, welcome to the team, Neil. See you tomorrow at 10 AM.</span>
+            <span><b>Neil</b> : Thank you, Ananth. See you tomorrow.</span>
+        persons:
+          - Neil
+          - Ananth
+      - type: conversion
+        title: Conversation 2
+        content:
+         - |
+            <span><b>Shrishti(Team Member1)</b> : Hi Kunal, It's good to see you!</span>
+            <span><b>Kunal(Team Member2)</b> : Same here Shrishti. How have you been ?</span>
+            <span><b>Shrishti</b> :  I'm doing well. I wanted to touch base with you about the  new software integration project we're working on</span>
+            <span><b>Kunal</b> : Sure, What’s up?</span>
+            <span><b>Shrishti</b> : There have been some updates to the project requirements. Have you had a chance to review them?</span>
+            <span><b>Kunal</b> : Yes, I have. I think we'll need to make some adjustments to our integration approach.</span>
+            <span><b>Shrishti</b> : That's what I was thinking as well.</span>
+            <span><b>Kunal</b> : Great, let’s do it then.</span>
+        persons:
+          - Shrishti
+          - Kunal
+    tech: Conversations will come up with a flow allowing the user to read
+
+  - uniq_id: eim1t3r3
+    type: text-reading
+    title: Read
+    subtitle:
+    instructions_as_text: Informal greetings
+    chunks:
+      - content:
+          - |
+            <br>
+            <b>Now that you have understood formal situations, let us look at some informal ones.</b><br>
+          - image_url: m1/m1t3/Informal_greetings.png
+          - |
+            <ul>
+             <li>Casual conversations with colleagues</li>
+             <li>Lunch with  friends in canteen</li>
+             <li>Internal Team meetings</li>
+             <li>Informal enquiries to team members</li>
+             <li>Acquaintances you meet unexpectedly</li></ul>
+      - content:
+          - |
+            <br>
+            <b>Here are some common informal greetings.</b><br>
+          - image_url: m1/m1t3/Here_are_some_common_informal_greetings..png
+          - |
+            <ul>
+             <li>Hello and Hi are commonly used in informal situations with a person's first name.</li>
+             <li>How are you? / How are you doing? / How is it going? Are a few more informal greetings.</li>
+             <li>We sometimes use "hello" or "hi" in the form of questions.</li>
+             <li>These questions should be positive or neutral.</li>
+             <li>They only require simple answers. Sometimes instead of answers or with answers the greetings are repeated.</li></ul>
+
+      - content: |
+            <br>
+            <b>Informal responses</b>
+            <ul><li>Fine, thanks, and you?</li>
+                <li>Great! How about you?</li>
+                <li>I am doing well, and how have you been?</li>
+                <li>Not bad. And, how are you doing?</li>
+                <li>Hello, how are you?</li>
+                <li>Good to see you. / It's great to see you. / Nice to see you.</li>
+                <li>You can use these expressions when you have not seen someone in a long time or when you see someone unexpectedly. For example, meeting someone for tea, seeing an old colleague or seeing an acquaintance. They are used immediately after saying hello or hi in the greeting</li></ul>
+
+      - content: |
+          <br>
+          <b>These questions or statements are often used after expressions and initial greetings. These are good expressions to keep the conversations on, to initiate small talk.</b>
+          <ul>
+           <li>It's been a long time</li>
+           <li>It's been a while.</li>
+           <li>When was the last time we saw each other?</li>
+           <li>How have you been?</li>
+           <li>How have things been going?</li>
+           <li>What have you been up to?</li></ul>
+
+      - content: |
+          <br>
+          <b>Here is how you end the informal conversations or take leave.</b>
+          <ul>
+           <li>It was great to see you.</li>
+           <li>I have to go now. Bye!</li>
+           <li>We will catch up soon.</li>
+           <li>Let's get together again.</li>
+           <li>I had a great time talking to you after a long time.</li></ul>
+
+  - uniq_id: eim1t3r4
+    type: conversation
+    title: Read
+    instructions_as_text: Read the informal conversations given below.
+    image_url: m1/m1t3/Read_the_informal_conversations_given_below..jpg
+    chunks:
+    - content: |
+      type: conversion
+      title : Conversation 1
+      content: |
+            <span><b>Sunitha</b> : Hey Girish, how are you?</span>
+            <span><b>Girish</b> : Hey Sunitha, pretty good! How about you?</span>
+            <span><b>Sunitha</b> : Doing well, thanks. How is settling into the new job going?</span>
+            <span><b>Girish</b> : Yeah, it's tough, but getting the hang of it. How about you?</span>
+            <span><b>Sunitha</b> : Same here. The team is really helpful.</span>
+            <span><b>Girish</b> : Totally agree. Have you tried the coffee in the break room yet?</span>
+            <span><b>Sunitha</b> : Not yet. Is it any good?</span>
+            <span><b>Girish</b> : Surprisingly, yes! We should grab a cup together sometime.</span>
+      persons:
+          - Sunitha
+          - Girish
+    - content: |
+      type: conversion
+      title : Conversation 2    
+      content: |
+            <span><b>Prakash</b> :  Hey Ali, how's the new job treating you?</span>
+            <span><b>Ali</b> : Hey Prakash, it's been great so far. How about you?</span>
+            <span><b>Prakash</b> : Not bad at all. Just trying to get familiar with the codebase.</span>
+            <span><b>Ali</b> : Same here. It's a bit overwhelming, but the team has been super supportive.</span>
+            <span><b>Prakash</b> : Yeah, they are. Have you started on any projects yet?</span>
+            <span><b>Ali</b> : Just began working on the new app feature. What about you?</span>
+            <span><b>Prakash</b> : I'm working on debugging some issues in the backend.</span>
+            <span><b>Ali</b> : Nice! Let's catch up later and share some tips.</span>
+      persons:
+        - Prakash
+        - Ali
+    tech: Conversations will come up with a flow allowing the user to read.
+
+  - uniq_id: eim1t3wp1.1
+    title: Write
+    subtitle: Practice 1.1
+    type: write
+    tech: Grammar check in backend
+    score: 0
+
+    chunks:
+      - instructions_as_text: Formal
+        content:
+          - questions:
+              - question: |
+                  <p><b>Now that you have learnt all about meetings and greetings in various contexts, choose two different contexts out of the ones listed below and write down the greetings you would use when you meet someone formally or informally.</b></p>
+
+                topics:
+                  - Client meeting
+                  - Project presentations
+                  - Techincal discussions
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                user_selected_topic:
+                is_correct: ''
+                write_here: yes
+                grammar_check : yes
+
+  - uniq_id: eim1t3wp1.2
+    title: Write
+    subtitle: Practice 1.2
+
+    type: write
+    tech: Grammar check in backend
+    score: 0
+    chunks:
+      - instructions_as_text: Informal
+        content:
+          - questions:
+              - question: |
+                  <p><b>Now that you have learnt all about meetings and greetings in various contexts, choose two different contexts out of the ones listed below and write down the greetings you would use when you meet someone formally or informally.</b></p>
+                topics:
+                  - Meeting colleagues for coffee
+                  - Training sessions
+                  - Office social events
+
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                user_selected_topic:
+                is_correct: ''
+                write_here: yes
+                grammar_check : yes
+
+  - uniq_id: eim1t3lp2
+    title: Listen
+    subtitle: Practice 2
+    type: listen_now
+    instructions_as_text: Listen to a few formal and informal conversations.
+    chunks:
+    - content: |
+      title: Informal Conversation
+      audio_url: em1/em1t3/EM1_T3_R1.mp3
+      listen_now: yes
+
+      voiceover: |
+        <span><b>Ram</b> : Hi Sunita aunty, how are you ?</span>
+        <span><b>Sunita</b> : Hello Ram, nice to see you after so long. I am good. How have you been?</span>
+        <span><b>Ram</b> : I am great, thanks. How is everyone at home?</span>
+        <span><b>Sunita</b> : All good Ram. How is your mother?</span>
+        <span><b>Ram</b> : She is doing  good.</span>
+        <span><b>Sunita</b> : Great to hear that, convey my regards to her.</span>
+        <span><b>Ram</b> : Sure aunty, will definitely do. See you later.</span>
+        <span><b>Sunita</b> : Bye Ram. It was nice meeting you.</span>
+
+      persons:
+      - Ram
+      - Sunita
+    - content: |
+      title: Formal Conversation
+      audio_url: em1/em1t3/EM1_T3_R2.mp3
+      listen_now: yes
+      voiceover: |
+        <span><b>Smitha</b> : Hi Vasantha, good morning.</span>
+        <span><b>Vasantha</b> : Good morning Mam. How are you feeling today?</span>
+        <span><b>Smitha</b> : I am much better than yesterday Vasantha, thank you.</span>
+        <span><b>Vasantha</b> : Good to hear that.</span>
+        <span><b>Smitha</b> : Have you completed presentation 1?</span>
+        <span><b>Vasantha</b> : Yes Mam, it's done.</span>
+        <span><b>Smitha</b> : Great, I shall review and then get back to you in the evening.</span>
+        <span><b>Vasantha</b> : Sure Mam, thank you.</span>
+
+      persons:
+      - Smitha
+      - Vasantha
+  - uniq_id: eim1t3sp3
+    title: Speak
+    subtitle: Practice 3.1
+    tech: |
+      Tech - Can we take the name of the user from the profile and change ‘you' with the same. Let them have a conversation with the App - here is where we need a Chat bot.
+    type: speak_now_conversation
+    capture_audio: yes
+    chunks:
+    - instructions_as_text: |
+        Let us have an informal conversation. Click on the button to record your responses to the sentences you read through speaking.
+         
+        Let's converse - 
+
+      content:
+        - questions:
+            - question: |
+                <span><b>Raj</b> : Hi! Nice to meet you.</span>
+                <span><b>You</b> :</span>
+
+              ans: []
+              user_ans: []
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              record_time_limit_in_mins: 0.3
+
+            - question: |
+                <span><b>Raj</b> : What are you doing now?</span>
+                <span><b>You</b> :</span>
+
+              ans: []
+              user_ans: []
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              record_time_limit_in_mins: 0.3
+
+            - question: |
+                <span><b>Raj</b> : I am working in an MNC.</span>
+                <span><b>You</b> :</span>
+
+              ans: []
+              user_ans: []
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              record_time_limit_in_mins: 0.3
+  
+  - uniq_id: em1t3sp3a
+    title: Speak
+    subtitle: Practice 3.2
+    tech: |
+      Tech - Can we take the name of the user from the profile and change ‘you' with the same. Let them have a conversation with the App - here is where we need a Chat bot.
+    type: speak_now_conversation
+    capture_audio: yes
+    chunks:      
+    - instructions_as_text: |
+        Let us have an formal conversation. Click on the button to record your responses to the sentences you read through speaking. 
+
+        Let's converse - 
+
+      content:
+        - questions:
+            - question: |
+                <span><b>Bhavani</b>: Good morning.</span>
+                <span><b>You</b> :</span>
+
+              ans: []
+              user_ans: []
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []
+              is_correct: ''
+              grammar_check: yes
+              speak_now: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              record_time_limit_in_mins: 0.3
+
+            - question: |
+                <span><b>Bhavani</b> : How is the Project coming up ?</span>
+                <span><b>You</b> :</span>
+
+              user_ans: []
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []
+              is_correct: ''
+              grammar_check: yes
+              speak_now: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              record_time_limit_in_mins: 0.3
+
+            - question: |
+                <span><b>Bhavani</b> : Ok. See you in today's meeting.</span>
+                <span><b>You</b> :</span>
+
+              ans: []
+              user_ans: []
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []
+              is_correct: ''
+              grammar_check: yes
+              speak_now: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              record_time_limit_in_mins: 0.3
+
+  closing: |
+    <p><b>You have successfully completed Topic 3.</b></p>
+    <p><b>All the best for the pronunciation tip!</b></p>
