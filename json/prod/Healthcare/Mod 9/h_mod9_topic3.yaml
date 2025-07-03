@@ -1,0 +1,360 @@
+mod: Module 9
+uniq_id: hm9
+topics:
+  - name: Topic 3
+    uniq_id: hm9t3
+    title: Reporting in communication
+    order: 3    
+    video:
+      url: m9/m9t3/M9T3.mp4
+      uniq_id: hm9t3in
+      voiceover: |
+        Learning about direct and indirect speech helps to convey information in a more clear and understandable manner. It can have a significant impact on communication, depending on the context and the speaker's intention. 
+
+        Direct and indirect speech are two ways of reporting what someone has said. 
+        Quoting the exact words of the speaker is called ‘Direct Speech’ and reporting of what a speaker said without quoting his exact words is called ‘Indirect  Speech’. 
+
+        Direct speech can be useful in situations where the speaker's tone or choice of words is important. For example, in a speech or presentation, using direct speech can help to create a more engaging and persuasive message.
+
+        On the other hand, indirect speech can be more appropriate in certain contexts, such as when summarising what someone said. It can also be useful when reporting sensitive statements, as it allows the speaker to distance themselves from the content. Indirect speech can also be used to add context or clarification to a statement, by providing additional information or explanation.
+
+        Overall, direct and indirect speech are widely used in everyday communication, so learning about them helps us to understand and participate in conversations. 
+    sections:
+      - title: Read
+        uniq_id: hm9t3r1
+        type: text-reading
+        chunks:
+          - instructions_as_text: Direct and Indirect Speech
+            content: 
+              - |
+                <p><b><u>Direct speech</u></b></p>
+              - image_url: m9/m9t3/direct.png 
+                text: |
+                 <br>In writing, direct speech involves quoting the exact words of the speaker by using quotation marks to indicate the spoken words.<br>
+                 <b>For example:</b><br>
+                 <em>Shahil said, "I am writing a letter now".</em> 
+
+              - image_url: m9/m9t3/Shahil_said_I_am_writing_a_letter_now._.png
+                text: |
+                 <br>In this sentence, the exact words spoken by Shahil are quoted and enclosed in quotation marks.<br>
+                 <b><u>Indirect speech</u></b>
+
+              - image_url: m9/m9t3/Indirect.png 
+                text: |
+                  <br>As you already did in summarising and paraphrasing, indirect speech is used to report what someone said without using their exact words. It usually involves a reporting verb such as "said," "told," "asked," or "warned," and often requires a change in verb tense and pronouns.<br>
+                  <b>For example:</b><br>                
+                  <em>Shahil said that he was writing a letter then.</em>                                 
+                  <br>In this sentence, the speaker reports what Shahil said, but does not use his exact words.
+                            
+          - content: 
+              - |
+                <b><u>Scenarios of using direct and indirect speech</u></b>
+              - cards: 
+                  - Direct Speech: |
+                      To convey a story interestingly with tone and expressions: The boy screamed, “I don't want to go to bed!”
+                    Indirect Speech: |
+                      In a meeting: Ravi mentioned that the new MRI technology project would need more funding.
+                  
+                  - Direct Speech: |
+                      In interviews or news reports, when quoting a source: “We are implementing a plan to reduce crime in the city”, stated the Mayor.
+                    Indirect Speech: |
+                      A conversation between two friends: Jancy told me that she had just gotten a new job in the hospital.
+                  
+                  - Direct Speech: |
+                      To make someone understand the importance of something: " Finish your notes in class when the concept is fresh and clear in your mind" said the teacher.
+                    Indirect Speech: |
+                      When making a request or giving instructions, such as in an email: Please let me know when you will be available for our meeting.
+
+          - instructions_as_text: Converting from direct to indirect speech
+            content: 
+              - |
+                When converting direct speech to indirect speech, it's important to maintain the meaning and intention of the original statement while adjusting the grammar and structure to fit the new context. While converting, you will have to take care to convert the verb, pronoun and the adverb appropriately. 
+                <br><b>Adverb of nearness should be converted into that of distant.</b>
+              - table:
+                  - 
+                    - <b>Direct Speech</b> 
+                    - <b>Indirect Speech</b> 
+                  - 
+                    - now 
+                    - then
+                  -
+                    - here 
+                    - there
+                  -
+                    - here after 
+                    - thereafter
+                  -
+                    - this 
+                    - that
+                  -
+                    - these 
+                    - those
+                  -
+                    - ago 
+                    - before
+                  -
+                    - to-day 
+                    - that day
+                  -
+                    - to-night 
+                    - that night
+                  -
+                    - last night 
+                    - the previous night
+                  -
+                    - yesterday 
+                    - the day before (or) the previous day
+                  -
+                    - tomorrow 
+                    - the next day (or) the following day
+                  -
+                    - last week 
+                    - the week before (or) the previous week
+                  -
+                    - next week 
+                    - the week after (or) the following week
+                  -
+                    - last month 
+                    - the month before (or) the previous month
+                  -
+                    - next month 
+                    - a month after
+            
+          - content: 
+              - |
+                <b>Examples,</b><br>
+                <i>Direct - "<b>This</b> is not what I expected," she said.</i><br>
+                <i>Indirect - She said that, <b>that</b> was not what she expected.</i>
+
+                <br><i>Direct - "I am planning a trip to Europe <b>next month,</b>" Abey said excitedly.</i><br>
+                <i>Indirect - Abey excitedly said that he was planning for a trip to Europe <b>a month after.</b></i>
+
+                <br><i>Direct - "I don't understand <b>these</b> instructions at all," she said as she tried to assemble the furniture"</i><br>
+                <i>Indirect - As she tried to assemble the furniture she said that she couldn’t understand <b>those</b> instructions.</i>
+
+                <br><i>Direct - ‘I was up <b>last night</b> reading all the medical journals for the presentation” said the intern.</i><br>
+                <i>Indirect - The intern said he had been up the <b>previous night</b> reading all the medical records for the presentation.</b></i>
+
+      - title: Write
+        subtitle: Practice 1
+        tech: |
+          Tech instructions - Make it dropdown with two options for each sentence. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version.
+        uniq_id: hm9t3wp1
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: |
+              Identify if the following sentences are in direct speech or indirect speech.
+            content:  
+              - questions:
+                  - question: |
+                      1. "I have a headache," said Jhansi. 
+                    ans:
+                    - Direct
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Direct 
+                      - Indirect 
+
+                  - question: |
+                      2. Manasa complained that her stomach hurt. 
+                    ans:
+                    - Indirect
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Direct 
+                      - Indirect
+
+                  - question: |
+                      3. "I broke my leg," said Tarun.
+                    ans:
+                    - Direct
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Direct 
+                      - Indirect
+
+                  - question: |
+                      4. Salima mentioned that she was feeling dizzy. 
+                    ans:
+                    - Indirect
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Direct 
+                      - Indirect
+
+                  - question: |
+                      5. "I love ice cream," exclaimed Reema. 
+                    ans:
+                    - Direct
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Direct 
+                      - Indirect
+
+      - title: Write 
+        subtitle: Practice 2
+        uniq_id: hm9t3wp2
+        capture_q_a: yes
+        tech: |
+          Tech instructions - After final submission, highlight correct answers in green and wrong answers in red and then display the correct version 
+        type: read-write-corrected-version
+        chunks:
+          - instructions_as_text: |
+              Convert the following sentences from direct speech to indirect speech.
+            content:
+              - questions:
+                  - question: |
+                      1. "I have a fever," said Anitha, as she reached for the thermometer.
+                    ans:
+                      - Anitha said that she had a fever as she reached for the thermometer.
+                    user_ans: []
+                    is_correct:
+
+                  - question: |
+                      2. "My allergies are acting up today," complained Jai, as he rubbed his itchy eyes.
+                    ans:
+                      - Jai complained that his allergies were acting up that day as he rubbed his itchy eyes.
+                    user_ans: []
+                    is_correct:
+
+                  - question: |
+                      3. "I need to get a refill on my prescription," requested Latha, as she called her doctor's office.
+                    ans:
+                      - Latha requested that she needed to get a refill on her prescription as she called her doctor's office.
+                    user_ans: []
+                    is_correct:
+
+                  - question: |
+                      4. "I think I sprained my ankle," exclaimed Mohit, as he limped towards the first aid kit.
+                    ans:
+                      - Mohit exclaimed that he had sprained his ankle as he limped towards the first aid kit.
+                    user_ans: []
+                    is_correct:
+
+                  - question: |
+                      5. "I have a cavity and need to schedule a dental appointment," stated Sunitha, as she made a note in her planner.
+                    ans:
+                      - Sunitha stated that she had a cavity and needed to schedule a dental appointment as she made a note in her planner.
+                    user_ans: []
+                    is_correct:
+
+      - title: Listen and Speak
+        subtitle: Practice 3
+        type: speaking-on-a-topic
+        uniq_id: hm9t3lsp3
+        tech: |
+          Tech instructions - After they write and submit, do grammar checks and highlight the mistakes in red. Display the correct version after a few seconds and then enable the speak now button.        
+        capture_q_a: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Listen carefully to the audios and then restructure it in indirect speech. Make sure to change the sentence structure appropriately while maintaining the original meaning. You can write before you speak.          
+            audio_url: hm9/hm9t3/HM9_T3_R2_-_1.mp3
+            listen_now: yes
+            content:
+              - questions:
+                  - question: |
+                      1. Listen to the following conversation between Raghu and Diksha. Imagine that you have to give a gist of it to Param. Convert to indirect speech and then speak it out.
+
+                      <span><b>Raghu:</b> "I have developed a new medical device that can improve the accuracy of blood pressure readings."</span>
+
+                      <span><b>Diksha:</b> "That's interesting. Could you provide me with more information on how it functions?"</span>                        
+                    claude_instruction: Listen to the following conversation between Raghu and Diksha. Imagine that you have to give a gist of it to Param. Convert to indirect speech and then speak it out.Raghu:'I have developed a new medical device that can improve the accuracy of blood pressure readings' Diksha:'That's interesting. Could you provide me with more information on how it functions?'.Check if the response generally captures the main idea that Raghu talked about a new medical device improving blood pressure reading accuracy, and Diksha showed interest by asking for more details. It could be in indirect speech or a natural summary form, without needing exact phrasing or perfect grammar, as long as the core meaning is clear.
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []                   
+                    no_of_retries: 3
+                    no_times_recorded: 0 
+                    speak_now: yes
+                    write_here: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1            
+      
+      - title: Listen and Speak
+        subtitle: Practice 3
+        type: speaking-on-a-topic
+        uniq_id: hm9t3lsp3a
+        tech: |
+          Tech instructions - After they write and submit, do grammar checks and highlight the mistakes in red. Display the correct version after a few seconds and then enable the speak now button.        
+        capture_q_a: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Listen carefully to the audios and then restructure it in indirect speech. Make sure to change the sentence structure appropriately while maintaining the original meaning. You can write before you speak.            
+            audio_url: hm9/hm9t3/HM9_T3_R2_-_2.mp3
+            listen_now: yes                        
+            content:
+              - questions:
+                  - question: |
+                      2. Listen to the following conversation. You have to convey this to the duty doctor. Convert it to indirect speech and then speak it out.
+
+                      <span><b>Senior cardiologist:</b> “I have evaluated the heart's capacity of the patient in the critical care unit to pump blood and confirmed that it could handle the expected physical exertion. It is also extremely important to have regular check-ups to ensure his long-term health.”</span>
+
+                      <span><b>Patient’s daughter:</b> “Thank you doctor. We will make sure that we will follow your advice in a timely manner.”</span>
+                    claude_instruction: Listen to the following conversation. You have to convey this to the duty doctor. Convert it to indirect speech and then speak it out.Senior cardiologist:“I have evaluated the heart's capacity of the patient in the critical care unit to pump blood and confirmed that it could handle the expected physical exertion. It is also extremely important to have regular check-ups to ensure his long-term health” Patient’s daughter:“Thank you doctor. We will make sure that we will follow your advice in a timely manner”.Listen to the following conversation. You have to convey this to the duty doctor. Convert it to indirect speech and then speak it out.Check if the response conveys the cardiologist’s assessment of the patient’s heart and advice about regular check-ups, along with the daughter’s thanks and promise to follow the advice. The response can be loosely structured in indirect speech or summarized naturally, as long as it reflects the main points and tone.
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []                    
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    speak_now: yes
+                    write_here: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1                
+      
+      - title: Listen and Speak
+        subtitle: Practice 3
+        type: speaking-on-a-topic
+        uniq_id: hm9t3lsp3b
+        tech: |
+          Tech instructions - After they write and submit, do grammar checks and highlight the mistakes in red. Display the correct version after a few seconds and then enable the speak now button.        
+        capture_q_a: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Listen carefully to the audios and then restructure it in indirect speech. Make sure to change the sentence structure appropriately while maintaining the original meaning. You can write before you speak.           
+            audio_url: hm9/hm9t3/HM9_T3_R2_-_3.mp3
+            listen_now: yes              
+            content:
+              - questions:          
+                  - question: |
+                      3. Listen to the following conversation. Now you have to go home and tell your parents what Sakshi told you, using indirect speech.
+                   
+                      <span><b>You:</b> What is your suggestion to buy the new but expensive derma care kit in the market?</span>
+
+                      <span><b>Sakshi:</b>(who is a healthcare student) It depends on what you're looking for. If you want the latest products, then I'd say it's worth it. But if you're just looking for something long lasting and one that will not harm your skin in the long term, there are other options out there that are more affordable.’’</span>                      
+                    claude_instruction: Listen to the following conversation. Now you have to go home and tell your parents what Sakshi told you, using indirect speech.convert it to indirect speech and then speak it out.You:What is your suggestion to buy the new but expensive derma care kit in the market? Sakshi:(who is a healthcare student) It depends on what you're looking for. If you want the latest products, then I'd say it's worth it. But if you're just looking for something long lasting and one that will not harm your skin in the long term, there are other options out there that are more affordable.Check if the response summarizes the user’s question about buying an expensive derma care kit and Sakshi’s reply that the choice depends on needs—latest products might be worth it, but affordable options exist for long-term use. The summary could be in indirect speech or natural wording, roughly capturing the advice and reasoning without needing precise language.
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []                    
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    speak_now: yes
+                    write_here: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1  
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 3.</b><br>
+        <b>All the best for pronunciation and vocabulary!</b>
+      </p>                             
+                    

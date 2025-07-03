@@ -1,0 +1,558 @@
+mod: Module 8
+uniq_id: em8
+topics:
+  - name: Topic 1
+    title: Expressing - Admiration, Surprise, Disappointment, Hope, Doubt
+    order: 1
+    uniq_id: em8t1
+    video:
+      uniq_id: hm8t1in
+      url: m8/m8t1/M8T1.mp4
+      voiceover: |
+        For most English language learners, the ultimate goal is being able to hold a conversation in English. The best way to do this is to actually engage in real conversations as much as possible and this may seem hard if you don't know how to express yourself according to the situation.
+        • Expressing is an essential aspect of communication, as it helps you convey  your message with greater clarity and impact. 
+        • Effective communication involves not just conveying information but also expressing our emotions and thoughts.
+
+        Let us now imagine a scenario.
+
+        It was a surprise birthday party arranged by your best friend!
+        • How did you feel about it? 
+        • Did you feel surprised?
+        • Did you enjoy it?
+
+        "Enjoy" is a good word, but does it work for every situation? Knowing your vocabulary and utilising  a rich variety of expressions is essential in effectively communicating your emotions and ideas. Repeatedly using the same words and phrases can make your message less impactful and your conversations seem boring and uninteresting. By exploring new words and phrases, you can add more colour and depth to your communication, making your conversations more interesting and engaging for your listeners. This is what effective expression means.
+
+    sections:
+      - title: Read
+        type: text-reading
+        uniq_id: hm8t1r1        
+        chunks:
+          - instructions_as_text: |
+              Now that we are learning about expressions, let us explore a few of them.We will begin with,<br>
+              • Admiration<br>
+              • Surprise<br>
+              • Disappointment<br>
+              • Hope<br>
+              • Doubt 
+            content: 
+              - image_url: m8/m8t1/Admiration.png
+                text: |
+                      <br><b><u>Admiration</u></b><br>
+                      Admiration means you really like and respect someone or something. When you admire someone, you think they are great and feel good about them. You can show admiration by complimenting them or by appreciating them. Admiration is a good feeling that can make the person you admire happy and it inspires you.
+                      <br><b>Here are some examples,</b>
+                       <ul>
+                        <li>Oh, that's marvellous!</li> 
+                        <li>Really fantastic! </li>
+                        <li>I've never seen anything like it! </li></ul>
+          - content: 
+              - image_url: m8/m8t1/Surprise.png
+
+                text: |
+                      <br><b><u>Surprise</u></b><br>
+                      Surprise is when something unexpected happens and it makes you feel shocked or amazed. You might react with widened eyes or a faster heartbeat. Expressions of surprise can include exclaiming, or asking questions. Surprise can be a good feeling, like getting a surprise gift, or a bad feeling, like receiving unexpected bad news. Surprise is a common emotion that can affect how we feel and behave.
+                      <br><b>For example:</b>
+                       <ul>
+                        <li> Oh, no! Not again!</li> 
+                        <li>Impossible I don't believe it!</li>
+                        <li>I've never met anyone so handsome!</li></ul>  
+
+          - content: 
+              - image_url: m8/m8t1/Not_surprised.jpg
+
+                text: |
+                      <br><b><u>Not Surprised</u></b><br>
+                      Not surprised means that someone expected what had happened and is not shocked or surprised by it. It means that the person was aware of the possibility or had an idea that it might happen, beforehand.
+                      <br><b>For example:</b>
+                       <ul>
+                        <li>I saw that coming.</li>
+                        <li>That was to be expected.</li>
+                        <li>Not surprised at all.</li></ul>
+
+          - content: 
+              - image_url: m8/m8t1/Dissapointed.png
+
+                text: |
+                      <br><b><u>Disappointment</u></b><br>
+                      Disappointment is when you feel sad or unhappy because something you hoped for or expected did not happen. It can be caused by things like a project that failed, a promise that was broken, or a missed opportunity. You might show disappointment by expressing pity, anger, displeasure  or by complaining. Dealing with disappointment can be hard, but it's a normal part of life. By talking about how you feel and finding ways to move forward, you can start to feel better again.
+                      <br><b>Let's see some examples:</b>
+                       <ul>
+                        <li>It was an absolute waste of money.</li>
+                        <li>Oh dear! I've split the milk.</li>
+                        <li>I'm sorry to hear that.</li></ul>
+   
+          - content: 
+              - image_url: m8/m8t1/Hope.png
+
+                text: |
+                      <br><b><u>Hope</u></b><br>
+                      Hope is a powerful emotion that can provide motivation and inspiration in difficult times. By focusing on the positive and staying optimistic about the future, we can cultivate hope and work towards achieving our goals.
+                      <br><b>Let's see some examples:</b>
+                       <ul>
+                        <li>I hope to visit my family next month, but it depends on my work schedule.</li>
+                        <li>I think you'll like our neighbourhood.</li>
+                        <li>Hopefully, she'll bring the cake from my favourite bakery.</li></ul>
+
+          - content: 
+              - image_url: m8/m8t1/Doubt.png
+
+                text: |
+                      <br><b><u>Doubt</u></b><br>
+                      You express doubt when you're not sure about something. It's important to ask questions and share your concerns in a polite way. This helps you learn more and understand things better. Expressing doubt is useful for learning new things and making the right decisions. By asking questions and sharing your doubts, you can make better choices.
+                      <br><b>For example:</b>
+                       <ul>
+                        <li>I'm not sure whether he's telling the truth.</li>
+                        <li>Perhaps we should consider some other options. I'm not convinced that this is the only way to solve the problem.</li>
+                        <li>I'm not sure if I agree with that assessment. I think there may be other factors to consider.</li></ul>
+
+      - title: Write
+        subtitle: Practice 1
+        uniq_id: em8t1p1
+        tech: |
+          Tech - When a user selects the correct answer, it should be highlighted in green. If the user selects the wrong answer, highlight in red and display the correct answer in green immediately.
+        instructions_as_text: Identify the expressions in the sentences.
+        type: multiple_choice_q_a
+        capture_q_a: yes        
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                      1. Amir has <u>great respect</u> for his parents, who have always been supportive and loving.
+                    ans:
+                      - Admiration
+                    user_ans: []
+                    is_correct: ""
+                    options:
+
+                      - Admiration
+                      - Surprise
+                      - Disappointment
+                      - Hope 
+                      - Doubt
+
+                  - question: |
+                      2. I was <u>astonished</u> to hear about the innovative building material that could greatly improve the durability and sustainability of our structures.
+                    ans:
+                      - Surprise
+                    user_ans: []
+                    is_correct: ""
+                    options:
+
+                      - Admiration
+                      - Surprise
+                      - Disappointment
+                      - Hope 
+                      - Doubt
+
+                  - question: |
+                      3. Vandana was <u>disheartened</u> to learn that my project was not accepted for  the exhibition.
+                    ans:
+                      - Disappointment
+                    user_ans: []
+                    is_correct: ""
+                    options:
+
+                      - Admiration
+                      - Surprise
+                      - Disappointment
+                      - Hope 
+                      - Doubt
+
+                  - question: |
+                      4. Bharath <u>believed</u> that if he practised programming regularly, he could get better.
+                    ans:
+                      - Hope
+                    user_ans: []
+                    is_correct: ""
+                    options:
+
+                      - Admiration
+                      - Surprise
+                      - Disappointment
+                      - Hope 
+                      - Doubt
+
+                  - question: |
+                      5. James <u>wasn't sure</u> if the proposed design will meet the necessary safety standards.
+                    ans:
+                      - Doubt
+                    user_ans: []
+                    is_correct: ""
+                    options:
+
+                      - Admiration
+                      - Surprise
+                      - Disappointment
+                      - Hope 
+                      - Doubt
+
+      - title: Write
+        subtitle: Practice 2
+        uniq_id: em8t1wp2
+        type: q-ans-drop-down
+        capture_q_a: yes
+        tech: |
+          Tech - Provide space for the users to write in the blank spaces. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version. 
+        instructions_as_text: |
+          Choose the correct words from the dropdown list based on the given expressions.
+          
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  - question_word: <b>Admiration</b>     
+                    question: |
+                      1. I have $select$ for the work of the civil engineers who design magnificent skyscrapers.
+                    ans:
+                    - I have "great respect" for the work of the civil engineers who design magnificent skyscrapers.
+                    bold_ans:
+                    - I have <span style="background:lightgreen;">great respect</span> for the work of the civil engineers who design magnificent skyscrapers.
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                    - great respect 
+                    - disheartened
+                    - confident
+                    - reservations
+                    - taken aback 
+
+                  - question_word: <b>Surprise</b>    
+                    question: |
+                      2. Sukriti was $select$ when her boss announced that she would be promoted to a higher position.
+                    ans:
+                    - Sukriti was "taken aback" when her boss announced that she would be promoted to a higher position.
+                    bold_ans: 
+                    - Sukriti was <span style="background:lightgreen;">taken aback</span> when her boss announced that she would be promoted to a higher position.
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                    - great respect 
+                    - disheartened
+                    - confident
+                    - reservations
+                    - taken aback  
+          
+                  - question_word: <b>Disappointment</b>     
+                    question: |
+                      3. I was $select$ to find out that the newly developed material did not exhibit the desired properties.
+                    ans:
+                    - I was disheartened to find out that the newly developed material did not exhibit the desired properties.
+                    bold_ans:
+                    - I was <span style="background:lightgreen;">disheartened</span> to find out that the newly developed material did not exhibit the desired properties.
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                    - great respect 
+                    - disheartened
+                    - confident
+                    - reservations
+                    - taken aback  
+      
+                  - question_word: <b>Hope</b>    
+                    question: |
+                       4. Ram was $select$ that the new development framework will enable us to build more robust and efficient applications.
+                    ans:
+                    - Ram was confident that the new development framework will enable us to build more robust and efficient applications.
+                    bold_ans:
+                    - Ram was <span style="background:lightgreen;">confident</span> that the new development framework will enable us to build more robust and efficient applications.
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                    - great respect 
+                    - disheartened
+                    - confident
+                    - reservations
+                    - taken aback  
+              
+                  - question_word: <b>Doubt</b>  
+                    question: |
+                      5. I have my $select$ about whether we'll be able to finish the project on time.
+                    ans:
+                    - I have my reservations about whether we'll be able to finish the project on time.
+                    bold_ans:
+                    - I have my <span style="background:lightgreen;">reservations</span> about whether we'll be able to finish the project on time.
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                    - great respect 
+                    - disheartened
+                    - confident
+                    - reservations
+                    - taken aback  
+
+      - title: Read
+        uniq_id: em8t1l1
+        type: text-reading-intern
+        instructions_as_text_and_voiceover: |
+          As you have already seen in the previous topic, the degree of expression varies on the intensity of our feelings and how much we want to share. We must use words according to that intensity. Here are some examples that show us which word to use based on the intensity.
+        chunks:
+          - content:
+              - cards:
+                - Intensity of feelings: <b>Admiration</b> 
+                  Extreme: |
+                    Extraordinary<br>
+                    Fascinated<br>
+                    Amazed
+                  Moderate: |
+                    Appreciate<br>
+                    Respect<br>
+                    Admire
+                  Mild: |
+                    Recognize<br>
+                    Notice<br>
+                    Regard
+                  
+                - Intensity of feelings: <b>Surprise</b>  
+                  Extreme: |
+                    Stunned<br>
+                    Astounded<br>
+                    Taken aback
+                  Moderate: |
+                    Puzzled<br>
+                    Curious<br>
+                    Amazed 
+                  Mild: |
+                    Pleasantly<br>
+                    Slightly<br>
+                    Taken by                                     
+                
+                - Intensity of feelings: <b>Disappointment</b>
+                  Extreme: |
+                    Devastated<br>
+                    Crushed<br>
+                    Heartbroken
+                  Moderate: |
+                    Irritated<br>
+                    Frustrated<br>
+                    Unsatisfied
+                  Mild: |
+                    Slightly let down<br>
+                    Not impressed<br>
+                    Underwhelmed
+
+                - Intensity of feelings: <b>Hope</b>
+                  Extreme: |
+                    Desperate hope<br>
+                    Overwhelming hope<br>
+                    Intense hope               
+                  Moderate: |
+                    Encouraging hope<br>
+                    Steady hope<br>
+                    Reasonable hope
+                  Mild: |
+                    Optimistic hope<br>
+                    Small hope<br>
+                    Positive hope
+
+                - Intensity of feelings: <b>Doubt</b>                   
+                  Extreme: |
+                    Crushing doubt<br>
+                    Overwhelming doubt<br>
+                    Intense doubt
+                  Moderate: |
+                    Balanced doubt<br>
+                    Cautious doubt<br>
+                    Measured doubt
+                  Mild: |
+                    Faint doubt<br>
+                    Fleeting doubt<br>
+                    Doubtful uncertainty
+
+      - title: Listen
+        subtitle: Practice 3
+        type: audio_bytes
+        uniq_id: em8t1p3        
+        instructions_as_text: Listen to these conversations given below, each expressing various levels of intensity.
+        listen_now: yes
+        chunks:
+          - audio_url: em8/em8t1/EM8_T1_R3_.mp3
+            voiceover: |
+              <br><b><u>Admiration</u></b><br>
+              <span><b>Ravi:</b> Hi, Priya! Your saree looks lovely today.</span>
+              <span><b>Priya:</b> Thank you, Ravi! I always feel so elegant and traditional when I wear it.</span>
+              <span><b>Ravi:</b> I can definitely see why. Our culture has such beautiful and intricate clothing styles.</span>
+              <span><b>Priya:</b> Yes, and the fabrics are so comfortable and breathable. They're perfect for our hot climate.</span>
+              <span><b>Ravi:</b> I also love the colourful patterns and designs. It really makes our clothing stand out.</span>
+              <span><b>Priya:</b> Absolutely. Our clothing is just one of the many things that makes our culture so vibrant and unique.</span>
+              <span><b>Ravi:</b> I couldn't agree more. It's amazing how much history and tradition is woven into every aspect of our culture.</span>
+              <span><b>Priya:</b> That's so true. It's something to be proud of and cherish for generations to come.</span>
+
+              <br><b><u>Hope</u></b><br>
+              <span><b>Aisha:</b> I am really excited about the new project we are starting next month. I think we can create something amazing.</span>
+              <span><b>Sarah:</b> I completely agree. We have a great team and the technology we have at our disposal is top-notch. I am feeling very hopeful about what we can achieve.</span>
+              <span><b>Aisha:</b> That's great to hear. I think we need to collaborate closely and brainstorm some fresh ideas to ensure that we are on the right track.</span>
+              <span><b>Sarah:</b> Absolutely. With our collective knowledge and expertise, I am confident that we can overcome any obstacles and deliver a successful project.</span>
+
+              <br><b><u>Disappointment</u></b><br>
+
+              <span><b>Rahul:</b> I have just received the test results back from the lab, and they are not what we were hoping for. The material we have been developing did not meet the desired specifications.</span>
+              <span><b>George:</b> That's disappointing news. We have put a lot of effort and resources into this project, and we were really counting on this material to work.</span>
+              <span><b>Rahul:</b> I know, and I am worried too. However, I believe that we can learn from this setback and come up with a new approach that will help us achieve our goals.</span>
+              <span><b>George:</b> You're right. We can't let this discourage us. Let's figure out what went wrong and how we can do better next time.</span>
+
+      - title: Speak
+        subtitle: Practice 4.1
+        uniq_id: em8t1sp4
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        tech: |
+          Tech – Grammar check. 
+        instructions_as_text: |
+          It's time to speak! Think about everything you've learned so far. Now, look at each situation and express yourself clearly using the right words. You can write 3 to 5 sentences for each situation before you speak.
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                      1. Imagine you attended an interview in your dream company and you are hoping that you will get a job offer there. How would you express your feelings of hope to your friend?
+                    claude_instruction: Evaluate if the user’s response generally fits the scenario of sharing their feelings after attending an interview at a dream company. The message should express hope, excitement, or optimism in some way, and sound like something one might say to a friend. It does not have to be detailed or perfectly worded—any friendly, relevant expression of anticipation or personal meaning behind the opportunity should be considered valid.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 3
+                    record_time_limit_in_mins: 1
+
+      - title: Speak
+        subtitle: Practice 4.2
+        uniq_id: em8t1sp4a
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        tech: |
+          Tech – Grammar check. 
+        instructions_as_text: |
+          It's time to speak! Think about everything you've learned so far. Now, look at each situation and express yourself clearly using the right words. You can write 3 to 5 sentences for each situation before you speak.
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                      2. Imagine you have been to a salon, but the haircut you got was not up to your expectations. How would you express your disappointment with the salon manager?
+                    claude_instruction: Evaluate if the user’s response fits the context of sharing feedback after a disappointing haircut. The message should express some form of dissatisfaction while remaining polite or respectful. It doesn't have to follow formal complaint language—any response that clearly shows the user is disappointed and communicates that in a calm, constructive tone should be accepted.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 3
+                    record_time_limit_in_mins: 1
+
+      - title: Speak
+        subtitle: Practice 4.3
+        uniq_id: em8t1sp4b
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        tech: |
+          Tech – Grammar check. 
+        instructions_as_text: |
+          It's time to speak! Think about everything you've learned so far. Now, look at each situation and express yourself clearly using the right words. You can write 3 to 5 sentences for each situation before you speak.
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                      3. Imagine your teammate has successfully implemented a complex feature that had been a roadblock for the project. How would you express your admiration for his technical skills?
+                    claude_instruction: Evaluate if the user’s response fits the context of appreciating a teammate who solved a major technical challenge. The message should acknowledge the teammate’s effort or success and sound encouraging or respectful. The tone can be personal or professional, and even a short, heartfelt message that communicates appreciation should be accepted.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 3
+                    record_time_limit_in_mins: 1
+                      
+      - title: Speak
+        subtitle: Practice 5
+        uniq_id: em8t1sp5
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        tech: |
+          Tech – Grammar check. 
+        instructions_as_text: |
+          Choose a few words from the list below and narrate an incident about something that happened in your college or workplace in 10-12 sentences. Use the given words in a natural and meaningful way. Make sure your story has a clear beginning, middle, and end.Keep it interesting and easy to follow. Connect your ideas smoothly from one sentence to the next. You can write before you speak.
+        chunks:
+          - content:
+              - questions:                        
+                  - question: 
+                    claude_instruction: Evaluate the user’s response by checking for two main aspects:First, assess the logical flow—does the story have a clear beginning, middle, and end, with ideas that are connected in an organized way? Second, check for topic relevance—does the user consistently focus on one specific incident from their college or workplace without going off-topic?                       
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    words:
+                    - overwhelmed
+                    - oh no
+                    - darn
+                    - ugh
+                    - wow
+                    - oh wow
+                    - expect
+                    - unsure
+                    - sceptical
+                    - uncertain
+                    - unsurprising
+                    - unbelievable
+                    - astonishing
+                    - encouraged
+                    - inspired
+                    - predictable
+                    - typical
+                    - thrilled
+                    - amazed
+                    - fortunate
+                    - taken aback
+                    - surprised
+                    - overjoyed
+                    - fine
+                    - sad
+
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''                    
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 10
+                    record_time_limit_in_mins: 1
+
+    closing: |
+      <p>
+       <b>You have successfully completed Topic 1.</b><br>
+       <b>All the best for Topic 2!</br></b></p> 

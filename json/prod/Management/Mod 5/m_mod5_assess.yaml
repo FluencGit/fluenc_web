@@ -1,0 +1,99 @@
+mod: Module 5
+uniq_id: mm5
+assess:
+  title: Assessment5
+  uniq_id: mm5as
+  pass_weightage: 40
+  sections:
+    - title: Read and write
+      uniq_id: mm5asrw1
+      type: fill_in_blanks_match_ans
+      capture_q_a: yes
+      score_weightage: 60
+      score_obtained: ''
+      tech: "Tech – After final submission, highlight wrong answers in red and show the correct version."
+      instructions_as_text: |
+        Add the correct form of the tenses in brackets in the blanks beside it.
+      score: 0
+      chunks:
+        - content:
+            - questions:
+
+                - question: 1. I (learn) $blank$ English for seven years now.
+                  ans:
+                  - I "have been learning" English for seven years now.
+                  bold_ans:
+                  - I <span style="background:lightgreen;">have been learning</span> English for seven years now.  
+                  user_ans: []
+
+                  is_correct: ''
+
+                - question: 2. But last year I (not / work) $blank$ hard enough for English, that's why my marks (be/ not) $blank$ really that good then.
+                  ans:
+                  - But last year I "did not work" hard enough for English, that's why my marks "were not" really that good then.
+                  bold_ans:
+                  - But last year I <span style="background:lightgreen;">did not work</span> hard enough for English, that's why my marks <span style="background:lightgreen;">were not</span> really that good then.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: 3. As I (want / pass) $blank$ my English exam successfully next year, I (study) $blank$ harder this term.
+                  ans:
+                  - As I "want to pass" my English exam successfully next year, I "am studying" harder this term.
+                  bold_ans:
+                  - As I <span style="background:lightgreen;">want to pass</span> my English exam successfully next year, I <span style="background:lightgreen;">am studying</span> harder this term.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: 4. During my last summer holidays, my parents (send) $blank$ me on a language course to London.
+                  ans:
+                  - During my last summer holidays, my parents sent me on a language course to London.
+                  bold_ans:
+                  - During my last summer holidays, my parents <span style="background:lightgreen;">sent</span> me on a language course to London.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: 5. It (be) $blank$ great and I (think) $blank$ I (learn) $blank$ a lot.
+                  ans:
+                  - It was great and I think I learnt a lot.
+                  bold_ans:
+                  - It <span style="background:lightgreen;">was</span> great and I <span style="background:lightgreen;">think</span> I <span style="background:lightgreen;">learnt</span> a lot.
+                  user_ans: []
+                  is_correct: ''
+
+    - title: Listen and Speak
+      uniq_id: mm5asls1
+      tech: "Tech – Grammar check and show corrected version."
+      type: form_story
+      grammar_check: yes
+      score_weightage: 40
+      chunks:
+
+        - listen_now: yes
+          instructions_as_text: Listen to this audio byte about your daily routine.
+          audio_url: mm5/MM5_AR1.mp3
+          voiceover: |
+            <br>As a student your daily routine typically involves a combination of activities related to college, extracurriculars, socializing, and personal time. Your typical day might include waking up early, getting dressed, having breakfast, and commuting to college. Once at college, you attend classes, take notes, complete assignments, and participate in class discussions.<br>
+            After college, you might participate in extracurricular activities such as sports, music, or clubs. Alternatively, you may have to work on homework, study for exams, or attend tuitions. In the evening, you may spend time with friends, family, or engage in hobbies or interests.<br>
+            This routine varies depending on your individual circumstances. Overall, your daily routine is focused on balancing academic, social, and personal responsibilities.
+        - content:
+          - instructions_as_text: |
+              Now that you've listened, talk about your week in 10–12 sentences. Use the past tense for events that happened yesterday or earlier, the present tense for today, and the future tense for your plans for tomorrow or later. You can first write about your week if you’d like, and then speak it out.
+
+            questions:
+              - question: 
+                claude_instruction: Check if the user's response gives a clear and logical account of their week by appropriately using verb tenses to reflect time. The response should include past events (using the past tense) for things that happened earlier in the week, present activities (using the present tense) for what is happening today, and future plans (using the future tense) for what they intend to do tomorrow or later. Evaluate whether the user stays on topic, covers all three time frames (past, present, and future), and uses language that accurately reflects the timing of each event
+                write_here: yes
+                speak_now: yes
+                grammar_check: yes
+                ans: []
+                user_ans: []
+                user_audio_1_url: ''
+                user_audio_2_url: ''
+                user_audio_3_url: ''
+                user_audio_final_url: ''
+                user_audio_final_to_text: []
+                grammar_checked_ans: []
+                no_of_sentences: 10
+                no_of_retries: 3
+                no_times_recorded: 0
+                record_time_limit_in_mins: 1

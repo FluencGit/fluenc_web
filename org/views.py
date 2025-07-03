@@ -347,8 +347,12 @@ def stumodassess_list(request):
                     retakeCount = last_record.assess["retakeCount"] + 1
                     retaken = True
                 else:
-                    retakeCount = 0
-                    retaken = False
+                    if assignmentStatus == "failed":
+                        retakeCount = 1
+                        retaken = True
+                    else:
+                        retakeCount = 0
+                        retaken = False
                 assess_data = serializer.validated_data["assess"]
                 assess_data["retakeCount"] = retakeCount
                 assess_data["retaken"] = retaken
@@ -381,7 +385,6 @@ def stumodassess_list(request):
 
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
 
 # used
 @api_view(["GET"])
@@ -10107,7 +10110,6 @@ def calc_price(p):
 
     return price
 
-
 def prepare_data_dump():
     # prcing
     p_qs = Pricing.objects.all()
@@ -10489,21 +10491,13 @@ def close_qrcode(request):
 def grammar_correction(input_sentence):
     correction_prompt = f"""
                 You are an expert editor tasked with identifying and correcting vocabulary errors in English text.
-                # 1. Identify incorrect word usage, homophones, or grammar mistakes.
-                # 2. Count the **total number of words** in the sentence.
-                # 3. Count the **total number of grammar errors** found.
-                # 4. Correct the sentence while highlighting the corrected words using the following format:
-                # - Wrap each corrected word in `<span style="background-color: yellow; color: red;">corrected_word</span>`.
-                # 5. Return the response in **valid JSON format**.
+                1. Identify grammar mistakes,  sentence structure vocabulary mistakes and incorrect word usage.
+                2. Count the **total number of words** in the sentence.
+                3. Count the **total number of grammar errors** found.
+                4. Correct the sentence while highlighting the corrected words using the following format:
+                - Wrap each corrected word in `<span style="background-color: yellow; color: red;">corrected_word</span>`.
+                5. Return the response in **valid JSON format**.
 
-                1. Identify incorrect word usage, homophones, or grammar mistakes.
-                2. Also correct **sentence formation issues**, such as improper word order, misplaced phrases, or awkward constructions — treat these as grammar corrections.
-                3. Count the **total number of words** in the sentence.
-                4. Count the **total number of grammar errors**, including vocabulary errors and sentence formation issues.
-                5. Correct the sentence while highlighting the corrected words or phrases using the following format:
-                - Wrap each corrected word or phrase in `<span style="background-color: yellow; color: red;">corrected_word_or_phrase</span>`.
-                6. If a sentence is **restructured for clarity or correctness**, highlight the entire corrected phrase or clause.
-                7. Return the response in **valid JSON format**.
                 ### JSON Output Format:
                 {{
                     "total_words": <total_word_count>,

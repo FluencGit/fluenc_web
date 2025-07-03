@@ -1,0 +1,312 @@
+mod: Module 9
+uniq_id: hm9
+topics:
+  - name: Topic 1 
+    uniq_id: hm9t1
+    order: 1
+    title: Listening skills and familiar expressions for listeners
+    video:
+      url: m9/m9t1/M9T1.mp4
+      uniq_id: hm9t1in
+      voiceover: |
+        • Hearing is a physical process. It is natural and passive.
+        • Listening is a physical as well as mental process. It is an active, learned process and a skill that should be developed by one and all. 
+        • Being a great listener means that you are building trust in communication, thereby reducing errors, increasing productivity, gaining clarity , gathering more information and building stronger relationships. 
+        • Communication begins with being a good listener. So let's get started.
+
+        Listening is a step by step process of recognizing, understanding, and accurately
+        interpreting communicated messages and responding to spoken and/or nonverbal
+        messages.
+
+        • Hearing
+        • Interpretation
+        • Evaluation
+        • Respond
+
+    sections:
+      - title: Read
+        uniq_id: hm9t1r1
+        type: text-reading
+        instructions_as_text: |
+          Communication begins with active listening. Let us learn how to become great listeners. 
+        chunks:
+          - content: 
+              - image_url: m9/m9t1/Hearing_vs_Listening.png 
+                text: |
+                  <br>It is very important for us to be active listeners as conversationalists. In fact every conversation starts with listening.
+                  <br>There are 5 fundamentals of active listening. Let us look at them first.
+          
+          - content:
+
+              - image_url: m9/m9t1/Non_verbal.png 
+                text: |
+                  <br><b>1.  Nonverbal Behaviours</b> 
+                  <br>Your nonverbals tell the speaker that you are  interested and understand  what is being said or that you are disinterested. Are you smiling, nodding in understanding, yawning or scowling? Is your body position leaning into the conversation to show you are engaged or are you leaning back with your arms folded indicating you're feeling defensive? Your body language should communicate what you mean.
+          
+          - content:
+              - image_url: m9/m9t1/Asking_questions.jpg 
+                text: |
+                  <br><b>2. Asking Questions</b>
+                  <br>Different types of questions serve different purposes. Open-ended questions encourage the speaker to share more information and go deeper. Clarifying questions help you understand the full context of what is being shared. Closed questions allow you to limit the conversation and bring the conversation to a close.
+          
+          - content:
+              - image_url: m9/m9t1/reflecting_feelings.png   
+                text: |
+                  <br><b>3. Reflecting Feelings</b> 
+                  <br>Reflecting feelings is the skill of capturing the speaker's feelings and restating them in non-judgmental terms. Using phrases such as “It sounds like you're really frustrated/angry/sad or “I can sense your apprehension/ anxiety/pride. This indicates you are empathising with the speaker which allows him/her to trust you more and share more information.
+          - content:
+              - image_url: m9/m9t1/paraphrase.png  
+                text: |
+                  <br><b>4. Paraphrasing</b> 
+                  <br>Paraphrasing demonstrates that you heard and understood what was being shared. Paraphrasing means to repeat something written or spoken in your own words,  in a simpler and shorter form that makes the original meaning clearer for both the speaker and you, the listener.
+          - content:
+              - image_url: m9/m9t1/summerise.png   
+                text: |
+                  <br><b>5. Summarising</b> 
+                  <br>Summarise means to concisely recap what the speaker has said. The exact words aren't as important as capturing the key ideas, feelings, or action items that were shared. It means giving a gist without adding your own thoughts or conclusions.                  
+                  <br>Now that we have understood 5 fundamentals of active listening, let us further understand the verbal and non verbal signs of the same. These are important to exhibit as an active listener and to observe as a speaker.
+                  <br>These are the most common signs of active listening.. 
+          - content:
+              - cards:
+                - Non-verbal Signs: |
+                    <ul>
+                      <li>Smile</li>
+                      <li>Eye contact</li>
+                      <li>Posture</li>
+                      <li>Mirroring</li>
+                      <li>Distraction</li>
+                    </ul>
+                - Verbal Signs: |
+                    <ul>
+                      <li>Positive Reinforcement</li>
+                      <li>Remembering</li>
+                      <li>Questioning</li>
+                      <li>Reflection</li>
+                      <li>Clarification</li>
+                      <li>Summarising / Paraphrasing</li>
+                    </ul>
+
+
+      - title: Read
+        uniq_id: hm9t1r2
+        type: text-reading
+        instructions_as_text: |
+          Familiar expressions as speakers and listeners
+        chunks:          
+          - content: |
+              <br>It's a good idea to use familiar expressions as speakers and listeners. It helps us to smoothen the conversation process.<br>    
+              <b>Here are some common examples of how these expression begin</b>
+               <ul>
+                <li> And that's not at all…</li>
+                <li>It's even better than that…</li>
+                <li>Wait, the best is yet to come…</li>
+                <li>But first you should know a few things …</li>
+                <li>Now, this is the most important…</li>
+                <li>And you will see why…</li>
+                <li>Now you understand why…</li>
+                <li>But there's one more thing you have to do…</li>
+                <li>You might be asking for yourself…</li>
+                <li>As you already know</li></ul> 
+
+          - content: |
+              <br><b>How do you actually understand whether your respondent is actually listening and is able to understand what you said? In fact one of the most common errors in communication is this. So it is very important for us to check for understanding.</b><br>
+              The following phrases or questions  may be used to check whether the listener understands what you are saying along with possible responses. Let us look through some techniques for this.
+              <br><b>Ask questions</b>
+               <ul>
+                <li> Are you with me?</li>
+                <li>Did you get it so far?</li>
+                <li>Does that make sense to you?</li>
+                <li>Have I made myself clear?</li>
+                <li>Do you see what I mean?</li></ul> 
+              <b>Look for Common Responses</b>
+               <ul>
+                <li> I think so…</li>
+                <li>Yes, get on with it</li>
+                <li>Well, not really</li>
+                <li>Oh yes, go on</li>
+                <li>More or less, yes</li></ul>
+              <b>Check whether the listener is listening</b>
+               <ul>
+                <li>Are you listening?</li>
+                <li>What do you think?</li>
+                <li>Do you agree?</li>
+                <li>Can you repeat what I just said?</li>
+                <li>Is there anything wrong?</li></ul>
+              <b>When the listener has not understood</b>
+               <ul>
+                <li> What I said was…</li>
+                <li>That's not quite what I meant to say.</li>
+                <li> What I really mean is/ meant was…</li>
+                <li>What I'm really saying/ trying to say is…</li>
+                <li>That's not really what I was getting at…</li>
+                <li>Sorry, let me explain it more clearly/ in another way/ better</li></ul>
+              <b>When the listener misunderstands you</b>
+               <ul>
+                <li>No, don't get me wrong; what I meant to say was…</li>
+                <li>You must have misunderstood me…</li>
+                <li>No, I didn't mean that…</li>
+                <li>That's not what I said/ meant.</li>
+                <li>I certainly didn't mean for it to be understood in that way.</li></ul>
+
+      - title: Write
+        subtitle: Practice 1 
+        type: multiple_choice_q_a
+        tech: |
+          Tech instructions - check box. Correct answers are in green and should be shown after the exercise is complete
+        uniq_id: hm9t1wp1
+        instructions_as_text: |
+          Choose the correct expression for the situation based on what you have learnt so far about listening.
+        capture_q_a: yes
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  - question: <b>1. The doctor explained the medical treatment procedures and checked if the interns understood.</b>
+                    ans:
+                      - Have you understood everything so far?
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Have you understood everything so far?
+                      - Do you agree?
+
+                  - question: <b>2. The physician explained the new treatment plan to the nurse. She asked the nurse to notify her if she had any difficulty in following it.</b>
+                    ans:
+                      - Do let me know if you have any doubts or questions.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Do let me know if you have any doubts or questions.
+                      - What do you think?
+
+                  - question: <b>3. The HOD gathered his team and explained that the new medicine they had been testing have been proven to be highly effective. He then asked them to share their thoughts.</b>
+                    ans:                    
+                      - What do you think?
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - You must have misunderstood me.                     
+                      - What do you think?
+              
+                  - question: <b>4. Raj wasn’t sure if the bus timings had changed and checked with his father who knew the correct timings.</b>
+                    ans:                    
+                      - Do you think I am on the right track?
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Do you think I am on the right track?
+                      - That's not really what I was getting at. 
+
+                  - question: <b>5. Dr Priya advised the patient to take 3 tablets of the prescribed medicine per day but the patient said that she took 2 tablets per day in the next consultation.</b>
+                    ans:                    
+                      - You must have misheard me.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - You must have misheard me.
+                      - Is there anything wrong?
+
+      - title: Listen
+        subtitle: Practice 2
+        uniq_id: hm9t1lp2
+        type: listen_and_answer_questions
+        Tech: Grammar check                
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        instructions_as_text: Listen to the following story and answer the questions.
+        chunks:          
+        - listen_now: yes
+          audio_url: hm9/hm9t1/HM9_T1_R2.mp3
+          voiceover: |
+            <p>Gayathri has always been interested in the field of nutrition and health. She has spent countless hours researching and learning about different types of diets and their effects on the body. Her fascination with nutrition led her to consider a career as a dietitian. Gayathri was inspired by the idea of helping people improve their health and well-being through proper nutrition. She enrolled in a dietetics program at a nearby university and quickly fell in love with her coursework. She enjoyed learning about the science behind nutrition and how food can impact the body in different ways. Gayathri was excited to use her newfound knowledge to help others lead healthier and happier lives. As she looks forward to her career as a dietitian, Gayathri is grateful for her passion for nutrition and excited to make a positive impact in the lives of her future clients.</p>                                        
+        - instructions_as_text: |
+            <b>Now that you have listened to the story, answer these simple questions.</b>  
+          content:
+            - questions:
+              - question: <b>1. What sparked Gayathri's interest in becoming a dietitian?</b>
+                options:
+                - Her fascination with nutrition led her to consider a career as a dietitian.
+                - Gayathri was inspired by the idea of helping people improve their health and well-being.  
+                user_ans: []
+                is_correct: ''
+                ans: 
+                - Her fascination with nutrition led her to consider a career as a dietitian.                     
+
+              - question: <b>2. What did Gayathri do to continue this passion?</b>
+                options:
+                - She enrolled in a dietetics program at a nearby university. 
+                - She spent countless hours researching and learning about different types of diets and their effects. 
+                user_ans: []
+                is_correct: ''
+                ans:
+                - She enrolled in a dietetics program at a nearby university.                      
+
+              - question: <b>3. What did Gayathri enjoy learning?</b>
+                options:
+                - She enjoyed learning about the science behind nutrition and how food can impact the body in different ways.
+                - She enjoyed learning how she can forward her career as a dietitian.  
+                user_ans: []
+                is_correct: ''
+                ans: 
+                -  She enjoyed learning about the science behind nutrition and how food can impact the body in different ways.                   
+
+              - question: <b>4. How does Gayathri hope to help her patients?</b>
+                options:
+                - By experimenting on her patients with different types of diets.
+                - Gayathri is excited to use her newfound knowledge to help others lead healthier and happier lives.  
+                user_ans: []
+                is_correct: ''
+                ans: 
+                - Gayathri is excited to use her newfound knowledge to help others lead healthier and happier lives.                   
+
+      - title: Speak 
+        subtitle: Practice 3
+        uniq_id: hm9t1sp3
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        tech: |
+          Tech instructions - Grammar check
+
+        chunks:
+          - instructions_as_text: You just presented your healthcare app at a championship competition in your college. The app tracks users’ health metrics to help them build better lifestyle habits. Now, in 10–12 sentences, describe your experience. You could talk about how the app works, what features it includes (like heart rate, sleep, or step tracking), what lifestyle changes you made using the app, and what changes you hope your users will make. Also, mention how you explained these benefits during your presentation, whether professors and students understood, and any feedback or questions you received.
+            listen_now: yes
+
+            audio_url: hm9/hm9t1/HM9_T1_R3.mp3
+            voiceover: |
+
+              Imagine that you have created a healthcare app that tracks users' health metrics.
+
+              You are provided an opportunity to present your app idea in a junior tech championship conducted by your college. You will have to explain your app’s functionality and check whether professors and students have understood. 
+               
+              Here goes the narration,
+
+              Hi everyone "Health Tracker" is an app that tracks the user's health metrics like heart rate, blood pressure, sleep patterns, and physical activity. Users can set health goals based on their BMI, age, gender, height, and weight.This app can also be integrated with wearable devices such as fitness trackers or smartwatches to collect data more accurately and automatically. The user can view their data in real-time or look at trends over time to track their progress and adjust their goals accordingly.One of the unique features of the app is its personalised recommendations for the user based on their health data and goals.The app also provides a comprehensive health report that summarises the user's overall health and identifies areas for improvement. The user can share this report with their healthcare provider to facilitate better communication and informed decision-making.Overall, the Health Tracker app is a convenient and powerful tool for users to monitor their health metrics, set goals, and receive personalised recommendations for improving their health.
+
+              Now it’s time for you to narrate.
+          
+            content:
+              - questions:
+                  - question:                       
+                    claude_instruction: Check if the user’s narration describes a personal experience that is relevant to the topic of developing and presenting a healthcare app. It should include a clear explanation of how the app encourages healthier lifestyle choices—such as improved fitness, sleep, or diet—and highlight the changes the user has made or recommends for others. The response should also reflect the user’s experience presenting the app, their interaction with the audience, and any feedback or engagement that shows how the app’s purpose was understood.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []                   
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 10
+                    record_time_limit_in_mins: 1
+    closing: |
+      <p>
+       <b>You have successfully completed Topic 1.</b><br>
+       <b>All the best for Topic 2!</br></b></p>                 
+

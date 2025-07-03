@@ -1,0 +1,363 @@
+mod: Module 9
+uniq_id: mm9
+topics:
+  - name: Topic 3
+    uniq_id: mm9t3
+    title: Reporting in communication
+    order: 3    
+    video:
+      url: m9/m9t3/M9T3.mp4
+      uniq_id: mm9t3in
+      voiceover: |
+        Learning about direct and indirect speech helps to convey information in a more clear and understandable manner. It can have a significant impact on communication, depending on the context and the speaker's intention. 
+
+        Direct and indirect speech are two ways of reporting what someone has said. 
+        Quoting the exact words of the speaker is called ‘Direct Speech’ and reporting of what a speaker said without quoting his exact words is called ‘Indirect  Speech’. 
+
+        Direct speech can be useful in situations where the speaker's tone or choice of words is important. For example, in a speech or presentation, using direct speech can help to create a more engaging and persuasive message.
+
+        On the other hand, indirect speech can be more appropriate in certain contexts, such as when summarising what someone said. It can also be useful when reporting sensitive statements, as it allows the speaker to distance themselves from the content. Indirect speech can also be used to add context or clarification to a statement, by providing additional information or explanation.
+
+        Overall, direct and indirect speech are widely used in everyday communication, so learning about them helps us to understand and participate in conversations. 
+    sections:
+      - title: Read
+        uniq_id: mm9t3r1
+        type: text-reading
+        chunks:
+          - instructions_as_text: Direct and Indirect Speech
+            content: 
+              - |
+                <p><b><u>Direct speech</u></b></p>
+              - image_url: m9/m9t3/direct.png 
+                text: |
+                 <br>In writing, direct speech involves quoting the exact words of the speaker by using quotation marks to indicate the spoken words.<br>
+                 <b>For example:</b><br>
+                 <em>Shahil said, "I am writing a letter now".</em> 
+
+              - image_url: m9/m9t3/Shahil_said_I_am_writing_a_letter_now._.png
+                text: |
+                 <br>In this sentence, the exact words spoken by Shahil are quoted and enclosed in quotation marks.<br>
+                 <b><u>Indirect speech</u></b>
+
+              - image_url: m9/m9t3/Indirect.png 
+                text: |
+                  <br>As you already did in summarising and paraphrasing, indirect speech is used to report what someone said without using their exact words. It usually involves a reporting verb such as "said," "told," "asked," or "warned," and often requires a change in verb tense and pronouns.<br>
+                  <b>For example:</b><br>                
+                  <em>Shahil said that he was writing a letter then.</em>                                 
+                  <br>In this sentence, the speaker reports what Shahil said, but does not use his exact words.
+                            
+          - content: 
+              - |
+                <b><u>Scenarios of using direct and indirect speech</u></b>
+              - cards:
+                  - Direct Speech: |
+                      To convey a story interestingly with tone and expressions: The boy screamed, “I don't want to go to bed!”
+                    Indirect Speech: |
+                      In a meeting: He mentioned that the project would need more funding.
+
+                  - Direct Speech: |
+                      In interviews or news reports, when quoting a source: “We are implementing a plan to reduce crime in the city”, stated the Mayor.
+                    Indirect Speech: |
+                      A conversation between two friends: Sally told me that she had just gotten a new job.
+
+                  - Direct Speech: |
+                      To make someone understand the importance of something: " Finish your notes in class when the concept is fresh and clear in your mind" said the teacher.
+                    Indirect Speech: |
+                      When making a request or giving instructions, such as in an email: Please let me know when you will be available for our meeting.
+
+          - instructions_as_text: Converting from direct to indirect speech
+            content: 
+              - |
+                When converting direct speech to indirect speech, it's important to maintain the meaning and intention of the original statement while adjusting the grammar and structure to fit the new context. While converting, you will have to take care to convert the verb, pronoun and the adverb appropriately. 
+                <br><b>Adverb of nearness should be converted into that of distant.</b>
+              - table:
+                  - 
+                    - <b>Direct Speech</b> 
+                    - <b>Indirect Speech</b> 
+                  - 
+                    - now 
+                    - then
+                  -
+                    - here 
+                    - there
+                  -
+                    - here after 
+                    - thereafter
+                  -
+                    - this 
+                    - that
+                  -
+                    - these 
+                    - those
+                  -
+                    - ago 
+                    - before
+                  -
+                    - to-day 
+                    - that day
+                  -
+                    - to-night 
+                    - that night
+                  -
+                    - last night 
+                    - the previous night
+                  -
+                    - yesterday 
+                    - the day before (or) the previous day
+                  -
+                    - tomorrow 
+                    - the next day (or) the following day
+                  -
+                    - last week 
+                    - the week before (or) the previous week
+                  -
+                    - next week 
+                    - the week after (or) the following week
+                  -
+                    - last month 
+                    - the month before (or) the previous month
+                  -
+                    - next month 
+                    - a month after
+            
+          - content: 
+              - |
+                <b>Examples,</b><br>
+                <i>Direct - "<b>This</b> is not what I expected," she said.</i><br>
+                <i>Indirect - She said that, <b>that</b> was not what she expected.</i>
+
+                <br><i>Direct - "I am planning a trip to Europe <b>next month,</b>" Abey said excitedly.</i><br>
+                <i>Indirect - Abey excitedly said that he was planning for a trip to Europe <b>a month after.</b></i>
+
+                <br><i>Direct - "<b>These</b> reports need to be submitted by the end of the week, so please prioritise them", said the manager.</i><br>
+                <i>Indirect - The manager said that <b>those</b> reports needed to be submitted by the end of the week and requested to prioritise them.</i>
+
+                <br><i>Direct - ‘I was trying to generate the sales report <b>last night</b>’ said David.</i><br>
+                <i>Indirect - David said that he was trying to generate the sales report <b>the previous night.</b></i>
+
+      - title: Write
+        subtitle: Practice 1
+        tech: |
+          Tech instructions - Make it dropdown with two options for each sentence. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version.
+        uniq_id: mm9t3wp1
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: |
+              Identify if the following sentences are in direct speech or indirect speech.
+            content:  
+              - questions:
+                  - question: |
+                      1. "I think we should consider rebranding our product to appeal to a wider audience," said the marketing manager. 
+                    ans:
+                    - Direct
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Direct 
+                      - Indirect 
+
+                  - question: |
+                      2. Nisha emphasised the need for changes in our strategy to stay ahead of our competitors.
+                    ans:
+                    - Indirect
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Direct 
+                      - Indirect
+
+                  - question: |
+                      3. The Hulk shouted "I am powerful and strong". 
+                    ans:
+                    - Direct
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Direct 
+                      - Indirect
+
+                  - question: |
+                      4. The project manager stated that they needed to finish the project before the deadline. 
+                    ans:
+                    - Indirect
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Direct 
+                      - Indirect
+
+                  - question: |
+                      5. "I love ice cream," exclaimed Reba.
+                    ans:
+                    - Direct
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Direct 
+                      - Indirect
+
+      - title: Write 
+        subtitle: Practice 2
+        uniq_id: mm9t3wp2
+        capture_q_a: yes
+        tech: |
+          Tech instructions - After final submission, highlight correct answers in green and wrong answers in red and then display the correct version 
+        type: read-write-corrected-version
+        chunks:
+          - instructions_as_text: |
+              Convert the following sentences from direct speech to indirect speech.
+            content:
+              - questions:
+                  - question: |
+                      1. Rahul asked me, “When are you leaving for the brand event?”
+                    ans:
+                      - Rahul asked me when I was leaving for the brand event.
+                    user_ans: []
+                    is_correct:
+
+                  - question: |
+                      2. Richa requested me, "Please wait here till I return with the files." 
+                    ans:
+                      - Richa requested me to wait here till she returned with the files.
+                    user_ans: []
+                    is_correct:
+
+                  - question: |
+                      3. "I appreciate your hard work, but we need to make some changes to our strategy to stay ahead of our competitors," said the CEO.
+                    ans:
+                      - The CEO said that he appreciates their hard work but he also suggested that they needed to make some changes to their strategy to stay ahead of their competitors.
+                    user_ans: []
+                    is_correct:
+
+                  - question: |
+                      4. "We need to implement cost-cutting measures to stay within budget for the upcoming quarter," said the finance director.
+                    ans:
+                      - The finance director said that cost-cutting measures would be necessary to stay within budget for the upcoming quarter.
+                    user_ans: []
+                    is_correct:
+
+                  - question: |
+                      5. "Our benefits package needs to be updated to attract and retain top talent," suggested the HR manager.
+                    ans:
+                      - The HR manager suggested that our benefits package needed to be updated to attract and retain top talent.
+                    user_ans: []
+                    is_correct:
+
+      - title: Listen and Speak
+        subtitle: Practice 3
+        type: speaking-on-a-topic
+        uniq_id: mm9t3lsp3
+        tech: |
+          Tech instructions - After they write and submit, do grammar checks and highlight the mistakes in red. Display the correct version after a few seconds and then enable the speak now button.        
+        capture_q_a: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Listen carefully to the audios and then restructure it in indirect speech. Make sure to change the sentence structure appropriately while maintaining the original meaning. You can write before you speak.           
+            audio_url: mm9/mm9t3/MM9_T3_R2_-_1.mp3
+            listen_now: yes
+            content:
+              - questions:
+                  - question: |
+                      1. Listen to the following conversation between Raghu and Imtiyaaz. Imagine that you have to give a gist of it to Param. Convert to indirect speech and then speak it out.
+
+                      <span><b>Raghu:</b> “Do you have any concerns or roadblocks in the project that we can help with?”</span>
+
+                      <span><b>Imtiyaaz:</b> "Actually, there's one issue that's been slowing me down. I'm waiting on approval from the legal department."</span>
+                    claude_instruction: Listen to the following conversation between Raghu and Imtiyaaz. Imagine that you have to give a gist of it to Param. Convert to indirect speech and then speak it out.( audio is in radha voice ) Raghu:“Do you have any concerns or roadblocks in the project that we can help with?” Imtiyaaz:“Actually, there's one issue that's been slowing me down. I'm waiting on approval from the legal department“. Check if the user’s response accurately summarizes the conversation between Raghu and Imtiyaaz using indirect speech. The summary should reflect that Raghu asked if there were any concerns or roadblocks in the project, and that Imtiyaaz mentioned a delay due to pending approval from the legal department. The response should avoid quoting the original sentences directly and instead present the key points in natural, indirect speech.
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []                   
+                    no_of_retries: 3
+                    no_times_recorded: 0 
+                    speak_now: yes
+                    write_here: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1            
+      
+      - title: Listen and Speak
+        subtitle: Practice 3
+        type: speaking-on-a-topic
+        uniq_id: mm9t3lsp3a
+        tech: |
+          Tech instructions - After they write and submit, do grammar checks and highlight the mistakes in red. Display the correct version after a few seconds and then enable the speak now button.        
+        capture_q_a: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Listen carefully to the audios and then restructure it in indirect speech. Make sure to change the sentence structure appropriately while maintaining the original meaning. You can write before you speak.            
+            audio_url: mm9/mm9t3/MM9_T3_R2_-_2.mp3
+            listen_now: yes                        
+            content:
+              - questions:
+                  - question: |
+                      2. Listen to the following conversation. You have to give this update to the team. Convert it to indirect speech and then speak it out.
+
+                      <span><b>Human Resources manager:</b> “I have  received feedback from employees regarding their work-life balance, and they wanted to raise a complaint that they are not being supported and a healthy workplace culture was not promoted.”</span>
+
+                      <span><b>CEO:</b> “What are your suggestions to improve the situation?”</span>
+
+                      <span><b>Human Resources manager:</b> “As a first step, please review the feedback forms.”</span>
+                    claude_instruction: Listen to the following conversation. You have to give this update to the team. Convert it to indirect speech and then speak it out.Human Resources manager:“I have  received feedback from employees regarding their work-life balance, and they wanted to raise a complaint  that they are not being supported and a healthy workplace culture was not promoted.” CEO:“What are your suggestions to improve the situation?” Human Resources manager:“As a first step, please review the feedback forms”. Check whether the user’s summary clearly presents the key points of the conversation using indirect speech. The response should convey that the HR manager shared employee concerns about lack of support and poor work-life balance, and suggested reviewing feedback forms. It should also show that the CEO asked for suggestions to improve the situation. The summary must be brief, accurate, and not use direct quotes.
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []                    
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    speak_now: yes
+                    write_here: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1                
+      
+      - title: Listen and Speak
+        subtitle: Practice 3
+        type: speaking-on-a-topic
+        uniq_id: mm9t3lsp3b
+        tech: |
+          Tech instructions - After they write and submit, do grammar checks and highlight the mistakes in red. Display the correct version after a few seconds and then enable the speak now button.        
+        capture_q_a: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Listen carefully to the audios and then restructure it in indirect speech. Make sure to change the sentence structure appropriately while maintaining the original meaning. You can write before you speak.           
+            audio_url: mm9/mm9t3/MM9_T3_R2_-_3.mp3
+            listen_now: yes              
+            content:
+              - questions:          
+                  - question: |
+                      3. Listen to the following conversation. Now you have to go home and tell your parents what Sakshi told you, using indirect speech. Convert it to indirect speech and then speak it out.
+                      
+                      <span><b>You:</b> “What is your suggestion to take the new MBA course from the brochures I sent you earlier?”</span>
+
+                      <span><b>Sakshi:</b>(who is a business development manager) “It depends on what you're looking for. If you want a well known institution, then I'd say it's worth it. But if you're just looking for something where you will learn more, there are other options out there that are more affordable.’’</span>
+                      
+                    claude_instruction: Listen to the following conversation. Now you have to go home and tell your parents what Sakshi told you, using indirect speech.Convert it to indirect speech and then speak it out.You:“What is your suggestion to take the new MBA course from the brochures I sent you earlier?” Sakshi:(who is a business development manager) “It depends on what you're looking for. If you want a well known institution, then I'd say it's worth it. But if you're just looking for something where you will learn more, there are other options out there that are more affordable“. Check if the summary clearly and accurately conveys the main points using indirect speech. The summary should reflect that the HR manager expressed employee concerns regarding lack of support and poor work-life balance and recommended reviewing feedback forms. It should also indicate that the CEO asked for suggestions to improve the situation. Ensure the summary is brief, precise, and free from direct quotes or altered meaning.
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []                    
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    speak_now: yes
+                    write_here: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1  
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 3.</b><br>
+        <b>All the best for pronunciation and vocabulary!</b>
+      </p>                             
+                    
