@@ -1,0 +1,166 @@
+mod: Module 4
+uniq_id: mm4
+assess:
+  title: Assessment
+  uniq_id: mm4as
+  pass_weightage: 40
+  sections:
+    - uniq_id: mm4asrw1
+      title: Read and write      
+      type: read-write-corrected-version
+      capture_q_a: yes
+      score_weightage: 30
+      score_obtained: ''
+      chunks:
+        - tech: |
+            Tech – After final submission, highlight wrong answers in red and show the correct version.
+          instructions_as_text: Make appropriate article changes and correct the sentences.
+          type: ""
+          score: 0
+          content:
+            - questions:
+                - question: I need good nap.
+                  ans:
+                    - I need a good nap.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: Learning the English is easy.
+                  ans:
+                    - Learning English is easy.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: Give me an another pen.
+                  ans:
+                    - Give me another pen.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: What is difference between these cars?
+                  ans:
+                    - What is the difference between these cars?
+                  user_ans: []
+                  is_correct: ''
+
+                - question: She returned after the hour.
+                  ans:
+                    - She returned after an hour.
+                  user_ans: []
+                  is_correct: ''
+
+    - uniq_id: hm4asrw2
+      title: Read and write
+      type: fill_in_blanks_ans
+      score_weightage: 30
+      chunks:
+        - tech: |
+            Tech – After final submission, highlight wrong answers in red and show the correct version.
+          instructions_as_text: Add the correct pronouns in the blanks
+          content:
+            - questions:
+
+                - question: 1. The matter is between Chris and $blank$.
+                  ans:
+                  - The matter is between Chris and me.
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - The matter is between Chris and <span style="background:lightgreen;">me</span>.
+
+                - question: 2. The dog covered $blank$ with dirt.
+                  ans:
+                  - The dog covered itself with dirt.
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - The dog covered <span style="background:lightgreen;">itself</span> with dirt.
+
+                - question: 3. $blank$ were you speaking to?
+                  ans:
+                  - Whom were you speaking to?
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - <span style="background:lightgreen;">Whom</span> were you speaking to?  
+         
+                - question: 4. $blank$ is an endangered species now.
+                  ans:
+                  - It is an endangered species now.
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - <span style="background:lightgreen;">It</span> is an endangered species now.  
+
+                - question: 5. Only $blank$ are allowed to attend the party.
+                  ans:
+                  - Only you are allowed to attend the party.
+                  - Only they are allowed to attend the party.
+                  - Only we are allowed to attend the party.
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans:
+                  - Only <span style="background:lightgreen;">you</span> are allowed to attend the party.<br>Only <span style="background:lightgreen;">they</span> are allowed to attend the party.<br>Only <span style="background:lightgreen;">we</span> are allowed to attend the party. 
+
+    - uniq_id: mm4asls1
+      title: Listen and Speak
+      type: speaking-on-a-topic
+      score_weightage: 40
+      tech: |
+        Tech – Grammar check and show corrected version.
+      instructions_as_text: Listen to these two audio bytes and observe the use of adjectives.
+      chunks:
+        - audio_url: mm4/MM4_AR1.mp3
+          listen_now: yes
+          voiceover: |
+            He was widely regarded as the "People's President" due to his down-to-earth personality, approachability, and connection with the common people of India. He was known for his vision and contribution to science, technology, and education. He was an accomplished scientist and engineer, specializing in aeronautical engineering. He made significant contributions to India's missile and space programs. He was a visionary leader, an accomplished scientist, and a stronger advocate of education, youth empowerment, and national development. His humility, integrity, and dedication to public service continue to inspire generations of people around the globe.<br>
+            Can you guess the person?<br>
+            He is the renowned Indian scientist, and former President of India,  Dr. APJ Abdul Kalam.
+
+        - audio_url: em4/EM4_AR2_EAcFLPJ.mp3    
+          listen_now: yes
+          voiceover: |
+            It is a vibrant and joyous spring festival celebrated with colors, music, and dance. It is a time for unity, forgiveness, and renewal, and carries deep cultural and religious significance, while also spreading the message of joy, love, and inclusivity beyond cultural boundaries. It is usually celebrated in the month of March, and it typically lasts for several days, marking the arrival of spring and the victory of good over evil.<br>
+            Can you guess the name of the event?<br>
+            It's Holi, the festival of colours.
+
+        - instructions_as_text:
+          
+            <br>Now that you’ve listened, choose any one of the topics below. Think about what you want to say and try to use as many adjectives as you can, including different degrees of comparison. You may write 8 to 10 sentences in the write section first.
+
+            When you’re ready, speak out!
+          score: 0
+          content:
+            - questions:
+                - question: 
+
+                  topics:
+
+                    - Describe your morning so far.
+                    - Describe what you had for lunch.
+                    - Tell us about your favourite holiday destination.
+                    - Describe your role model.
+                    - Speak about your favourite film star.
+                  claude_instruction: 
+                    - Evaluate if the user's response is relevant to the topic Describe your morning so far.
+                    - Evaluate if the user's response is relevant to the topic Describe what you had for lunch.
+                    - Evaluate if the user's response is relevant to the topic Tell us about your favourite holiday destination.
+                    - Evaluate if the user's response is relevant to the topic Describe your role model.
+                    - Evaluate if the user's response is relevant to the topic Speak about your favourite film star.
+                  ans: []
+                  user_ans: []
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  user_selected_topic: ''
+                  grammar_checked_ans: []
+                  is_correct: '' 
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  no_of_sentences: 10
+                  record_time_limit_in_mins: 1
+                  write_here: yes
+                  speak_now: yes
+                  grammar_check: yes

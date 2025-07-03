@@ -1,0 +1,438 @@
+mod: Module 7
+uniq_id: em7
+topics:
+  - name: Topic 3
+    title: Sustain & End Conversations
+    order: 3
+    uniq_id: em7t3
+    video:
+      url: m7/m7t3/M7T3.mp4
+      uniq_id: em7t3in
+
+      voiceover: |
+        • There are 4 elements to any conversation.
+        • They include the opening, that is greeting someone and making small talk, bringing in the main topic of the conversations in either by interrupting  and bringing the conversation on track or keeping the main topic of the conversation going through feedback or reflection and closing or ending of the conversation.
+        • So far you have seen how to start and interrupt conversations.
+        • Let us now learn how to keep conversations going and how to close them.
+
+    sections:
+      - title: Read
+        uniq_id: em7t3r1
+        type: text-reading
+        instructions_as_text: The conversation model
+        chunks:
+          - content: 
+              - image_url: m7/m7t3/The_conservation_model.png 
+                text: |
+                  <ul>
+                   <li>Every conversation has many components.</li>
+                   <li>It may be the people who are conversing,</li>
+                   <li>The situation,</li>
+                   <li>The setting,</li>
+                   <li>The relationship between the two people, and</li>
+                   <li>What they expect from the conversation, that is the outcome.</li></ul>
+                  <br>The flow and length of the conversation depends on these factors.
+          
+          - instructions_as_text: |
+              <br>Let us learn about keeping conversations going  and closing conversations.
+
+            content:
+              - image_url: m7/m7t3/Keeping_conversations_going.jpg
+                text: |
+                  <br><b><u>Keeping Conversation Going</u></b>
+
+              - |
+                <br>After struggling to break the ice, the next obstacle is to keep the conversation going beyond the initial conversation.<br>
+                Look at this example below,
+                 <ul>
+                  <li>Nidhi: Did you have a good holiday?</li>
+                  <li>Sneha: Yes, I did. And you?</li>
+                  <li>Nidhi: Yes</li>
+                  <li>So, the conversation stops here because there's no natural way to continue it.</li>
+                  <li>This is alright if you only want to have a quick conversation.</li>
+                  <li>But if you want to have a longer conversation in English, this doesn't work.</li></ul>
+                <b>There are some simple methods to "Continuing a Conversation in English".</b>
+                 <ul>
+                  <li>Ask questions.</li>
+                  <li>In each of your answers, give one or two details that will help continue the conversation.</li>
+                  <li>You don't need to talk for a long time.</li>
+                  <li>Small talk is a short, polite conversation about casual topics such as how your family is, the weather, or current sports news. These are the first type of conversations we learn because the questions are easy to form, and we can learn a little about another person. They help us to keep the conversation going.</li>
+                <b>Use these topics for small talk.</b>
+                  <li>Family</li>
+                  <li>Interests/Hobbies</li>
+                  <li>Sports</li>
+                  <li>TV, movies, and popular culture</li>
+                  <li>Music</li>
+                  <li>Current events</li>
+                  <li>Interesting places in the city</li>
+                  <li>Travel</li></ul>
+          - content:
+              - image_url: m7/m7t3/Ending_a_conversation.jpg
+                text: |
+                  <br><b><u>Bringing a Conversation to an End</u></b><br>
+                  Ending conversations can be a little difficult. We always think that it could be seen as rude. So it is important to end with a good impression.<br>
+                  <b>Look at some of the techniques given below.</b><br>
+                  Make sure you use positive phrases like 'Excuse me', 'May I…', 'Please' and 'Thank you'. These will make you sound polite.
+                   <ul>
+                    <li>'Excuse me, I need to leave now.'</li>
+                    <li>'May I continue this discussion tomorrow?'</li></ul>
+                  <br>Have a plan or a pattern in your conversation like the ones below.
+                   <ul>
+                    <li>'I will get back tomorrow'</li>
+                    <li>'We will continue this tomorrow'</li></ul>
+                  <br>Sometimes we have no strong reasons to end conversations, then use phrases like these.
+                   <ul>
+                    <li>'I will let you know'</li>
+                    <li>'I need to run because I just noticed I am late for my next meeting'</li></ul>
+                  <br>End conversations with something nice. It will be easier to end the conversation pleasantly.
+                   <ul>
+                    <li>'I'm glad we got an opportunity to catch up'</li>
+                    <li>'I really enjoyed our talk'</li></ul>
+                  <p>You can end a conversation at work by giving a summary of the conversation or the next actions to take. This gives the other person a signal that you would like to end the conversation.</p>
+
+          - content:
+              - |
+                <br><b>Now observe these three steps to wrap up your conversation.</b>
+
+              - table:
+                  -
+                    - <br><b>Pre closing</b>
+                    - |
+                      <ul>
+                       <li>It's been nice talking to you/  It's been great talking with you.</li>
+                       <li>I really enjoyed meeting you. .</li>
+                       <li>Thanks for taking the time to talk with us.</li></ul>
+                  -
+                    - <br><b>Follow up</b>
+                    - |
+                      <ul>
+                       <li>I'll send you an email.</li>
+                       <li>I'll send out that information right away.</li>
+                       <li>How can I reach/contact you?</li></ul>
+                  -
+                    - <br><b>Closing</b>
+                    - |
+                      <ul>
+                       <li>I look forward to seeing you again.</li>
+                       <li>We'll see you on Friday.</li>
+                       <li>See you next week.</li></ul>
+
+      - title: Write
+        subtitle: Practice 1.1
+        uniq_id: em7t3wp1
+        tech: "Tech instructions - Grammar check"
+        type: write
+        score: 0
+        capture_q_a: yes
+        chunks:
+
+          - instructions_as_text: Read the examples in each section, then write one original response that shows how you would keep the conversation going naturally and meaningfully.                       
+            content:
+              - questions:
+                  - question: |
+                      <br>Ask Question
+                       <ul>
+                        <li>Could you do me a favour?</li>
+                        <li>Can you spare me a moment?</li></ul>
+                    image_url: m7/m7t3/Ask_Question.png
+                    claude_instruction: Check if the response is a polite follow-up question, like ‘Can you spare me a moment?’ that keeps the conversation going naturally.
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+      
+      - title: Write
+        subtitle: Practice 1.2
+        uniq_id: hm7t3wp1a
+        tech: "Tech instructions - Grammar check"
+        type: write
+        score: 0
+        capture_q_a: yes
+        chunks:
+
+          - instructions_as_text: Read the examples in each section, then write one original response that shows how you would keep the conversation going naturally and meaningfully.                      
+            content:
+              - questions:  
+                  - question: |
+                      <br>Show interest
+                       <ul>
+                        <li>Wow, I can't believe that.</li>
+                        <li>That must have been fun.</li></ul>
+                    image_url: m7/m7t3/Show_interest.jpg
+                    claude_instruction: Check if the reply shows interest or curiosity, like ‘That must have been fun,’ and encourages the speaker to continue.
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+      
+      - title: Write
+        subtitle: Practice 1.3
+        uniq_id: em7t3wp1b
+        tech: "Tech instructions - Grammar check"
+        type: write
+        score: 0
+        capture_q_a: yes
+        chunks:
+
+          - instructions_as_text: Read the examples in each section, then write one original response that shows how you would keep the conversation going naturally and meaningfully.                        
+            content:
+              - questions:
+                  - question: |
+                      <br>Make Positive Exclamations
+                       <ul>
+                        <li>That's so funny.</li>
+                        <li>That sounds so interesting.</li></ul>
+                    image_url: m7/m7t3/Make_Positive_Exclamations.png
+                    claude_instruction: Check if the response adds a positive reaction, such as ‘That sounds so interesting,’ to keep the tone lively and warm.
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+      
+      - title: Write
+        subtitle: Practice 1.4
+        uniq_id: em7t3wp1c
+        tech: "Tech instructions - Grammar check"
+        type: write
+        score: 0
+        capture_q_a: yes
+        chunks:
+
+          - instructions_as_text: Read the examples in each section, then write one original response that shows how you would keep the conversation going naturally and meaningfully.                       
+            content:
+              - questions:
+                  - question: |
+                      <br>Keep to your conversation exciting
+                       <ul>
+                        <li>I remember my trip in Kerala was just like this.</li>
+                        <li>I cannot imagine not watching movies, especially the action ones.</li></ul>
+                    image_url: m7/m7t3/Keep_to_your_conversation_exciting.jpg
+                    claude_instruction: Check if the reply adds energy or personal touch, like ‘I remember my trip in Kerala was just like this,’ to keep the exchange engaging.
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+
+      - title: Listen
+        subtitle: Practice 2
+        uniq_id: em7t3lp2
+        type: listen_now
+        instructions_as_text: Let us listen to some conversation examples.
+
+        chunks:
+          - title: Keeping the conversation going between two friends
+            listen_now: yes
+            audio_url: em7/em7t3/EM7_T3_R2.mp3
+            voiceover: |
+              <ul>
+               <li>"Hi, how was your weekend?"</li>
+               <li>"Quite good! I went to watch a movie with my brother."</li>
+               <li>"Oh, which one was that?"</li> 
+               <li>"It was Raazi."</li>
+               <li>"Well, how was the movie?" "Very interesting – it kept up our interest till the end."</li>
+               <li>"That's great! I am not a movie fan, but I think I will watch this one."</li>
+               <li>"It is definitely worth watching. Do tell me how you liked it afterwards."</li>
+               <li>"In fact we can go watch another movie together after I have seen this one."</li>
+               <li>"That sounds interesting! Let us plan."</li></ul>
+
+          - title: Keeping the conversation going between a software developer and tester
+            listen_now: yes
+            audio_url: em7/em7t3/EM7_T3_R3.mp3
+            voiceover: |
+              <ul>
+               <li>"Hey, have you finished the coding for the new feature?"</li>
+               <li>"Yeah, I just pushed the code to the development branch. I think it should be ready for testing."</li>
+               <li>"Great! I'll start testing it right away. By the way, have you had a chance to look at the bug report for the login page?"</li>
+               <li>"Yeah, I'm working on it right now. It should be an easy fix."</li>
+               <li>"Good to hear. I was worried it might be something more complicated."</li>
+               <li>"It's going well so far. Let's see"</li></ul>
+
+          - title: Ending conversations between students
+            listen_now: yes
+            audio_url: em7/em7t3/EM7_T3_R4.mp3
+            voiceover: |
+               <ul>
+                <li>"It was great chatting, but I have to head out – my class starts soon."</li>
+                <li>"Ok, enjoy your class"</li>
+                <li>"Thanks! See you later."</li></ul>
+
+          - title: Ending conversations in a business meeting
+            listen_now: yes
+            audio_url: em7/em7t3/EM7_T3_R5.mp3
+            voiceover: |
+              <ul>
+               <li>"Okay, then I'll meet the clients while you prepare for the conference, and we'll connect next week."</li>
+               <li>"That sounds good to me"</li>
+               <li>"Great! Have a good afternoon."</li>
+               <li>"Thanks, you too. Bye."</li></ul>
+
+      - title: Speak        
+        type: text-reading
+        instructions_as_text: |
+          Before we begin speaking, let us look at a technique that will help your conversation skills.
+          It is called the SOFTEN Technique.
+        uniq_id: em7t3s1
+        chunks:
+          - content: |
+               <ul><b>
+                <li>Smile</li>
+                <li>Open up your posture</li>
+                <li>Forward lean</li>
+                <li>Touch by shaking hands</li>
+                <li>Eye contact</li>
+                <li>Nod when the other person talks</b></li></ul>
+
+      - title: Speak
+        subtitle: Practice 3.1
+        uniq_id: em7t3p3
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        tech: |
+          Tech instructions - Highlight the mistakes in red after they write and submit. Display the correct version after a few seconds and then enable the speak now button.
+        chunks:
+          - instructions_as_text: |
+              Read the conversation and respond in a way that keeps it flowing naturally.
+            content:
+              - questions:
+                  - question: |
+                      <b>Imagine that you are organising a fest and one of the guests has arrived. It is your responsibility to keep the guest engaged till the others arrive. What would you say?</b>
+                      <br>You - "Hello, thank you for arriving on time. Isn't it a nice and cool day!"
+                      <br>Guest - "Sure it is! But I can't wait for the summer."<br>
+                      <b>Your turn</b>
+                    claude_instruction: Imagine that you are organising a fest and one of the guests has arrived. It is your responsibility to keep the guest engaged till the others arrive. What would you say?You-'Hello, thank you for arriving on time. Isn't it a nice and cool day!' ,Guest -'Sure it is! But I can’t wait for the summer'.Check if the user’s response continues the conversation in a warm and friendly way after the guest mentions they can’t wait for summer. The reply should relate in some way to the guest’s comment, and help keep the interaction going while waiting. Even simple or casual responses are acceptable as long as they’re relevant and maintain a welcoming tone.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+
+      - title: Speak
+        subtitle: Practice 3.2
+        uniq_id: em7t3p3a
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        tech: |
+          Tech instructions - Highlight the mistakes in red after they write and submit. Display the correct version after a few seconds and then enable the speak now button.
+        chunks:
+          - instructions_as_text: |
+              Read the conversation and respond in a way that keeps it flowing naturally.
+            content:
+              - questions:
+                  - question: |
+                      <br><b>You are a designer and the product manager is waiting to see the new product designs you have created. Your system is updating and it will take a few minutes. How do you keep the conversation going till the system starts.</b>
+                      <br>You(Designer) - "Good evening, I hope you will like the designs."
+                      <br>Product Manager - "You always do a great job. Can't wait to see them."<br>
+                      <b>Your turn</b>
+                    claude_instruction: You are a designer and the product manager is waiting to see the new product designs you have created. Your system is updating and it will take a few minutes. How do you keep the conversation going till the system starts.You(Designer) - 'Good evening, I hope you will like the designs',Product Manager -'You always do a great job. Can’t wait to see them'.Check if the user’s response acknowledges the compliment from the product manager and keeps the mood positive while gently mentioning the system is still updating. Any friendly and relevant response that helps fill the wait time and maintains engagement is acceptable, even if it’s informal or brief.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+      
+      - title: Speak
+        subtitle: Practice 3.3
+        uniq_id: em7t3p3b
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        tech: |
+          Tech instructions - Highlight the mistakes in red after they write and submit. Display the correct version after a few seconds and then enable the speak now button.
+        chunks:          
+          - instructions_as_text: |
+              Read the conversations and provide a response that naturally ends the conversation.
+            content:
+              - questions:
+                  - question: |
+                      <br><b>Imagine you are having a telephonic conversation with your friend, Karan and have to end the conversation.</b>
+                      <br>You - "Karan, It was nice speaking to you after such a long time."
+                      <br>Karan - "Same here, there is a lot that we need to discuss."<br>
+                      <b>Your turn</b>
+                    claude_instruction: Imagine that you are having a telephonic conversation with your friend, Karan and have to end the conversation. You - 'Karan, It was nice speaking to you after such a long time' ,Karan - 'Same here, there is a lot that we need to discuss'. Check if the user’s response shows some connection to Karan’s comment and helps end the call in a friendly way. The reply can be casual or simple, as long as it doesn't feel completely unrelated or abrupt. Any warm or polite sign-off that fits the situation is fine.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+      
+      - title: Speak
+        subtitle: Practice 3.4
+        uniq_id: em7t3p3c
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        tech: |
+          Tech instructions - Highlight the mistakes in red after they write and submit. Display the correct version after a few seconds and then enable the speak now button.
+        chunks:
+          - instructions_as_text: |
+              Read the conversations and provide a response that naturally ends the conversation.
+            content:
+              - questions:  
+                  - question: |
+                      <br><b>Your colleague Anitha is keeping you talking and you have a meeting in another 5 minutes. How will you end the conversation?</b>
+                      <br>You - "I have to attend a product review meeting."
+                      <br>Anitha - "How was your experience working on this project? I am very eager to hear from you."<br>
+                      <b>Your turn</b>                     
+                    claude_instruction:  Your colleague Anitha is keeping you talking and you have a meeting in another 5 minutes. How will you end the conversation? You - 'I have to attend a product review meeting',Anitha - 'How was your experience working on this project? I am very eager to hear from you'.Check if the user’s response makes some mention—direct or indirect—of needing to leave for the meeting, while also showing they heard what Anitha said. It doesn’t have to be detailed or perfectly phrased—just reasonably relevant and courteous.
+
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 3.</b><br>
+        <b>All the best for pronunciation and vocabulary!</b>
+      </p>

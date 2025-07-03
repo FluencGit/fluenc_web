@@ -1,0 +1,243 @@
+mod: Module 2
+uniq_id: hm2
+topics:
+- uniq_id: hm2t2in
+  order: 2
+  name: Topic 2
+  title: Verbal Communication
+  video:
+    url: m2/m2t2/M2T2_V1.mp4
+    code: ''
+    voiceover: |
+      • Verbal communication is the communication that we use to express our views, share information, and ideas in the form of sound and words. It can be, face to face, telephonic conversation, or video conferences.
+      • It can also be one way through media and movies.
+      • The different forms of verbal communication, are one-to-one communication between two individuals, communication that occurs internally, communication within groups and public forums
+      Verbal communication is most effective when it has these five components
+      1. Thought process
+      2. Diction and Vocabulary
+      3. Grammatical correctness
+      4. Fluency – flow and efficiency in communication
+      5. Listening and comprehension
+  sections:
+  - uniq_id: hm2t2r1
+    tech: ''
+    title: Read
+    type: text-reading
+    chunks:
+    - instructions_as_text: Now that we know the components, let us read about them.
+      content:
+        - image_url: m2/m2t2/thought_process.jpg
+          text: |
+            <br><b>1. Thought process</b>
+            <ul>
+             <li>Close your eyes as you listen and think of a beautiful experience in your life.</li>
+             <li>What language did you think in?</li>
+             <li>It wasn't any language right. It was like a film, it was visual.</li></ul></p>
+            <p>All of us think in images first. Language and words come only later.<br>
+            This means that we can think in the language we want to speak in.<br>
+            So, it is natural that we can easily learn any language directly from the foundation, without having to think of translating from other languages we know.<br>
+            This is especially true with English as it is one of the easiest languages to learn.
+
+
+    - instructions_as_text: Let us continue reading.
+
+      content:
+        - image_url: m2/m2t2/Vocab.jpg
+          text: |
+            <br><b>2. Diction and Vocabulary</b><br>
+            We all know a lot of words in English. Some you use and some you only understand<br>
+            All the words you know and understand are called "vocabulary." The art of choosing the right words or how to use those words is called "diction."<br>
+            They are both important, but in different ways. The context may be formal or informal. The response will be the same but words used are different.<br>
+            For example-
+            <ul>
+             <li>Formal – It was a privilege meeting you today</li>
+             <li>Informal – Nice meeting you</li></ul>            
+            <p>Vocabulary or the number of words you know is constant effort that you have to keep updating. Diction, the choice of words you will make,  will come with practice.</p>
+
+    - content:
+        - image_url: m2/m2t2/Grammatical_correctness.jpg
+          text: |
+            <br><b>3. Grammatical correctness</b><br>
+            Grammar plays a very important role in both written and spoken language. As a good communicator, it is important that you relay your message in a way that it is easily understood. It will be difficult to understand if there are too many grammar mistakes and makes it difficult for people to follow your meaning.<br>
+            For example- a common tenses error.
+              <ul><li>Incorrect: I went to a restaurant with my sister. We will eat fancy food.</li>
+                  <li>Correct: I went to a restaurant with my sister. We ate fancy food.</li></ul>
+            <p>We can avoid these mistakes if we learn to use tenses, articles, parts of speech and other grammatical aspects.</p>
+
+    - content:
+        - image_url: m2/m2t2/Listening.jpg
+          text: |
+            <br><b>4. Listening and comprehension</b><br>
+            Hearing is an in-voluntary response. We hear everything around us, noises, conversations. We may not even be involved. However, listening is voluntary. It is the ability to understand spoken language, involving hearing and being able to understand.<br>
+            Listening comprehension means being able to understand, summarise and respond effectively.<br>
+            For example-
+              <ul><li>Ravi is attending an online interview. He has to be active as a listener, not only answering the questions asked but keeping eye contact, asking questions and giving short verbal confirmations of listening like – I understand, Thank you, I see and Sure. This will make sure the conversation is effective.</li></ul>
+            <p>Develop focused listening skills and you will develop into an amazing communicator.</p>
+
+    - content:
+        - image_url: m2/m2t2/Fluency.jpg
+          text: |
+            <br><b>5. Fluency – flow and efficiency</b><br>
+            Fluency means, speaking clearly, spontaneously, quickly and comprehensively with as few errors as possible.<br>
+            It means being aware of all the points above and making sure that your thought process before speaking is well practised, vocabulary and diction is spot on, very less grammatical errors and that you are a great listener.<br>
+            To achieve all this, keep in mind the Smart tips that you have already studied, prepare well and finally practice, practice and practice again. Never miss an opportunity to speak out.<br>
+
+
+  - uniq_id: hm2t2wp1
+    tech: ''
+    title: Write
+    subtitle : Practice 1
+    instructions_as_text: Drag and drop to unjumble the sentences.
+    type: rearrange-sentence
+    capture_q_a: yes
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. Eating good / food / you / healthy. / makes
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Eating good food makes you healthy.
+              - question: 2. fitness and / increases / Exercise / immunity.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Exercise increases fitness and immunity.
+              - question: 3. your memory. / Sleeping / well / helps
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Sleeping well helps your memory.
+              - question: 4. Stress / bad for the heart. / and worry are 
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Stress and worry are bad for the heart.
+              - question: 5. keep you / Vaccine shots / from getting sick.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Vaccine shots keep you from getting sick.
+              - question: 6. prevents / Dental hygiene / many issues.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Dental hygiene prevents many issues.
+              - question: 7.  improvement. / lab reports / The / show
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The lab reports show improvement.
+              - question: 8. the child / handled / with expertise. / The nurse 
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The nurse handled the child with expertise.
+              - question: 9. is good / Anna / with sutures.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Anna is good with sutures.
+              - question: 10. the blood / Rohit drew / painlessly. 
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Rohit drew the blood painlessly. 
+  - uniq_id: hm2t2lp2
+    title: Listen
+    subtitle: Practice 2
+    type: audio_bytes
+    chunks:
+      - instructions_as_text: Listen to the examples to understand the components better.
+        listen_now: yes
+        audio_url: hm2/hm2t2/HM2_T2R2.mp3         
+        voiceover: |
+          <ol><li><p><b>Think before you speak</b><br>
+                        Prasad’s father was part of the admin committee of the college. He got angry when one of the college members raised an issue in between his conversation and was about to speak rudely. However, he calmed himself and responded to him in a polite manner.</li></p>
+                    <li><p><b>Being clear and precise with the correct word choice</b><br>
+                        Dr. Swetha  gave the exact procedure details to her colleagues about how and when the operation would take place and how much time it would take to complete the operation.</li></p>
+                    <li><p><b>Grammatical correctness for better understanding</b><br>
+                        In the viva today, Sita answered the questions correctly and with proper and complete  sentences so that the examiner was able to understand her.</li></p>
+                    <li><p><b>Fluency – flow and efficiency in communication</b><br>
+                        Adam was clear in his speech and flow of information,so that the patient’s relative was able to follow him and appreciated it to his seniors.</li></p>
+                    <li><p><b>Active listening and response </b><br>
+                        Lia listened to the doctor carefully and checked for understanding by asking questions when her grandmother was in the hospital. This made sure that she got well soon and avoided getting admitted again.</li></ol></p>
+
+  - uniq_id: hm2t2sp3
+    title: Speak 
+    subtitle: Practice 3
+    instructions_as_text_and_voiceover: |
+      It's time to speak. Keep the points below in mind before you do so. Also remember what you have learnt so far.              
+      • Think before you speak
+      • Use correct words      
+      • Mind your tone      
+      • Be an active listener    
+      • Speak with confidence      
+      Now speak for 60 seconds on any one of the images shown below.
+    tech: Refer images in ppt
+    tech2: Record button will be enabled. We can set a time limit of 75 seconds for the recording. Once they start, the done/submit button can come up or get enabled. After that a listen to your Self-introduction button should come up and we can give them the AI based feedback and 2 more chances to re-record.
+    type: speaking-on-a-topic
+    speak_now: yes
+    write_here: yes    
+    capture_audio: yes
+    capture_q_a: yes
+    no_of_retries: 3
+    no_times_recorded: 0
+    no_of_sentences: 8
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question:
+
+                ans: []
+                user_ans: []
+                user_audio_1_url: ''
+                user_audio_2_url: ''
+                user_audio_3_url: ''
+                user_audio_final_url: ''
+                user_audio_final_to_text: []                
+                grammar_checked_ans: []
+                user_selected_topic: ''
+                no_of_retries: 3
+                no_times_recorded: 0
+                no_of_sentences: 8
+                record_time_limit_in_mins: 1
+                is_correct: ''
+                topics:
+                - topic: |
+                    1. Toothache - A toothache refers to pain in or around your tooth. 
+                  image_url: hm2/hm2t2/toothache.png
+                - topic: |
+                    2. Diet Food - Diet food refers to any food or beverage whose recipe is altered to reduce fat, carbohydrates, and/or sugar.
+                  image_url: hm2/hm2t2/diet_food.png
+                - topic: |
+                    3. Medicinal herbs/plants - Medicinal plants, also called medicinal herbs, have been discovered and used in traditional medicine practices since prehistoric times.
+                  image_url: hm2/hm2t2/medicine.png
+                - topic: |
+                    4. Social Media - Interactive technologies that facilitate the sharing of information through virtual communities and networks.  - Gure watched a tamil movie which he doesn't even know the name of .
+                  image_url: hm2/hm2t2/social_media.jpg
+                - topic: |
+                    5. Pizza- A dish of Italian origin with a round and flat base, made of wheat-based dough.
+                  image_url: hm2/hm2t2/pizza.jpg
+                - topic: |
+                    6. Medical Representatives- A medical representative is a person hired by a medical company  in order to promote new products and handle sales.
+                  image_url: hm2/hm2t2/HM2T2_image_Sales_Person.png
+                - topic: |
+                    7. Operation- An act of surgery performed on a patient.
+                  image_url: hm2/hm2t2/surgical-safety1.jpg 
+                claude_instruction:
+                  - Evaluate if the user's response is relevant to the topic Toothache - A toothache refers to pain in or around your tooth. 
+                  - Evaluate if the user's response is relevant to the topic Diet Food 
+                  - Evaluate if the user's response is relevant to the topic Medicinal herbs/plants.
+                  - Evaluate if the user's response is relevant to the topic Social Media. 
+                  - Evaluate if the user's response is relevant to the topic Pizza.
+                  - Evaluate if the user's response is relevant to the topic Medical Representatives- A medical representative is a person hired by a medical company  in order to promote new products and handle sales.
+                  - Evaluate if the user's response is relevant to the topic Operation- An act of surgery performed on a patient.
+
+
+  closing: |
+    <p>
+      <b>You have successfully completed Topic 2.</b><br>
+      <b>All the best for Topic 3!</b><br></p>

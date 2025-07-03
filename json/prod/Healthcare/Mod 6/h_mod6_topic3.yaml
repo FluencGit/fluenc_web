@@ -1,0 +1,364 @@
+mod: Module 6
+uniq_id: hm6
+topics:
+  - uniq_id: hm6t3
+    order: 3  
+    name: Topic 3
+    title: Writing strategies for effective documentation
+    video:
+      uniq_id: hm6t3in
+      url: m6/m6t3/H_M6T3_Intro_video.mp4
+      voiceover: |
+        Good writing doesn’t start with writing - it starts with Reading. The more you read well-structured reports, patient histories, or research papers, the better you understand clarity and flow.
+        Then comes Writing - whether it’s jotting down notes, drafting emails, or summarizing reports, clear writing ensures your message is understood. A well-structured email can make all the difference!
+        But here’s the secret - Listening plays a big role too. Paying attention to details in conversations helps you write accurately, whether it’s documenting a patient’s history or summarizing a meeting.
+        And finally, Speaking. Talking through ideas, explaining concepts, or summarizing a case out loud helps you structure your thoughts before putting them on paper.
+        Read, Write, Listen, Speak - simple, effective, and the key to better writing!
+
+    sections:
+      - title: Read
+        uniq_id: hm6t3r1
+        instructions_as_text: By integrating reading and writing, you can accurately interpret information and communicate it effectively—ensuring better patient care and professional growth!
+        type: "text-reading"
+        chunks:
+          - content:
+              - text: |
+                  <br>Healthcare professionals must read and interpret medical information efficiently and document it accurately. Strong reading and writing skills ensure effective communication, better patient care, and professional credibility. Here's how different reading skills connect with writing proficiency.
+              - image_url: m6/m6t3/Writing_Patient_History_image.jpeg
+                text: |
+                  <br><b>1. Reading Strategies & Note-Taking → Writing Patient History</b>
+                  <br><u>How They Connect:</u>
+                  <p>Healthcare students often read patient charts, medical records, and clinical notes. Understanding how to extract key details helps in writing precise patient histories.</p>
+                  <p>Tip: Use active reading techniques—highlight symptoms, underline critical medical history, and jot down key details in a structured format.</p>
+                  <br><b>Example:</b>
+                  <ul><li><b>Reading:</b> <i>A 55-year-old male presents with chest pain, shortness of breath, and a history of hypertension. He takes Losartan daily and has a family history of heart disease.</i></li>
+                    <li><b>Writing:</b> <i>55-year-old male with a history of hypertension, currently on Losartan. Reports chest pain and shortness of breath. Family history of heart disease noted.</i></li></ul>
+                  <br><b>Why It Matters:</b> Clear, structured patient history helps doctors diagnose and treat effectively.
+
+          - content:              
+              - image_url: m6/m6t3/Reading_Articles_Reports_image.jpeg
+                text: |
+                  <br><b>2. Reading Research, Articles & Data → Summarizing, Abstract, Report & Paper Writing</b>
+                  <br><u>How They Connect:</u>
+                  <p>Healthcare students regularly read research articles, case studies, clinical trials, and data reports. Being able to extract key insights and organize them logically helps in writing summaries, abstracts, case reports, and academic papers.</p>
+                  <p>Tip: While reading, identify the main problem, methodology, key findings, and conclusion. Before writing, create a rough outline with an introduction, methods, results, and conclusion.</p>
+                  <br><b>Example 1 – Summary Writing:</b>
+                  <ul><li><b>Reading:</b> <i>A study on diabetes management shows that patients who follow a low-carb diet have a 30% lower risk of blood sugar fluctuations.</i></li>
+                    <li><b>Writing:</b> <i>Research indicates that a low-carb diet significantly stabilizes blood sugar in diabetic patients.</i></li></ul>
+                  <br><b>Example 2 – Paper Writing:</b>
+                  <ul><li><b>Reading:</b> <i>A paper shows physiotherapy improves post-stroke recovery by 40%.</i></li>
+                    <li><b>Writing (Abstract):</b> <i>Physiotherapy significantly enhances recovery post-stroke, with a 40% improvement in motor function observed.</i></li></ul>
+                  <br><b>Why It Matters:</b> Summarizing and writing research-based documents builds academic and professional credibility, supports evidence-based practice, and helps communicate findings clearly within the healthcare community.
+
+          - content:              
+              - image_url: m6/m6t3/Medical_Vocabulary_Abbreviations_image.jpeg
+                text: |
+                  <br><b>3. Medical Vocabulary & Abbreviations → Writing Clear Reports & Notes</b>
+                  <br><u>How They Connect:</u>
+                  <p>Understanding medical terminology, common abbreviations, and professional jargon ensures accurate reading and documentation of prescriptions, test results, and clinical notes.</p>
+                  <p>Tip: Maintain a personal glossary of key terms and abbreviations to improve fluency in medical writing.</p>
+                  <br><b>Example:</b>
+                  <ul><li><b>Reading:</b> <i>Prescription: "Rx: Amoxicillin 500 mg TID x 5 days, PRN for fever."</i></li>
+                  <li><b>Writing (Expanded Note):</b> <i>Patient prescribed Amoxicillin 500 mg three times daily for five days. To be taken as needed for fever.</i></li></ul>
+                  <br><b>Why It Matters:</b> Using the correct terminology ensures clear, standardized medical communication.
+
+          - content:              
+              - image_url: m6/m6t3/Understanding_Visuals_Graphs.jpeg
+                text: |
+                  <br><b>4. Understanding Visuals & Graphs → Interpreting & Writing Reports</b>
+                  <br><u>How They Connect:</u>
+                  <p>Medical professionals must read charts, graphs, diagnostic images, and lab reports to interpret health trends and write accurate reports.</p>
+                  <p>Tip: Focus on patterns, trends, and key numerical values when analyzing medical visuals.</p>
+                  <br><b>Example:</b>
+                  <ul><li><b>Reading:</b>  A blood pressure trend graph shows a gradual increase from 130/80 to 150/95 over three months.</li>
+                    <li><b>Writing (Report):</b> <i>Patient’s BP has risen from 130/80 to 150/95 over three months. Advised lifestyle modifications and medication review.</i></li></ul>
+                  <br><b>Why It Matters:</b> Accurate interpretation of medical visuals ensures correct diagnosis and treatment adjustments.
+
+          - content:              
+              - image_url: m6/m6t3/Reading_Reports_Messages_image.jpeg
+                text: |
+                  <br><b>5. Reading Reports & Messages → Writing Effective Communication</b>
+                  <br><u>How They Connect:</u>
+                  <p> Healthcare students and professionals must read discharge summaries, doctor’s instructions, and case reports accurately before relaying or documenting the information.</p>
+                  <p>Tip: Use structured templates for different types of writing (e.g., SOAP format: Subjective, Objective, Assessment, Plan).</p>
+                  <br><b>Example:</b>
+                  <ul><li><b>Reading:</b> Discharge summary states: <i>"Monitor glucose levels, follow-up in 2 weeks, continue Metformin 500 mg BD."</i></li>
+                    <li><b>Writing (Clinical Note):</b> <i>Patient advised to monitor blood glucose levels, continue Metformin 500 mg twice daily, and return for a follow-up in two weeks.</i></li></ul>
+                  <br><b>Why It Matters:</b> Clear documentation prevents miscommunication and ensures smooth patient care transitions.
+
+          - content:
+              - image_url: m6/m6t3/DiaryJournal_Writing_image_1.jpeg
+                text: |
+                  <br><b>6. Reading Reflections or Cases → Diary/Journal Writing</b>
+                  <br><u>How They Connect:</u>
+                  <p>Reading reflective journals or emotional case summaries encourages students to record their own learning experiences.</p>
+                  <p>Tip: Focus on observations, reactions, and lessons learned.</p>
+                  <br><b>Example:</b>
+                  <ul><li><b>Reading:</b> A nurse journal entry on the emotional impact of dealing with terminal cases.</li>
+                    <li><b>Writing (Dairy):</b> Today I observed a patient receive news about palliative care. It reminded me how important empathy is in our field.</li></ul>
+                  <br><i>Why It Matters: Encourages personal growth and emotional resilience.</i>
+
+
+          - content:
+              - image_url: m6/m6t3/Letter_&_Email_Writing_image_2.jpeg
+                text: |
+                  <br><b>7. Reading Instructions & Summaries → Letter & Email Writing</b>
+                  <br><u>How They Connect:</u>
+                  <p>Reading formal communication (e.g., discharge instructions, referrals) helps draft clear professional letters and emails.</p>
+                  <p>Tip: Use standard structure—greeting, reason, details, closure.</p>
+                  <br><b>Example:</b>
+                  <ul><li><b>Reading:</b> Discharge note: “Patient to follow up in 10 days. Continue medications.”</li>
+                    <li><b>Writing (Email):</b> Dear Dr. Rao,
+                        The patient has been discharged and advised a follow-up in 10 days. All medications continued as per current prescription.
+                        Regards,
+                        Student Intern</li></ul>
+                  <br><i>Why It Matters: Maintains professional correspondence and improves continuity of care.</i>
+
+
+          - content:
+              - image_url: m6/m6t3/Writing_Anecdotal_Records_image_2.jpeg
+                text: |
+                  <br><b>8. Reading Case Notes → Writing Anecdotal Records</b>
+                  <br><u>How They Connect:</u>
+                  <p>Daily observation of patients, when read carefully, helps in writing short, factual records of behavior or progress.</p>
+                  <p>Tip: Capture one key event or behavior at a time with time/date reference.</p>
+                  <br><b>Example:</b>
+                  <ul><li><b>Reading:</b> Patient refused to participate in physio exercises this morning, citing fatigue</li>
+                    <li><b>Writing :</b>  17 June, 9:30 AM – Patient appeared tired and declined physio session. Rested post-breakfast.</li></ul>
+                  <br><i>Why It Matters: Supports long-term patient tracking and therapy adjustments.</i>
+
+          - content:
+              - text: |
+                  <br><b>Why This Matters for Healthcare Students</b>
+                  <br>By integrating reading and writing skills, students can:
+                  <ul><li>Understand complex medical information more easily.</li>
+                    <li>Communicate findings clearly with healthcare teams.</li>
+                    <li>Improve patient documentation for better treatment outcomes.</li>
+                    <li>Develop academic and professional writing skills for research, case reports, and communication.</li></ul>
+                  <br><b>Mastering both reading and writing in healthcare is essential for success in clinical settings and academic growth!</b>
+
+
+      - title: Write
+        subtitle: Practice 1
+        tech: "Tech instructions - Grammar check"
+        uniq_id: hm6t3wp1
+        type: write
+        score: 0
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Read and Summarize – Carefully read the passage below and summarize its main idea in 3 to 5 sentences. Focus on capturing the key points and overall message of the passage.
+            content:
+              - questions:
+                  - question: |
+                      <br><b><i>Passage:</i></b>
+                      <p>A 45-year-old woman visits the clinic with complaints of fatigue and dizziness. Blood tests show she has low haemoglobin levels, indicating anaemia. The doctor prescribes iron supplements and advises her to include iron-rich foods like spinach and lentils in her diet.</p>
+                    claude_instruction: Passage:A 45-year-old woman visits the clinic with complaints of fatigue and dizziness. Blood tests show she has low haemoglobin levels, indicating anaemia. The doctor prescribes iron supplements and advises her to include iron-rich foods like spinach and lentils in her diet.See if the users response summary captures the main idea — like the woman’s symptoms, anaemia diagnosis, and treatment. It’s fine if brief, as long as it feels clear and mostly on track
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    no_of_sentences: 3
+
+
+      - title: Write
+        subtitle: Practice 2
+        tech: "Tech instructions - Grammar check"
+        uniq_id: hm6t3wp2
+        type: write
+        score: 0
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Read the case summary and lab report given below. Then, summarize the key information in 3 to 5 sentences, highlighting important details and any recommended actions. Focus on clarity and completeness.
+            content:
+              - questions:
+                  - question: |
+                      <br><u><b>Case & Lab Report</b></u>
+                      <p><i>A 30-year-old female visits a healthcare centre with complaints of frequent headaches, tiredness, and poor concentration. Her history includes mild anaemia. She is not on any medication. Recent lab tests show low iron and slightly below-normal blood pressure. The healthcare provider advises an iron-rich diet, hydration, and regular follow-ups.</i></p>
+                      <br><b>Test Results:</b>
+                      <ul><li>Haemoglobin: 11.2 g/dL (Normal: 12–16 g/dL)</li>
+                        <li>Blood Pressure: 95/60 mmHg (Normal: 120/80 mmHg)</li>
+                        <li>Iron Levels: Low</li></ul>
+                      <br><b>Write a concise summary including the patient’s condition, key lab findings, and recommended actions.</b>
+                    claude_instruction: Case & Lab Report:A 30-year-old female visits a healthcare centre with complaints of frequent headaches, tiredness, and poor concentration. Her history includes mild anaemia. She is not on any medication. Recent lab tests show low iron and slightly below-normal blood pressure. The healthcare provider advises an iron-rich diet, hydration, and regular follow-ups.Test Results:Haemoglobin-11.2 g/dL (Normal:12–16 g/dL),Blood Pressure:95/60 mmHg (Normal:120/80 mmHg),Iron Levels:Low. See if the summary clearly touches on the patient’s condition, lab results, and advice — like tiredness, low iron, and follow-ups. It’s fine if brief or general, as long as it makes sense and stays relevant.
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    no_of_sentences: 3
+            
+            
+      - title: Listen
+        subtitle: Practice 3.1
+        uniq_id: hm6t3lp3
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: audio_bytes
+        chunks:
+          - instructions_as_text: Listen carefully to the following patient case summary, research excerpt, and lab report. Then read the concise and structured summary based on what you hear.
+          - audio_url: hm6/hm6t3/HM6T3R1.mp3
+
+            voiceover: |
+              "A 45-year-old male visits a healthcare centre with complaints of persistent fatigue, muscle weakness, and dizziness. His medical history includes mild asthma and high cholesterol, and he is currently taking Atorvastatin 10 mg daily. Recent lab tests indicate low haemoglobin levels and mild dehydration. The doctor recommends an iron-rich diet, increased hydration, and a follow-up visit in two weeks.
+              A recent study found that increasing daily water intake by 1.5 litres can improve energy levels and focus by 30% within four weeks. The study emphasizes the importance of hydration for overall health.
+              The patient’s lab report shows haemoglobin at 10.5 g/dL (below the normal range), cholesterol at 220 mg/dL (slightly elevated), mild dehydration, and borderline low iron levels. Based on these results, the healthcare provider has advised dietary adjustments and hydration management with a follow-up in two weeks."
+      
+      - title: Read
+        uniq_id: em6t3r2
+        type: text-reading
+        chunks:
+
+          - instructions_as_text: Read now -
+            content: |
+              <b>A clear and structured summary of the key details, lab findings, and recommendations.</b>
+              <br>Focus is on <b>important medical details</b> and use professional, concise language.
+              <b>Summary</b> - <i>A 45-year-old male with a history of mild asthma and high cholesterol presents with fatigue, muscle weakness, and dizziness. Lab results indicate low haemoglobin (10.5 g/dL), mild dehydration, and slightly high cholesterol (220 mg/dL). A study suggests increasing hydration improves energy by 30%. The provider recommends an iron-rich diet, increased hydration, and a follow-up in two weeks.</i>
+
+      - title: listen
+        subtitle: Practice 3.2
+        uniq_id: hm6t3lp3a
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: audio_bytes
+        chunks:
+          - instructions_as_text: Listen to the doctor’s instructions on medication to arrive at a clear and structured summary for a pharmacy record.Then read the concise and structured summary based on what you hear.
+          - audio_url: hm6/hm6t3/HM6T3R2.mp3
+
+            voiceover: |
+              "A 65-year-old female patient has been prescribed Metformin 500 mg twice a day for Type 2 diabetes and Lisinopril 10 mg once daily for hypertension. She also takes Calcium supplements. The doctor instructs that Metformin should be taken with food to prevent stomach discomfort. Lisinopril should be taken at the same time each day, preferably in the morning. The doctor also warns that Calcium may interfere with Metformin absorption, so it should be taken at least two hours apart.
+              The patient is advised to monitor her blood sugar levels regularly and report any dizziness, swelling, or unusual symptoms during follow-ups." 
+     
+      - title: Read
+        uniq_id: em6t3r3
+        type: text-reading
+        chunks:
+
+          - instructions_as_text: Read now -
+            content: |
+              <br>This summary focuses on <b>key medical details, lab findings, and professional recommendations</b> while maintaining clarity and conciseness.</b>
+              <b>Summary</b> - <i>A 60-year-old female with a history of hypertension and Type 2 diabetes presents with dizziness and nausea. Lab results indicate low haemoglobin (10.2 g/dL), slightly elevated blood glucose (130 mg/dL), and normal blood pressure (120/78 mmHg). A study suggests taking iron supplements two hours before or after Metformin improves absorption and reduces gastrointestinal discomfort. The provider recommends adjusting supplement timing, maintaining proper hydration, and scheduling a follow-up if symptoms persist.</i>
+
+      - title: Speak
+        subtitle: Practice 4.1
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: hm6t3lp4
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: speaking-on-a-topic
+        chunks:
+          - instructions_as_text: Now that you’ve explored various patient cases, it’s time to practice speaking like a healthcare professional. Respond to each scenario using 5 to 6 well-structured sentences, addressing the key details, findings, and actions as appropriate. Use professional language and speak with clarity and confidence.
+            content: 
+             - questions:          
+                  - question: |
+                      <b>1. Imagine you are a pharmacy student explaining the patient’s condition and medication recommendations to:</b>
+                      <i>The patient attender seeking clarity, using simple and clear language.</i>
+                      <br><b>Guiding Prompts:</b>
+                      <ul><li>The patient is a 72-year-old male with a history of high blood pressure and mild heart failure. He is experiencing swelling in his legs and shortness of breath. His lab results show elevated sodium levels and mild kidney dysfunction. The doctor has adjusted his diuretic dose and advised reducing salt intake.</li>
+                        <li>Keep it simple and reassuring, explaining the condition and medication adjustments clearly.</li></ul>
+                    claude_instruction: The patient attender seeking clarity, using simple and clear language.Guiding Prompts:The patient is a 72-year-old male with a history of high blood pressure and mild heart failure. He is experiencing swelling in his legs and shortness of breath. His lab results show elevated sodium levels and mild kidney dysfunction. The doctor has adjusted his diuretic dose and advised reducing salt intake.Keep it simple and reassuring, explaining the condition and medication adjustments clearly. Check if the message is clear, calm, and easy to understand. It should explain the patient’s key issues and doctor’s advice in simple terms, avoiding medical jargon, and offer reassurance to the listener.
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: '' 
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1
+                    no_of_retries: 3
+                    no_of_sentences: 5
+                    no_times_recorded: 0
+
+
+      - title: Speak
+        subtitle: Practice 4.2
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: hm6t3lp4a
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: speaking-on-a-topic
+        chunks:
+          - instructions_as_text: Now that you’ve explored various patient cases, it’s time to practice speaking like a healthcare professional. Respond to each scenario using 5 to 6 well-structured sentences, addressing the key details, findings, and actions as appropriate. Use professional language and speak with clarity and confidence.
+            content: 
+             - questions:          
+                  - question: |
+                      <b>2. Imagine you are a nursing student updating the head nurse on a patient's condition and care plan.</b>
+                      <br><b>Guiding Prompts:</b>
+                      <ul><li>The patient is a 68-year-old male recovering from pneumonia.He is experiencing persistent fatigue, a mild cough, and reduced oxygen saturation (92%). His chest X-ray shows mild residual lung congestion, and his blood reports indicate a slightly elevated white blood cell count. The doctor has prescribed a continued course of antibiotics, breathing exercises, and oxygen therapy as needed.</li>
+                        <li>Summarize the patient’s condition in a professional and structured manner. Clearly explain the treatment plan and nursing care priorities (monitoring vitals, assisting with breathing exercises, ensuring medication adherence). Keep it brief, clear, and clinically relevant.</li></ul>
+                    claude_instruction: Imagine you are a nursing student updating the head nurse on a patient's condition and care plan.Guiding Prompts:The patient is a 68-year-old male recovering from pneumonia.He is experiencing persistent fatigue, a mild cough, and reduced oxygen saturation (92%). His chest X-ray shows mild residual lung congestion, and his blood reports indicate a slightly elevated white blood cell count. The doctor has prescribed a continued course of antibiotics, breathing exercises, and oxygen therapy as needed.Summarize the patient’s condition in a professional and structured manner. Clearly explain the treatment plan and nursing care priorities (monitoring vitals, assisting with breathing exercises, ensuring medication adherence). Keep it brief, clear, and clinically relevant. Check if the update is brief, clear, and focused. It should cover the patient’s condition, key findings, and care plan, using a professional tone that's easy to follow.
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1
+                    no_of_retries: 3
+                    no_of_sentences: 5
+                    no_times_recorded: 0
+
+  
+      - title: Speak
+        subtitle: Practice 4.3
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: hm6t3lp4b
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: speaking-on-a-topic
+        chunks:
+          - instructions_as_text: Now that you’ve explored various patient cases, it’s time to practice speaking like a healthcare professional. Respond to each scenario using 5 to 6 well-structured sentences, addressing the key details, findings, and actions as appropriate. Use professional language and speak with clarity and confidence.
+            content: 
+             - questions:          
+                  - question: |
+                      <b>3. Imagine you are a healthcare professional explaining a standard documentation procedure to a new trainee in your department.</b>
+                      <br><b>Guiding Prompts:</b>
+                      <ul><li>Explain the importance of accurate documentation in patient care and safety.</li>
+                        <li>Walk the trainee through a basic procedure, such as recording medication administration, logging lab results, or updating shift handover reports.</li>
+                        <li>Highlight key points like clarity, completeness, and compliance with protocols.</li>
+                        <li>Clearly describe the procedure step by step.</li>
+                        <li>Emphasize the correct format, required details, and common mistakes to avoid.</li>
+                        <li>Keep your explanation concise, structured, and professional.</li></ul>
+                    claude_instruction: Imagine you are a healthcare professional explaining a standard documentation procedure to a new trainee in your department.Guiding Prompts:Explain the importance of accurate documentation in patient care and safety.Walk the trainee through a basic procedure, such as recording medication administration, logging lab results, or updating shift handover reports.Highlight key points like clarity, completeness, and compliance with protocols.Clearly describe the procedure step by step.Emphasize the correct format, required details, and common mistakes to avoid.Keep your explanation concise, structured, and professional. Check if the response highlights why documentation matters, gives clear steps with key details, follows protocol, and notes common errors—all in a professional, trainee-friendly tone.
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1
+                    no_of_retries: 3
+                    no_of_sentences: 5
+                    no_times_recorded: 0
+
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 3.</b><br>
+        <b>All the best for pronunciation and vocabulary!</b>
+      </p>
+
