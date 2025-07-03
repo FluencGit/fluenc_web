@@ -1,0 +1,204 @@
+mod: Module 2
+uniq_id: em2
+assess:
+  uniq_id: em2as
+  title: Assessment2
+  pass_weightage: 40
+  sections:
+  - uniq_id: em2asrw1
+    capture_q_a: yes
+    type: rearrange-sentence
+    score_weightage: 30
+    score_obtained: ''
+    title: Read and Write
+    tech: |
+      Drag and drop. Once all are done and they click submit, show the correct versions
+    instructions_as_text: |
+      Sentence syntax assessment – Unjumble to make grammatically correct sentences using drag and drop.
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. our / Every / college / year / shows / results. / the best
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Every year our college shows the best results.
+              - question: 2. other section? / in the / any friends / Don't / have / you
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Don't you have any friends in the other section?
+              - question: 3. things / spare time. / We do / in our / lots of
+                user_ans: []
+                is_correct: ''
+                ans:
+                - We do lots of things in our spare time.
+              - question: 4. are / interesting / in /  the library. / There / many / books
+                user_ans: []
+                is_correct: ''
+                ans:
+                - There are many interesting books in the library.
+              - question: 5. inaugurated / Who / fest? / college / the
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Who inaugurated the college fest?
+              - question: 6. software / for /project? / this / checked / Have you / the / requirements
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Have you checked the software requirements for this project?
+              - question: 7. a / designing / new bridge. / I'm
+                user_ans: []
+                is_correct: ''
+                ans:
+                - I'm designing a new bridge.
+              - question: 8. We / of / need / this / performance / the / system. / enhance / to
+                user_ans: []
+                is_correct: ''
+                ans:
+                - We need to enhance the performance of this system.
+  - uniq_id: em2asls1
+    score_weightage: 30
+    title: Listen and Speak
+    capture_audio: yes
+    capture_q_a: yes
+    type: listen_and_answer_questions
+    score: 0
+
+    chunks:
+    - audio_url: em2/EM2_AR1.mp3
+      instructions_as_text: |
+        <p>These are the components of Verbal communication as we have already understood.</p>
+        <ul><li>Thought process</li>
+            <li>Diction and Vocabulary</li>
+            <li>Grammatical correctness</li>
+            <li>Fluency – flow and efficiency in communication</li>
+            <li>Listening and comprehension</li></ul>
+        <p>Keep these points in mind as you listen to the conversation.</p>
+
+      voiceover: |
+        <p><b>Anne</b>: What kind of things do you like to do in your free time?</p>
+        <p><b>Darshan</b>: I like playing basketball. I play on a city team every Saturday afternoon.</p>
+        <p><b>Mansoor</b>: I didn't know that. How long have you been playing?</p>
+        <p><b>Darshan</b>: For about a year now. But it's not the only thing I like to do. I also enjoy painting. It's great for relieving stress.</p>
+        <p><b>Anne</b>: Really? Are you pretty good at it?</p>
+        <p><b>Darshan</b>: Not too bad. But I'm not a Picasso or MF Hussain. How about you guys? What do you like to do as a hobby?</p>
+        <p><b>Mansoor</b>: Well, a couple of times a month I go up to the North Hill with some friends and go hang gliding.</p>
+        <p><b>Anne</b>: No way! You do? That sounds dangerous! Aren't you scared?</p>
+        <p><b>Mansoor</b>: Not at all. It's fascinating. It's so beautiful up there. I feel as free as a bird. You should try it sometime.</p>
+        <p><b>Anne</b>: It sounds awesome, but I think I'm too much of a scaredy cat to try it.</p>
+        <p><b>Darshan</b>: Wow! I might want to try it sometime. Do you think I could?</p>
+        <p><b>Mansoor</b>: Sure, how about this Saturday? I'll let you know the details later.</p>
+        <p><b>Darshan</b>: Sounds great! I can't believe I'm going to do it. By the way Anne, you never told us what you do in your spare time.</p>
+        <p><b>Anne</b>: Well, uh, I like to try cooking vegetarian fusion…</p>
+
+      listen_now: yes
+
+
+    - instructions_as_text: |
+        Let’s check your understanding now. Answer the questions below by choosing true or false.
+      tech: |
+        Tech – Once the users choose True or False – highlight the correct answer in green and wrong in red. The conversation will be on screen as they listen.
+
+      content:
+        - question_passage: |
+
+            <p><b>Anne</b>: What kind of things do you like to do in your free time?</p>
+            <p><b>Darshan</b>: I like playing basketball. I play on a city team every Saturday afternoon.</p>
+            <p><b>Mansoor</b>: I didn't know that. How long have you been playing?</p>
+            <p><b>Darshan</b>: For about a year now. But it's not the only thing I like to do. I also enjoy painting. It's great for relieving stress.</p>
+            <p><b>Anne</b>: Really? Are you pretty good at it?</p>
+            <p><b>Darshan</b>: Not too bad. But I'm not a Picasso or MF Hussain. How about you guys? What do you like to do as a hobby?</p>
+            <p><b>Mansoor</b>: Well, a couple of times a month I go up to the North Hill with some friends and go hang gliding.</p>
+            <p><b>Anne</b>: No way! You do? That sounds dangerous! Aren't you scared?</p>
+            <p><b>Mansoor</b>: Not at all. It's fascinating. It's so beautiful up there. I feel as free as a bird. You should try it sometime.</p>
+            <p><b>Anne</b>: It sounds awesome, but I think I'm too much of a scaredy cat to try it.</p>
+            <p><b>Darshan</b>: Wow! I might want to try it sometime. Do you think I could?</p>
+            <p><b>Mansoor</b>: Sure, how about this Saturday? I'll let you know the details later.</p>
+            <p><b>Darshan</b>: Sounds great! I can't believe I'm going to do it. By the way Anne, you never told us what you do in your spare time.</p>
+            <p><b>Anne</b>: Well, uh, I like to try cooking vegetarian fusion…</p>
+
+        - questions:
+          - question: 1.  Mansoor likes to play basketball.
+            options:
+            - 'True'
+            - 'False'
+            user_ans: []
+            is_correct: ''
+            ans:
+            - 'False'
+          - question: 2.  Darshan thinks basketball is great for relieving stress.
+            options:
+            - 'True'
+            - 'False'
+            user_ans: []
+            is_correct: ''
+            ans:
+            - 'False'
+          - question: 3. Mansoor goes hang gliding every Saturday.
+            options:
+            - 'True'
+            - 'False'
+            user_ans: []
+            is_correct: ''
+            ans:
+            - 'False'
+          - question: 4. Anne doesn't want to try hang gliding.
+            options:
+            - 'True'
+            - 'False'
+            user_ans: []
+            is_correct: ''
+            ans:
+            - 'True'
+          - question: 5. Mansoor and Darshan will go hang gliding on Sunday.
+            options:
+            - 'True'
+            - 'False'
+            user_ans: []
+            is_correct: ''
+            ans:
+            - 'False'
+          - question: 6. Anne can make things with vegetables.
+            options:
+            - 'True'
+            - 'False'
+            user_ans: []
+            is_correct: ''
+            ans:
+            - 'True'
+    
+    
+  - uniq_id: em2asls2
+    score_weightage: 40
+    title: Listen and Speak
+    capture_audio: yes
+    type: speak_now
+    instructions_as_text: |
+        What kind of things do you like to do in your free time? Speak about this in 6 to 10  sentences.
+    chunks:
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>What kind of things do you like to do in your free time? Speak about this in 6 to 10  sentences.</b>
+              claude_instruction: Evaluate the given input_sentence and check if the content is relevant to what one does in their free time. Check if the content focuses on the topic. The response should show a logical flow and relevance to the topic
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 6
+              record_time_limit_in_mins: 1
+

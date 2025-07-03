@@ -1,0 +1,485 @@
+mod: Module 6
+uniq_id: hm6
+topics:
+  - name: Topic 1
+    uniq_id: hm6t1
+    order: 1    
+    title: Relationship words
+    video:
+      uniq_id: hm6t1in
+      url: m6/m6t1/M6T1.mp4
+      voiceover: |
+        Prepositions are often called the biggest small words in English because although they are generally short words, they are very important to the meaning of the sentence. A misused
+        prepositions can make a big difference between a clearly stated sentence and a confusing  jumble of words. When used properly, however, prepositions provide the glue between parts of a sentence that allows you to share your thoughts more precisely and professionally.
+
+        Prepositions are words that show the relationship between a noun or pronoun and other words in a sentence. They often indicate the position or location of the noun or pronoun in relation to another object or person.
+        For example,
+        "The book is on the table" uses the preposition "on" to show the location of the book in relation to the table.
+
+        So, a Preposition is - "a word or group of words that is used with a noun or pronoun to show direction, location, or time, or to introduce an object".
+        Prepositions express relationships such as place, position,  direction, time, or figurative location.
+        A preposition always has an object,usually a noun or pronoun.
+
+    sections:
+      - title: Read
+        uniq_id: hm6t1r1
+        type: text-reading
+        instructions_as_text: Usage of Prepositions
+        chunks:
+          - content:
+              - |
+                <br><b>Prepositions are used to connect nouns, pronouns, or phrases (called the object of the preposition) to other words within a sentence.</b><br>
+                <b>They reveal the relationship of their object to another word or part of the sentence.</b>
+
+              - |
+                <i>For example:</i>
+              - image_url: m6/m6t1/The_pen_is_on_the_table.jpeg
+                text: |
+                  <ul>
+                   <li> The pen is <b>on</b> the table. (place)</li>
+                   <li>He broke the table <b>during</b> the class. (time)</li>
+                   <li>The movie is <b>by</b> a famous director. (inference)</li></ul>
+
+              - |
+                <p>Prepositions are used in many different ways in English.</p>
+
+              - |
+                <p><b>The following are the common relations indicated by prepositions.</b></p>
+
+              - image_url: m6/m6t1/Place.jpg
+                text: |
+                  <ul><li>Place</li></ul>
+
+              - image_url: m6/m6t1/Location.png
+                text: |
+                  <ul><li>Location</li></ul>
+
+              - image_url: m6/m6t1/Direction.png
+                text: |
+                  <ul><li>Direction</li></ul>
+
+              - image_url: m6/m6t1/Time.jpg
+                text: |
+                  <ul><li>Time</li></ul>
+
+              - image_url: m6/m6t1/Manner.png
+                text: |
+                  <ul><li>Manner</li></ul>
+
+              - image_url: m6/m6t1/Cause.png
+                text: |
+                  <ul><li>Cause, Reason, Purpose</li></ul>
+
+              - image_url: m6/m6t1/Possession.jpg
+                text: |
+                  <ul><li>Possession</li></ul>
+
+              - image_url: m6/m6t1/Measure.jpg
+                text: |
+                  <ul><li>Measure, Rate, Value, Standard</li></ul>
+
+              - image_url: m6/m6t1/Source.jpg
+                text: |
+                  <ul><li>Inference, Source or Origin</li></ul>
+
+              - image_url: m6/m6t1/Relationship.jpg
+                text: |
+                  <ul><li>Relationships</li></ul>
+
+          - instructions_as_text: <br>List of common prepositions
+            content:
+              - table:
+                  -
+                    - About
+                    - Across
+                    - Among
+                    - Above
+                  -
+                    - At
+                    - According to
+                    - Along with
+                    - Around
+                  -
+                    - Before
+                    - Behind
+                    - Below
+                    - Beneath
+                  -
+                    - Beside
+                    - Between
+                    - By
+                    - Because of
+                  -
+                    - During
+                    - Except
+                    - For
+                    - From
+                  -
+                    - In
+                    - Inside
+                    - Into
+                    - In addition to
+                  -
+                    - In front of
+                    - In place of
+                    - In spite of
+                    - Instead of
+                  -
+                    - Of
+                    - "Off"
+                    - "On"
+                    - Over
+                  -
+                    - On account of
+                    - Through
+                    - To
+                    - Toward
+                  -
+                    - Under
+                    - With
+                    - ""
+                    - ""
+
+          - instructions_as_text: <br>Note how these common prepositions are used.
+            content:
+              - table:
+                  -
+
+                    - <b>Preposition</b>
+                    - <b>Usage</b>
+                    - <b>Example</b>
+                  -
+
+                    - Between
+                    - Between is used with two nouns.
+                    - The nurse injected the medication in <b>between</b> the patient's toes.
+                  -
+
+                    - Among
+                    - Among is used with three or more nouns or a plural form of  noun.
+                    - The doctor diagnosed only Swati with the flu, <b>among</b> Arun, Saritha, and Swati 
+                  -
+
+                    - In, on, at
+                    - |
+                      <b>Place</b>
+                      Remember that in, on, and at have similar meanings, but they are used with different kinds of places.
+
+                      'in' is used before middle-sized places like a city, state or country.
+
+                      'at' is used before numbers in addresses and specific locations.
+
+                      'on' for surfaces or streets.
+                    - |
+
+                      I live <b>in</b> Bangalore.
+
+                      The event is <b>at</b> the medical camp.
+
+                      The building is <b>on</b> avenue street.
+                  -
+                    - In, on, at
+                    - |
+                      <b>Time</b>
+                      Remember that in, on, and at have similar meanings, but they are used with different times.
+
+                      "In" is used to indicate a general period of time that is longer.
+
+                      "On" is used to indicate a specific day, date, or day of the week.
+
+                      "At" is used to indicate a precise point in time or a particular time of day.
+
+                      Idiomatic phrases such as 'in the morning, in the afternoon, in the evening, at night, at noon', must be learned individually like vocabulary.
+                    - |
+                      They are going to the medical camp  <b>in</b> July.
+
+                      The meeting is <b>on</b> July 10th.
+
+                      The train arrives <b>at</b> 9 a.m.
+                  -
+                    - Till
+                    - |
+                      'Till' is used for time.
+                    - |
+                      I slept <b>till</b> 8 o'clock.
+                  -
+                    - To
+                    - |
+                      'To' is used for places.
+                    - He walked <b>to</b> the office.
+                  -
+                    - With
+                    - |
+                      'With' denotes connection
+                    - The hospital maintains the patient's records and shares them <b>with</b> consulting doctors as well.
+                  -
+                    - By
+                    - |
+                      'By' denotes by whom.
+                    - The doctor examined the patient <b>by</b> checking their reflexes with a rubber hammer.
+                  -
+                    - Since
+                    - |
+                      'Since' is used before a noun or phrase denoting some point of time.
+                    - The patient has been taking medication for their high blood pressure <b>since</b> they were diagnosed last year.
+                  -
+                    - Beside/Besides
+                    - |
+                      'Beside' means by the side of/near. 'Besides' also means in addition to.
+                    - |
+                      The nurse sat <b>beside</b> the patient's bed to monitor their vital signs.
+                      <b>Besides</b> being an engineer, she is also a painter.
+                  -
+                    - But, except
+                    - |
+                      'But' and 'except' denote exceptions.
+                    - All patients were cleared to leave the hospital <b>except</b> for one who needed to stay for observation overnight.
+                  -
+                    - Instead of, instead
+                    - |
+                      'Instead of' and 'instead' denote replacement.
+                    - Rahul chose to try Ayurvedic treatment <b>instead of</b> taking medication for his chronic headache.
+                  -
+                    - Such as
+                    - |
+                      'Such as' means example.
+                    - I enjoy eating healthy foods <b>such as</b> fruits, vegetables, and lean proteins.
+                  -
+                    - For
+                    - |
+                      'For' denotes purpose.
+                    - We used a new type of treatment <b>for</b> this disease.
+                  -
+                    - From
+                    - |
+                      'From' denotes cause.
+                    - The vaccine was <b>from</b> an Indian company. 
+                  -
+                    - Because, Because of
+                    - |
+                      'Because' and 'Because of'  denote cause.
+                    - The hospital was crowded <b>because</b> of the outbreak of flu.
+
+      - title: Write
+        subtitle: Practice 1
+        tech: "Tech instructions - Users will drag and drop the words into the blanks. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        uniq_id: hm6t1p1
+        type: q_ans_drop_down
+        capture_q_a: yes
+        instructions_as_text: |
+          Choose the correct prepositions from the dropdown list.          
+
+        chunks:
+          - content:
+              - questions:
+
+                  - question: 1. Birds are flying $select$ the sky.
+                    ans:
+                    - Birds are flying in the sky.
+                    bold_ans:
+                    - Birds are flying <span style="background:lightgreen;">in</span> the sky.
+                    user_ans: []
+                    is_correct: ''                    
+                    options:
+                    - in
+                    - "on"
+                    - at  
+
+                  - question: 2. The X-ray was taken of the patient's broken bone $select$ the hospital.
+                    ans:
+                    - The X-ray was taken of the patient's broken bone at the hospital.
+                    bold_ans:
+                    - The X-ray was taken of the patient's broken bone <span style="background:lightgreen;">at</span> the hospital.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - in
+                    - "on"
+                    - at 
+
+                  - question: 3. The patient was instructed to apply the ointment $select$ the affected area of their skin.
+                    ans:
+                    - The patient was instructed to apply the ointment on the affected area of their skin.
+                    bold_ans:
+                    - The patient was instructed to apply the ointment <span style="background:lightgreen;">on</span> the affected area of their skin.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - in
+                    - "on"
+                    - at 
+
+                  - question: 4. The nurse applied a bandage $select$ the cut $select$ the patient's elbow.
+                    ans:
+                    - The nurse applied a bandage on the cut in the patient's elbow.
+                    bold_ans:
+                    - The nurse applied a bandage <span style="background:lightgreen;">on</span>  the cut <span style="background:lightgreen;">in</span> the patient's elbow.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - in
+                    - "on"
+                    - at 
+
+                  - question: 5. The dentist found a cavity $select$ the patient's tooth during the check-up.
+                    ans:
+                    - The dentist found a cavity in the patient's tooth during the check-up.
+                    bold_ans:
+                    - The dentist found a cavity <span style="background:lightgreen;">in</span> the patient's tooth during the check-up.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - in
+                    - "on"
+                    - at 
+
+                  - question: 6. The patient’s  data is stored $select$ the main server.
+                    ans:
+                    - The patient’s  data is stored in the main server.
+                    bold_ans:
+                    - The patient’s  data is stored <span style="background:lightgreen;">in</span> the main server.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - in
+                    - "on"
+                    - at 
+
+      - title: Write 
+        subtitle: Practice 2
+        uniq_id: hm6t1wp2
+        tech: "Tech instructions  - Users should be able to choose one option from the two options provided. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version. Correct answers are in green."
+        type: q_ans_drop_down
+        capture_q_a: yes
+        instructions_as_text: Choose the correct preposition.
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  - question: 1. The medication should be taken $select$ food to prevent stomach upset.
+                    ans:
+                    - The medication should be taken with food to prevent stomach upset.
+                    bold_ans:
+                    - The medication should be taken <span style="background:lightgreen;">with</span> food to prevent stomach upset.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - "on"
+                      - with
+                  - question: 2. Sathya is allergic $select$ penicillin, so the doctor prescribed an alternative medication for him.
+                    ans:
+                    - Sathya is allergic to penicillin, so the doctor prescribed an alternative medication for him.
+                    bold_ans:
+                    - Sathya is allergic <span style="background:lightgreen;">to</span> penicillin, so the doctor prescribed an alternative medication for him.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - with
+                      - to
+                  - question: 3. The maintenance crew is repairing the lift $select$ the hospital
+                    ans:
+                    - The maintenance crew is repairing the lift in the hospital
+                    bold_ans:
+                    - The maintenance crew is repairing the lift <span style="background:lightgreen;">in</span> the hospital  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - in
+                      - "on"
+                  - question: 4. The patient complained $select$ pain in the leg, so the doctor ordered an X-ray of the affected area.
+                    ans:
+                    - The patient complained of pain in the leg, so the doctor ordered an X-ray of the affected area.
+                    bold_ans:
+                    - The patient complained <span style="background:lightgreen;">of</span> pain in the leg, so the doctor ordered an X-ray of the affected area.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - of
+                      - for
+                  - question: 5. The surgeon placed a metal plate $select$ the fractured bone to support it during the healing process.
+                    ans:
+                    - The surgeon placed a metal plate on the fractured bone to support it during the healing process.
+                    bold_ans:
+                    - The surgeon placed a metal plate <span style="background:lightgreen;">on</span> the fractured bone to support it during the healing process.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - "on"
+                      - for
+
+      - title: Listen
+        subtitle: Practice 3
+        uniq_id: hm6t1lp3
+        tech: "Tech - After final submission, highlight correct answers in green and wrong answers in red and then display the correct version. After listening they should be able to make edits or changes in the paragraph that is shown to them, text that appears."
+        type: fill_in_blanks_ans
+        capture_q_a: yes
+        score: 0
+        chunks:
+          - instructions_as_text: |
+               Listen to the following passage. The prepositions may not be correct. Once you have listened, fill in the blanks with the correct prepositions.
+            listen_now: yes
+            audio_url: hm6/hm6t1/HM6_T1_R2.mp3
+            voiceover: |
+              <br>Last summer, I took a trip <b>at</b> Europe with my family. We flew <b>in</b> London, where we stayed <b>near</b> a few days. During our time there, we visited many famous landmarks, including Buckingham Palace, the Tower Bridge, and the British Museum.<br>
+              On the fourth day, we took a train in Paris. We stayed <b>for</b> a hotel near the Eiffel Tower and spent the next few days exploring the city. We went <b>on</b> the top of the Eiffel Tower, visited the Louvre Museum, and took a boat ride <b>from</b> the Seine River.<br> 
+              After Paris, we took a train <b>at</b> Rome, where we saw the Colosseum, the Pantheon, and the Vatican. We also ate delicious Italian food and tried gelato <b>near</b> different shops. Our trip ended with a flight back home to  Rome.
+
+          - content:
+              - questions:
+                  - question: |
+                      Last summer, I took a trip $blank$ Europe with my family. We flew $blank$ London, where we stayed $blank$ a few days. During our time there, we visited many famous landmarks, including Buckingham Palace, the Tower Bridge, and the British Museum.On the fourth day, we took a train in Paris. We stayed $blank$ a hotel near the Eiffel Tower and spent the next few days exploring the city. We went $blank$ the top of the Eiffel Tower, visited the Louvre Museum, and took a boat ride $blank$ the Seine River.After Paris, we took a train $blank$ Rome, where we saw the Colosseum, the Pantheon, and the Vatican. We also ate delicious Italian food and tried gelato $blank$ different shops. Our trip ended with a flight back home to Rome.
+                    ans: 
+                    - Last summer, I took a trip to Europe with my family. We flew to London, where we stayed for a few days. During our time there, we visited many famous landmarks, including Buckingham Palace, the Tower Bridge, and the British Museum.On the fourth day, we took a train in Paris. We stayed in a hotel near the Eiffel Tower and spent the next few days exploring the city. We went to the top of the Eiffel Tower, visited the Louvre Museum, and took a boat ride on the Seine River.After Paris, we took a train to Rome, where we saw the Colosseum, the Pantheon, and the Vatican. We also ate delicious Italian food and tried gelato in different shops. Our trip ended with a flight back home to Rome.                      
+                    user_ans: []
+                    is_correct: ''
+                    bold_ans: |
+                      Last summer, I took a trip <span style="background:lightgreen;">to</span> Europe with my family. We flew <span style="background:lightgreen;">to</span> London, where we stayed <span style="background:lightgreen;">for</span> a few days. During our time there, we visited many famous landmarks, including Buckingham Palace, the Tower Bridge, and the British Museum.<br> 
+                      On the fourth day, we took a train in Paris. We stayed <span style="background:lightgreen;">in</span> a hotel near the Eiffel Tower and spent the next few days exploring the city. We went <span style="background:lightgreen;">to</span> the top of the Eiffel Tower, visited the Louvre Museum, and took a boat ride <span style="background:lightgreen;">on</span> the Seine River.<br> 
+                      After Paris, we took a train <span style="background:lightgreen;">to</span> Rome, where we saw the Colosseum, the Pantheon, and the Vatican. We also ate delicious Italian food and tried gelato <span style="background:lightgreen;">in</span> different shops. Our trip ended with a flight back home to Rome.  
+                    
+
+      - title: Speak
+        subtitle: Practice 4
+        uniq_id: hm6t1sp4
+        tech: "Tech instructions - Grammar check"
+        type: picture-narration 
+        capture_q_a: yes
+        instructions_as_text: |
+          Look at the picture carefully. Use the Show and Tell method to describe the people and objects in the picture, and how they are connected. Try to use as many prepositions as you can. You can first write about it in 10–12 sentences for your reference and then speak for about 60 seconds.
+
+        write_here: yes
+        speak_now: yes
+        grammar_check: yes
+
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                      The show and tell method is used to show objects that we know and use them to tell - that is define the relationship between the objects and people. The types of show and tell applied are show and tell using personal objects, favourite foods, photos, direction, place, images and more. 
+
+                    image_url: m6/m6t1/H_M6T1__Practice_4_Option_1.png                                          
+                    claude_instruction: Evaluate whether the user’s description accurately reflects the scene of a medical clinic reception area. The image should include key elements such as a reception desk with a staff member working at a computer, a waiting area with a couch or chairs where a patient is seated, and a medical professional (such as a doctor or nurse in scrubs) nearby. Additional elements may include informational posters or health-related images on the wall, a clock, a water dispenser, a plant, and a table in the center of the seating area. Pay attention to the use of prepositions and spatial language in the description—such as the patient sitting on the couch, the clock placed above the posters, the water dispenser beside the reception desk, or the plant next to the waiting area. If these objects and their spatial relationships are described clearly and accurately, the user’s description should be considered correct.
+                    ans: []
+                    user_ans: []                  
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    write_here: yes
+                    speak_now: yes
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1
+                    no_of_sentences: 10
+                    
+
+    closing: |
+      <p>
+       <b>You have successfully completed Topic 1.</b><br>
+       <b>All the best for Topic 2!</br></b></p>                 
+
+
+

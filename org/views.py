@@ -347,8 +347,12 @@ def stumodassess_list(request):
                     retakeCount = last_record.assess["retakeCount"] + 1
                     retaken = True
                 else:
-                    retakeCount = 0
-                    retaken = False
+                    if assignmentStatus == "failed":
+                        retakeCount = 1
+                        retaken = True
+                    else:
+                        retakeCount = 0
+                        retaken = False
                 assess_data = serializer.validated_data["assess"]
                 assess_data["retakeCount"] = retakeCount
                 assess_data["retaken"] = retaken
@@ -381,7 +385,6 @@ def stumodassess_list(request):
 
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
 
 # used
 @api_view(["GET"])
@@ -10028,7 +10031,6 @@ def calc_price(p):
     price = price + round_to_0dec(gst)
 
     return price
-
 
 def prepare_data_dump():
     # prcing

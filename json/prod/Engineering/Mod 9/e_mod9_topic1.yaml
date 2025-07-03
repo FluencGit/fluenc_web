@@ -1,0 +1,310 @@
+mod: Module 9
+uniq_id: em9
+topics:
+  - name: Topic 1
+    uniq_id: em9t1
+    order: 1
+    title: Listening skills and familiar expressions for listeners
+    video:
+      url: m9/m9t1/M9T1.mp4
+      uniq_id: em9t1in
+      voiceover: |
+        • Hearing is a physical process. It is natural and passive.
+        • Listening is a physical as well as mental process. It is an active, learned process and a skill that should be developed by one and all. 
+        • Being a great listener means that you are building trust in communication, thereby reducing errors, increasing productivity, gaining clarity , gathering more information and building stronger relationships. 
+        • Communication begins with being a good listener. So let's get started.
+
+        Listening is a step by step process of recognizing, understanding, and accurately
+        interpreting communicated messages and responding to spoken and/or nonverbal
+        messages.
+
+        • Hearing
+        • Interpretation
+        • Evaluation
+        • Respond
+
+    sections:
+      - title: Read
+        uniq_id: em9t1r1
+        type: text-reading
+        instructions_as_text: |
+          Communication begins with active listening. Let us learn how to become great listeners. 
+        chunks:
+          - content: 
+              - image_url: m9/m9t1/Hearing_vs_Listening.png
+                text: |
+                  <br>It is very important for us to be active listeners as conversationalists. In fact every conversation starts with listening.
+                  <br>There are 5 fundamentals of active listening. Let us look at them first.
+          
+          - content:
+
+              - image_url: m9/m9t1/Non_verbal.png 
+                text: |
+                  <br><b>1.  Nonverbal Behaviours</b> 
+                  <br>Your nonverbals tell the speaker that you are  interested and understand  what is being said or that you are disinterested. Are you smiling, nodding in understanding, yawning or scowling? Is your body position leaning into the conversation to show you are engaged or are you leaning back with your arms folded indicating you're feeling defensive? Your body language should communicate what you mean.
+          
+          - content:
+              - image_url: m9/m9t1/Asking_questions.jpg 
+                text: |
+                  <br><b>2. Asking Questions</b>
+                  <br>Different types of questions serve different purposes. Open-ended questions encourage the speaker to share more information and go deeper. Clarifying questions help you understand the full context of what is being shared. Closed questions allow you to limit the conversation and bring the conversation to a close.
+          
+          - content:
+              - image_url: m9/m9t1/reflecting_feelings.png   
+                text: |
+                  <br><b>3. Reflecting Feelings</b> 
+                  <br>Reflecting feelings is the skill of capturing the speaker's feelings and restating them in non-judgmental terms. Using phrases such as “It sounds like you're really frustrated/angry/sad or “I can sense your apprehension/ anxiety/pride. This indicates you are empathising with the speaker which allows him/her to trust you more and share more information.
+          - content:
+              - image_url: m9/m9t1/paraphrase.png  
+                text: |
+                  <br><b>4. Paraphrasing</b> 
+                  <br>Paraphrasing demonstrates that you heard and understood what was being shared. Paraphrasing means to repeat something written or spoken in your own words,  in a simpler and shorter form that makes the original meaning clearer for both the speaker and you, the listener.
+          - content:
+              - image_url: m9/m9t1/summerise.png   
+                text: |
+                  <br><b>5. Summarising</b> 
+                  <br>Summarise means to concisely recap what the speaker has said. The exact words aren't as important as capturing the key ideas, feelings, or action items that were shared. It means giving a gist without adding your own thoughts or conclusions.                  
+                  <br>Now that we have understood 5 fundamentals of active listening, let us further understand the verbal and non verbal signs of the same. These are important to exhibit as an active listener and to observe as a speaker.
+                  <br>These are the most common signs of active listening.. 
+          - content:
+              - cards:
+                - Non-verbal Signs: |
+                    <ul>
+                      <li>Smile</li>
+                      <li>Eye contact</li>
+                      <li>Posture</li>
+                      <li>Mirroring</li>
+                      <li>Distraction</li>
+                    </ul>
+                - Verbal Signs: |
+                    <ul>
+                      <li>Positive Reinforcement</li>
+                      <li>Remembering</li>
+                      <li>Questioning</li>
+                      <li>Reflection</li>
+                      <li>Clarification</li>
+                      <li>Summarising / Paraphrasing</li>
+                    </ul>
+      - title: Read
+        uniq_id: em9t1r2
+        type: text-reading
+        instructions_as_text: |
+          Familiar expressions as speakers and listeners
+        chunks:          
+          - content: |
+              <br>It's a good idea to use familiar expressions as speakers and listeners. It helps us to smoothen the conversation process.<br>    
+              <b>Here are some common examples of how these expression begin</b>
+               <ul>
+                <li> And that's not at all…</li>
+                <li>It's even better than that…</li>
+                <li>Wait, the best is yet to come…</li>
+                <li>But first you should know a few things …</li>
+                <li>Now, this is the most important…</li>
+                <li>And you will see why…</li>
+                <li>Now you understand why…</li>
+                <li>But there's one more thing you have to do…</li>
+                <li>You might be asking for yourself…</li>
+                <li>As you already know</li></ul> 
+
+          - content: |
+              <br><b>How do you actually understand whether your respondent is actually listening and is able to understand what you said? In fact one of the most common errors in communication is this. So it is very important for us to check for understanding.</b><br>
+              The following phrases or questions  may be used to check whether the listener understands what you are saying along with possible responses. Let us look through some techniques for this.
+              <br><b>Ask questions</b>
+               <ul>
+                <li> Are you with me?</li>
+                <li>Did you get it so far?</li>
+                <li>Does that make sense to you?</li>
+                <li>Have I made myself clear?</li>
+                <li>Do you see what I mean?</li></ul> 
+              <b>Look for Common Responses</b>
+               <ul>
+                <li> I think so…</li>
+                <li>Yes, get on with it</li>
+                <li>Well, not really</li>
+                <li>Oh yes, go on</li>
+                <li>More or less, yes</li></ul>
+              <b>Check whether the listener is listening</b>
+               <ul>
+                <li>Are you listening?</li>
+                <li>What do you think?</li>
+                <li>Do you agree?</li>
+                <li>Can you repeat what I just said?</li>
+                <li>Is there anything wrong?</li></ul>
+              <b>When the listener has not understood</b>
+               <ul>
+                <li> What I said was…</li>
+                <li>That's not quite what I meant to say.</li>
+                <li> What I really mean is/ meant was…</li>
+                <li>What I'm really saying/ trying to say is…</li>
+                <li>That's not really what I was getting at…</li>
+                <li>Sorry, let me explain it more clearly/ in another way/ better</li></ul>
+              <b>When the listener misunderstands you</b>
+               <ul>
+                <li>No, don't get me wrong; what I meant to say was…</li>
+                <li>You must have misunderstood me…</li>
+                <li>No, I didn't mean that…</li>
+                <li>That's not what I said/ meant.</li>
+                <li>I certainly didn't mean for it to be understood in that way.</li></ul>
+
+      - title: Write
+        subtitle: Practice 1 
+        type: multiple_choice_q_a
+        tech: |
+          Tech instructions - check box. Correct answers are in green and should be shown after the exercise is complete
+        uniq_id: em9t1wp1
+        instructions_as_text: |
+          Choose the correct expression for the situation based on what you have learnt so far about listening.
+        capture_q_a: yes
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  - question: <b>1. The professor explained the data structure algorithms and checked if the students understood.</b>
+                    ans:
+                      - Have you understood everything so far?
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Have you understood everything so far?
+                      - Do you agree?
+
+                  - question: <b>2. The product manager was taking the team through the new application flow quickly and asked the designer to inform him if she couldn't understand.</b>
+                    ans:
+                      - Do let me know if you have any doubts or questions.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Do let me know if you have any doubts or questions.
+                      - What do you think?
+
+                  - question: <b>3. Aircraft designer explains to his team members that the new jet engine isn’t lightweight and powerful enough to support the aircraft. He wants to hear their thoughts.</b>
+                    ans:                    
+                      - What do you think?
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - You must have misunderstood me.                     
+                      - What do you think?
+              
+                  - question: <b>4. Raj wasn’t sure if the bus timings had changed and checked with his father who knew the correct timings.</b>
+                    ans:                    
+                      - Do you think I am on the right track?
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Do you think I am on the right track?
+                      - That's not really what I was getting at. 
+
+                  - question: <b>5. The client informed the architect to maintain the wall width as 18 inches but he heard it as 8 inches, and has maintained it at 8 inches of width.</b>
+                    ans:                    
+                      - You must have misheard me.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - You must have misheard me.
+                      - Is there anything wrong?
+
+      - title: Listen
+        subtitle: Practice 2
+        uniq_id: em9t1lp2
+        type: listen_and_answer_questions
+        Tech: Grammar check                
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        instructions_as_text: Listen to the following story and answer the questions.
+        chunks:          
+        - listen_now: yes
+          audio_url: em9/em9t1/EM9_T1_R2.mp3
+          voiceover: |
+            <p>John had always been fascinated with how things worked. He loved taking things apart and putting them back together again, and he was constantly finding ways to improve anything he could get his hands on. As an engineering student, John liked his classes but found himself constantly challenged. The coursework was incredibly difficult, and John spent countless hours in the library studying and working on his projects. Despite the challenges, he was determined to succeed, knowing that his hard work would pay off in the end. One of John's favourite classes was a design project where he was tasked with designing and building a prototype for a new type of bicycle lock. Through research and countless sketches and designs, John finally settled on a design that he felt could work. John's hard work paid off when his design was chosen as the best in the class. As he looks back at his journey as an engineering student, he's proud of all he's accomplished and excited about the future.</p>       
+        - instructions_as_text: |
+            <b>Now that you have listened to the story, answer these simple questions.</b>  
+          content:
+            - questions:
+              - question: <b>1.What does John love to do?</b>
+                options:
+                - He loves taking things apart and putting them back together again.
+                - He loves to spend time in the library studying and working on his projects.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - He loves taking things apart and putting them back together again.  
+
+              - question: <b>2.What is the difficulty that John faced in college?</b>
+                options:
+                - A design project where he was tasked with designing and building a prototype.
+                - John found his engineering coursework incredibly difficult.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - John found his engineering coursework incredibly difficult.                     
+
+              - question: <b>3.What did John build for his design project?</b>
+                options:
+                - A prototype for a new type of bicycle lock.
+                - John was constantly finding ways to improve anything he could get his hands on.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - A prototype for a new type of bicycle lock.                        
+
+              - question: <b>4.What is John proud of?</b>
+                options:
+                - His research and countless sketches and designs.
+                - He's proud of all he's accomplished as an engineering student.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - He's proud of all he's accomplished as an engineering student.                      
+
+      - title: Speak 
+        subtitle: Practice 3
+        uniq_id: em9t1sp3
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        tech: |
+          Tech instructions - Grammar check
+
+        chunks:
+          - instructions_as_text: You just heard a narration about a sustainability app that helps track and reduce carbon footprints. Now, in 10–12 sentences, share a similar experience of your own. This should be a personal example related to sustainability. You could talk about a time you used a carbon tracking tool, made eco-friendly lifestyle choices like switching to public transport or reducing plastic use, took part in a clean-up drive or tree-planting event, worked on an environmental project, or encouraged others to follow sustainable habits.
+            listen_now: yes
+
+            audio_url: em9/em9t1/EM9_T1_R3.mp3
+            voiceover: |
+
+              Imagine that you have created a sustainability app that tracks users' carbon footprints.
+
+              You are provided an opportunity to present your app idea in a junior tech championship conducted by your college. You will have to explain your app's functionality and check whether professors and students have understood. 
+               
+              Here goes the narration,
+
+              Hi everyone, I have created a sustainability app that tracks users' carbon footprints and provides guidance on how to reduce their environmental impact through simple lifestyle changes. The application can estimate the carbon emission of an individual based on various factors such as household energy usage, transportation, and food consumption. The app can set goals for users to reduce their carbon footprint gradually. These goals may vary from individual to individual, based on their lifestyle and habits. The application can track users' progress towards achieving their carbon footprint reduction goals over time. The application can suggest various ways to reduce carbon emissions. For example, it can suggest energy-efficient appliances, green transportation options, or eco-friendly products. The application can also allow users to offset their carbon emissions by donating money to environmental organisations that work to reduce carbon emissions.
+
+              Now it’s time for you to narrate.
+          
+            content:
+              - questions:
+                  - question:                       
+                    claude_instruction: Check if the user’s narration is a personal experience that is relevant to the topic of sustainability. It should involve some form of eco-friendly action, awareness, or effort to reduce environmental impact. The narration should share a real or personal example connected to the theme.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []                   
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 10
+                    record_time_limit_in_mins: 1
+    closing: |
+      <p>
+       <b>You have successfully completed Topic 1.</b><br>
+       <b>All the best for Topic 2!</br></b></p>                 
+

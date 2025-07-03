@@ -1,0 +1,403 @@
+mod: Module 6
+uniq_id: em6
+topics:
+  - uniq_id: em6t2
+    order: 2  
+    name: Topic 2
+    title: Linking or transition Words
+    video:
+      uniq_id: em6t2in
+      url: m6/m6t2/M6T2.mp4
+      voiceover: |
+        Have you wondered why we need to use conjunctions in spoken language?
+        Consider these sentences.
+        1. Reena went to the mall.
+        2. Tara went to the mall.
+        3. Kamal went to the mall.
+
+        Now look at this sentence:
+        4. Reena, Tara and Kamal went to the mall.
+        Which sentence sounds better?
+        Sentence 4, right?
+
+        Linking or transition words are an essential part of communication as they are used to connect words, phrases, and clauses together to form sentences that convey a complete idea. Overall, conjunctions are used to connect ideas and create meaning in sentences. It's important to use them correctly to ensure clear communication and avoid misunderstandings.
+
+        Conjunctions are used not just to connect words or sentences but they are used in order to,
+        • Add relationship to the parts of the sentence
+        • make the sentence elegant
+        • Avoid the abruptness of short sentences
+        They also serve various purposes in communication, joining clauses, expressing contrast and expressing cause and effect.
+
+    sections:
+      - title: Read
+        uniq_id: em6t2r1
+        instructions_as_text: Conjunctions
+        type: "text-reading"
+        chunks:
+          - content:
+
+              - |
+                <br><b>We now know that conjunctions are words that link two similar elements in a sentence.</b><br>
+                <i>Examples:</i>
+              - image_url: m6/m6t2/A_boy_and_a_girl.jpg
+                text: |
+                 <ul>
+                  <li>A boy <b>and</b> a girl.</li>                             
+                  <li>A book <b>as well as</b> a film.</li>
+                  <li>She excels in problem-solving, <b>so</b> she pursued a career in engineering.</li>
+                  <li>I wanted to go, <b>but</b> it started raining.</li></ul>
+
+              - image_url: m6/m6t2/Stylish_car.jpg
+                text: |
+                  <ul>
+                   <li>The new car model is not only fuel-efficient, <b>but also</b> stylish and comfortable.</li>
+                   <li>The production line was shut down <b>because</b> a critical component had malfunctioned.</li></ul>
+
+              - image_url: m6/m6t2/Observe_these_sentences_and_the_explanations_given_for_each..png
+                text: |
+                  <p><b> Observe these sentences and the explanations given for each.</b></p>
+              - table:
+                  -
+                    - She drinks coffee. He drinks tea.
+                    - Two separate sentences
+                  -
+                    - She drinks coffee, but he drinks tea.
+                    - Coordination
+                  -
+                    - She drinks coffee, and he drinks tea.
+                    - Equal ideas
+                  -
+                    - Although she drinks coffee, he drinks tea.
+                    - Subordination
+                  -
+                    - She drinks coffee although he drinks tea.
+                    - One idea is stronger
+                  -
+                    - She drinks coffee; however, he drinks tea.
+                    - Sentence connector
+
+              - |
+                <p><em>So, what do these words actually do,</em></p>
+                <p><i>Joining clauses:</i> Conjunctions like "because," "since," and "although" are used to connect two clauses. For example, "I cannot go to the party because I have to work," or "Although it was raining, we still went for a walk."</p>
+                <p><i>Expressing contrast:</i> Conjunctions like "but," "yet," and "however" are used to show contrast between two ideas. For example, "I like pizza, but I don't like pepperoni," or "I was tired, yet I couldn't sleep."</p>
+                <p><i>Expressing cause and effect:</i> Conjunctions like "therefore," "thus," and "so" are used to show the cause -effect relationship between two ideas. For example, "I studied hard, so I passed the exam," or "The roads were icy, thus the cars were sliding.</p>
+
+              - <p><b><u>Some common conjunctions</u></b></p>
+              - table:
+                -
+                  - and
+                  - as well as
+                  - but
+                  - or
+                  - yet
+                -
+                  - because
+                  - when
+                  - nevertheless
+                  - however
+                  - so that
+                -
+                  - as long as
+                  - while
+                  - until
+                  - unless
+                  - if
+                -
+                  - as if
+                  - because
+                  - than
+                  - after
+                  - though
+                -
+                  - either/or
+                  - before
+                  - not only
+                  - but also
+                  - neither/
+                    nor
+
+      - title: Write
+        subtitle: Practice 1
+        uniq_id: em6t2p1
+        type: q_ans_drop_down
+        capture_q_a: yes
+        tech: "Tech instructions – Multiple choice question. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version. Correct answers are in green."
+        instructions_as_text: |
+          The sentences below lack a joining word. Choose the correct word from the ones given below each sentence.
+        score: 0
+        chunks:
+          - content:
+              
+              - questions:
+
+                  - question: 1. I brought along lunch, $select$ I got hungry.
+                    ans:
+                    - I brought along lunch, "in case" I got hungry.
+                    bold_ans:
+                    - 1. I brought along lunch, <span style="background:lightgreen;">in case</span> I got hungry.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - but
+                      - in case
+                      - however
+                  - question: 2. The new design is more efficient; $select$ it is also more expensive to manufacture.
+                    ans:
+                    - The new design is more efficient; however, it is also more expensive to manufacture.
+                    bold_ans:
+                    - 2. The new design is more efficient; <span style="background:lightgreen;">however</span>, it is also more expensive to manufacture.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - because,
+                      - as well as,
+                      - however,
+                  - question: 3. He was late $select$ the train was delayed.
+                    ans:
+                    - He was late because the train was delayed.
+                    bold_ans:
+                    - 3. He was late <span style="background:lightgreen;">because</span> the train was delayed.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - because
+                      - until
+                      - after
+                  - question: 4. Raghu had many years of experience, $select$ he was learning new things every day.
+                    ans:
+                    - Raghu had many years of experience, yet he was learning new things every day.
+                    bold_ans:
+                    - 4. Raghu had many years of experience, <span style="background:lightgreen;">yet</span> he was learning new things every day.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - until
+                      - yet
+                      - when
+                  - question: 5. Geetha has come $select$ Rita has not come.
+                    ans:
+                    - Geetha has come but Rita has not come.
+                    bold_ans:
+                    - 5. Geetha has come <span style="background:lightgreen;">but</span> Rita has not come.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - yet
+                      - but
+                      - either
+                  - question: 6. The equipment can be powered by $select$ electricity $select$ natural gas.
+                    ans:
+                    - The equipment can be powered by either electricity or natural gas.
+                    bold_ans:
+                    - 6. The equipment can be powered by <span style="background:lightgreen;">either</span> electricity <span style="background:lightgreen;">or</span>natural gas.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - neither
+                      - nor
+                      - either
+                      - or
+                      - but
+                      - yet
+                  - question: 7. She likes tea as $select$ as coffee.
+                    ans:
+                    - She likes tea as well as coffee.
+                    bold_ans:
+                    - 7. She likes tea as <span style="background:lightgreen;">well</span> as coffee.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - well
+                      - because
+                      - but
+                  - question: 8. The system generates an alert $select$ the pressure drops below the safety limit.
+                    ans:
+                    - The system generates an alert when the pressure drops below the safety limit.
+                    bold_ans:
+                    - 8.The system generates an alert <span style="background:lightgreen;">when</span> the pressure drops below the safety limit.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - however
+                      - then
+                      - when
+                  - question: 9. The equipment must be calibrated $select$ it can be used for testing.
+                    ans:
+                    - The equipment must be calibrated before it can be used for testing.
+                    bold_ans:
+                    - 9.The equipment must be calibrated <span style="background:lightgreen;">before</span> it can be used for testing.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - before
+                      - yet
+                      - as well as
+                  - question: 10. The software will continue to run $select$ the user closes the application.
+                    ans:
+                    - The software will continue to run until the user closes the application.
+                    bold_ans:
+                    -  10. The software will continue to run <span style="background:lightgreen;">until</span> the user closes the application.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - though
+                      - not only
+                      - until
+
+      - title: Write
+        subtitle: Practice 2
+        tech: "Tech instructions – After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        uniq_id: em6t2wp2
+        type: sentence-correction
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text:  You can see 5 pairs of sentences below. They seem to lack meaning and context. Use any one of the conjunctions from the list to join the two sentences and write them in the space provided to make them clear.Observe the example below before you begin.
+                              
+            question_passage:                  
+              <ul><li>Without conjunctions - He lost. He did not work hard.</li>
+                  <li>With conjunctions - He lost <b>because</b> he did not work hard.</li></ul>
+                  <b>Conjunctions to use -</b><br>but, because, when, and, until                          
+                                 
+            compare_sentence: yes
+            score: 0
+            content:
+             
+              - questions:
+
+                  - question: 1. The project team will work overtime. The project is completed on time.
+                    ans:
+                      - The project team will work overtime until the project is completed on time.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 2. The machine was working fine. It suddenly stopped due to a power outage.
+                    ans:
+                      - The machine was working fine, but it suddenly stopped due to a power outage.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 3. The software uses algorithms. The software uses data structures.
+                    ans:
+                      - The software uses algorithms and data structures.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 4. The production was halted. A quality issue was detected during the inspection process.
+                    ans:
+                      - The production was halted because a quality issue was detected during the inspection process.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 5. The team faces a challenge. They collaborate and brainstorm to find a solution.
+                    ans:
+                      - When the team faces a challenge, they collaborate and brainstorm to find a solution.
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Listen
+        subtitle: Practice 3
+        tech: "Tech instructions – Grammar check. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        uniq_id: em6t2lp3
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: audio_bytes
+        chunks:
+          - audio_url: em6/em6t2/EM6_T2_R2.mp3
+            voiceover: |
+              Sheena is my friend. I went to her house. She was not there. I went back home. I went again the next day.
+              <b>This is one way of speaking.</b><br>
+              <b>Now observe this way</b>
+              Sheena is my friend. I went to her house, but she was not there so I went back home and went again the next day.<br>
+              <i>Which one sounds more fluent?</i>
+              The second one right, as we have added conjunctions.
+            
+      - title: Listen
+        subtitle: Practice 4
+        tech: "Tech instructions – Grammar check. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        uniq_id: em6t2lp3a
+        grammar_check: yes
+        capture_q_a: yes
+        type: listen-and-ans-q
+        chunks:
+          - instructions_as_text: |
+              Now listen to the following paragraph. Some sentences don't have joining words and in some places they are wrong. Once you have listened, write the same below with correct joining words and create a clear and fluent paragraph like the example you heard just now.
+            audio_url: em6/em6t2/EM6_T2_R3.mp3
+            listen_now: yes
+            
+            content:
+              
+              - instructions_as_text: |
+                  <b>List of conjunctions to use</b>
+                  and, but, however, so that, so, although, that, then, yet  
+              - questions:
+                  - question: |
+                      Dev was a mechanical engineer who always loved working on cars. He dreamed of designing his own car one day. He knew it was not an easy task. Dev was determined to pursue his dream. He began working on the design. He researched the latest technologies used in car manufacturing. He researched the latest materials used in car manufacturing. Dev started sketching his design. Dev started sketching his drawings. Once the drawings were completed, Dev began searching for a company. He could manufacture the car according to his design specifications. He reached out to several car manufacturers. He eventually found one that was willing to take on the project. The manufacturing process was long. The manufacturing process was complex. Dev was determined to see it through to the end. Finally, after months of hard work, the car was completed. It was a beautiful machine. It was a powerful machine. Dev was thrilled to see his dream become a reality.
+                    ans:
+                    - Dev was a mechanical engineer, and he always loved working on cars. He dreamed of designing his own car one day, but he knew it was not an easy task. Dev was determined to pursue his dream, so he began working on the design. He researched the latest technologies used in car manufacturing, and he also looked into the latest materials used in car manufacturing. Dev started sketching his design, and he diligently sketched his drawings. Once the drawings were completed, then he began searching for a company that could manufacture the car according to his design specifications. He reached out to several car manufacturers, but he eventually found one that was willing to take on the project. The manufacturing process was long and complex, yet he was determined to see it through to the end. Finally, after months of hard work, the car was completed. It was not only a beautiful machine but also a powerful one. Dev was thrilled to see his dream become a reality.
+                    bold_ans: 
+                    - Dev was a mechanical engineer, <span style="background:lightgreen;">and</span> he always loved working on cars. He dreamed of designing his own car one day, <span style="background:lightgreen;">but</span> he knew it was not an easy task. Dev was determined to pursue his dream, <span style="background:lightgreen;">so</span> he began working on the design. He researched the latest technologies used in car manufacturing, <span style="background:lightgreen;">and</span> he also looked into the latest materials used in car manufacturing. Dev started sketching his design, <span style="background:lightgreen;">and</span> he diligently sketched his drawings. Once the drawings were completed, <span style="background:lightgreen;">then</span> he began searching for a company <span style="background:lightgreen;">that</span> could manufacture the car according to his design specifications. He reached out to several car manufacturers, <span style="background:lightgreen;">but</span> he eventually found one <span style="background:lightgreen;">that</span> was willing to take on the project. The manufacturing process was long <span style="background:lightgreen;">and</span> complex, <span style="background:lightgreen;">yet</span> he was determined to see it through to the end. Finally, after months of hard work, the car was completed. It was not only a beautiful machine <span style="background:lightgreen;">but</span> also a powerful one. Dev was thrilled to see his dream become a reality.    
+
+                    write_here: yes
+                    compare_ans: true                    
+                    user_ans: []
+                    grammar_checked_ans: []
+                    grammar_check: yes
+                    no_of_sentences: 5
+
+      - title: Speak
+        subtitle: Practice 5
+        tech: "Tech instructions - Grammar check"
+        uniq_id: em6t2sp4
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        write_here: yes
+        speak_now: yes
+        grammar_check: yes
+        instructions_as_text: |
+          Choose any 1 of the 3 topics given below to speak for 60 seconds. You will have to use at least 5 of the given conjunctions in your speech. You can write below before you speak out.
+        chunks:
+          - content: 
+              - questions:
+                  - question: 
+                      
+                    topics:
+
+                      - topic: The Evolution of Transportation
+                        topic_words_desc: Conjunctions - and, since, or, for,  while, but, because, although, until, wherever                         
+                      - topic: Sustainable Engineering and its Role in the Future of the Planet
+                        topic_words_desc: Conjunctions - and, but, if, although, because, either/or, yet, since, while, even though                        
+                      - topic: If I had the superpower to help construction workers build faster…
+                        topic_words_desc: Conjunctions - and, if, for, or, while, whenever, as long as, so, whether, until
+                    
+                    claude_instruction: 
+                      - Evaluate if the user's response is relevant to the topic The Evolution of Transportation
+                      - Evaluate if the user's response is relevant to the topic Sustainable Engineering and its Role in the Future of the Planet
+                      - Evaluate if the user's response is relevant to the topic If I had the superpower to help construction workers build faster…     
+                    options: []
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    user_selected_topic: ''
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1
+                    no_of_retries: 3
+                    no_of_sentences: 10
+                    no_times_recorded: 0
+                    no_of_words_desc: 5
+                    multi_word_phrases: true
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 2.</b><br>
+        <b>All the best for Topic 3!</b>
+      </p>
+

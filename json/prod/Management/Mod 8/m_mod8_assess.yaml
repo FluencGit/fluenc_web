@@ -1,0 +1,129 @@
+mod: Module 8
+uniq_id: mm8
+assess:
+  title: Assessment8
+  uniq_id: mm8as
+  pass_weightage: 40
+  sections:
+    - title: Read and write
+      uniq_id: mm8asrw1
+      score: 0
+      tech: "Tech - Grammar check"
+      type: listen_ans_q_na
+      capture_q_a: yes
+      score_weightage: 60
+      score_obtained: ''
+      instructions_as_text: Read the situation and write one or two sentences expressing the emotion in it by answering the questions
+      chunks:        
+        - content:
+            - questions:
+                - question: |
+                    1. Sameer was a big fan of cricket. He met his favourite cricket player at the stadium after a match. How did he express his admiration?
+                  claude_instruction: Sameer was a big fan of cricket. He met his favourite cricket player at the stadium after a match. How did he express his admiration? Check if the user shows he’s excited or happy to meet the player. Any sign of admiration—words, tone, or actions—is fine.
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: ""
+                  no_of_sentences: 1
+                  grammar_checked_ans: []
+
+                - question: |
+                    2. Anusha was attending an interview in an Advertising agency. She was given the choice of location and timing for the same. How did she express her preference?
+                  claude_instruction: Anusha was attending an interview in an Advertising agency. She was given the choice of location and timing for the same. How did she express her preference? Evaluate the user’s response to check if it is relevant to the situation described. Specifically, Does the response focus on Anusha expressing her preference regarding the location and shift timing in a professional, polite manner? Check if the user politely shares her location and shift choice. It should sound professional and clear, even if brief.
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: ""
+                  no_of_sentences: 1
+                  grammar_checked_ans: []
+
+
+                - question: |
+                    3. The project that you are working on has been given an unrealistic deadline. How will you express your dissatisfaction to your team lead?
+                  claude_instruction: The project that you are working on has been given an unrealistic deadline. How will you express your dissatisfaction to your team lead? Evaluate the user’s response to ensure it addresses the situation appropriately. Specifically, Does the response clearly express dissatisfaction with the unrealistic deadline given for the project? Check if the response brings up the deadline issue clearly and respectfully. A suggestion or willingness to talk about it is a plus.
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: ""
+                  no_of_sentences: 1
+                  grammar_checked_ans: []
+
+
+                - question: |
+                   4. Thomas was an accountant and he was consulted to advise on financial planning for a new business. How did he advise the client?
+                  claude_instruction: Thomas was an accountant and he was consulted to advise on financial planning for a new business. How did he advise the client? Check if Thomas shares helpful, clear advice on planning finances. It should suit a new business and reflect his knowledge as an accountant—even if brief.
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: ""
+                  no_of_sentences: 1
+                  grammar_checked_ans: []
+
+
+
+    - title: Listen and Speak
+      uniq_id: mm8asls1
+      tech: "Tech - Grammar check"
+      score: 0
+      type: speaking-on-a-topic
+      capture_q_a: yes
+      capture_audio: yes
+      score_weightage: 40
+      chunks:       
+        - instructions_as_text: |
+            Listen to the audio where Rahim expresses his admiration for his role model and mentor. 
+          listen_now: yes
+          audio_url: mm8/MM8_AR1.mp3
+          voiceover: |
+            I just wanted to take a moment to express my deepest admiration for you. Your talent, hard work, and dedication have been a true inspiration to me and so many others.
+
+            I have followed your journey for years now, and I am constantly amazed by the incredible impact you have made being the CEO of our company. Your visionary leadership, strategic thinking, and dedication to excellence have been an inspiration to me and many others.
+
+            I have been following your career for some time now and have been impressed by your ability to steer the company through challenging times while maintaining a focus on innovation and growth. Your commitment to creating a positive work culture and empowering your employees is also admirable.
+
+            I feel incredibly fortunate to have the opportunity to witness your brilliance and to learn from your example. Please know that you have my deepest respect and admiration, and I look forward to continuing to follow your journey.
+
+            Thank you for being such an incredible role model.
+
+        - instructions_as_text: |
+
+              Now that you have listened, choose any one of the topics below. First write about your topic in 10 to 12 sentences using as many adjectives as you can in different degrees of comparison in the write section. Once you are ready, speak the same.
+                   
+          content:
+            - questions:
+                - question: 
+                  claude_instruction: Evaluate the user’s response based on whether it stays focused on the topic of admiration for their role model. Check if the entire paragraph is dedicated to the role model and their influence. Ensure that the tone is sincere and respectful, expressing genuine admiration, and that the speech is coherent and follows a clear structure, with a logical flow of ideas from the introduction to the conclusion.
+                  speak_now: yes
+                  write_here: yes
+                  grammar_check: yes
+                  words:
+                  - admire
+                  - respect 
+                  - love
+                  - happy 
+                  - excited 
+                  - hopeful 
+                  - surprised 
+                  - enthusiastic 
+                  - positive
+                  - brilliant 
+                  - remarkable 
+                  - dedicated 
+                  - creative 
+                  - innovative 
+                  - exceptional
+ 
+                  ans: []
+                  user_ans: []
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  is_correct: ''
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  no_of_sentences: 10
+                  record_time_limit_in_mins: 1
+

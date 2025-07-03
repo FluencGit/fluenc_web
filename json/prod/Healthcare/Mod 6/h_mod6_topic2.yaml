@@ -1,0 +1,403 @@
+mod: Module 6
+uniq_id: hm6
+topics:
+  - uniq_id: hm6t2
+    order: 2  
+    name: Topic 2
+    title: Linking or transition Words
+    video:
+      uniq_id: hm6t2in
+      url: m6/m6t2/M6T2.mp4
+      voiceover: |
+        Have you wondered why we need to use conjunctions in spoken language?
+        Consider these sentences.
+        1. Reena went to the mall.
+        2. Tara went to the mall.
+        3. Kamal went to the mall.
+
+        Now look at this sentence:
+        4. Reena, Tara and Kamal went to the mall.
+        Which sentence sounds better?
+        Sentence 4, right?
+
+        Linking or transition words are an essential part of communication as they are used to connect words, phrases, and clauses together to form sentences that convey a complete idea. Overall, conjunctions are used to connect ideas and create meaning in sentences. It's important to use them correctly to ensure clear communication and avoid misunderstandings.
+
+        Conjunctions are used not just to connect words or sentences but they are used in order to,
+        • Add relationship to the parts of the sentence
+        • make the sentence elegant
+        • Avoid the abruptness of short sentences
+        They also serve various purposes in communication, joining clauses, expressing contrast and expressing cause and effect.
+
+    sections:
+      - title: Read
+        uniq_id: hm6t2r1
+        instructions_as_text: Conjunctions
+        type: "text-reading"
+        chunks:
+          - content:
+
+              - |
+                <br><b>We now know that conjunctions are words that link two similar elements in a sentence.</b><br>
+                <i>Examples:</i>
+              - image_url: m6/m6t2/A_boy_and_a_girl.jpg
+                text: |
+                 <ul>
+                  <li>A boy <b>and</b> a girl.</li>                             
+                  <li>A book <b>as well as</b> a film.</li>
+                  <li>She  loved helping people <b>and</b> was empathetic so she chose to become a nurse.</li>
+                  <li>I wanted to go, <b>but</b> it started raining.</li></ul>
+
+              - image_url: m6/m6t2/Stylish_car.jpg
+                text: |
+                  <ul>
+                   <li>The new car model is not only fuel-efficient, <b>but also</b> stylish and comfortable.</li>
+                   <li>The hospital was shut down <b>because</b> a critical issue had escalated.</li></ul>
+
+              - image_url: m6/m6t2/Observe_these_sentences_and_the_explanations_given_for_each..png
+                text: |
+                  <p><b> Observe these sentences and the explanations given for each.</b></p>
+              - table:
+                  -
+                    - She drinks coffee. He drinks tea.
+                    - Two separate sentences
+                  -
+                    - She drinks coffee, but he drinks tea.
+                    - Coordination
+                  -
+                    - She drinks coffee, and he drinks tea.
+                    - Equal ideas
+                  -
+                    - Although she drinks coffee, he drinks tea.
+                    - Subordination
+                  -
+                    - She drinks coffee although he drinks tea.
+                    - One idea is stronger
+                  -
+                    - She drinks coffee; however, he drinks tea.
+                    - Sentence connector
+
+              - |
+                <p><em>So, what do these words actually do,</em></p>
+                <p><i>Joining clauses:</i> Conjunctions like "because," "since," and "although" are used to connect two clauses. For example, "I cannot go to the party because I have to work," or "Although it was raining, we still went for a walk."</p>
+                <p><i>Expressing contrast:</i> Conjunctions like "but," "yet," and "however" are used to show contrast between two ideas. For example, "I like pizza, but I don't like pepperoni," or "I was tired, yet I couldn't sleep."</p>
+                <p><i>Expressing cause and effect:</i> Conjunctions like "therefore," "thus," and "so" are used to show the cause -effect relationship between two ideas. For example, "I studied hard, so I passed the exam," or "The roads were icy, thus the cars were sliding.</p>
+
+              - <p><b><u>Some common conjunctions</u></b></p>
+              - table:
+                -
+                  - and
+                  - as well as
+                  - but
+                  - or
+                  - yet
+                -
+                  - because
+                  - when
+                  - nevertheless
+                  - however
+                  - so that
+                -
+                  - as long as
+                  - while
+                  - until
+                  - unless
+                  - if
+                -
+                  - as if
+                  - because
+                  - than
+                  - after
+                  - though
+                -
+                  - either/or
+                  - before
+                  - not only
+                  - but also
+                  - neither/
+                    nor
+
+      - title: Write
+        subtitle: Practice 1
+        uniq_id: hm6t2p1
+        type: q_ans_drop_down
+        capture_q_a: yes
+        tech: "Tech instructions – Multiple choice question. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version. Correct answers are in green."
+        instructions_as_text: |
+          The sentences below lack a joining word. Choose the correct word from the ones given below each sentence.
+        score: 0
+        chunks:
+          - content:
+              
+              - questions:
+
+                  - question: 1. I brought along lunch, $select$ I got hungry.
+                    ans:
+                    - I brought along lunch, "in case" I got hungry.
+                    bold_ans:
+                    - 1. I brought along lunch, <span style="background:lightgreen;">in case</span> I got hungry.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - but
+                      - in case
+                      - however
+                  - question: 2. The medication helped ease the patient's symptoms; $select$ they experienced some mild side effects.
+                    ans:
+                    - The medication helped ease the patient's symptoms; however, they experienced some mild side effects.
+                    bold_ans:
+                    - 2. The medication helped ease the patient's symptoms; <span style="background:lightgreen;">however</span>, they experienced some mild side effects.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - because,
+                      - as well as,
+                      - however,
+                  - question: 3. He was late $select$ the train was delayed.
+                    ans:
+                    - He was late because the train was delayed.
+                    bold_ans:
+                    - 3. He was late <span style="background:lightgreen;">because</span> the train was delayed.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - because
+                      - until
+                      - after
+                  - question: 4. Raghu had many years of experience, $select$ he was still learning new things at the hospital.
+                    ans:
+                    - Raghu had many years of experience, yet he was still learning new things at the hospital.
+                    bold_ans:
+                    - 4. Raghu had many years of experience, <span style="background:lightgreen;">yet</span> he was still learning new things at the hospital.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - until
+                      - yet
+                      - when
+                  - question: 5. Geetha has come, $select$ was 15 min late for her shift.
+                    ans:
+                    - Geetha has come, but was 15 min late for her shift.
+                    bold_ans:
+                    - 5. Geetha has come, <span style="background:lightgreen;">but</span> was 15 min late for her shift.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - yet
+                      - but
+                      - either
+                  - question: 6. You can $select$ take the medicine twice a day $select$ use the inhaler as needed.
+                    ans:
+                    - You can either take the medicine twice a day or use the inhaler as needed.
+                    bold_ans:
+                    - 6. You can <span style="background:lightgreen;">either</span> take the medicine twice a day <span style="background:lightgreen;">or</span> use the inhaler as needed.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - neither
+                      - nor
+                      - either
+                      - or
+                      - but
+                      - yet
+                  - question: 7. She likes tea as $select$ as coffee.
+                    ans:
+                    - She likes tea as well as coffee.
+                    bold_ans:
+                    - 7. She likes tea as <span style="background:lightgreen;">well</span> as coffee.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - well
+                      - because
+                      - but
+                  - question: 8. I always take my vitamins in the morning $select$ I eat breakfast.
+                    ans:
+                    - I always take my vitamins in the morning when I eat breakfast.
+                    bold_ans:
+                    - 8. I always take my vitamins in the morning <span style="background:lightgreen;">when</span> I eat breakfast.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - however
+                      - then
+                      - when
+                  - question: 9. Rashmi always brushes her teeth $select$ going to bed at night.
+                    ans:
+                    - Rashmi always brushes her teeth before going to bed at night.
+                    bold_ans:
+                    - 9. Rashmi always brushes her teeth <span style="background:lightgreen;">before</span> going to bed at night.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - before
+                      - yet
+                      - as well as
+                  - question: 10. I couldn't leave the hospital $select$ all the tests were done.
+                    ans:
+                    - I couldn't leave the hospital until all the tests were done.
+                    bold_ans:
+                    - 10. I couldn't leave the hospital <span style="background:lightgreen;">until</span> all the tests were done.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - though
+                      - not only
+                      - until
+
+      - title: Write
+        subtitle: Practice 2
+        tech: "Tech instructions – After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        uniq_id: hm6t2wp2
+        type: sentence-correction
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text:  You can see 5 pairs of sentences below. They seem to lack meaning and context. Use any one of the conjunctions from the list to join the two sentences and write them in the space provided to make them clear.Observe the example below before you begin.
+                              
+            question_passage:                  
+              <ul><li>Without conjunctions - He lost. He did not work hard.</li>
+                  <li>With conjunctions - He lost <b>because</b> he did not work hard.</li></ul>
+                  <b>Conjunctions to use -</b><br> but, as, when, and, or                       
+                                 
+            compare_sentence: yes
+            score: 0
+            content:
+             
+              - questions:
+
+                  - question: 1. The medicine helped. The patient still had some pain after the surgery.
+                    ans:
+                    - The medicine helped but the patient still had some pain after the surgery.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 2.  Heart disease runs in the patient's family, the doctor recommended a healthy diet and regular check-ups.
+                    ans:
+                    - As heart disease runs in the patient's family, the doctor recommended a healthy diet and regular check-ups.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 3. The patient got to the hospital, the nurse checked their health and asked them some questions.
+                    ans:
+                    - When the patient got to the hospital, the nurse checked their health and asked them some questions.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 4.The patient had to take their medicine every day. Follow the doctor's instructions until they get better.
+                    ans:
+                    - The patient had to take their medicine every day and follow the doctor's instructions until they got better.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 5.The patient was told not to do certain things or eat certain foods. Their  broken bones were completely healed.
+                    ans:
+                    - The patient was told not to do certain things or eat certain foods until their broken bone was completely healed.
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Listen
+        subtitle: Practice 3
+        tech: "Tech instructions – Grammar check. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        uniq_id: hm6t2lp3
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: audio_bytes
+        chunks:
+          - audio_url: hm6/hm6t2/HM6_T2_R2.mp3
+
+            voiceover: |
+              Sheena is my friend. I went to her house. She was not there. I went back home. I went again the next day.
+              <b>This is one way of speaking.</b><br>
+              <b>Now observe this way</b>
+              Sheena is my friend. I went to her house, but she was not there so I went back home and went again the next day.<br>
+              <i>Which one sounds more fluent?</i>
+              The second one right, as we have added conjunctions.
+            
+      - title: Listen
+        subtitle: Practice 4
+        tech: "Tech instructions – Grammar check. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        uniq_id: hm6t2lp3a
+        grammar_check: yes
+        capture_q_a: yes
+        type: listen-and-ans-q
+        chunks:
+          - instructions_as_text: |
+              Now listen to the following paragraph. Some sentences don't have joining words and in some places they are wrong. Once you have listened, write the same below with correct joining words and create a clear and fluent paragraph like the example you heard just now.
+            audio_url: hm6/hm6t2/HM6_T2_R3.mp3
+            listen_now: yes
+            
+            content: 
+              
+              - instructions_as_text: |
+                  <b>List of conjunctions to use</b>
+                  But, because, when, although, after, so, and, however, and  
+              - questions:
+                  - question: |
+                      I had an appointment with my cardiologist to discuss my heart condition. I left my medical records at home. My doctor needed to review my previous test results. I had to reschedule the appointment. I returned with my medical records. My doctor analyzed them and recommended a change in medication. I was initially hesitant. I trusted my doctor's expertise. I started taking the new medication. After a few weeks, I noticed an improvement in my symptoms. My experience in this was transformative. It provided a sense of relief, comfort, and hope. I felt more energetic. I continued to follow my doctor's advice. I took my medication as prescribed. My heart health continued to improve. I have a newfound sense of control over my health and wellbeing. This positive experience led to increased trust and confidence in my doctor.  Overall, following a good doctor's advice can be a truly empowering experience for a patient.
+                    ans: 
+                    - I had an appointment with my cardiologist to discuss my heart condition. But I left my medical records at home. My doctor needed to review my previous test results. So, I had to reschedule the appointment and return with my medical records. My doctor analyzed them and recommended a change in medication. However, I was initially hesitant. I trusted my doctor's expertise. I started taking the new medication. After a few weeks, I noticed an improvement in my symptoms. My experience in this was transformative and provided a sense of relief, comfort, and hope. I felt more energetic as I continued to follow my doctor's advice. I took my medication as prescribed. When my heart health continued to improve, although I was initially skeptical, I have a newfound sense of control over my health and wellbeing. This positive experience led to increased trust and confidence in my doctor. Overall, following a good doctor's advice can be a truly empowering experience for a patient.
+                    bold_ans: 
+                    - I had an appointment with my cardiologist to discuss my heart condition. <span style="background:lightgreen;">But</span> I left my medical records at home. My doctor needed to review my previous test results. <span style="background:lightgreen;">So</span>, I had to reschedule the appointment <span style="background:lightgreen;">and</span> return with my medical records. My doctor analyzed them and recommended a change in medication. <span style="background:lightgreen;">However</span>, I was initially hesitant. I trusted my doctor's expertise. I started taking the new medication. <span style="background:lightgreen;">After</span> a few weeks, I noticed an improvement in my symptoms. My experience in this was transformative <span style="background:lightgreen;">and</span> provided a sense of relief, comfort, and hope. I felt more energetic <span style="background:lightgreen;">as</span> I continued to follow my doctor's advice. I took my medication as prescribed. <span style="background:lightgreen;">When</span> my heart health continued to improve, <span style="background:lightgreen;">although</span> I was initially skeptical, I have a newfound sense of control over my health and wellbeing. This positive experience led to increased trust and confidence in my doctor. <span style="background:lightgreen;">Overall</span>, following a good doctor's advice can be a truly empowering experience for a patient.
+    
+                    write_here: yes
+                    compare_ans: true                    
+                    user_ans: []
+                    grammar_checked_ans: []
+                    grammar_check: yes
+                    no_of_sentences: 5
+
+      - title: Speak
+        subtitle: Practice 5
+        tech: "Tech instructions - Grammar check"
+        uniq_id: hm6t2sp4
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        write_here: yes
+        speak_now: yes
+        grammar_check: yes
+        instructions_as_text: |
+          Choose any 1 of the 3 topics given below to speak for 60 seconds. You will have to use at least 5 of the given conjunctions in your speech. You can write below before you speak out.
+        chunks:
+          - content: 
+              - questions:
+                  - question: 
+                      
+                    topics: 
+
+                      - topic: The effects of exercise and diet on weight management.
+                        topic_words_desc: Conjunctions - and, since, or, for,  while, but, because, although, until, wherever                         
+                      - topic: The differences between types of allergies, and how to manage them.
+                        topic_words_desc: Conjunctions - and, but, if, although, because, either/or, yet, since, while, even though                        
+                      - topic: If I had the superpower to help people age slower.
+                        topic_words_desc: Conjunctions - and, if, for, or, while, whenever, as long as, so, whether, until
+                    claude_instruction:
+                      - Evaluate if the user's response is relevant to the topic The effects of exercise and diet on weight management.
+                      - Evaluate if the response meaningfully relates to allergies and their management.It can be direct or loosely connected through health, environment, lifestyle, or personal experience.
+                      - Evaluate if the user's response is relevant to the topic If I had the superpower to help people age slower.    
+                    options: []
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    user_selected_topic: ''
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1
+                    no_of_retries: 3
+                    no_of_sentences: 10
+                    no_times_recorded: 0
+                    no_of_words_desc: 5
+                    multi_word_phrases: true
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 2.</b><br>
+        <b>All the best for Topic 3!</b>
+      </p>
+

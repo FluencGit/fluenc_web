@@ -543,6 +543,8 @@ def modtmpl_detail(request, pk):
                 mod_questions = mods_data.get("radiobox_checkbox_q_a")
             elif section_type == "speak_now":
                 mod_questions = mods_data.get("speak_now")
+            elif section_type == "multiple_choice_q_a":
+                mod_questions = mods_data.get("multiple_choice_q_a")
             elif section_type == "rearrange-sentence":
                 mod_questions = mods_data.get("rearrange-sentence")
             elif section_type == "listen_and_answer_questions":
@@ -564,7 +566,7 @@ def modtmpl_detail(request, pk):
             
             
             try:
-                if section_type == "radiobox_checkbox_q_a" and mod_questions:
+                if ( section_type == "radiobox_checkbox_q_a"  or section_type == "multiple_choice_q_a" ) and mod_questions:
                    for chunk_index,chunk in enumerate(section.get("chunks")):
                        mod_q = random.choice(mod_questions[chunk_index])
                        section["chunks"][chunk_index] = mod_q                                       

@@ -1,0 +1,477 @@
+mod: Module 10
+uniq_id: mm10
+topics:
+  - name: Topic 3
+    title: Mastering Interview Skills for Career Success
+    uniq_id: mm10t3
+    order: 3
+    video:
+      url: m10/m10t3/M10T3.mp4
+
+      uniq_id: mm10t3in
+      voiceover: |
+
+        • As you prepare for placement interviews, build on the foundation of the Fluenc Communicative English course. Start with a clear and engaging self-introduction—it sets the tone for the conversation.
+        • Research the company and role to tailor your responses, and use the art of conversation to maintain a two-way dialogue. Ask thoughtful questions to show genuine interest.
+        • Keep the <i>Three Vs of Communication</i> in mind – Verbal clarity, Vocal tone, and Visual confidence. Use precise vocabulary to express your thoughts clearly, maintain a steady tone, and let your body language exude confidence.
+        • All languages, including English are much more than just a list of words and grammar rules.
+        • Leverage your listening skills to understand questions like <i>‘Why should we hire you?’</i> and respond with specific examples that highlight your value. Practice thoroughly to refine your responses and non-verbal cues.
+        • With preparation and confidence, you’re ready to excel in your interviews. All the best!
+
+    sections:
+
+      - title: Read
+        uniq_id: mm10t3r1
+        type: text-reading
+        chunks:
+          - instructions_as_text: The CLEAR Interview Framework
+            content:
+              - image_url: m10/m10t3/The_CLEAR_Interview_Framework_image.jpeg  
+                text: |
+                       <ol>
+                        <li><b>C - Confidence</b></li>
+                        <li><b>L - Listen Actively</b></li>
+                        <li><b>E - Express Clearly</b></li>
+                        <li><b>A - Adapt Tone and Style</b></li>
+                        <li><b>R - Reflect and Ask</b></li></ol>
+
+          - instructions_as_text: Mastering Interviews- The Role of English in Unlocking Career Opportunities
+            content: 
+              - image_url: m10/m10t3/Mastering_Interviews_image.jpeg
+                text: |
+                       <br>Interviews play an important role in your career growth. They give you a chance to show your skills, personality, and potential to employers. Good English communication is also very important. It helps you express your thoughts clearly, answer questions with confidence, and present yourself well.
+                       <br>In the Global professional landscape, knowing English well shows that you can work with different teams and clients. Preparing well for an interview helps you understand yourself better and develop important skills like listening carefully and adjusting to different situations. When you combine these skills with good English, you feel more confident, perform better, and get better opportunities.
+
+          - instructions_as_text: Interview - Preparation 
+            content:
+  
+              - image_url: m10/m10t3/Interview_Preparation_image_3.jpeg
+                text: |
+                  <br><b>What is an Interview?</b>
+                  <br>An interview is a formal conversation where you showcase your skills, knowledge, and potential to an employer, helping them assess if you're the right match for a job.
+
+                  <br><b>Different Interview Formats and Their Nuances</b>
+              - image_url: m10/m10t3/Different_Interview_Formats_and_Their_Nuances_image.jpeg
+                text: |
+                  <ul>
+                    <li><b>Panel Interviews</b> - Multiple interviewers assess various aspects of your profile. Maintain eye contact and engage all panelists.</li>
+                    <li><b>One-on-One Interviews</b> - A single interviewer evaluates your fit. Build rapport and give apt responses.</li>
+                    <li><b>Virtual Interviews</b> - Conducted online, they test communication and adaptability. Ensure a professional setup and stable connection.</li>
+                    <li><b>Group Discussions</b> - These assess teamwork and leadership. Contribute actively, listen well, and stay respectful.</li></ul>
+
+                  <br><b>Pre-Interview Preparation -  Get ready with these quick prep tips!</b>
+                  <ul>
+                    <li><b>Research the Company and Role</b>
+                        Take a look at their website, news, and projects to understand their culture and needs. Match your strengths with the role.</li>
+                    <li><b>Understand the Job Description</b>
+                        Read through it carefully—know what they’re looking for and how your skills fit.</li>
+                    <li><b>Refine Your Resume and Cover Letter</b>
+                        Adapt them for each job, emphasizing the most relevant skills and experience for the role.</li>
+                    <li><b>Appropriate attire</b>
+                        Wear professional attire that matches the company culture—formal for corporate roles, smart-casual for startups, and polished yet comfortable for creative workplaces.</li></ul>
+
+          - instructions_as_text: Common Interview Questions
+            content:              
+              - image_url: m10/m10t3/Common_Interview_Questions_image.jpg
+                text: |
+                  <ol>
+                    <li><b>Tell me about yourself.</b>
+                        <br>"I’m a recent finance graduate with a strong foundation in financial analysis and risk management. Through internships and projects, I have gained hands-on experience in analyzing market trends, managing financial data, and making data-driven decisions under pressure."</li>
+                    <li><b>Why should we hire you?</b>
+                        <br>"I have a solid foundation in digital marketing principles, combined with hands-on experience from my academic projects and internships. I’m eager to learn, adapt, and have strong creativity, analytical skills, and communication abilities that would contribute to your team’s success."</li>
+                    <li><b>What are your strengths and weaknesses?</b>
+                        <br>"My strength is my analytical and problem-solving ability, especially when it comes to business strategies and decision-making. As for weaknesses, I tend to be overly critical of my work, but I’m learning to balance perfection with efficiency."</li>
+                    <li><b>Share an example of a challenge you overcame.</b>
+                        <br>"During my final year project, we encountered a data inconsistency issue that impacted our analysis. I took the initiative to research alternative approaches, collaborated with my team and mentors, and we implemented a solution that ensured accurate insights and timely project completion."</li>
+                    <li><b>Describe a situation where you worked as part of a team.</b>
+                        <br>"In one of my projects, I worked with a team to develop a market entry strategy for a new product. We assigned tasks based on individual strengths, collaborated on data analysis and problem-solving, and successfully presented our strategy. This experience reinforced the value of teamwork, strategic thinking, and clear communication."</li></ol>
+                  <br><b><i>This is a template you can use for your interview preparation. Just substitute the placeholders with your own experiences and details to make your answers authentic and relevant.</i></b>
+
+                  <hr class ="horizontal-line" />
+                  
+                  <br><b>STAR Approach (Situation, Task, Action, Result) for interviews:</b>
+                  <ul>
+                    <li><b>Situation:</b> “During my final year project on business process optimization, we faced a delay in implementation due to unforeseen gaps in vendor coordination.”</li>
+                    <li><b>Task:</b> “I was responsible for identifying and resolving these coordination issues to ensure timely project completion.”</li>
+                    <li><b>Action:</b> “I analyzed the workflow, collaborated with stakeholders, and implemented a streamlined communication plan to enhance vendor engagement.”</li>
+                    <li><b>Result:</b> “This led to smooth implementation, meeting the project deadline and improving operational efficiency by 20%.”</li></ul>
+
+                  
+
+          
+          - instructions_as_text: "Why it works:"
+            content: 
+              - |
+                 <b> Interview Approach: From Introduction to Closure using STAR</b>
+              - image_url: m10/m10t3/Interview_Approach_image_3.jpeg              
+              - table:
+                  -
+
+                    - <b>STAR Approach</b>
+                    - <b>What to say</b>
+                  -
+
+                    - <br>Introduction
+                    - |
+                       <p>"I'm Anupriya, a recent Bachelor of Commerce graduate. I'm eager to apply my financial and analytical skills and contribute to a dynamic team."</p>
+                  -
+                    - <br>Role Understanding
+                    - |
+                       <p>"I understand this role requires analytical thinking, business acumen, and teamwork, which I developed during my internship while analyzing market trends and optimizing business processes."</p>
+                  -
+                    - <br>STAR Example
+                    - |
+                       <p>"During my final year project, I resolved data inconsistencies by collaborating with my team and optimizing business processes, improving efficiency by 15%."</p>
+                  -
+                    - <br>Skills and Strengths
+                    - |
+                       <p>"I bring skills in data analysis, business strategy, and market research, along with a quick adaptability to new tools and an analytical mindset."</p>
+                  -
+                    - <br>Closing
+                    - |
+                       <p>"I’m excited about this opportunity and look forward to contributing to your team’s success."</p>
+
+          - instructions_as_text: "STAR Approach (Situation, Task, Action, Result) for interviews:"         
+            content:               
+              - table:
+                  -
+
+                    - <b>STAR</b>
+                    - <b>Approach</b>
+
+                  -
+                    - <br>Why it works
+
+                    - |
+                       <p>STAR offers a structured, concise way to present challenges and demonstrate your problem-solving abilities, making it clear to the interviewer how you handle real-world situations.</p>
+
+                  -
+                    - <br>Situation
+
+                    - |
+                       <p>"During my final year project, we faced a delay in the market research phase due to unforeseen data inconsistencies."</p>
+
+                  -
+                    - <br>Task
+
+                    - |
+                       <p>"I was responsible for identifying and resolving these data inconsistencies to keep the project on track."</p>
+
+                  -
+                    - <br>Action
+
+                    - |
+                       <p>"I analyzed the data, collaborated with the research team, and implemented a solution to refine our market insights."</p>
+
+                  -
+                    - <br>Result
+
+                    - |
+                       <p>"This led to accurate market insights, ensuring timely project completion and enhancing decision-making efficiency by 20%."</p>
+
+                  -
+                    - <br>Link Outcome to Role Requirements
+
+                    - |
+                       <p>"This experience taught me how to approach challenges strategically, which I can apply in this role to improve business processes and decision-making."</p>
+
+                  -
+                    - <br>Highlight Learning and Future Application
+
+                    - |
+                       <p>"Collaborating with my team to resolve data inconsistencies enhanced my problem-solving skills, and I’m eager to apply these to similar challenges in your organization."</p>
+
+      - title: Write
+        subtitle: Practice 1
+        uniq_id: mm10t3wp1
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        tech: "Tech instructions - Let users be able to drag and drop the situations. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        chunks:
+          - instructions_as_text: Choose the relevant answers for the interview questions.
+            score: 0
+
+            content:
+              - question_passage: |
+                  
+              - questions:
+
+                  - question: 1. How should you introduce yourself?
+                    options:                                         
+                    - Brief yet relevant
+                    - Personal Details               
+                    - Casual Talk                  
+                    ans:
+                    - Brief yet relevant
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 2. What does the “S” in STAR stand for?
+                    options:                                                           
+                    - Strategy
+                    - Situation
+                    - Skills   
+                    ans:
+                    - Situation
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 3. How do you express skills?
+                    options:                                        
+                    - Specific Examples
+                    - General Praise
+                    - Vague Statements                                       
+                    ans:
+                    - Specific Examples
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 4. What’s a good closing?
+                    options:                    
+                    - Salary Focus
+                    - No Comment
+                    - Confident Interest                                           
+                    ans:
+                    - Confident Interest
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 5. What’s the purpose of STAR?
+                    options:                    
+                    - Long Stories                                        
+                    - Structured Answers
+                    - Brief Ideas
+                        
+                    ans:
+                    - Structured Answers
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 6. What’s key when using the STAR method?
+                    options:                   
+                    - Brief results
+                    - Long stories                                      
+                    - Clear Actions                        
+                    ans:
+                    - Clear Actions
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 7. Why ask questions to the interviewer?
+                    options:                                       
+                    - Fill Time
+                    - Test Knowledge
+                    - Show Interest                      
+                    ans:
+                    - Show Interest
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 8. How to show role understanding?
+                    options:                                       
+                    - Align Skills
+                    - Personal Goals
+                    - Unrelated Achievements                     
+                    ans:
+                    - Align Skills
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 9. What tone is best in an interview?
+                    options:                    
+                    - Casual Relaxed
+                    - Confident Formal                                                         
+                    - Reserved Quiet                  
+                       
+                    ans:
+                    - Confident Formal
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 10. Why is body language important?
+                    options:                                      
+                    - Shows Confidence
+                    - Ignores Verbal Skills
+                    - Unnecessary                         
+                    ans:
+                    - Shows Confidence
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Listen
+        subtitle: Practice 2.1
+        uniq_id: mm10t3lp2
+        type: listen_now
+        instructions_as_text: |
+          Listen to the following interview excerpts to hone your interview skills.
+        chunks:
+          - title: Opening Moments in an interview
+            listen_now: yes
+            audio_url: mm10/mm10t3/M_M10T3R1.mp3
+            voiceover: |
+              <span><b>Interviewer:</b> "Good morning, Ninad. Thank you for joining us today. How are you?"</span>
+              <span><b>Ninad:</b> "Good morning! I’m doing well, thank you. I’m excited to be here and discuss this opportunity."</span>
+              <span><b>Interviewer:</b> "Great to hear. Let’s start by having you introduce yourself."</span>
+              <span><b>Ninad:</b> "Sure! I’m Ninad, a recent graduate in marketing, eager to apply my strategic thinking, market research skills, and creativity to contribute to your team."</span>
+
+          - title: Navigating Tough Questions
+            listen_now: yes
+            audio_url: mm10/mm10t3/M_M10T3R2.mp3
+            voiceover: |
+              <span><b>Interviewer:</b> "As a new joiner with limited experience, how do you plan to adapt to the team quickly?"</span>
+              <span><b>Karthik:</b> "I'm eager to learn from my colleagues and will proactively seek feedback and guidance to integrate smoothly into the team."</span>
+              <span><b>Interviewer:</b> "That’s a great approach. How do you handle challenges when you're unfamiliar with a task?"</span>
+              <span><b>Karthik:</b> "I approach challenges with a positive mindset, breaking them down into manageable steps and reaching out for support when needed."</span>
+
+          - title: Breaking Down the STAR Method
+            listen_now: yes
+            audio_url: mm10/mm10t3/M_M10T3R3.mp3
+            voiceover: |
+              <span><b>Interviewer:</b> "Can you describe a time when you solved a challenging problem?"</span>
+              <span><b>Ankit:</b>  "During my internship, I faced an issue with financial discrepancies in reports. I analyzed data and collaborated with my team to identify the root cause."</span>
+              <span><b>Interviewer:</b> "What steps did you take to resolve this?"</span>
+              <span><b>Ankit:</b> "We refined the data reconciliation process, improving accuracy by 20%. As a result, the team reduced errors and enhanced overall financial reporting efficiency."</span>
+
+          - title: Positive Closure- Wrapping Up the Interview Effectively
+            listen_now: yes
+            audio_url: mm10/mm10t3/M_M10T3R4.mp3
+            voiceover: |
+              <span><b>Interviewer:</b> "Thank you for sharing those examples,Nilesh. Do you have any questions for us?"</span>
+              <span><b>Nilesh:</b> "Yes, I’d love to know more about the team dynamics and the opportunities for growth within the role."</span>
+              <span><b>Interviewer:</b> "Great question! We value collaboration, and there’s plenty of room for professional development here."</span>
+              <span><b>Nilesh:</b> "That sounds exciting! I’m eager to contribute and look forward to the next steps."</span>
+
+      - title: Speak
+        subtitle: Practice 3.1
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: mm10t3sp3
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Provide responses to each conversation based on the given situations, using approximately 3 to 5 sentences per reponse.
+            
+            content:
+              - questions:
+                  - question: |
+                      1. Problem-Solving Ability - "Can you describe a situation during your coursework where you faced a complex marketing challenge and how you solved it?"
+                    claude_instruction: Check if the user’s response clearly demonstrates their ability to identify and analyze a complex marketing problem and the steps they took to solve it. The response should include specific details about the challenge, the problem-solving methods used, and the outcome. Look for logical thinking, initiative, and a structured approach. Ensure that the tone is clear and the user presents themselves as resourceful and capable in handling tough situations. 
+                    speak_now: yes
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+      
+      - title: Speak
+        subtitle: Practice 3.2
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: mm10t3sp3a
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Provide responses to each conversation based on the given situations, using approximately 3 to 5 sentences per reponse.
+            
+            content:
+              - questions:
+                  - question: |
+                      2. Learning and Growth - "During your time in college, how have you worked to improve your analytical and business problem-solving skills outside of the classroom?"                 
+                    claude_instruction: Evaluate if the user’s response shows an active approach to learning and personal development outside of the classroom. The response should highlight any self-driven efforts such as online courses, workshops, projects, or research that contributed to improving their technical skills. Ensure the answer conveys curiosity and a strong desire for growth. The tone should be positive and focused on long-term development, showing commitment to continuous learning.
+                    speak_now: yes
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+
+      - title: Speak
+        subtitle: Practice 3.3
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: mm10t3sp4
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Provide responses to each conversation based on the given situations, using approximately 3 to 5 sentences per reponse.
+            
+            content:
+              - questions:          
+                  - question: |
+                      3. Adapting to New Environments - "As a new joiner, you may face unfamiliar tasks. Can you give an example of a time when you had to quickly adapt to a new financial tool or software during your studies?"
+                    claude_instruction: Evaluate if the user describes a specific instance where they adapted to a new financial tool or software. The response should include clear examples of how they approached the challenge, learned quickly, and overcame obstacles. The tone should reflect adaptability, resilience, and a proactive attitude toward handling unfamiliar tasks. Look for evidence of the user’s problem-solving ability in the face of change or unfamiliarity. 
+                    speak_now: yes
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+      
+      - title: Speak
+        subtitle: Practice 3.4
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: mm10t3sp4a
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Provide responses to each conversation based on the given situations, using approximately 3 to 5 sentences per reponse.
+            
+            content:
+              - questions:
+                  - question: |
+                      4. Motivation and Career Goals - "Why do you want to start your career as a new graduate, and how do you see yourself growing in the first year of your job?"
+                    claude_instruction: Evaluate if the user clearly explains their motivation for becoming a management , finance, marketing executive or and their long-term career goals. The response should focus on their passion for work and growth in their field, specific reasons for choosing this career, and how they envision their growth in the first year. The tone should be enthusiastic and goal-oriented, demonstrating both commitment and a clear understanding of the career path ahead. The answer should also express a sense of purpose and ambition.
+                    speak_now: yes
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 3.</b><br>
+        <b>All the best for pronunciation and vocabulary!</b>
+      </p>                
+
