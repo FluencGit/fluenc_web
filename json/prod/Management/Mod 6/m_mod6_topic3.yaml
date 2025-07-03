@@ -1,0 +1,522 @@
+mod: Module 6
+uniq_id: mm6
+topics:
+  - uniq_id: mm6t3
+    order: 3  
+    name: Topic 3
+    title: Writing strategies for effective documentation
+    video:
+      uniq_id: mm6t3in
+      url: m6/m6t3/EM6T3.mp4
+      voiceover: |
+        In today’s professional world, writing skills are just as important as technical knowledge. Whether you're a student, trainee, intern, job seeker, or new joiner, learning to write effective emails, a standout LinkedIn profile, and a clear, concise biodata can set you apart. At work or during interviews, your ability to present your ideas through project reports and technical documentation speaks volumes. From writing progress updates to drafting reports and proposals, your words represent your thinking.
+        For example, imagine that you're a new intern presenting your weekly update. One intern sends a clear, well-structured email highlighting key progress and challenges, while another sends a vague message with spelling errors. Who do you think the manager will trust with more responsibility?
+        This topic will help you master practical writing—from inbox to LinkedIn, from college to the corporate world. Let’s get started on writing that gets you noticed, understood, and remembered.
+
+    sections:
+      - title: Read
+        uniq_id: mm6t3r1
+        instructions_as_text: Purpose of Professional Documentation - Why Written Communication Matters at Work
+        type: "text-reading"
+        chunks:
+          - content:
+              - text: |
+                  <br>As a future management professional, your job won’t just be about analyzing data or planning campaigns — you’ll also need to communicate your work clearly to others. In a real-world job, your manager, teammates, and clients depend on written communication to understand what you're doing and how it impacts the business.
+                  <br><i>Good writing shows that you're organized, responsible, and professional.</i>
+                  <br><b>Examples of Workplace Documents</b>
+              - image_url: m6/m6t3/email_image_1.jpeg
+                text: |
+                  <br><b>1. Emails</b> - Used to communicate updates, ask questions, or make requests. 
+                  <b>Structure and Purpose</b>
+                  <br>Emails are essential for sharing updates, asking questions, or requesting approvals in a professional environment. A well-structured email ensures your message is clear and easy to act on.
+                  <br><b>Basic Structure of a Professional Email:</b>
+                  <ol><li><b>Subject Line:</b>
+                          A short, clear summary of the email’s purpose.
+                          <i>Example:</i> “Request for Budget Approval – Q3 Marketing Campaign”</li>
+                    <li><b>Greeting:</b>
+                         Start with a polite salutation, using the recipient’s name if possible.
+                         <i>Example:</i> “Hi Anjali,” or “Dear Ms. Kapoor,”</li>
+                    <li><b>Opening Line:</b>
+                         Briefly state the reason for writing.
+                         <i>Example:</i> “I’m writing to request approval for the Q3 marketing budget.”</li>
+                    <li><b>Body:</b>
+                         Clearly explain the details. Use short paragraphs or bullet points when helpful.
+                        <i>Example:</i>
+                        <ul><li>Proposed budget: ₹1,50,000</li>
+                          <li>Includes ad spend, content creation, and influencer fees</li>
+                          <li>Expected reach: 2M+ impressions</li></ul></li>
+                    <li><b>Next Steps or Call to Action:</b>
+                        Indicate what you need or what happens next.
+                        <i>Example:</i> "Please let me know if I can proceed with the plan or if you’d like a breakdown by channel."</li>
+                    <li><b>Closing:</b>
+                        Use a polite sign-off.
+                        <i>Example:</i>“Regards,” or “Thank you,”</li>
+                    <li><b>Signature:</b>
+                        Include your name, designation (if applicable), and contact info.</li></ol>
+
+                  <br><u><i>Example:</i></u>
+                  <br><b>Subject:</b> Request for Budget Approval – Q3 Marketing Campaign
+                  <br><b>Body:</b>
+                  <p>Hi Anjali,
+
+                  I’m writing to request your approval for the Q3 digital marketing budget. The proposed plan covers ad spend, creative work, and influencer outreach, with an estimated reach of over 2 million impressions.
+                  Let me know if you’d like a detailed breakdown or if I can go ahead with implementation.
+
+                  Thanks you,
+                  Rohit</p>
+                  <br><i>Why It Matters: Shows professionalism, helps managers make timely decisions, and keeps communication transparent.</i>
+
+          - content:              
+              - image_url: m6/m6t3/Reports_image_2.jpeg
+                text: |
+                  <br><b>2. Reports</b> - Used to Document Work Done on a Project or Initiative
+                  <br><u><i>Example:</i></u>
+                  <br><b>Title:</b> Weekly Progress Report – Financial Audit Preparation
+                  <br><b>Summary:</b>
+                  <p>This week, we completed documentation checks for 80% of client accounts. One discrepancy was found in vendor payment records and has been escalated to the compliance team.
+                  Next steps: Finalize all records by 1st June and prepare an audit trail for review.</p>
+                  <br><i>Why It Matters: Keeps stakeholders informed, supports decision-making, and documents progress.</i>
+
+          - content:              
+              - image_url: m6/m6t3/Summaries_and_Logs_new_1.jpeg
+                text: |
+                  <br><b>3. Summaries and Logs</b> - What They Are and Why They Matter
+                  <br><b>Summaries</b>
+                  Used after meetings to record key takeaways, decisions, and deadlines. They help ensure team alignment and accountability.
+                  <br><b>Logs</b>
+                  <br>Used to track daily tasks, progress, or issues. Especially useful in campaigns, budgeting, and client work.
+                  These can be combined when meetings include both discussion and execution updates — common in client reviews or internal syncs
+                  <br><u><i>Example:</i></u>
+                  <br><b>Document Title:</b>
+                  Team Sync + Task Log – 20th May
+                  <br><b>Meeting Summary</b>
+                  <ul><li>Agreed to finalize the Q2 sales report by 25th May</li>
+                    <li>Marketing to deliver final creatives for the Father's Day campaign</li>
+                    <li>Finance team raised a query on last month’s expense claims</li>
+                    <li>Next client call: 23rd May, 11 AM</li></ul>
+                  <br><b>Task Log (Project: Father's Day Campaign):</b>
+                  <ul><li>Finalized influencer list for campaign</li>
+                    <li>Confirmed design timeline with graphics team</li>
+                    <li>Set up tracking links for ads</li>
+                    <li>Scheduled posts for 21st to 23rd May</li></ul>
+                  <br><i>Why this is useful: Gives a clear overview of what was discussed and done — saving time and reducing confusion across departments.</i>
+
+
+          - content:              
+              - image_url: m6/m6t3/Writing_image_1.jpeg
+                text: |
+                  <br><b>4. Writing Clear Technical Descriptions and Instructions</b>
+                  <p>Management professionals often explain how processes work — whether it’s a marketing funnel, a financial tool, or a CRM workflow. Vague writing causes delays and confusion.</p>
+                  <br><u><i>Example</i></u>
+                  <ul><li><b>Too Vague:</b>
+                          We’re running a social media campaign for the product launch.</li>
+                    <li><b>Clear & Useful:</b>
+                        The campaign includes 3 Instagram reels and 2 YouTube Shorts, scheduled between 20th–25th May. Each reel features a product demo and is boosted with a ₹2,000 ad budget. We’re targeting 18–30-year-old users in Tier 1 cities.</li></ul>
+                    <i>Why this works: Gives specifics on what is being done, when, how, and why — enabling team alignment and performance tracking.</i> 
+                        
+
+
+          - content:              
+              - image_url: m6/m6t3/LinkedIn_Profile_image_2.jpeg
+                text: |
+                  <br><b>5. LinkedIn Profile Writing</b>
+                  <p>Your LinkedIn profile is your digital introduction to recruiters, teammates, and future employers. It should reflect your skills, experience, and personality in a professional yet approachable way.</p>
+                  <br><b>Why It Matters: A well-written LinkedIn profile helps you:</b>
+                  <ul><li>Make a strong first impression</li>
+                    <li>Showcase your business and communication skills</li>
+                    <li>Get discovered for internships, jobs, or consulting projects</li></ul>
+                  <br><u><i>Example</i></u>
+                  <br><b>Headline:</b>
+                  BBA Student | Interested in Finance & Marketing | Data-Driven Thinker | Internship-ready
+                  <br><b>About (Summary Section):</b>
+                  <p> I’m a final-year BBA student with experience in preparing financial reports and assisting in marketing strategy. I enjoy solving business challenges through data and creative problem-solving.
+
+                      I recently interned at a fintech startup where I worked on market research and helped optimize email campaigns. I'm now looking to grow in areas like financial analysis, digital marketing, or operations.</p>
+                  <br><b>LinkedIn – Skills Section <i>(Add these as individual skills)</i></b>
+                  <ul><li>Financial Reporting</li>
+                    <li>Google Analytics</li>
+                    <li>MS Excel (Pivot Tables, VLOOKUP)</li>
+                    <li>Digital Marketing</li>
+                    <li>Market Research</li>
+                    <li>Tally / QuickBooks</li>
+                    <li>Content Writing</li>
+                    <li>PowerPoint / Slide Design</li></ul>
+                  <br><b>LinkedIn – Projects Section <i>(Use the “Projects” feature under your profile)</i></b>
+                  <br><b>Expense Tracking Dashboard</b>
+                  <ul><li>Created a dynamic Excel dashboard to track monthly expenses for a local NGO</li>
+                    <li>Helped improve budget allocation by identifying major cost centers</li></ul>
+                  <br><b>Marketing Strategy for College Fest</b>
+                  <ul><li>Designed and executed a digital campaign with Instagram stories and posters</li>
+                    <li>Increased event attendance by 40% from the previous year</li></ul>
+
+
+
+
+      - title: Write
+        subtitle: Practice 1.1
+        tech: "Tech instructions - Grammar check"
+        uniq_id: mm6t3wp1
+        type: write
+        score: 0
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Written communication helps teams stay organized and avoid confusion. Read the instructions and write appropriate responses to each of the scenarios.
+            content:
+              - questions:
+                  - question: |
+                      <br><b>Write a short email (3–4 lines) to your team lead, informing them that a task has been completed.</b>
+                    claude_instruction: Check if the users response is a message that says a task is done and sounds polite and professional, even if brief.
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    no_of_sentences: 3
+
+      - title: Write
+        subtitle: Practice 1.2
+        tech: "Tech instructions - Grammar check"
+        uniq_id: mm6t3wp1
+        type: write
+        score: 0
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Written communication helps teams stay organized and avoid confusion. Read the instructions and write appropriate responses to each of the scenarios.
+            content:
+              - questions:
+                  - question: |
+                      <br><b>Write a short 2–3 sentence project update for a weekly progress report. </b> <i>(Tip: Mention what was done, any issues, and what’s next.)</i>
+                    claude_instruction: See if users response mentions what got done, any problems, and what’s next — in a clear, simple way.
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    no_of_sentences: 3
+
+      - title: Write
+        subtitle: Practice 1.3
+        tech: "Tech instructions - Grammar check"
+        uniq_id: mm6t3wp1
+        type: write
+        score: 0
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Written communication helps teams stay organized and avoid confusion. Read the instructions and write appropriate responses to each of the scenarios.
+            content:
+              - questions:
+                  - question: |
+                      <b>Write one short entry that combines both your Daily Log and Meeting Summary. Include 2–4 bullet points about what you did during your internship today and any important discussions with your mentor, team, or supervisor.</b>
+                      <br><i>Tip: (Mention the tasks you worked on, any troubleshooting, checks, or learnings, as well as key instructions, feedback, decisions made, or deadlines discussed.)</i>
+                    claude_instruction: Check if the response is about what the user did on a day and includeds things useful for a team or mentor chat.
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    no_of_sentences: 3
+
+      - title: Write
+        subtitle: Practice 1.4
+        tech: "Tech instructions - Grammar check"
+        uniq_id: mm6t3wp1
+        type: write
+        score: 0
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Written communication helps teams stay organized and avoid confusion. Read the instructions and write appropriate responses to each of the scenarios.
+            content:
+              - questions:
+                  - question: |
+                      <br><b>Write a short LinkedIn summary (3–4 sentences) that covers:</b>
+                      <ul><li>What you’re studying or your background</li>
+                        <li>Your interests or strengths</li>
+                        <li>Any hands-on experience (projects, internships, skills)</li>
+                        <li>What you’re looking for or working towards</li></ul>
+                    claude_instruction: Check if the user response gives a sense of the user’s background, interests, experience, and goals — LinkedIn-style.
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    no_of_sentences: 3              
+
+
+      - title: Write
+        subtitle: Practice 2
+        tech: This exercise can be done as a multi choice question with 2 options. Correct version pops up after the user submits the answer. Check box or tick box
+        uniq_id: mm6t3wp2
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        score: 0
+        total_marks: 0
+        percentage: 0      
+        chunks:
+          - instructions_as_text: "Choose the Better Description: Read the two options below and select the clearer and more useful description."
+            content:
+              - questions:
+                  - question: "<b>1. Scenario 1: <i> Explaining a Profit Margin </i></b>"
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                    - Profit margin shows how much of each rupee earned becomes profit after expenses.
+                    options:
+                    - Profit margin shows how much of each rupee earned becomes profit after expenses. 
+                    - The margin tells you how well a company is doing overall.
+                  - question: "<b>2. Scenario 2: <i> Describing Exit Interviews </i></b>"
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                    - Exit interviews are conducted to gather feedback from departing employees about their work experience and reasons for leaving.
+                    options:
+                    - Exit interviews help when employees leave the company.
+                    - Exit interviews are conducted to gather feedback from departing employees about their work experience and reasons for leaving.
+                  - question: "<b>3. Scenario 3: <i> Describing a Target Audience </i></b>"
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                    - Our target audience includes urban professionals aged 25–40 interested in budget travel and weekend getaways.
+                    options:
+                    - Our target audience includes urban professionals aged 25–40 interested in budget travel and weekend getaways.
+                    - Our target audience is everyone who likes our brand.
+                  - question: "<b>4. Scenario 4 : <i> Reporting a Stock Shortage </i></b>"
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                    - "Inventory for product SKU-101 ran out on 15th May due to unexpected demand. Reorder placed, ETA: 20th May."
+                    options:
+                    - There was some issue with inventory levels.
+                    - "Inventory for product SKU-101 ran out on 15th May due to unexpected demand. Reorder placed, ETA: 20th May."
+            
+            
+      - title: Listen
+        subtitle: Practice 3.1
+        uniq_id: mm6t3lp3
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: audio_bytes
+        chunks:
+          - instructions_as_text: Listen to the audio. Focus on understanding the purpose, structure, and tone of the communication. After listening, read the summary and action points.
+          - audio_url: em6/em6t3/NEW_EM6T3_R1.mp3
+
+            voiceover: |
+              <i>"You’re about to hear a brief professional communication tip, similar to something you might hear or use in a corporate environment. Listen carefully to the purpose, tone, and the way the message is structured. Don’t worry about remembering everything — just notice how clearly the information flows."
+              <b>Professional Tip: Writing Clear Requests at Work</b>
+              "In corporate communication, clarity and tone are key. A well-written message usually does three things:
+              <ol><li><b>States the purpose early</b> – Whether it’s a request, update, or reminder, it should be clear from the start.</li>
+                <li><b>Gives just enough context</b> – No long stories, just what the reader needs to understand the situation.</li>
+                <li><b>Includes a clear action</b> – What you want the reader to do, and by when.</li></ol>
+              <br>It helps to stay polite, but direct. This balance builds trust and keeps work moving efficiently."</i>
+              
+      - title: Read
+        uniq_id: mm6t3r2
+        type: text-reading
+        chunks:
+
+          - instructions_as_text: Read now-
+            content: |
+              <b>Sample Summary:</b>
+              <br>"This tip explains how to write professional requests clearly. It highlights the importance of stating the purpose, giving brief context, and making polite but direct requests."
+              <br><b>Sample Action Points:</b>
+              <ol><li>Practice writing a short message using the structure:
+                      <b>Purpose → Context → Clear Request.</b></li>
+                <li>Review a past email or message you wrote.
+                    Ask: <i>Is my main point clear in the first two lines?</i></li>
+                <li>Make a checklist for your messages:
+                    <ul><li>Have I stated the reason?</li>
+                      <li>Have I added necessary context?</li>
+                      <li>Is the action clear and time-bound?</li></ul>
+                </li>
+              </ol>
+              <br><u><b>Example: Writing a Clear Request</b></u>
+              <br><p><i><b>Subject:</b> Request for Updated Sales Report by Friday
+              Hi Riya,
+              Hope you're doing well. I'm compiling our monthly performance review and need the updated regional sales data.
+              Could you please share the final sales report for North and South zones by Friday EOD?
+              Thanks,
+              Anil</p>
+              <br><b>Structure Breakdown:</b>
+              <ul><li><b>Purpose:</b> Request for updated sales report</li>
+                <li><b>Context:</b> Preparing monthly performance review</li>
+                <li><b>Clear Request:</b> Send report for North and South zones by Friday EOD</li></ul>
+
+
+      - title: listen
+        subtitle: Practice 3.2
+        uniq_id: mm6t3lp3a
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: audio_bytes
+        chunks:
+          - instructions_as_text: Listen to the audio. Focus on understanding the purpose, structure, and tone of the communication. After listening, read the summary and action points.
+          - audio_url: mm6/mm6t3/MM6T3_R2.mp3
+
+            voiceover: |
+              <b>"Business Professionals Often Need to Explain How Systems Work</b>
+              Listen to this explanation of a <b>customer follow-up notification system</b> used in many CRM platforms. Pay attention to how the sequence and logic are clearly laid out.
+              <b>System Explanation (CRM Reminder Logic):</b>
+              The CRM system checks for client interactions every 24 hours.
+              If no email or call has been logged for 3 days, it automatically sends a follow-up reminder to the assigned sales executive.
+              This helps ensure timely follow-ups and improves client engagement."
+     
+      - title: Read
+        uniq_id: mm6t3r3
+        type: text-reading
+        chunks:
+
+          - instructions_as_text: Read now
+            content: |
+              <b>Summary</b>
+              <br>Notice the clear structure:
+              <ul><li><b>What</b> the system monitors (client activity),</li>
+                <li><b>When</b> it acts (after 3 days of no contact), and</li>
+                <li><b>Why</b> it matters (to maintain engagement and drive conversions).
+                    That’s the key to writing clear and effective business communication.</li></ul>
+              <b>Action Points:</b>
+              <br>Try explaining a simple system you use — like a task management app, marketing tool, or payroll process — to a friend or team member using this format:
+              What it does, When it does it, What the outcome is…
+              <br><i>This will help you improve clarity when sharing processes in real-world workplace communication.</i>
+              <br><b>Example: Task Reminder System in a Task Management App</b>
+              <br><i><b>System Explanation:</b>
+              <p>The app tracks task deadlines in real-time.
+              If a task is due within 24 hours and hasn’t been marked complete, it sends an automatic reminder to the assigned user.
+              This helps users stay on top of deadlines and improves overall productivity.</p>
+              <br><b>Structure Breakdown:</b>
+              <ul><li><b>What it does:</b> Checks location and logs attendance</li>
+                <li><b>When it does it:</b> 24 hours before deadline if task is incomplete</li>
+                <li><b>What the outcome is:</b> Ensures users don’t miss deadlines, boosts productivity</li></ul>
+
+
+
+      - title: Speak
+        subtitle: Practice 4.1
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: mm6t3lp4
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: speaking-on-a-topic
+        chunks:
+          - instructions_as_text: Practice explaining technical or work-related information clearly and simply to different audiences. Focus on using easy language, being concise, and helping others understand your message effectively.
+            content: 
+             - questions:          
+                  - question: |
+                      <b>1. HR – Reporting Low Participation in an Employee Survey - Give your mentor or manager a clear update on the survey participation problem, what you’ve done to fix it, and what steps you’ll take next to improve responses.</b>
+                      <b>Context:</b>
+                      You’re an HR intern responsible for collecting employee feedback through a survey. After the first week, participation is lower than expected. You’ve sent reminders and are now considering reaching out personally to team leads for support.                      
+                      <br><b>Guiding Prompts:</b>
+                      <ul><li>Explain the current issue (e.g., low response rate).</li>
+                        <li>Mention what actions you've already taken.</li>
+                        <li>Share what you plan to do next.</li>
+                        <li>Be proactive, polite, and solution-focused.</li></ul>
+                    claude_instruction: HR – Reporting Low Participation in an Employee Survey - Give your mentor or manager a clear update on the survey participation problem, what you’ve done to fix it, and what steps you’ll take next to improve responses.Context:You’re an HR intern responsible for collecting employee feedback through a survey. After the first week, participation is lower than expected. You’ve sent reminders and are now considering reaching out personally to team leads for support.Check if the update is clear and easy to understand, explains the reason for low survey participation, mentions key technical fixes in simple terms, and outlines next steps—all without using complex jargon.
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: '' 
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1
+                    no_of_retries: 3
+                    no_of_sentences: 5
+                    no_times_recorded: 0
+
+
+      - title: Speak
+        subtitle: Practice 4.2
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: mm6t3lp4a
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: speaking-on-a-topic
+        chunks:
+          - instructions_as_text: Practice explaining technical or work-related information clearly and simply to different audiences. Focus on using easy language, being concise, and helping others understand your message effectively.
+            content: 
+             - questions:          
+                  - question: |
+                      <b>2. Updating a Professor on Group Project Progress - Briefly update your professor on your team’s progress and how you're managing a delay in feedback.</b>
+                      <b>Context:</b>
+                       You’re part of a marketing group working on a brand analysis project. You've completed your competitor research and started preparing a campaign plan, but the feedback is delayed.
+                      <br><b>Guiding Prompts:</b>
+                      <ul><li>Summarize the work done so far.</li>
+                        <li>Mention the delay and its impact.</li>
+                        <li>Suggest how the team plans to stay on track.</li>
+                        <li>Be clear, concise, and professional.</li></ul>
+                    claude_instruction: Updating a Professor on Group Project Progress - Briefly update your professor on your team’s progress and how you're managing a delay in feedback.Context:You’re part of a marketing group working on a brand analysis project. You've completed your competitor research and started preparing a campaign plan, but the feedback is delayed. Check if the update is clear and concise, explains project progress and any delays, and shows how the team is handling the situation. The tone should be respectful, constructive, and easy for an academic audience to follow.
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1
+                    no_of_retries: 3
+                    no_of_sentences: 5
+                    no_times_recorded: 0
+
+  
+      - title: Speak
+        subtitle: Practice 4.3
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: mm6t3lp4b
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: speaking-on-a-topic
+        chunks:
+          - instructions_as_text: Practice explaining technical or work-related information clearly and simply to different audiences. Focus on using easy language, being concise, and helping others understand your message effectively.
+            content: 
+             - questions:          
+                  - question: |
+                      <b>3. Social Media – Sharing Campaign Work Progress - Give a short, clear update on your progress and politely ask for advice on using analytics tools.</b>
+                      <b>Context:</b>
+                      You’re a digital marketing intern giving your mentor an update. You’ve scheduled all posts for the  week but are unsure about how to analyze Instagram insights for the upcoming report.
+                      <br><b>Guiding Prompts:</b>
+                      <ul><li>Say what tasks are done.</li>
+                        <li>Mention any difficulty (e.g., analytics).</li>
+                        <li>Describe what you're working on next.</li>
+                        <li>Ask for guidance in a polite way.</li></ul>
+                    claude_instruction: Social Media – Sharing Campaign Work Progress - Give a short, clear update on your progress and politely ask for advice on using analytics tools.Context:You’re a digital marketing intern giving your mentor an update. You’ve scheduled all posts for the  week but are unsure about how to analyze Instagram insights for the upcoming report. Check if the update is brief and clear, mentions campaign progress (like scheduled posts), and includes a polite request for help with analytics. The tone should be professional, focused, and show initiative.
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1
+                    no_of_retries: 3
+                    no_of_sentences: 5
+                    no_times_recorded: 0
+
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 3.</b><br>
+        <b>All the best for pronunciation and vocabulary!</b>
+      </p>
+

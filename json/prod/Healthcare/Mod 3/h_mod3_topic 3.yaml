@@ -1,0 +1,534 @@
+mod: Module 3
+uniq_id: hm3
+topics:
+- uniq_id: hm3t3
+  order: 3
+  name: Topic 3
+  title: Naming words, Number and Gender
+  video:
+    url: m3/m3t3/M3T3.mp4
+    code: ''
+    voiceover: |
+      Gender and number nouns are important in communication because they help to clarify and distinguish between different people, objects, and concepts.
+      Gender nouns indicate whether a person, animal or object is male, female or neutral.
+      Learning about gender changes in nouns is very important as it can be a way to promote more inclusive and respectful language use. This gender assignment also affects the form of adjectives, articles, and pronouns that are used with the noun.
+
+      For example – a woman refers to the feminine, a man to the masculine and a teacher is neutral.
+
+      Number nouns are also important for communication because they indicate whether we are talking about one or multiple things.
+      For example, if someone says "I have books," it is unclear whether they have one book or multiple books.
+      However, if they say "I have three books," it is clear that they have three different books.
+
+      Countable nouns are nouns that can be counted.
+      Singular nouns refer to one person, place, thing, or idea while plural nouns refer to more than one person, place, thing, or idea. It is important to learn about them because it affects the other parts of speech, such as verbs and pronouns.
+
+      Overall, using gender and number nouns correctly is an important aspect of effective communication, as it helps to convey information clearly and avoid misunderstandings.
+  sections:
+  - uniq_id: hm3t3r1
+    tech: ''
+    type: text-reading
+    title: Read
+    instructions_as_text: ''
+    chunks:
+    - content:
+        - |
+          <b><u>Gender Nouns</u></b>
+        - table:
+            -
+              - <b>Masculine</b>
+              - <b>Feminine</b>
+              - <b>Neutral</b>
+            -
+              - waiter
+              - waitress
+              - server  
+            -
+              - salesman
+              - saleswoman
+              - salesperson 
+            -
+              - chairman
+              - chairwoman 
+              - chairperson
+            -
+              - businessman
+              - businesswoman 
+              - businessperson
+            -
+              - steward
+              - stewardess
+              - flight attendant
+            -
+              - host
+              - hostess
+              - host
+            -
+              - policeman
+              - policewoman
+              - Police officer
+            -
+              - fireman
+              - firewoman
+              - Firefighter
+            -
+              - mailman
+              - mailwoman
+              - Mail carrier
+            -
+              - Nephew
+              - Niece
+              - Nibling
+            -
+              - Grand father
+              - Grand mother
+              - Grand parent            
+            -
+              - Rooster
+              - Hen
+              - Chicken
+            -
+              - Master
+              - Mistress
+              - '-'
+            -
+              - Buck
+              - Doe
+              - Deer            
+            -
+              - Poet
+              - Poetess
+              - Poet
+    - content:
+        - image_url: m3/m3t3/Countable.jpg
+          text: ""
+        - |
+          <p><b><u>Countable Nouns - Singular and Plural nouns</u></b>
+              Countable nouns refer to people, other living objects, actions or events, which can be counted and are classified as regular and irregular nouns.<br>
+             <b>Regular nouns</b><br>
+              Most singular nouns form the plural by adding ‘s'.</p>
+
+        - table:
+            -
+              - <b>Singular</b>
+              - <b>Plural</b>
+            -
+              - Boat
+              - Boats
+            -
+              - House
+              - Houses
+            -
+              - Cat
+              - Cats
+
+    - content:
+        - |
+          <p>A singular noun ending in s, x, z, ch, sh makes the plural by adding ‘es'.</p>
+
+        - table:
+            -
+              - <b>Singular</b>
+              - <b>Plural</b>
+            -
+              - Rose
+              - Roses
+            -
+              - Pitch
+              - Pitches
+            -
+              - Bus
+              - Buses
+
+    - content:
+        - |
+          <p>A singular noun ending in a consonant and then ‘y' makes the plural by dropping the ‘y' and adding ‘ies'.</p>
+
+        - table:
+            -
+              - <b>Singular</b>
+              - <b>Plural</b>
+            -
+              - Penny
+              - Pennies
+            -
+              - Spy
+              - Spies
+            -
+              - City
+              - Cities
+
+    - content:
+        - |
+          <p><b>Irregular nouns</b></p>
+
+        - table:
+            -
+              - <b>Singular</b>
+              - <b>Plural</b>
+            -
+              - Foot
+              - Feet
+            -
+              - Child
+              - Children
+            -
+              - Cactus
+              - Cacti
+
+    - content:
+        - image_url: m3/m3t3/Singular_plural.png
+          text: |
+            <p>Some nouns have the same form in the singular and the plural.</p>
+
+        - table:
+            -
+              - <b>Singular</b>
+              - <b>Plural</b>
+            -
+              - Sheep
+              - Sheep
+            -
+              - Deer
+              - Deer
+            -
+              - Species
+              - Species
+
+    - content:
+        - image_url: m3/m3t3/Uncountable.jpg
+          text: |
+            <p><b><u>Uncountable Nouns</u></b>
+               Uncountable nouns are nouns that cannot be counted individually and do not have a plural form. They refer to substances, concepts, or things that are considered as a whole or cannot be easily divided into separate units.<br>
+               Example: Water, Information, Traffic</p>
+
+  - uniq_id: hm3t3p1
+    title: Write
+    subtitle: Practice 1
+    capture_q_a: yes
+    type: generate_letter_fill_in_blanks
+    tech: |
+      Tech - Can we generate alphabets by asking the user to click the 'Letter Picker Wheel'? They should be able to click thrice(to get 3 letters to fill the table 3 times) with two chances(in case they want a different letter) each time. Example - Letter Picker Wheel - Generate Random Letter from A to Z
+    instructions_as_text: |
+      Let's play our favourite game from childhood. Click on the button to get a letter and write a name, place, animal and thing starting with the corresponding letter. You will do it thrice.
+
+    chunks:
+      - content:
+          - questions:
+              - question:
+                card:
+                  letter: $gen_letter$
+                  name: $input$
+                  place: $input$
+                  animal: $input$
+                  thing: $input$
+                claude_instruction:
+                  - Is it a name
+                  - Is it a place
+                  - Is it an animal
+                  - Is it a thing
+                ans: []
+                user_ans: []
+                show_refresh: yes
+
+              - question:
+                card:
+                  letter: $gen_letter$
+                  name: $input$
+                  place: $input$
+                  animal: $input$
+                  thing: $input$
+                claude_instruction:
+                  - Is it a name
+                  - Is it a place
+                  - Is it an animal
+                  - Is it a thing
+                ans: []
+                user_ans: []
+                show_refresh: yes
+
+              - question:
+                card:
+                  letter: $gen_letter$
+                  name: $input$
+                  place: $input$
+                  animal: $input$
+                  thing: $input$
+                claude_instruction:
+                  - Is it a name
+                  - Is it a place
+                  - Is it an animal
+                  - Is it a thing
+                ans: []
+                user_ans: []
+                show_refresh: yes
+        no_of_retries: 3
+        no_times_recorded: 0
+
+
+  - uniq_id: hm3t3wp2
+    title: Write
+    subtitle: Practice 2
+    type: table_q_a_dropdown
+    capture_q_a: yes
+    tech: ''
+    instructions_as_text: |
+      You have three gender forms of nouns below. One form is missing from each row. Choose the correct word from the dropdown word list.
+    chunks:
+      - content:
+          - questions:
+              - question:
+                options:
+                - Dog
+                - Actor
+                - Gander
+                - Parent
+                - Police officer
+                - Child
+                - Hostess
+                - Vixen
+                - Wife
+                - Bull
+                table:
+                  - - image_url: m3/m3t3/Masculine.jpg
+                      text: <b>Masculine</b>
+                    - image_url: m3/m3t3/Feminine.jpg
+                      text: <b>Feminine</b>
+                    - image_url: m3/m3t3/Neutral.png
+                      text: <b>Neutral</b>
+                  - - Father
+                    - Mother
+                    - $select$
+                  - - $select$
+                    - Goose
+                    - Goose
+                  - - Husband
+                    - $select$
+                    - Spouse
+                  - - Police man
+                    - Police women
+                    - $select$
+                  - - $select$
+                    - Actress
+                    - Actor
+                  - - Son
+                    - Daughter
+                    - $select$
+                  - - Fox
+                    - $select$
+                    - Fox
+                  - - $select$
+                    - Cow
+                    - Cattle
+                  - - Dog
+                    - Bitch
+                    - $select$
+                  - - Host
+                    - $select$
+                    - Host
+                ans:
+                - - Masculine
+                  - Feminine
+                  - Neutral
+                - - Father
+                  - Mother
+                  - Parent
+                - - Gander
+                  - Goose
+                  - Goose
+                - - Husband
+                  - Wife
+                  - Spouse
+                - - Police man
+                  - Police women
+                  - Police officer
+                - - Actor
+                  - Actress
+                  - Actor
+                - - Son
+                  - Daughter
+                  - Child
+                - - Fox
+                  - Vixen
+                  - Fox
+                - - Bull
+                  - Cow
+                  - Cattle
+                - - Dog
+                  - Bitch
+                  - Dog
+                - - Host
+                  - Hostess
+                  - Host
+                bold_ans:                
+                - - Masculine
+                  - Feminine
+                  - Neutral
+                - - Father
+                  - Mother
+                  - <span style="background:lightgreen;">Parent</span>
+                - - <span style="background:lightgreen;">Gander</span>
+                  - Goose
+                  - Goose
+                - - Husband
+                  - <span style="background:lightgreen;">Wife</span>
+                  - Spouse
+                - - Police man
+                  - Police women
+                  - <span style="background:lightgreen;">Police officer</span>
+                - - <span style="background:lightgreen;">Actor</span>
+                  - Actress
+                  - Actor
+                - - Son
+                  - Daughter
+                  - <span style="background:lightgreen;">Child</span>
+                - - Fox
+                  - <span style="background:lightgreen;">Vixen</span>
+                  - Fox
+                - - <span style="background:lightgreen;">Bull</span>
+                  - Cow
+                  - Cattle
+                - - Dog
+                  - Bitch
+                  - <span style="background:lightgreen;">Dog</span>
+                - - Host
+                  - <span style="background:lightgreen;">Hostess</span>
+                  - Host    
+                user_ans: []
+  - uniq_id: hm3t3lp3
+    title: Listen
+    subtitle: Practice 3
+    type: listen_and_fill_in_blanks
+    tech: |
+      Tech - Voiceover only.
+      A farmer named Mary lived in a small village nestled among rolling green hills. Mary owned a 5 acre piece of land where she raised 20 hens and 10 cows. One sunny  morning, Mary woke up early and headed to her hen house to collect fresh eggs. Mary found two dozen eggs and smiled with satisfaction as she had enough eggs to sell at the market and share with her neighbors. Mary loaded up her truck with fresh eggs and a bag of potatoes from her harvest. She drove to the bustling market in town and set up her stall where she sold all that she brought. With a grateful heart, Mary retired to her cozy farmhouse, looking forward to another day of farming and counting the blessings that her farm brought her.
+    instructions_as_text: |
+      Listen to the story and answer the questions about nouns of numbers. Once you are done listening, use the drop-down arrow to choose your option.
+
+    chunks:
+      - audio_url: hm3/hm3t3/HM3_T3_R2_1.mp3            
+        listen_now: yes
+        voiceover:
+
+      - content:
+          - questions:
+            - question: 1. Mary lived in a small $opt[village/villages]$ nestled among rolling green $opt[hill/hills]$.
+              ans:
+              - Mary lived in a small village nestled among rolling green hills.
+              bold_ans:
+              - Mary lived in a small <span style="background:lightgreen;">village</span> nestled among rolling green hills.  
+              options: []
+              user_ans: []
+              is_correct: ''
+            - question: 2. Mary owned a 5 $opt[acre/acres]$ piece of land where he raised 20 hens and $opt[10/15]$ cows.
+              ans:
+              - Mary owned a 5 acre piece of land where he raised 20 hens and 10 cows.
+              bold_ans:
+              - Mary owned a 5 <span style="background:lightgreen;">acre</span> piece of land where he raised 20 hens and <span style="background:lightgreen;">10</span> cows.  
+              options: []
+              user_ans: []
+              is_correct: ''
+            - question: 3. Mary found a dozen $opt[egg/eggs]$ and smiled with satisfaction as she had enough eggs to sell at the market.
+              ans:
+              - Mary found a dozen eggs and smiled with satisfaction as she had enough eggs to sell at the market.
+              bold_ans:
+              - Mary found a dozen <span style="background:lightgreen;">eggs</span> and smiled with satisfaction as she had enough eggs to sell at the market.  
+              options: []
+              user_ans: []
+              is_correct: ''
+            - question: 4. Mary loaded up her truck with fresh eggs and $opt[a bag/a bags]$ of potatoes.
+              ans:
+              - Mary loaded up her truck with fresh eggs and "a bag" of potatoes.
+              bold_ans:
+              - Mary loaded up her truck with fresh eggs and <span style="background:lightgreen;">a bag</span> of potatoes.  
+              options: []
+              user_ans: []
+              is_correct: ''
+            - question: 5. Mary retired to her cozy farmhouse counting $opt[a blessing/the blessings]$ that her farm brought her.
+              ans:
+              - Mary retired to her cozy farmhouse counting "the blessings" that her farm brought her.
+              bold_ans:
+              - Mary retired to her cozy farmhouse counting <span style="background:lightgreen;">the blessings</span> that her farm brought her.  
+              options: []
+              user_ans: []
+              is_correct: ''
+  - uniq_id: hm3t3sp4
+    title: Speak
+    subtitle: Practice 4
+    tech: Give them a space to write before they speak. Allow 3 practices before final submission. Any grammatical errors will be highlighted and it will remain there in red for a few seconds. Then it will auto correct and the correct version will pop up.
+    instructions_as_text: |
+      Create a paragraph using as many countable nouns and gender nouns as possible on any one of the topics given below in about 10-12 sentences and  speak it out. You can use the box below to write before you speak.
+    type: speaking-on-a-topic
+    capture_audio: yes
+    capture_q_a: yes
+    chunks:
+      - content:
+          - questions:
+              - question:
+                words_desc: You can use these words for reference.
+                words:
+                - Diagnosis 
+                - Treatment 
+                - Patient care 
+                - Disease prevention 
+                - Healthcare innovation 
+                - Healthcare technology 
+                - Medical expertise 
+                - Alien
+                - Visitor 
+                - Foreigner 
+                - Unearthly 
+                - Outsider 
+                - Abducted 
+                - Stranger 
+                - Newcomer 
+                - Unfamiliar 
+                - Foreigner 
+                - Visitor 
+                - Uncommon 
+                - Modern 
+                - High-tech 
+                - Innovative 
+                - Updated 
+                - Revolutionary 
+                - Efficient 
+                - Exciting 
+                - Fun-filled 
+                - Memorable 
+                - Wonderful 
+                - Amazing 
+                - Enjoyable 
+                - Adventurous 
+                - Relaxing
+                no_of_sentences: 10
+                user_ans: []
+                ans: []
+                grammar_checked_ans: []
+                user_selected_topic: ''
+                user_audio_1_url: ''
+                user_audio_2_url: ''
+                user_audio_3_url: ''
+                user_audio_final_url: ''
+                topics:
+                  - An Alien on Earth
+                  - Role of doctors in addressing health care
+                  - A treatment that went wrong
+                  - The fantastic vacation
+                  - Latest medical equipment at your hospital/clinic 
+                claude_instruction:
+                  - Evaluate if the user's response is relevant to the topic An Alien on Earth
+                  - Evaluate if the user's response is relevant to the topic Role of doctors  in addressing health care
+                  - Evaluate if the user's response is relevant to the topic A treatment that went wrong
+                  - Evaluate if the user's response is relevant to the topic the fantastic vacation
+                  - Evaluate if the user's response is relevant to the topic Latest medical equipment at your hospital/clinic 
+                write_here: yes
+                speak_now: yes              
+                grammar_check: yes
+                no_of_retries: 3
+                no_times_recorded: 0
+                record_time_limit_in_mins: 1
+
+  closing: |
+      <p>
+        <b>You have successfully completed Topic 3.</b><br>
+        <b>All the best for Pronunciation and Vocabulary!</b></b>
+      </p>

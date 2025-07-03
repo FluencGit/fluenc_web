@@ -1,0 +1,38 @@
+mod: Module 6
+uniq_id: hm6
+title: Situational terms in Communicative English
+intro_video:
+  uniq_id: hm6in 
+  url: m6/Fluency_Mod_6_.mp4 
+  voiceover: |
+
+    Situational terms are words or phrases that are used in specific situations or contexts in communication. They are used to modify meanings, add more meaning to content words, define relationships in a sentence and provide transitions. 
+    They are used to connect two or more  ideas and sentences in speech, creating a smooth and clear flow of information. 
+
+    They help to clarify the relationships between different parts of a conversation and make it easier for the listener to follow or understand what the speaker means. 
+    Selecting and using the appropriate terminologies, sentence structure, and tone to match the purpose, audience and timing according to the situation.
+    We call them, 
+    Prepositions - Relationship words
+    Conjunctions - Linking or transition words
+    Using prepositions and conjunctions correctly can improve the clarity and coherence of communication, making it easier for the audience to understand the message being conveyed.
+
+
+chunks:
+  - content: |
+      
+      <p><b>Topics in this module</b></p>
+       <ol>
+        <li>Relationship words</li>
+        <li>Linking or transition words</li>
+        <li>Writing strategies for effective documentation</li></ol>
+      <p><b>Important points to understand in this module</b></p>
+       <ul><li>Using prepositions and conjunctions correctly to improve the clarity and coherence of communication</li></ul>
+
+
+  - closing:
+      <p>Thank you.<br>
+       We will now move on to Topic 1 in this module.<br>
+       Happy learning!</p>
+
+
+      

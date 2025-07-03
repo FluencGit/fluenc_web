@@ -1,0 +1,530 @@
+mod: Module 8
+uniq_id: mm8
+topics:
+  - name: Topic 2
+    uniq_id: mm8t2
+    order: 2    
+    title: Expressing Feelings & Choices
+    video:
+      url: m8/m8t2/M8T2_V1.mp4
+      uniq_id: mm8t2in
+      voiceover: |
+        • As English learners we have a habit of building our vocabularies one word at a time. This is useful when you're a beginner. 
+        • As you advance, you will find it easier to build your language based on common phrases or utterances of English.
+        • This holds true especially when expressing emotion or feelings. 
+        • Therefore we need to learn and become comfortable with English expressions and deliberately learning emotional expressions. 
+
+        • Let us now imagine a scenario.
+        • 
+        • It is holiday time and you have planned a trip with your friends. How do you feel about it? Do you feel happy?
+
+        • "Happy" is a good word, but does it work for every situation? There are many other words you could use to describe your feelings in a better way. If you want to tell others how you feel exactly, you should be able to put more life and colour in your conversations. After all, if you repeatedly use the same words or phrases they lose impact. So use your imagination. But before that let us study some expressions. 
+
+    sections:
+      - title: Read
+        uniq_id: mm8t2r1
+        type: text-reading        
+        chunks:
+          - instructions_as_text: |
+              Now that we are familiar with expressions, let us explore some of them.We will begin with,<br>           
+              • Satisfaction and Dissatisfaction<br>
+              • Preference<br>
+              • Pleasure /Displeasure
+            content:             
+              - |
+                <b><u>Satisfaction and Dissatisfaction</u></b><br>
+                Satisfaction and dissatisfaction refers to how content or displeased someone feels with a particular situation, experience, or outcome. Satisfaction typically results from achieving a desired goal or receiving a positive outcome, while dissatisfaction arises when expectations are not met or negative outcomes occur. These feelings can be influenced by a variety of factors, including personal preferences, past experiences, and external circumstances.
+                <br><b>Here are some examples,</b>
+              - image_url: m8/m8t2/Satisfaction.jpg 
+                text: |
+                  <br><b>Satisfaction</b>
+                   <ul>
+                    <li>This is exactly what I was looking for!</li>
+                    <li>It's perfect now.</li></ul>
+              - image_url: m8/m8t2/Dissatisfaction.jpg  
+                text: |
+                  <b>Dissatisfaction</b>
+                   <ul>
+                    <li>This is not what I need.</li>
+                    <li>That won't do.</li></ul>
+          - content: 
+              - |
+                <b><u>Preference</u></b><br>
+                Preference refers to a person's inclination or liking for one option over another. It is a subjective judgement based on individual values, tastes, and experiences. Preferences can vary from person to person and may change over time depending on personal circumstances and external influences.
+                <br><b>Here are some examples,</b>
+                <br><b>Expressing preference</b> 
+                 <ul>
+                  <li>I prefer blue, I think.</li> 
+                  <li>I like places that are cool.</li></ul>
+                <b>Asking for preference</b> 
+                 <ul>
+                  <li>Do you like coffee, hot or cold?</li> 
+                  <li>Which of these dresses do you like best?</li></ul>
+                <b>Having no preference</b> 
+                 <ul>
+                  <li>Whatever you like.</li> 
+                  <li>Either of them will do.</li></ul>
+          - content:
+              - |
+                <b><u>Pleasure</u></b><br>
+                Pleasure refers to the feeling of enjoyment, satisfaction, or happiness that arises from positive experience or situation.
+                <br><b>Examples,</b>
+                 <ul>
+                  <li>"I'm so happy!"</li>
+                  <li>"This is great news!"</li></ul>
+                <b><u>Displeasure</u></b><br>
+                Displeasure, on the other hand, refers to the feeling of discomfort, unhappiness, or dissatisfaction that arises from a negative experience or situation. These feelings can be influenced by various factors such as personal preferences, values, and expectations.
+                <br><b>Examples,</b>
+                 <ul>
+                  <li>I didn’t like the new look at all.</li>
+                <li>I hate the colour branding.</li></ul>
+   
+      - title: Write
+        subtitle: Practice 1
+        uniq_id: mm8t2p1
+        tech: |
+          Tech - When a user selects the correct answer, it should be highlighted in green. If the user selects the wrong answer, highlight in red and display the correct answer in green immediately.
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        instructions_as_text: Identify the correct expressions in the sentences.
+        score: 0
+        chunks:
+          - content:
+              - questions:
+
+                  - question: |
+                      1. I would prefer to have our performance management meeting tomorrow.
+                    ans:
+                      - Preference
+                    user_ans: []
+                    is_correct: ""
+                    options:
+
+                      - Preference
+                      - Satisfaction
+                      - Dissatisfaction
+                      - Pleasure
+                      - Displeasure
+
+                  - question: |
+                      2. Preethi felt content upon hearing that her budgeting ideas were finally put to use.
+                    ans:
+                      - Satisfaction
+                    user_ans: []
+                    is_correct: ""
+                    options:
+
+                      - Preference
+                      - Satisfaction
+                      - Dissatisfaction
+                      - Pleasure
+                      - Displeasure
+
+                  - question: |
+                      3. Faizal couldn't submit the sales report on time and this kept bothering him.
+                    ans:
+                      - Dissatisfaction
+                    user_ans: []
+                    is_correct: ""
+                    options:
+
+                      - Preference
+                      - Satisfaction
+                      - Dissatisfaction
+                      - Pleasure
+                      - Displeasure
+
+                  - question: |
+                      4. Emma is absolutely overjoyed to have received the job offer she's been hoping for!
+                    ans:
+                      - Pleasure
+                    user_ans: []
+                    is_correct: ""
+                    options:
+
+                      - Preference
+                      - Satisfaction
+                      - Dissatisfaction
+                      - Pleasure
+                      - Displeasure
+     
+                  - question: |
+                      5. The HR manager was annoyed as the candidate didn’t respond properly.
+                    ans:
+                      - Displeasure
+                    user_ans: []
+                    is_correct: ""
+                    options:
+
+                      - Preference
+                      - Satisfaction
+                      - Dissatisfaction
+                      - Pleasure
+                      - Displeasure
+
+      - title: Write
+        subtitle: Practice 2
+        uniq_id: mm8t2wp2
+        type: q-ans-drop-down
+        capture_q_a: yes
+        score: 0
+        tech: |
+          Tech - Provide space for the users to write in the blank spaces. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version. 
+        instructions_as_text: |
+          Choose the correct words from the dropdown list based on the given expressions.          
+        chunks:
+          - content:                
+              - questions:                  
+                  - question_word: <b>Satisfaction</b>
+                    question: |
+                      1. As a brand manager, I feel $select$ when marketing campaigns succeed.
+                    ans:
+                    - As a brand manager, I feel proud when marketing campaigns succeed.
+                    bold_ans:
+                    - As a brand manager, I feel <span style="background:lightgreen;">proud</span> when marketing campaigns succeed.
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                    - annoyed
+                    - proud
+                    - frustrated
+                    - joy
+                    - opted
+
+                  - question_word: <b>Pleasure</b>
+                    question: |
+                      2. Eating delicious food brings me a lot of $select$.
+                    ans:
+                    - Eating delicious food brings me a lot of joy.
+                    bold_ans:
+                    - Eating delicious food brings me a lot of <span style="background:lightgreen;">joy</span>.
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                    - annoyed
+                    - proud
+                    - frustrated
+                    - joy
+                    - opted
+
+                  - question_word: <b>Preference</b>
+                    question: |
+                      3. I $select$ to study accounting because I have strong analytical skills.
+                    ans:
+                    - I opted to study accounting because I have strong analytical skills.
+                    bold_ans:
+                    - I <span style="background:lightgreen;">opted</span> to study accounting because I have strong analytical skills.
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                    - annoyed
+                    - proud
+                    - frustrated
+                    - joy
+                    - opted
+
+                  - question_word: <b>Displeasure</b> 
+                    question: |
+                      4. Rajesh felt irritated and  $select$ as the new product didn’t follow quality standards even after informing multiple times.
+                    ans:
+                      - Rajesh felt irritated and annoyed as the new product didn’t follow quality standards even after informing multiple times.
+                    bold_ans:
+                    - Rajesh felt irritated and <span style="background:lightgreen;">annoyed</span> as the new product didn’t follow quality standards even after informing multiple times.
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                    - annoyed
+                    - proud
+                    - frustrated
+                    - joy
+                    - opted
+
+                  - question_word: <b>Dissatisfaction</b> 
+                    question: |
+                      5. I am a little $select$ that I couldn't submit the project before the deadline.
+                    ans:
+                      - I am a little frustrated that I couldn't submit the project before the deadline.
+                    bold_ans:
+                    -  I am a little <span style="background:lightgreen;">frustrated</span> that I couldn't submit the project before the deadline.
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                    - annoyed
+                    - proud
+                    - frustrated
+                    - joy
+                    - opted
+
+      - title: Read
+        uniq_id: mm8t2l1
+        type: text-reading
+        instructions_as_text_and_voiceover: |
+          Sometimes the degree of expression varies on the intensity of our feelings and how much we want to share. We must use words according to that intensity. Here are some examples that show us which word to use based on the intensity.
+        chunks:
+          - content:
+              - table:
+                -
+                  - <b>Intensity of feelings</b>
+                  - <b>Extreme</b>
+                  - <b>Moderate</b>
+                  - <b>Mild</b>                   
+                -
+                  - <br><b>Satisfaction</b>
+                  - |
+                    Ecstatic<br>
+                    Overjoyed<br>
+                    Delighted
+                  - |
+                    Pleased<br>
+                    Happy<br>
+                    Fulfilled
+                  - |
+                    Adequate<br>
+                    Decent<br>
+                    Good
+                    enough 
+
+                -
+                  - <br><b>Dissatisfac
+                    tion</b>
+                  - |
+                    Enraged<br>
+                    Outraged<br>
+                    Incensed
+                  - |
+                    Displeased<br>
+                    Unhappy<br>
+                    Frustrated
+                  - |
+                    Disappointing<br>
+                    Unhappy<br>
+                    Concerned
+
+                -
+                  - <br><b>Preference</b>
+                  - |
+                    Grateful<br>
+                    Obsessed<br>
+                    Passionate
+                  - |
+                    Favourite<br>
+                    Enjoy<br>
+                    Love
+                  - |
+                    Like<br>
+                    Interested<br>
+                    Appreciate
+
+                -
+                  - <br><b>Pleasure</b>
+                  - |
+                    Exquisite<br>
+                    Heavenly<br>
+                    Delirious
+                  - |
+                    Enjoyable<br>
+                    Pleasant<br>
+                    Satisfying                  
+                  - |
+                    Pleasant<br>
+                    Lovely<br>
+                    Good
+
+                -
+                  - <br><b>Displeasure</b>
+                  - |
+                    Disgusting<br>
+                    Abhorrent<br>
+                    Repulsive
+                  - |
+                    Unpleasant<br>
+                    Irritating<br>
+                    Annoying
+                  - |
+                    Awkward<br>
+                    Bothering<br>
+                    Tiresome
+           
+      - title: Listen
+        subtitle: Practice 3
+        uniq_id: mm8t2p3
+        type: audio_bytes
+        instructions_as_text: |
+          Listen to these conversations expressing various levels of intensity. 
+        listen_now: yes        
+        chunks:
+          - audio_url: mm8/mm8t2/MM8_T2_R3.mp3
+            voiceover: |
+              <br><b>Conversation 1</b><br> 
+              <b>Pleasure</b>
+              <span><b>Alice:</b> Hey, guess what? I just got a promotion at work!</span>
+              <span><b>Bob:</b> That's fantastic news, Alice! I'm so happy for you.</span>
+              <span><b>Alice:</b> Thanks, Bob. I'm absolutely thrilled!</span>
+              <span><b>Bob:</b> You deserve it. Let's celebrate tonight!</span>
+              <span><b>Alice:</b> Sounds great! Thanks again, Bob. I'm over the moon about it.</span>
+
+              <br><b>Conversation 2</b><br>
+              <b>Preference</b> 
+              <span><b>Sophie:</b> What's your favourite kind of music?</span>
+              <span><b>Ben:</b> I really love classical music. What about you, Sophie?</span>
+              <span><b>Sophie:</b> I prefer rock music myself. But I can definitely appreciate the beauty of classical music.</span>
+              <span><b>Ben:</b> I agree, there's something so timeless about classical music. But I just love the energy and power of rock.</span>
+              <span><b>Sophie:</b> It's amazing how music can speak to us in different ways, right Ben?</span>
+
+              <br><b>Conversation 3</b><br>
+              <b>Dissatisfaction</b>  
+              <span><b>Rachel:</b> Sarah, I'm not happy working as a product manager here.</span>
+              <span><b>Sarah:</b> I'm sorry to hear that, Rachel. What's been bothering you?</span>
+              <span><b>Rachel:</b> The company is not allocating enough resources for me to do my job effectively.</span>
+              <span><b>Sarah:</b> I would suggest you quit here and join a better company.</span>
+
+      - title: Speak
+        subtitle: Practice 4.1
+        uniq_id: mm8t2sp4
+        tech: "Tech – Grammar check."
+        instructions_as_text: |
+          It’s time to speak!
+          Think about what you’ve learned so far.
+          For each situation, express your thoughts clearly in 3 to 5 sentences using the right words.
+          You can write your response first to organize your ideas before you speak.
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                      1. Imagine that you have been an intern in a  consulting and auditing firm that verifies financial statements. Express your satisfaction to the chief accountant for the learning you have gained. 
+                    claude_instruction: Imagine that you have been an intern in a consulting and auditing firm that verifies financial statements. Express your satisfaction to the chief accountant for the learning you have gained. Speak 3 to 5 sentences showing your appreciation and what you learned from the experience. You may write before you speak to help organize your thoughts.Check if the user clearly appreciates their internship experience in consulting and auditing. Their response should mention learning related to financial statement verification and show gratitude for the opportunity, staying relevant to the role and tasks.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 3
+                    record_time_limit_in_mins: 1
+      
+      - title: Speak
+        subtitle: Practice 4.2
+        uniq_id: mm8t2sp4a
+        tech: "Tech – Grammar check."
+        instructions_as_text: |
+          It’s time to speak!
+          Think about what you’ve learned so far.
+          For each situation, express your thoughts clearly in 3 to 5 sentences using the right words.
+          You can write your response first to organize your ideas before you speak.
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        chunks:
+          - content:
+              - questions:        
+                  - question: |
+                      2. Imagine you're a sales intern who just met this month’s sales target. Your manager appreciates your effort and congratulates you. How would you express your pleasure and what you enjoyed most about the experience? Speak 3 to 5 sentences showing how you felt and what motivated you.
+                    claude_instruction: Imagine you're a sales intern who just met this month’s sales target. Your manager appreciates your effort and congratulates you. How would you express your pleasure and what you enjoyed most about the experience? Speak 3 to 5 sentences showing how you felt and what motivated you.Check if the user’s response clearly expresses happiness or pride after being appreciated by the manager. The answer should reflect positive feelings about achieving the sales target and include a relevant mention of what they enjoyed or learned in the process. The tone can be brief, personal, or professional, as long as it stays on topic.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 3
+                    record_time_limit_in_mins: 1
+              
+      - title: Speak
+        subtitle: Practice 4.3
+        uniq_id: mm8t2sp4b
+        tech: "Tech – Grammar check."
+        instructions_as_text: |
+          It’s time to speak!
+          Think about what you’ve learned so far.
+          For each situation, express your thoughts clearly in 3 to 5 sentences using the right words.
+          You can write your response first to organize your ideas before you speak.
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                      3. Imagine you are a successful celebrity with a busy schedule. Share your daily food preferences with your fans on Instagram. 
+                    claude_instruction: Imagine you are a successful celebrity with a busy schedule. Share your daily food preferences with your fans on Instagram. Speak 3 to 5 sentences describing what you like to eat in a day and how it helps you stay active and healthy. Keep your tone friendly and engaging, just like a social media post. You may write first before speaking to organize your ideas.Evaluate whether the user’s response reflects a celebrity-style sharing of daily food preferences with fans. The tone can be casual, enthusiastic, or informative, but it should include some mention of what they eat and how it supports their lifestyle. Responses that feel like they could appear in a friendly social media caption or story are acceptable.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 3
+                    record_time_limit_in_mins: 1
+              
+      - title: Speak
+        subtitle: Practice 4.4
+        uniq_id: mm8t2sp4c
+        tech: "Tech – Grammar check."
+        instructions_as_text: |
+          It’s time to speak!
+          Think about what you’ve learned so far.
+          For each situation, express your thoughts clearly in 3 to 5 sentences using the right words.
+          You can write your response first to organize your ideas before you speak.
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                      4. Imagine you have gone to the supermarket to shop but you are not happy with the service, express your dissatisfaction to the manager.
+                    claude_instruction: Imagine you have gone to the supermarket to shop but you are not happy with the service. Express your dissatisfaction to the manager. Speak 3 to 5 polite but clear sentences explaining what went wrong and how you feel about the service. Be respectful, yet firm in your feedback. You may write before you speak to organize your thoughts.Check if the user’s response communicates dissatisfaction with the service at a supermarket in a respectful manner. It should briefly describe what went wrong or how they felt, without needing to be overly formal. Any polite but clear expression of concern or disappointment that stays relevant to the situation should be considered suitable.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 3
+                    record_time_limit_in_mins: 1
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 2.</b><br>
+        <b>All the best for Topic 3!</b>
+      </p>                
+              
