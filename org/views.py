@@ -1484,11 +1484,9 @@ from threading import Thread
 import soundfile as sf
 from threading import Lock
 transcription_lock = Lock()
-import tempfile
 
 LEMONFOX_API_URL = os.getenv("LEMONFOX_API_URL")
 LEMONFOX_API_KEY = os.getenv("LEMONFOX_API_KEY")
-whisper_model = whisper.load_model("base")
 
 @api_view(["GET", "POST"])
 @parser_classes([FormParser, MultiPartParser])
@@ -1510,21 +1508,6 @@ def student_audio_transcription(request):
                 # Decode the audio file once
                 audio_bytes = base64.b64decode(file_data.split(",")[1])
                 audio_stream = BytesIO(audio_bytes)
-
-                with tempfile.NamedTemporaryFile(suffix=".aac", delete=False) as temp_audio:
-                    temp_audio.write(audio_bytes)
-                    temp_audio_path = temp_audio.name
-
-                # Step 1: Detect language using Whisper
-                lang_result = whisper_model.transcribe(temp_audio_path, task="transcribe")
-                detected_lang = lang_result.get("language", "")
-                # print("Detected language:", detected_lang)
-
-                if detected_lang != "en":
-                    return Response({"error": "Please speak in English only."}, status=400)
-
-                # Step 2: Transcribe using LemonFox API
-                audio_stream.seek(0)  # Ensure pointer is at start
 
                 # Send the audio to LemonFox API for transcription
                 headers = {"Authorization": f"Bearer {LEMONFOX_API_KEY}"}
@@ -1557,8 +1540,6 @@ def student_audio_transcription(request):
                 # Close the audio stream
                 if audio_stream:
                     audio_stream.close()
-                if temp_audio_path and os.path.exists(temp_audio_path):
-                    os.remove(temp_audio_path)
 
             # Save the file upload with minimal DB interactions
             file_upload = StuFileUpload(student=student, **validated_data)
@@ -1572,7 +1553,7 @@ def student_audio_transcription(request):
         else:
             logger.error(serializer.errors)
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
+        
 # single api by loading the model in our server
 # @api_view(["GET", "POST"])
 # @parser_classes([FormParser, MultiPartParser])
