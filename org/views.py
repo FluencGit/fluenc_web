@@ -2783,24 +2783,42 @@ def detail_stu_mod_assess(request, pk, inst):
                                 if q.get("user_ans"):
                                     if type(q.get("user_ans")) == list:
                                         if type(q.get("user_ans")[0]) == str:
-                                            user_ans_fmt = " ".join(
-                                                q.get("user_ans", [])
-                                            )
+                                            # user_ans_fmt = " ".join(
+                                            #     q.get("user_ans", [])
+                                            # )
+                                            sentence = " ".join(s.strip() for s in q["user_ans"])
+                                            color = "text-green-700" if q.get("is_correct") else "text-red-700"
+                                            user_ans_fmt = f"<div class='{color} p-2 rounded'>{sentence}</div>"
+                                            
                                         elif type(q.get("user_ans")[0]) == dict:
                                             user_ans_fmt = ""
 
                                             for part in q.get("user_ans"):
-                                                if "value" in part:
-                                                    if "highlighted" in part:
-                                                        user_ans_fmt += "{} ".format(
-                                                            part.get("value", "")
-                                                        )
+                                                # if "value" in part:
+                                                #     if "highlighted" in part:
+                                                #         user_ans_fmt += "{} ".format(
+                                                #             part.get("value", "")
+                                                #         )
 
-                                                    else:
-                                                        user_ans_fmt += "<span class='bg-yellow-500 text-red-500'>{}</span>".format(
-                                                            part.get("value", "")
-                                                        )
+                                                #     else:
+                                                #         user_ans_fmt += "<span class='bg-yellow-500 text-red-500'>{}</span>".format(
+                                                #             part.get("value", "")
+                                                        # )
+                                                word = part.get("value", "")
+                                                if part.get("highlighted") is True:
+                                                    user_ans_fmt += "<span class='bg-yellow-200 text-red-700'>{}</span> ".format(word)
+                                                else:
+                                                    user_ans_fmt += "{} ".format(word)
+
                                         q["user_ans_fmt"] = user_ans_fmt
+                                question = q.get("question", "")
+                                if question and ("$blank$" in question or "$select$" in question):
+                                    q["question_fmt"] = question.replace("$blank$", "____________").replace("$select$", "__________")
+                                elif question:
+                                    q["question_fmt"] = question
+                                else:
+                                    q["question_fmt"] = "" 
+
                                 if q.get("user_audio_final_url"):
                                     q["user_audio_final_url"] = q["user_audio_final_url"].split("?")[0]
     

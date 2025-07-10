@@ -15,7 +15,7 @@
       <div><span class="font-semibold">Institution Id:</span> {{inst_obj.uniq_id}}</div>
       <div><span class="font-semibold">Department: </span>{{student.dept.title}} </div>
       <div><span class="font-semibold">Name: </span>{{student.full_name|default_if_none:""}}</div>
-      <!-- <div><span class="font-semibold">Domain: </span>{{student.dept.domain.title}} </div> -->
+      <div><span class="font-semibold">Domain: </span>{{student.dept.domain.title}} </div>
       <!-- <div><span class="font-semibold">Final Assessment Pass Percentage: </span>{{inst_passPercent_obj.percent|default_if_none:""}} </div> -->
     </div>
 
@@ -25,8 +25,9 @@
       <!-- <div><span class="font-semibold">Id: </span>{{student.id}}</div>
       <div><span class="font-semibold">Rollno: </span>{{student.roll_no|default_if_none:""}}</div> -->
       <!-- <div><span class="font-semibold">Final Assessment Unique Id: </span>{{fas_mod_uniq_id|default_if_none:""}}</div> -->
-      <div><span class="font-semibold">Domain: </span>{{student.dept.domain.title}} </div>
-      <div><span class="font-semibold">Final Assessment Pass Percentage: </span>{{inst_passPercent_obj.percent|default_if_none:""}} </div>
+      <!-- <div><span class="font-semibold">Domain: </span>{{student.dept.domain.title}} </div> -->
+      <div><span class="font-semibold">Module Pass Percentage: </span>{{inst_passPercent_obj.module_pass_percent|default_if_none:""}}</div>
+      <div><span class="font-semibold">Final Assessment Pass Percentage: </span>{{inst_passPercent_obj.percent|default_if_none:""}}</div>
       <div><span class="font-semibold">Final Assessment Score: </span>{{fas_score|default_if_none:""}}</div>
 
     </div>
@@ -98,7 +99,7 @@
         <!-- <div><span class="font-medium">Assess Uniq Id</span>: <span class="font-semibold">{{m_assess.assess_uniq_id}}</span></div> -->
         <!-- <div><span class="font-medium">Answer</span>: {{m_assess.answer|default_if_none:""}}</div> -->
         <!-- <div><span class="font-medium">Is Correct</span>: {{m_assess.is_correct|yesno}} -->
-        <div><span class="font-medium">Module Pass Percentage</span>: <span class="font-semibold">{{m_assess.assess.pass_weightage}}</span></div>
+        <!-- <div><span class="font-medium">Module Pass Percentage</span>: <span class="font-semibold">{{m_assess.assess.pass_weightage}}</span></div> -->
         <div><span class="font-medium">Total Score</span>: <span class="font-semibold">{{m_assess.assess.totalMark}}</span></div>
         <!-- <div><span class="font-medium">Retaken Count</span>: <span class="font-semibold">
           {% if m_assess.assess.retakeCount == None %}
@@ -180,7 +181,7 @@
               </div>
             {% endif %}
 
-            <div><span class="font-semibold">Instructions As Text: </span><span class="font-medium">
+            <div><span class="font-semibold">Instruction: </span><span class="font-medium">
               {% if chunk.instructions_as_text %}
                 {{chunk.instructions_as_text|striptags}}
               {% elif chunk.content.0.instructions_as_text %}
@@ -197,14 +198,18 @@
                 <div class="mb-6">
 
                   <div >
-                    {% if q.question %}
+                    <!-- {% if q.question %}
                       <div class="font-semibold">{{q.question|safe}}</div>
+                    {% endif %} -->
+                    {% if q.question_fmt %}
+                      <div class="font-semibold">
+                        {{ q.question_fmt|safe }}
+                      </div>
                     {% endif %}
 
                     <div>
-
                       {% if q.options %}
-                        <ul class="list-disc">
+                        <ul class="list-disc space-y-2 pl-5">
                           {% for opt in q.options  %}
                             <li>{{opt}}</li>
                           {% endfor %}
@@ -215,26 +220,27 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 mt-2">
                       <div><span class="font-semibold">User Answer</span>:<br>
                         
-                        <div class="{% if q.ans %}{% if q.is_correct %}text-green-700{% else %}text-red-700{% endif %} p-2 rounded{% endif %}">
-                          {% if q.user_ans|get_type == "str" %}
+                        {% if q.user_ans|get_type == "str" %}
+                          <div class="{% if q.ans %}{% if q.is_correct %}text-green-700{% else %}text-red-700{% endif %} p-2 rounded{% endif %}">
                             {{q.user_ans}}
+                          </div>
+                        {% else %}
+
+                          {% if q.user_ans_fmt %}
+                            {{q.user_ans_fmt|safe}}
+
                           {% else %}
-
-                            {% if q.user_ans_fmt %}
-                              {{q.user_ans_fmt|safe}}
-
-                            {% else %}
-
+                            <div class="{% if q.ans %}{% if q.is_correct %}text-green-700{% else %}text-red-700{% endif %} p-2 rounded{% endif %}">
                               <ul class="list-disc">
 
                                 {% for ans in q.user_ans  %}
                                   <li>{{ans}}</li>
                                 {% endfor %}
                               </ul>
-                            {% endif %}
-
+                            </div>
                           {% endif %}
-                        </div>
+
+                        {% endif %}
                       </div>
 
                       {% if q.ans %}
