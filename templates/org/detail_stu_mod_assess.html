@@ -177,21 +177,39 @@
             {% if chunk.question_passage %}
               <div>
                 <span class="font-semibold">Question Passage: </span>
-                <span class="font-medium">{{ chunk.question_passage|linebreaksbr }}</span>
+                <span class="font-medium">{{ chunk.question_passage|safe }}</span>
               </div>
             {% endif %}
 
-            <div><span class="font-semibold">Instruction: </span><span class="font-medium">
-              {% if chunk.instructions_as_text %}
-                {{chunk.instructions_as_text|striptags}}
-              {% elif chunk.content.0.instructions_as_text %}
-                {{chunk.content.0.instructions_as_text|striptags}}
-              {% elif sec.instructions_as_text %}
-                {{sec.instructions_as_text|striptags}}
-              {% endif %}
-            </span></div>
+            <div class="mb-2">
+              <span class="font-semibold">Instruction: </span><span class="font-medium">
+                {% if chunk.instructions_as_text %}
+                  {{chunk.instructions_as_text|safe}}
+                {% elif chunk.content.0.instructions_as_text %}
+                  {{chunk.content.0.instructions_as_text|safe}}
+                {% elif sec.instructions_as_text %}
+                  {{sec.instructions_as_text|safe}} 
+                {% else %}
+                  {{chunk.instructions|safe}}
+                {% endif %}
+              </span>
+            </div>
+            <!-- {% if chunk.voiceover %}
+              <div>
+                <span class="font-semibold ">Voiceover: </span>
+                <div class="font-medium space-y-2 pl-5">
+                  {{ chunk.voiceover|safe }}
+                </div>
+              </div>
+            {% endif %} -->
 
             {% for content in chunk.content  %}
+              {% if content.question_passage %}
+                <div class="mb-2">
+                  <span class="font-semibold">Question Passage: </span>
+                  <span class="font-medium space-y-1">{{ content.question_passage|safe }}</span>
+                </div>
+              {% endif %}
 
               {% for q in content.questions  %}
 
@@ -333,7 +351,7 @@
             {% endfor %}
 
 
-            <hr>
+            <hr class="mt-4">
           {% endfor %}
         </div>
         <hr>

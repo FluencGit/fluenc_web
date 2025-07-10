@@ -2801,22 +2801,17 @@ def detail_stu_mod_assess(request, pk, inst):
                                         elif type(q.get("user_ans")[0]) == dict:
                                             user_ans_fmt = ""
 
-                                            for part in q.get("user_ans"):
-                                                # if "value" in part:
-                                                #     if "highlighted" in part:
-                                                #         user_ans_fmt += "{} ".format(
-                                                #             part.get("value", "")
-                                                #         )
-
-                                                #     else:
-                                                #         user_ans_fmt += "<span class='bg-yellow-500 text-red-500'>{}</span>".format(
-                                                #             part.get("value", "")
-                                                        # )
-                                                word = part.get("value", "")
-                                                if part.get("highlighted") is True:
-                                                    user_ans_fmt += "<span class='bg-yellow-200 text-red-700'>{}</span> ".format(word)
-                                                else:
-                                                    user_ans_fmt += "{} ".format(word)
+                                            if q.get("is_correct") is True:
+                                                # Join the bold answer (it's already HTML formatted)
+                                                user_ans_fmt = q.get("bold_ans")[0]
+                                            else:
+                                                # Highlight incorrect parts in the user's answer
+                                                for part in q.get("user_ans"):
+                                                    word = part.get("value", "")
+                                                    if part.get("highlighted") is True:
+                                                        user_ans_fmt += "<span class='bg-yellow-200 text-red-700'>{}</span> ".format(word)
+                                                    else:
+                                                        user_ans_fmt += "{} ".format(word)
 
                                         q["user_ans_fmt"] = user_ans_fmt
                                 question = q.get("question", "")
