@@ -221,7 +221,7 @@
                       <div><span class="font-semibold">User Answer</span>:<br>
                         
                         {% if q.user_ans|get_type == "str" %}
-                          <div class="{% if q.ans %}{% if q.is_correct %}text-green-700{% else %}text-red-700{% endif %} p-2 rounded{% endif %}">
+                          <div class="{% if q.ans %}{% if q.is_correct %}text-green-700{% else %}text-red-700{% endif %} {% endif %}">
                             {{q.user_ans}}
                           </div>
                         {% else %}
@@ -230,7 +230,7 @@
                             {{q.user_ans_fmt|safe}}
 
                           {% else %}
-                            <div class="{% if q.ans %}{% if q.is_correct %}text-green-700{% else %}text-red-700{% endif %} p-2 rounded{% endif %}">
+                            <div class="{% if q.ans %}{% if q.is_correct %}text-green-700{% else %}text-red-700{% endif %} {% endif %}">
                               <ul class="list-disc">
 
                                 {% for ans in q.user_ans  %}
@@ -244,7 +244,7 @@
                       </div>
 
                       {% if q.ans %}
-                        <div><span class="font-medium">Correct Answer:</span>
+                        <div><span class="font-semibold">Correct Answer:</span>
                           <ul>
 
                             {% for ans in q.ans %}

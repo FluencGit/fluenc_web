@@ -2786,9 +2786,17 @@ def detail_stu_mod_assess(request, pk, inst):
                                             # user_ans_fmt = " ".join(
                                             #     q.get("user_ans", [])
                                             # )
-                                            sentence = " ".join(s.strip() for s in q["user_ans"])
-                                            color = "text-green-700" if q.get("is_correct") else "text-red-700"
-                                            user_ans_fmt = f"<div class='{color} p-2 rounded'>{sentence}</div>"
+                                            if q.get("multiple_ans"):
+                                                # Format each answer in its own <li> line
+                                                color = "text-green-700" if q.get("is_correct") else "text-red-700"
+                                                user_ans_fmt = f"<ul class='list {color}'>"
+                                                for ans in q.get("user_ans"):
+                                                    user_ans_fmt += f"<li>{ans.strip()}</li>"
+                                                user_ans_fmt += "</ul>"
+                                            else:
+                                                sentence = " ".join(s.strip() for s in q["user_ans"])
+                                                color = "text-green-700" if q.get("is_correct") else "text-red-700"
+                                                user_ans_fmt = f"<span class='{color}'>{sentence}</span>"
                                             
                                         elif type(q.get("user_ans")[0]) == dict:
                                             user_ans_fmt = ""
@@ -2813,7 +2821,7 @@ def detail_stu_mod_assess(request, pk, inst):
                                         q["user_ans_fmt"] = user_ans_fmt
                                 question = q.get("question", "")
                                 if question and ("$blank$" in question or "$select$" in question):
-                                    q["question_fmt"] = question.replace("$blank$", "____________").replace("$select$", "__________")
+                                    q["question_fmt"] = question.replace("$blank$", "__________").replace("$select$", "__________")
                                 elif question:
                                     q["question_fmt"] = question
                                 else:
