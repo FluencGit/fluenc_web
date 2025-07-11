@@ -30,8 +30,10 @@ from .models import (
     ModTmplUpload,
     ModTmplUploadFile,
     ModTmplDownloadHist,
+    ModQues
 )
 from .serializers import ModTmplSerializer
+import random
 
 import logging
 
@@ -497,6 +499,7 @@ def modtmpl_detail(request, pk):
     stu = Student.objects.get(user=request.user)
     inst = stu.institution
 
+
     inst_mod_qs = InstModMap.objects.filter(institution=inst)
     if not inst_mod_qs:
         pass
@@ -528,6 +531,57 @@ def modtmpl_detail(request, pk):
     if 'assess' in tmpl_data['tmpl']:
         tmpl_data['tmpl']['assess']['pass_weightage'] = module_pass_percent
     # e197b8c3f5eabe2a
+    try:
+        mods = ModQues.objects.get(uniq_id=pk)
+        mods_data = mods.data
+        sections = tmpl_data["tmpl"]["assess"]["sections"]
+        
+        for section in sections:
+            section_type =  section.get("type").strip()
+            
+            if section_type == "radiobox_checkbox_q_a":
+                mod_questions = mods_data.get("radiobox_checkbox_q_a")
+            elif section_type == "speak_now":
+                mod_questions = mods_data.get("speak_now")
+            elif section_type == "multiple_choice_q_a":
+                mod_questions = mods_data.get("multiple_choice_q_a")
+            elif section_type == "rearrange-sentence":
+                mod_questions = mods_data.get("rearrange-sentence")
+            elif section_type == "listen_and_answer_questions":
+                mod_questions = mods_data.get("listen_and_answer_questions")
+            elif section_type == "fill_in_blanks_ans":
+                mod_questions = mods_data.get("fill_in_blanks_ans")
+            elif section_type == "form_story":
+                mod_questions = mods_data.get("form_story")
+            elif section_type == "read-write-corrected-version":
+                mod_questions = mods_data.get("read-write-corrected-version")
+            elif section_type == "speaking-on-a-topic":
+                mod_questions = mods_data.get("speaking-on-a-topic")
+            elif section_type == "fill_in_blanks_match_ans":
+                mod_questions = mods_data.get("fill_in_blanks_match_ans")
+            elif section_type == "q_ans_drop_down":
+                mod_questions = mods_data.get("q_ans_drop_down")
+            elif section_type == "form_story_using_words":
+                mod_questions = mods_data.get("form_story_using_words")
+            
+            
+            try:
+                if ( section_type == "radiobox_checkbox_q_a"  or section_type == "multiple_choice_q_a" ) and mod_questions:
+                   for chunk_index,chunk in enumerate(section.get("chunks")):
+                       mod_q = random.choice(mod_questions[chunk_index])
+                       section["chunks"][chunk_index] = mod_q                                       
+                else:
+                    if mod_questions:
+                        mod_q = random.choice(mod_questions)
+                        section["chunks"]= mod_q["chunks"]
+            except Exception as e:
+                print("Dynamic questions are not needed for the type: ",section_type)
+    except ModQues.DoesNotExist:
+        print(f"Dynamic questions for the {pk} has not implemented")            
+    except Exception as e:
+        print("error: ",e)
     return Response(tmpl_data)
     # serializer = ModTmplSerializer(tmpl)
     # return Response(serializer.data)
+
+
