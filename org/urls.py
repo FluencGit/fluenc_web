@@ -178,6 +178,7 @@ urlpatterns = [
         views.detail_stu_mod_assess,
         name="detail_stu_mod_assess",
     ),
+    path("ajax/filter-mod-assess/", views.filter_mod_assess_ajax, name="filter_mod_assess_ajax"),
     path(
         "inst/<int:inst>/stu/<int:pk>/topic_assess/",
         views.detail_stu_topic_assess,

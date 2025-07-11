@@ -2578,6 +2578,64 @@ def detail_stu_topic_prog(request, pk, inst):
     }
     return render(request, "org/detail_stu_topic_prog.html", context)
 
+class ModAssessFilterForm(forms.Form):
+    mod_uniq_id = forms.ChoiceField(
+        required=False,
+        label="Module Unique ID",
+        choices=[],
+        widget=forms.Select(attrs={'class': 'form-control'})
+    )
+    assignment_status = forms.ChoiceField(
+        required=False,
+        label="Assignment Status",
+        choices=[],
+        widget=forms.Select(attrs={'class': 'form-control'})
+    )
+
+    def __init__(self, *args, mod_uniq_id_choices=None, status_choices=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['mod_uniq_id'].choices = [('', 'All')] + [(val, val) for val in (mod_uniq_id_choices or [])]
+        self.fields['assignment_status'].choices = [('', 'All')] + [(val, val.capitalize()) for val in (status_choices or [])]
+
+def filter_mod_assess_ajax(request):
+    mod_uniq_id = request.GET.get("mod_uniq_id")
+    assignment_status = request.GET.get("assignmentStatus")
+    student_id = request.GET.get("student_id")
+
+    try:
+        student = Student.objects.get(id=student_id)
+
+        prepare, project = specs.process([
+            {
+                "mod_assess": [
+                    specs.pairs.order_by("uniq_id"),
+                    "uniq_id",
+                    "assess_uniq_id",
+                    "answer",
+                    "is_correct",
+                    "assess",
+                    "score",
+                    "percentage",
+                ]
+            }
+        ])
+        mod_assess_data = prepare(Student.objects.filter(id=student_id))
+        student_data = project(mod_assess_data[0])
+        filtered_assessments = []
+
+        for m in student_data.get("mod_assess", []):
+            assess = m.get("assess", {})
+            if (
+                m.get("uniq_id") and
+                assess.get("assignmentStatus") == assignment_status and
+                assess.get("mod_uniq_id") == mod_uniq_id
+            ):
+                filtered_assessments.append(m)
+
+        return JsonResponse({"filtered_mod_assess": filtered_assessments})
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
+
 
 @permission_required("org.view_institution", raise_exception=True)
 @login_required
@@ -2587,6 +2645,7 @@ def detail_stu_mod_assess(request, pk, inst):
         raise PermissionDenied
 
     inst_obj = Institution.objects.get(pk=inst)
+    pass_percent_obj = PassPercent.objects.get(institution_id=inst)
     spec = [
         "id",
         "full_name",
@@ -2724,33 +2783,73 @@ def detail_stu_mod_assess(request, pk, inst):
                                 if q.get("user_ans"):
                                     if type(q.get("user_ans")) == list:
                                         if type(q.get("user_ans")[0]) == str:
-                                            user_ans_fmt = " ".join(
-                                                q.get("user_ans", [])
-                                            )
+                                            # user_ans_fmt = " ".join(
+                                            #     q.get("user_ans", [])
+                                            # )
+                                            if q.get("multiple_ans"):
+                                                # Format each answer in its own <li> line
+                                                color = "text-green-700" if q.get("is_correct") else "text-red-700"
+                                                user_ans_fmt = f"<ul class='list {color}'>"
+                                                for ans in q.get("user_ans"):
+                                                    user_ans_fmt += f"<li>{ans.strip()}</li>"
+                                                user_ans_fmt += "</ul>"
+                                            else:
+                                                sentence = " ".join(s.strip() for s in q["user_ans"])
+                                                color = "text-green-700" if q.get("is_correct") else "text-red-700"
+                                                user_ans_fmt = f"<span class='{color}'>{sentence}</span>"
+                                            
                                         elif type(q.get("user_ans")[0]) == dict:
                                             user_ans_fmt = ""
 
-                                            for part in q.get("user_ans"):
-                                                if "value" in part:
-                                                    if "highlighted" in part:
-                                                        user_ans_fmt += "{} ".format(
-                                                            part.get("value", "")
-                                                        )
-
+                                            if q.get("is_correct") is True:
+                                                # Join the bold answer (it's already HTML formatted)
+                                                user_ans_fmt = q.get("bold_ans")[0]
+                                            else:
+                                                # Highlight incorrect parts in the user's answer
+                                                for part in q.get("user_ans"):
+                                                    word = part.get("value", "")
+                                                    if part.get("highlighted") is True:
+                                                        user_ans_fmt += "<span class='bg-yellow-200 text-red-700'>{}</span> ".format(word)
                                                     else:
-                                                        user_ans_fmt += "<span class='bg-yellow-500 text-red-500'>{}</span>".format(
-                                                            part.get("value", "")
-                                                        )
+                                                        user_ans_fmt += "{} ".format(word)
+
                                         q["user_ans_fmt"] = user_ans_fmt
+                                question = q.get("question", "")
+                                if question and ("$blank$" in question or "$select$" in question):
+                                    q["question_fmt"] = question.replace("$blank$", "__________").replace("$select$", "__________")
+                                elif question:
+                                    q["question_fmt"] = question
+                                else:
+                                    q["question_fmt"] = "" 
+
                                 if q.get("user_audio_final_url"):
                                     q["user_audio_final_url"] = q["user_audio_final_url"].split("?")[0]
+    
+    mod_uniq_ids = set()
+    for m_assess in student.get("mod_assess", []):
+        # finding uniq mod id's
+        mod_id = m_assess.get("uniq_id")
+        if mod_id:
+            mod_uniq_ids.add(mod_id)
+        
+        # extracting module numbers
+        if mod_id:
+            modNum = ''.join(re.findall(r'\d+', str(mod_id)))
+            if modNum.isdigit():
+                m_assess["ModuleNum"] = f"Module {modNum}"
+            else:
+                m_assess["ModuleNum"] = f"Final Assessment"
+            
+
 
     context = {
         "student": student,
         "fas_score": fas_score,
         "fas_mod_uniq_id": fas_mod_uniq_id,
         # "mod_assess": mod_assess,
+        "mod_uniq_ids": sorted(mod_uniq_ids),
         "inst_obj": inst_obj,
+        "inst_passPercent_obj":pass_percent_obj,
         "curr_tab": "detail_stu_mod_assess",
     }
     return render(request, "org/detail_stu_mod_assess.html", context)
