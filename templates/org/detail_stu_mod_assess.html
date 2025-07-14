@@ -407,6 +407,7 @@
     clearFiltersBtn.addEventListener("click", function () {
       modSelect.value = "";
       statusSelect.value = "";
+      resultDiv.innerHTML = "";
       cards.forEach(card => (card.style.display = "block"));
     });
   });
