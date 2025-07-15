@@ -1489,7 +1489,7 @@ LEMONFOX_API_URL = os.getenv("LEMONFOX_API_URL")
 LEMONFOX_API_KEY = os.getenv("LEMONFOX_API_KEY")
 
 @api_view(["GET", "POST"])
-@parser_classes([FormParser, MultiPartParser])
+@parser_classes([FormParser, MultiPartParser])       
 def student_audio_transcription(request):
     student = Student.objects.get(user=request.user)
 
@@ -1553,7 +1553,7 @@ def student_audio_transcription(request):
         else:
             logger.error(serializer.errors)
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-        
+               
 # single api by loading the model in our server
 # @api_view(["GET", "POST"])
 # @parser_classes([FormParser, MultiPartParser])

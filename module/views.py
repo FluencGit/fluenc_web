@@ -536,7 +536,7 @@ def modtmpl_detail(request, pk):
         mods_data = mods.data
         sections = tmpl_data["tmpl"]["assess"]["sections"]
         
-        for section in sections:
+        for ind,section in enumerate(sections):
             section_type =  section.get("type").strip()
             
             if section_type == "radiobox_checkbox_q_a":
@@ -569,7 +569,10 @@ def modtmpl_detail(request, pk):
                 if ( section_type == "radiobox_checkbox_q_a"  or section_type == "multiple_choice_q_a" ) and mod_questions:
                    for chunk_index,chunk in enumerate(section.get("chunks")):
                        mod_q = random.choice(mod_questions[chunk_index])
-                       section["chunks"][chunk_index] = mod_q                                       
+                       section["chunks"][chunk_index] = mod_q   
+                elif section_type == "fill_in_blanks_ans" and mod_questions:  
+                    mod_q = random.choice(mod_questions)
+                    sections[ind] = mod_q                           
                 else:
                     if mod_questions:
                         mod_q = random.choice(mod_questions)
