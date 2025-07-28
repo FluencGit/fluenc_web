@@ -10544,7 +10544,7 @@ def arrayCorrection(instruction,array):
                 For each item, determine:
                 {instruction}
 
-                Return ONLY a JSON array of boolean values where each element is true ONLY if the corresponding item meets ALL criteria specified above, otherwise false.
+                Return ONLY a JSON array of boolean values where each element is true ONLY if the corresponding item meets ALL criteria specified above, otherwise false.Do NOT provide any explanation.
 
                 Example desired output format: [true, false, ...]
                 {{
@@ -10554,6 +10554,55 @@ def arrayCorrection(instruction,array):
                 }}
                 """
     return correction_prompt
+
+
+from anthropic._exceptions import APIStatusError, RateLimitError, APIConnectionError
+import random
+
+def safe_claude_call(client, prompt, system_msg, max_tokens=500):
+    max_retries = 3
+    attempt = 0
+    while attempt < max_retries:
+        try:
+            attempt += 1
+            # print(f"Using model: Claude Sonnet (Attempt {attempt})")
+            response = client.messages.create(
+                model="claude-3-5-sonnet-20240620",
+                max_tokens=max_tokens,
+                temperature=0,
+                system=system_msg,
+                messages=[{"role": "user", "content": prompt}]
+            )
+            return response
+        except (APIStatusError, RateLimitError, APIConnectionError) as e:
+            status = getattr(e, 'status_code', None)
+            if status == 429:
+                # Retry only on 429 (Too Many Requests)
+                if attempt < max_retries:
+                    wait_time = (2 ** min(attempt, 6)) + random.uniform(0.5, 1.5)
+                    # print(f"Retryable error 429. Waiting {wait_time:.2f}s before retry...")
+                    time.sleep(wait_time)
+                else:
+                    print(f"Sonnet failed after {max_retries} retries due to 429. Falling back to Haiku.")
+                    break 
+            else:
+                break  # exit retry loop and fallback
+                
+        except Exception as unknown_error:
+            print("Unknown error:", str(unknown_error))
+            raise unknown_error
+    try:
+        return client.messages.create(
+            model="claude-3-5-haiku-20241022",
+            max_tokens=max_tokens,
+            temperature=0,
+            system=system_msg,
+            messages=[{"role": "user", "content": prompt}]
+        )
+    except Exception as fallback_error:
+        print("Fallback to Haiku failed as well:", str(fallback_error))
+        raise fallback_error
+
 # Load API key from environment variables
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 import anthropic
@@ -10584,12 +10633,19 @@ def analyze_text(request):
                             Text: "{s}"
                             Respond ONLY with "Relevant" or "Not Relevant". No extra explanation.
                             """
-                            relevance_response = client.messages.create(
-                                model="claude-3-5-sonnet-20240620",
-                                max_tokens=100,
-                                temperature=0,
-                                system="Strictly respond with 'Relevant' or 'Not Relevant'.",
-                                messages=[{"role": "user", "content": relevance_prompt}]
+                            # relevance_response = client.messages.create(
+                            #     model="claude-3-5-sonnet-20240620",
+                            #     # model="claude-3-haiku-20240307",
+                            #     max_tokens=100,
+                            #     temperature=0,
+                            #     system="Strictly respond with 'Relevant' or 'Not Relevant'.",
+                            #     messages=[{"role": "user", "content": relevance_prompt}]
+                            # )
+                            relevance_response = safe_claude_call(
+                                client,
+                                relevance_prompt.strip(),
+                                system_msg="Strictly respond with 'Relevant' or 'Not Relevant'.",
+                                max_tokens=100
                             )
                             result_text = relevance_response.content[0].text.strip().lower()
                             results.append(result_text == "relevant")
@@ -10616,12 +10672,19 @@ def analyze_text(request):
                 Sentence: "{input_sentence}"
                 Respond ONLY with "Relevant" or "Not Relevant". Do NOT provide any explanation.
                 """
-                relevance_response = client.messages.create(
-                    model="claude-3-5-sonnet-20240620",
-                    max_tokens=100,
-                    temperature=0,
-                    system="Determine relevance with precision. Reply ONLY with 'Relevant' or 'Not Relevant'.",
-                    messages=[{"role": "user", "content": relevance_prompt}]
+                # relevance_response = client.messages.create(
+                #     model="claude-3-5-sonnet-20240620",
+                #     # model="claude-3-haiku-20240307",
+                #     max_tokens=100,
+                #     temperature=0,
+                #     system="Determine relevance with precision. Reply ONLY with 'Relevant' or 'Not Relevant'.",
+                #     messages=[{"role": "user", "content": relevance_prompt}]
+                # )
+                relevance_response = safe_claude_call(
+                    client,
+                    relevance_prompt.strip(),
+                    system_msg="Determine relevance with precision. Reply ONLY with 'Relevant' or 'Not Relevant'.",
+                    max_tokens=100
                 )
                 relevance_result = relevance_response.content[0].text.strip()
                 if relevance_result.lower() == "not relevant":
@@ -10629,12 +10692,19 @@ def analyze_text(request):
                 # Step 2: Correct Sentence with Highlighted Words
                 correction_prompt = grammar_correction(input_sentence)
 
-            correction_response = client.messages.create(
-                model="claude-3-5-sonnet-20240620",
-                max_tokens=1000,
-                temperature=0,
-                system="You are a precise and formal English vocabulary corrector. STRICTLY return JSON.",
-                messages=[{"role": "user", "content": correction_prompt}]
+            # correction_response = client.messages.create(
+            #     model="claude-3-5-sonnet-20240620",
+            #     # model="claude-3-haiku-20240307",
+            #     max_tokens=1000,
+            #     temperature=0,
+            #     system="You are a precise and formal English vocabulary corrector. STRICTLY return JSON.",
+            #     messages=[{"role": "user", "content": correction_prompt}]
+            # )
+            correction_response = safe_claude_call(
+                client,
+                correction_prompt.strip(),
+                system_msg="You are a precise and formal English vocabulary corrector. STRICTLY return JSON.",
+                max_tokens=1000
             )
             raw_response = correction_response.content[0].text.strip()
             try:
