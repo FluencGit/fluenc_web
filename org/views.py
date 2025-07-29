@@ -123,6 +123,7 @@ from .serializers import (
     UpdatePaymentSerializer,
     ManualSerializer,
     CourseSummSerializer,
+    CourseOverviewSerializer,
     devicetoken,
 )
 
@@ -203,6 +204,15 @@ def course_summ(request):
     serializer = CourseSummSerializer(qs.first())
     return Response(serializer.data)
 
+@api_view(["GET"])
+def course_overview(request):
+    qs = Manual.objects.all()
+
+    if not qs:
+        return Response(status=status.HTTP_404_NOT_FOUND)
+
+    serializer = CourseOverviewSerializer(qs.first())
+    return Response(serializer.data)
 
 # used
 @api_view(["GET", "POST"])
