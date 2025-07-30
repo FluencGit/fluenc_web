@@ -271,5 +271,4 @@ urlpatterns = [
     path("verify_qrcode_payment/", views.verify_qrcode_payment, name="verify_qrcode_payment"),
     path("close_qrcode/", views.close_qrcode, name="close_qrcode"),
     path("claude_ai_analyze_text/", views.analyze_text, name="analyze_text"),
-    # path("gpt_ai_analyze_text/", views.analyze_text_gpt, name="analyze_text_gpt"),
 ]
