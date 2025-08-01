@@ -423,6 +423,7 @@ class HostAdm(TimeStampedModel):
 class Manual(TimeStampedModel):
     user_manual = models.FileField(upload_to="manuals/")
     course_summary = models.FileField(upload_to="summary/", blank=True, null=True)
+    course_overview = models.FileField(upload_to="overview/", blank=True, null=True)
 
     history = HistoricalRecords()
 

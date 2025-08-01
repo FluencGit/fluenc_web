@@ -32,6 +32,11 @@ class CourseSummSerializer(serializers.ModelSerializer):
         model = Manual
         fields = ["course_summary"]
 
+class CourseOverviewSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Manual
+        fields = ["course_overview"]
+
 
 class StuModTopicProgSerializer(serializers.ModelSerializer):
     student = serializers.SlugRelatedField(read_only=True, slug_field="roll_no")
