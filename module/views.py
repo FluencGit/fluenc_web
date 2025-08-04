@@ -563,6 +563,12 @@ def modtmpl_detail(request, pk):
                 mod_questions = mods_data.get("q_ans_drop_down")
             elif section_type == "form_story_using_words":
                 mod_questions = mods_data.get("form_story_using_words")
+            elif section_type == "listen_ans_q":
+                mod_questions = mods_data.get("listen_ans_q")
+            elif section_type == "listen_ans_q_na":
+                mod_questions = mods_data.get("listen_ans_q_na")
+            elif section_type == "form_sentence_using_modal_qus":
+                mod_questions = mods_data.get("form_sentence_using_modal_qus")
             
             
             try:
