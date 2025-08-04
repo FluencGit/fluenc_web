@@ -691,27 +691,8 @@ def student_convertaudiototext(request):
 #         raise e
 
 #     return Response(result)
-# def isEnglish(s):
-#     return s.isascii()
-
-# from langdetect import detect
-# def isEnglish(text):
-#     try:
-#         lang = detect(text)
-#         print(f"Detected language: {lang}")
-#         return lang == "en"
-#     except Exception as e:
-#         logger.exception(
-#             f"error finding the language of the text - {text}"
-#         )
-#         raise e
-
-import langid
-
-def isEnglish(text):
-    lang, prob = langid.classify(text)
-    print(f"Detected language: {lang} with probability {prob}")
-    return lang == "en"
+def isEnglish(s):
+    return s.isascii()
 
 
 # obsolete
@@ -1544,23 +1525,19 @@ def student_audio_transcription(request):
                     LEMONFOX_API_URL,
                     headers=headers,
                     files={"file": ("audio.aac", audio_stream, "audio/aac")},
-                    data={
-                        "language": "english",  
-                        "prompt": "Welcome to our talk. Heute geht es um ein wichtiges Thema. Gracias por venir.e roju oka mukyamaina amsanni charchinchabotunnam."
-                    },
+                    data={"language": "english"},
                     timeout=120,
                 )
 
                 if response.status_code == 200:
                     transcription_result = response.json()
                     transcription_text = transcription_result.get("text", "").strip()
-                    # print(transcription_result,"transcription_result")
 
                     # Validate transcription language
                     if isEnglish(transcription_text):
                         transcription_text = re.sub(r"(\.{1,5})", ".", transcription_text)
                     else:
-                        return Response({"error": "Speak English only"}, status=400)
+                        transcription_text = ""
                 else:
                     logger.error(f"LemonFox API Error: {response.status_code} {response.text}")
                     return Response({"error": "Transcription failed via API"}, status=500)
