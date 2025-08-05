@@ -535,6 +535,9 @@ def modtmpl_detail(request, pk):
         mods = ModQues.objects.get(uniq_id=pk)
         mods_data = mods.data
         sections = tmpl_data["tmpl"]["assess"]["sections"]
+
+        picture_narration_index = 0
+        pictures_data = None
         
         for ind,section in enumerate(sections):
             section_type =  section.get("type").strip()
@@ -569,6 +572,8 @@ def modtmpl_detail(request, pk):
                 mod_questions = mods_data.get("listen_ans_q_na")
             elif section_type == "form_sentence_using_modal_qus":
                 mod_questions = mods_data.get("form_sentence_using_modal_qus")
+            elif section_type == "picture_narration":
+                mod_questions = mods_data.get("picture_narration")
             
             
             try:
@@ -578,7 +583,15 @@ def modtmpl_detail(request, pk):
                        section["chunks"][chunk_index] = mod_q   
                 elif section_type == "fill_in_blanks_ans" and mod_questions:  
                     mod_q = random.choice(mod_questions)
-                    sections[ind] = mod_q                           
+                    sections[ind] = mod_q     
+                elif section_type == "picture_narration" and mod_questions:
+                    if picture_narration_index == 0:
+                        mod_q = random.choice(mod_questions)
+                        pictures_data = mod_q
+                        section["chunks"] = pictures_data[0]["chunks"]
+                        picture_narration_index +=1
+                    else:
+                        section["chunks"] = pictures_data[1]["chunks"]                   
                 else:
                     if mod_questions:
                         mod_q = random.choice(mod_questions)
