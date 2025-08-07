@@ -10571,11 +10571,9 @@ import random
 
 def safe_claude_call(client, prompt, system_msg, max_tokens=500):
     max_retries = 3
-    attempt = 0
-    while attempt < max_retries:
+    
+    for attempt in range(max_retries):
         try:
-            attempt += 1
-            # print(f"Using model: Claude Sonnet (Attempt {attempt})")
             response = client.messages.create(
                 model="claude-3-5-sonnet-20240620",
                 max_tokens=max_tokens,
@@ -10583,6 +10581,7 @@ def safe_claude_call(client, prompt, system_msg, max_tokens=500):
                 system=system_msg,
                 messages=[{"role": "user", "content": prompt}]
             )
+            # print("sonnet-success")
             return response
         except (APIStatusError, RateLimitError, APIConnectionError) as e:
             status = getattr(e, 'status_code', None)
@@ -10596,22 +10595,33 @@ def safe_claude_call(client, prompt, system_msg, max_tokens=500):
                     print(f"Sonnet failed after {max_retries} retries due to 429. Falling back to Haiku.")
                     break 
             else:
+                # print("Falling back to haiku")
                 break  # exit retry loop and fallback
                 
         except Exception as unknown_error:
             print("Unknown error:", str(unknown_error))
-            raise unknown_error
-    try:
-        return client.messages.create(
-            model="claude-3-5-haiku-20241022",
-            max_tokens=max_tokens,
-            temperature=0,
-            system=system_msg,
-            messages=[{"role": "user", "content": prompt}]
-        )
-    except Exception as fallback_error:
-        print("Fallback to Haiku failed as well:", str(fallback_error))
-        raise fallback_error
+            break
+    
+    for attempt in range(max_retries):
+        try:
+            response = client.messages.create(
+                model="claude-3-5-haiku-20241022",
+                max_tokens=max_tokens,
+                temperature=0,
+                system=system_msg,
+                messages=[{"role": "user", "content": prompt}]
+            )
+            # print("haiku-success")
+            return response
+        except Exception as e:
+            logger.error({"error": str(e)})
+            if attempt < max_retries:
+                wait_time = (2 ** min(attempt, 6)) + random.uniform(0.5, 1.5)
+                time.sleep(wait_time)
+            else :
+                # print(f"Haiku failed after {max_retries} retries. Returning error response.")
+                return JsonResponse({"error": "Retry after a minute"}, status=500, headers={"Retry-After": "60"})
+
 
 # Load API key from environment variables
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
