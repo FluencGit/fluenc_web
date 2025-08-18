@@ -10515,7 +10515,7 @@ def safe_claude_call(client, prompt, system_msg, max_tokens=500):
             return response
         except Exception as e:
             logger.error({"error": str(e)})
-            if attempt < max_retries:
+            if attempt < max_retries-1:
                 wait_time = (2 ** min(attempt, 6)) + random.uniform(0.5, 1.5)
                 time.sleep(wait_time)
             else :
@@ -10567,6 +10567,8 @@ def analyze_text(request):
                                 system_msg="Strictly respond with 'Relevant' or 'Not Relevant'.",
                                 max_tokens=100
                             )
+                            if isinstance(relevance_response, JsonResponse):
+                                return relevance_response 
                             result_text = relevance_response.content[0].text.strip().lower()
                             results.append(result_text == "relevant")
                             if result_text != "relevant":
@@ -10606,6 +10608,8 @@ def analyze_text(request):
                     system_msg="Determine relevance with precision. Reply ONLY with 'Relevant' or 'Not Relevant'.",
                     max_tokens=100
                 )
+                if isinstance(relevance_response, JsonResponse):
+                    return relevance_response 
                 relevance_result = relevance_response.content[0].text.strip()
                 if relevance_result.lower() == "not relevant":
                     return JsonResponse({"success": False, "message": "The input sentence is not relevant to the topic."})
@@ -10626,6 +10630,8 @@ def analyze_text(request):
                 system_msg="You are a precise and formal English vocabulary corrector. STRICTLY return JSON.",
                 max_tokens=1000
             )
+            if isinstance(correction_response, JsonResponse):
+                return correction_response 
             raw_response = correction_response.content[0].text.strip()
             try:
                 corrections = json.loads(raw_response)
