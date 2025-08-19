@@ -27,6 +27,7 @@ urlpatterns = [
     path("terms/", views.terms),
     path("manual/", views.manual_detail),
     path("course_summ/", views.course_summ),
+    path("course_overview/", views.course_overview),
     path("student/", views.student_detail),
     path("stumodtopicprog/", views.stumodtopicprog_list),
     path("stumodprog/", views.stumodprog_list),
