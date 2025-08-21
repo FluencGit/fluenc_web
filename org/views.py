@@ -10575,7 +10575,7 @@ def safe_claude_call(client, prompt, system_msg, max_tokens=500):
     for attempt in range(max_retries):
         try:
             response = client.messages.create(
-                model="claude-3-5-sonnet-20240620",
+                model="claude-3-5-sonnet-20241022",
                 max_tokens=max_tokens,
                 temperature=0,
                 system=system_msg,
