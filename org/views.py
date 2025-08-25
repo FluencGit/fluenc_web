@@ -10544,7 +10544,7 @@ def grammar_correction(input_sentence):
                 }}
                 Here is the input text:
                 "{input_sentence}"
-                Ensure the response is **valid JSON format** with no extra text.
+                Ensure the response is **valid JSON format** ,Do NOT provide any explanation.
                 """
     return correction_prompt
 def arrayCorrection(instruction,array):
@@ -10575,7 +10575,10 @@ def safe_claude_call(client, prompt, system_msg, max_tokens=500):
     for attempt in range(max_retries):
         try:
             response = client.messages.create(
-                model="claude-3-5-sonnet-20241022",
+                # model="claude-3-5-sonnet-20240620", #response time good- 7s,performance-good -> NO deprecated
+                # model="claude-3-5-sonnet-20241022",  #response time bad- 17s , performance-good  -> No
+                # model = "claude-3-7-sonnet-20250219", #response time good- 7s,performance-good, compare to other models less tokens-No
+                model = "claude-sonnet-4-20250514", #response time good-8s,performance-good -> Better
                 max_tokens=max_tokens,
                 temperature=0,
                 system=system_msg,
@@ -10734,6 +10737,21 @@ def analyze_text(request):
                 return correction_response 
             raw_response = correction_response.content[0].text.strip()
             try:
+                if raw_response.startswith("```"):
+                    # Remove starting and ending triple backticks and any language tag
+                    raw_response = raw_response.strip('`')
+                    # If "json" is present at the start after removing backticks
+                    if raw_response.lower().startswith("json"):
+                        raw_response = raw_response[4:].strip()
+
+                # Optionally, ensure only the JSON object remains
+                # Find the first '{' and last '}'
+                start_idx = raw_response.find('{')
+                end_idx = raw_response.rfind('}')
+                if start_idx != -1 and end_idx != -1:
+                    raw_response = raw_response[start_idx:end_idx+1]
+
+                # Now safely parse
                 corrections = json.loads(raw_response)
             except json.JSONDecodeError:
                 return JsonResponse({"success": False, "error": "Claude AI returned an invalid JSON response."}, status=500)
