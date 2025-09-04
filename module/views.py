@@ -538,6 +538,8 @@ def modtmpl_detail(request, pk):
 
         picture_narration_index = 0
         pictures_data = None
+
+        chunk_index = 0
         
         for ind,section in enumerate(sections):
             section_type =  section.get("type").strip()
@@ -574,6 +576,8 @@ def modtmpl_detail(request, pk):
                 mod_questions = mods_data.get("form_sentence_using_modal_qus")
             elif section_type == "picture_narration":
                 mod_questions = mods_data.get("picture_narration")
+            elif section_type == "write_qus":
+                mod_questions = mods_data.get("write_qus")
             
             
             try:
@@ -591,7 +595,24 @@ def modtmpl_detail(request, pk):
                         section["chunks"] = pictures_data[0]["chunks"]
                         picture_narration_index +=1
                     else:
-                        section["chunks"] = pictures_data[1]["chunks"]                   
+                        section["chunks"] = pictures_data[1]["chunks"]    
+                elif section_type == "q_ans_drop_down" and mod_questions:
+                    section_title = section.get("title").strip()
+                    if section_title == "Read and Write" and chunk_index < 3 and [isinstance(mod_questions[i],list) for i in range(len(mod_questions))]:
+                        mod_q = random.choice(mod_questions[chunk_index])
+                        section["chunks"] = mod_q.get("chunks",[])
+                        chunk_index +=1
+                    elif section_title == "Read and write":
+                        mod_q = random.choice(mod_questions)
+                        section["chunks"] = mod_q["chunks"]
+                    elif section_title == "Vocabulary" and chunk_index >=3:
+                        mod_q = random.choice(mod_questions[chunk_index])
+                        section["chunks"] = mod_q.get("chunks",[])
+                        chunk_index +=1
+                elif section_type == "write_qus" and mod_questions:
+                    mod_q = random.choice(mod_questions)
+                    sections[ind] = mod_q
+                                    
                 else:
                     if mod_questions:
                         mod_q = random.choice(mod_questions)
@@ -605,5 +626,3 @@ def modtmpl_detail(request, pk):
     return Response(tmpl_data)
     # serializer = ModTmplSerializer(tmpl)
     # return Response(serializer.data)
-
-
