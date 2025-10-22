@@ -598,16 +598,16 @@ def modtmpl_detail(request, pk):
                         section["chunks"] = pictures_data[1]["chunks"]    
                 elif section_type == "q_ans_drop_down" and mod_questions:
                     section_title = section.get("title").strip()
-                    if section_title == "Read and Write" and chunk_index < 3 and [isinstance(mod_questions[i],list) for i in range(len(mod_questions))]:
+                    if section_title == "Read and Write" and chunk_index < 3 and [isinstance(mod_questions[i],list) for i in range(len(mod_questions))]: #multiple q_ans_drop_down sections espicially for final assessment 1st three sectios
                         mod_q = random.choice(mod_questions[chunk_index])
                         section["chunks"] = mod_q.get("chunks",[])
                         chunk_index +=1
-                    elif section_title == "Read and write":
+                    elif section_title == "Read and write":  #individual q_ans_drop_down sections
                         mod_q = random.choice(mod_questions)
                         section["chunks"] = mod_q["chunks"]
-                    elif section_title == "Vocabulary" and chunk_index >=3:
+                    elif section_title == "Vocabulary" and chunk_index >=3: #multiple q_ans_drop_down sections espicially for final assessment last two sectios
                         mod_q = random.choice(mod_questions[chunk_index])
-                        section["chunks"] = mod_q.get("chunks",[])
+                        sections[ind] = mod_q
                         chunk_index +=1
                 elif section_type == "write_qus" and mod_questions:
                     mod_q = random.choice(mod_questions)
