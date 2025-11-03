@@ -304,7 +304,7 @@ def stumodassess_list(request):
         progs = StuModAssess.objects.filter(
             student=student, uniq_id=uniq_id, assess_uniq_id=assess_uniq_id
         ).order_by("-created")
-        success_progs = [prog for prog in progs if prog.assess.get("assignmentStatus") == "success" or "assignmentStatus" not in prog.assess] 
+        success_progs = [prog for prog in progs if prog.assess.get("alreadytaken") is True ]  
         serializer = StuModAssessSerializer(success_progs, many=True)
         return Response(serializer.data)
 
