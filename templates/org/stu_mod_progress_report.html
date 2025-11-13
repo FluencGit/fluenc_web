@@ -1,0 +1,137 @@
+{% extends "org/base.html" %}
+
+
+
+{% block content %}
+
+  {% include "org/_tab_reports.html" %}
+
+  {% include "org/_non_fld_err.html" with form_non_fld_errors=form.non_field_errors %}
+
+  <form action="" method="post" novalidate>
+
+    {% csrf_token %}
+    <div class="p-3">
+      <div>{{ form.Select_columns }}</div>
+      <div class="grid grid-cols-1 md:w-full gap-4 mt-2 mb-5">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+          {{ form.date_filter }} 
+          {{ form.year_of_study }}
+          {{ form.select_institution }}
+          {{ form.select_domain }}
+          {{ form.select_department }}
+          <!-- {% include "org/_fld.html" with fld=form.students %} -->
+
+        </div>
+      </div>
+
+      <div class="flex middle items-center gap-6 mb-4 mt-2">
+        <div class="mb-1">
+          <label class="font-medium">Student Status:</label>
+          <div class="flex items-center gap-4 ">
+
+            <!-- First group: Active / Inactive -->
+            <div class="flex items-center gap-4">
+              {% for value, label in form.status_filter1.field.choices %}
+                <label class="flex items-center gap-1">
+                  <input type="radio" name="{{ form.status_filter1.name }}" value="{{ value }}" 
+                        {% if form.status_filter1.value == value %}checked{% endif %} 
+                        class="h-4 w-4">
+                  {{ label }}
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        <!-- Vertical line separator -->
+        <div class="w-px h-6 bg-gray-400 mx-2"></div>
+        <div class="mb-1">
+            <label class="font-medium">Subscription Status:</label>
+            <!-- Second group: Expired / Not Expired / All -->
+            <div class="flex items-center gap-4">
+              {% for value, label in form.status_filter2.field.choices %}
+                <label class="flex items-center gap-1">
+                  <input type="radio" name="{{ form.status_filter2.name }}" value="{{ value }}" 
+                        {% if form.status_filter2.value == value %}checked{% endif %} 
+                        class="h-4 w-4">
+                  {{ label }}
+                </label>
+              {% endfor %}
+            </div>
+        </div>
+      </div>
+
+      <input type="submit" name="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800" value="Apply Filters">
+      <input type="submit" name="submit" class="focus:outline-none text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2" value="Clear Filters">
+      <input type="submit" name="submit" class="focus:outline-none text-white bg-green-500 hover:bg-green-500 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:focus:ring-green-900" value="Download CSV">
+      <input type="submit" name="submit" class="focus:outline-none text-white bg-yellow-500 hover:bg-yellow-600 focus:ring-4 focus:ring-yellow-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2" value="Export PDF">
+    </div>
+  </form>
+
+  <!-- <div class="relative overflow-x-auto">
+    <table class="border border-collapse">
+      <thead>
+        <tr>
+          <th class="border border-collapse">Institution</th>
+          {% for mod in uniq_mods  %}
+            <td class="border border-collapse">{{mod|upper}}</td>
+          {% endfor %}
+        </tr>
+
+      </thead>
+      <tbody>
+
+        {% for score in scores  %}
+          <tr>
+            <td class="border border-collapse">{{score.title}}</td>
+
+            {% for s in  score.reorder_scores %}
+              <td class="border border-collapse"> {% if s.count > 0 %}
+
+                {{s.count|default_if_none:""}} {% endif %} </td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div> -->
+
+  <div class="p-3 w-full">
+    <h2 class="text-lg font-semibold mb-4">Student Module Progress Report</h2>
+    <div class="overflow-x-auto border-gray-200 rounded">
+      <table class="border border-b-2 min-w-max">
+        <thead>
+          <tr>
+            <th class="border border-gray-300 text-center px-4 py-2 whitespace-nowrap bg-gray-300">Module No.</th>
+            <th class="border border-gray-300 text-center px-4 py-2 whitespace-nowrap bg-gray-300">GTEC-06</th>
+            <th class="border border-gray-300 text-center px-20 py-2 whitespace-nowrap bg-gray-300">
+              {{ form.cleaned_data.date_filter|default:today_date }}
+            </th>
+
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in table_data %}
+            <tr class="hover:bg-gray-50 {{ row.bg_row }}">
+              {% if row.module is not none %}
+                <td class="border border-gray-300 text-center px-4 py-2 {{ row.bg_module }}"
+                    {% if row.rowspan %}rowspan="{{ row.rowspan }}"{% endif %}
+                    {% if row.colspan %}colspan="{{ row.colspan }}"{% endif %}>
+                  {{ row.module }}
+                </td>
+              {% endif %}
+
+              {% if not row.colspan %}
+                <td class="border border-gray-300 text-center px-4 py-2">{{ row.status }}</td>
+              {% endif %}
+
+              <td class="border border-gray-300 text-center px-4 py-2">{{ row.count }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+</div>
+
+
+{% endblock content %}

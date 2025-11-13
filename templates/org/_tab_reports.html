@@ -1,49 +1,49 @@
 {% load auth_extras %}
 <div class="text-sm font-medium text-center text-gray-500 border-b border-gray-200 dark:text-gray-400 dark:border-gray-700">
   <ul class="flex flex-wrap -mb-px">
+    <li class="me-2">
+      {% if curr_tab == "inactive_stu_login_report" %}
+
+        <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Student login status</a>
+      {% else %}
+
+        <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'inactive_stu_login_report'  %}" >Student login status</a>
+
+      {% endif %}
+    </li>
 
     <li class="me-2">
       {% if curr_tab == "stu_mas_report" %}
 
-        <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Student module assessment score</a>
+        <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Student Progress</a>
       {% else %}
 
-        <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'stu_mas_report'  %}" >Student module assessment score</a>
+        <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'stu_mas_report'  %}" >Student Progress</a>
 
       {% endif %}
     </li>
 
-    <li class="me-2">
-      {% if curr_tab == "stu_login_report" %}
+    <!-- <li class="me-2">
+      {% if curr_tab == "stu_mod_progress_report" %}
 
-        <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Active Student login</a>
+        <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Student Module Proress</a>
       {% else %}
 
-        <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'stu_login_report'  %}" >Active Student login</a>
+        <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'stu_mod_progress_report'  %}" >Student Module Progress</a>
 
       {% endif %}
-    </li>
-    <li class="me-2">
-      {% if curr_tab == "inactive_stu_login_report" %}
+    </li> -->
+    <!-- <li class="me-2">
+      {% if curr_tab == "stu_score_report" %}
 
-        <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Student login</a>
+        <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Student Score Report</a>
       {% else %}
 
-        <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'inactive_stu_login_report'  %}" >Student login</a>
+        <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'stu_score_report'  %}" >Student Score Report</a>
 
       {% endif %}
-    </li>
-    <li class="me-2">
-      {% if curr_tab == "stu_mod_comp_report" %}
-
-        <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Student module completion by Dept %</a>
-      {% else %}
-
-        <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'stu_mod_comp_report'  %}" >Student module completion by Dept %</a>
-
-      {% endif %}
-    </li>
-    <li class="me-2">
+    </li> -->
+    <!-- <li class="me-2">
       {% if curr_tab == "stu_mod_comp_report_dom_wise" %}
 
         <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Student module completion by Domain %</a>
@@ -52,8 +52,8 @@
         <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'stu_mod_comp_report_dom_wise'  %}" >Student module completion by Domain %</a>
 
       {% endif %}
-    </li>
-    <li class="me-2">
+    </li> -->
+    <!-- <li class="me-2">
       {% if curr_tab == "stu_mod_comp_report_inst_wise" %}
 
         <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Student module completion by Institution %</a>
@@ -62,9 +62,9 @@
         <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'stu_mod_comp_report_inst_wise'  %}" >Student module completion by Institution %</a>
 
       {% endif %}
-    </li>
+    </li> -->
 
-    <li class="me-2">
+    <!-- <li class="me-2">
       {% if curr_tab == "stu_mod_prog_report" %}
 
         <a class="inline-block p-4 text-blue-600 border-b-2 border-blue-600 rounded-t-lg active dark:text-blue-500 dark:border-blue-500" href="#" aria-current="page">Student module progress %</a>
@@ -73,7 +73,7 @@
         <a class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" href="{% url 'stu_mod_prog_report'  %}" >Student module progress %</a>
 
       {% endif %}
-    </li>
+    </li> -->
 
 
     {% if request.user|can_access_rev %}

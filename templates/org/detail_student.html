@@ -11,7 +11,8 @@
 -->
   <div class="flex flex-row-reverse">
 
-    <a class="text-blue-600 visited:text-purple-600" href="{% url 'detail_institution' pk=inst_obj.id %}">Back</a>
+    <a class="text-blue-600 visited:text-purple-600" href="{% url 'detail_institution' pk=inst_obj.id %}">Back To Institution</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+    <a class="text-blue-600 visited:text-purple-600" href="{% url 'list_students' %}">Back To Students</a>
   </div>
   {% include "org/_stu_tabs.html" with stu=student inst=inst_obj %}
 

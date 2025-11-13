@@ -78,6 +78,7 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "simple_history.middleware.HistoryRequestMiddleware",
     "org.middleware.NotifyMiddleware",
+    "org.middleware.LastActivityMiddleware",
 ]
 ROOT_URLCONF = "fluenc_web.urls"
 TEMPLATES = [

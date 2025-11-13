@@ -13,6 +13,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.css" rel="stylesheet" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.3.4/dist/css/datepicker.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.bootstrap5.css" rel="stylesheet">
 
   </head>
   <body>
@@ -112,7 +113,12 @@
 
             {% if perms.org.view_institution %}
 
-              <li class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"><a href="{% url 'stu_mas_report' %}">Reports</a></li>
+              <li class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"><a href="{% url 'list_students' %}">Students</a></li>
+            {% endif %}
+
+            {% if perms.org.view_institution %}
+
+              <li class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"><a href="{% url 'inactive_stu_login_report' %}">Reports</a></li>
             {% endif %}
 
             <li>

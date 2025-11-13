@@ -136,6 +136,31 @@ def load_students(request):
 @permission_required("notification.add_usernotification", raise_exception=True)
 @login_required
 def send_notification(request):
+    roll_ids = request.GET.getlist("roll")  # Students from chart click
+    expiry_count = request.GET.get("expiry_count")  # Optional: show count on page
+    title = request.GET.get("title", "")           # Optional: pre-fill title
+    message = request.GET.get("message", "")       # Optional: pre-fill message
+    institution_id = request.GET.get("institution_id")
+
+    initial_data = {
+        "title": title,
+        "message": message,
+    }
+    institution_ids = domain_ids = None
+
+    if roll_ids:
+        initial_students = Student.objects.filter(id__in=roll_ids)
+        initial_data["roll"] = initial_students
+
+        institution_ids = list(initial_students.values_list("institution_id", flat=True).distinct())
+        domain_ids = list(initial_students.values_list("dept__domain_id", flat=True).distinct())
+
+        # 👇 Add these so form auto-selects them
+        initial_data["institution"] = institution_ids
+        initial_data["domain"] = domain_ids
+    
+
+
     if request.method == "POST":
         institution_ids = request.POST.getlist('institution')
         domain_ids = request.POST.getlist('domain')
@@ -198,9 +223,13 @@ def send_notification(request):
             else:
                 messages.error(request, f"Failed to send notifications to {failure_count} users out of {success_count + failure_count}.")
 
-            return redirect("home")
+            if roll_ids:
+                return redirect("detail_institution", pk=institution_id )
+            else:
+                return redirect("home")
     else:
-        form = UserNotificationForm()
+        # form = UserNotificationForm()
+        form = UserNotificationForm(initial=initial_data, institution_ids=institution_ids, domain_ids=domain_ids)
     return render(request, "notification/notification.html", {"form": form})
 
 def send_firebase_notification(token, title, message, image_url=None):

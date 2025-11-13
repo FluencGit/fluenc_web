@@ -1,0 +1,360 @@
+{% extends "org/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="w-full">
+  <div class="sticky top-10 bg-white z-10 w-[79.9%]">
+    <h5 class="text-2xl font-semibold p-4">Students</h5>
+    <div class="pl-4 flex gap-4">
+      <!--Institution -->
+      <select id="institution-filter" class="border px-2 py-1 rounded w-56">
+        <option value="">All Institutions</option>
+        {% for inst in institutions %}
+          <option value="{{ inst.id }}" {% if inst.id|stringformat:"s" == selected_institution %}selected{% endif %}>
+            {{ inst.title }}
+          </option>
+        {% endfor %}
+      </select>
+
+      <!--Domain -->
+      <select id="domain-filter" class="border px-2 py-1 rounded w-56">
+        <option value="">All Domains</option>
+        {% for dom in domains %}
+          <option value="{{ dom.id }}" {% if dom.id|stringformat:"s" == selected_domain %}selected{% endif %}>
+            {{ dom.title }}
+          </option>
+        {% endfor %}
+      </select>
+
+      <!--Department -->
+      <select id="dept-filter" class="border px-2 py-1 rounded w-56">
+        <option value="">All Departments</option>
+        {% for dept in depts %}
+          <option value="{{ dept.id }}" {% if dept.id|stringformat:"s" == selected_dept %}selected{% endif %}>
+            {{ dept.title }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="px-4 pb-2 mt-2" style="width: 100%;">
+      <input type="text" placeholder="Search by name, roll no, etc." 
+        id="student-search"
+        value="{{ search_query }}"
+        class="w-full px-3 py-2 border rounded-md text-sm text-gray-700 dark:text-gray-300 dark:bg-gray-200" />
+    </div>
+  </div>
+
+  <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-4 p-4">
+
+    <!-- Left side: Student list -->
+    <div class="col-span-4 bg-white">
+
+      <!-- Student rows -->
+      <div class="space-y-2">
+        {% for stu in stu_qs %}
+          <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow p-4 hover:shadow-lg transition cursor-pointer"
+          data-id = "{{stu.id}}"
+              data-mod-progress = "{{stu.mod_progress}}" 
+              data-ass-score = "{{stu.fas_score}}" 
+              data-module-scores='{{ stu.module_scores }}'
+              data-module-progress='{{ stu.module_progress }}'
+              onclick="showStudentDetails(this)">
+
+            <!-- Top: Avatar + name + roll -->
+            <div class="flex items-center mb-3">
+              {% if stu.gender == "f" %}
+                <img src="{% static 'girl.png' %}" alt="Girl" class="w-12 h-12 rounded-full mr-3">
+              {% else %}
+                <img src="{% static 'boy.png' %}" alt="Boy" class="w-12 h-12 rounded-full mr-3">
+              {% endif %}
+
+              <div>
+                <a class="text-lg font-semibold hover:underline underline-offset-2 hover:decoration-black-900" href="{% url 'detail_student' pk=stu.id inst=stu.institution_id %}">{{ stu.full_name }}</a>
+                <p class="text-sm text-gray-500 dark:text-gray-300">Roll No.: {{ stu.roll_no }}</p>
+              </div>
+            </div>
+
+            <!-- Middle: Info grid -->
+            <div class="grid grid-cols-4 gap-2 text-sm text-gray-700 dark:text-gray-300 student-row" >
+              <p><span class="font-medium">Email:</span> {{ stu.email }}</p>
+              <p><span class="font-medium">Phone:</span> {{ stu.ph }}</p>
+              <p><span class="font-medium">Registered:</span> {% if stu.user_id %}Yes{% else %}No{% endif %}</p>
+              <p>
+                <span class="font-medium">Paid:</span>
+                {% if stu.paid_ind == "pp" %}
+                    Yes
+                {% elif stu.paid_ind == "np" %}
+                    No
+                {% else %}
+                    -
+                {% endif %}
+              </p>
+              <p><span class="font-medium">Dept:</span> {{ stu.dept }}</p>
+              <p><span class="font-medium">Course Start:</span> {{ stu.start_dt|date:"d-m-Y" }}</p>
+              <p><span class="font-medium">Course End:</span> {{ stu.end_dt|date:"d-m-Y" }}</p>
+              <p><span class="font-medium">Course Status:</span> 
+                {% if stu.iscoursecompleted %}
+                  <span class="text-red-600 text-sm font-medium">Completed</span>
+                {% elif stu.mod_count > 0 %}
+                  <span class="text-green-600 text-sm font-medium">On Track</span>
+                {% else %}
+                  <span class="text-gray-500 text-sm font-medium">Not Started</span>
+                {% endif %}
+              </p>
+            </div>
+
+          </div>
+
+        <!-- Hidden details -->
+        <div id="student-{{ stu.id }}" class="hidden justify-center">
+          <div class="flex items-center justify-center mb-2 ">
+              {% if stu.gender == "f" %}
+                <img src="{% static 'girl.png' %}" alt="Girl" class="w-12 h-13 rounded-full mr-3">
+              {% else %}
+                <img src="{% static 'boy.png' %}" alt="Boy" class="w-12 h-13 rounded-full mr-3">
+              {% endif %}
+
+            <div>
+              <a class="text-2xl font-semibold hover:underline">{{ stu.full_name }}</a>
+              <p class="text-sm text-gray-500 dark:text-gray-300">Roll No.: {{ stu.roll_no }}</p>
+            </div>
+          </div>
+          <hr class="h-2 mb-2">
+          <!-- <div class="flex justify-center"><span class="text-1xl font-semibold">Module Progress:</span></div>
+          <div>
+            <canvas id="studentProgressChart-{{ stu.id }}" style="width: 60px; height: 190px;"></canvas>
+          </div> -->
+
+          <div class="flex justify-center mt-2"><span class="text-1xl font-semibold">Modules Progress:</span></div>
+          <div class="flex justify-center">
+            <canvas id="studentModulesProgressChart-{{ stu.id }}" style="width: 300px; height: 200px;"></canvas>
+          </div>
+
+          <div class="flex justify-center mt-2"><span class="text-1xl font-semibold">Modules Assessment Scores:</span></div>
+          <div class="flex justify-center">
+            <canvas id="studentModulesChart-{{ stu.id }}" style="width: 300px; height: 200px;"></canvas>
+          </div>
+
+          {% if stu.fas_score %}
+            <div class="flex justify-center mt-7"><span class="text-1xl font-semibold">Final Assessment Score:</span></div>
+            <div>
+              <canvas id="studentAssessScoreChart-{{ stu.id }}" style="width: 150px; height: 160px;"></canvas>
+            </div>
+          {% endif %}
+          
+        </div>
+
+
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Right side: Detail panel -->
+    <div class="col-span-1">
+      <div class="bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-4" style="width: 350px; height: 780px; position: fixed; right: 0rem; top: 9rem;">    
+        <!-- Scrollable inner content -->
+        <div id="student-details" style="height: 100%; overflow-y: auto;">
+          <p class="text-gray-500 dark:text-gray-300 text-center">Select a student to view details.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  /* Hide scrollbar for Webkit browsers (Chrome, Safari) */
+  #student-details::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  document.querySelectorAll('.student-row').forEach(row => {
+    row.addEventListener('click', function() {
+      let studentId = this.dataset.id;
+      console.log("Clicked student ID:", studentId);
+      showStudentDetails(studentId);
+    });
+  });
+
+  function applyFilters() {
+    const search = document.getElementById("student-search").value;
+    const institution = document.getElementById("institution-filter").value;
+    const dept = document.getElementById("dept-filter").value;
+    const domain = document.getElementById("domain-filter").value;
+
+    const url = new URL(window.location.href);
+    if (search) url.searchParams.set("q", search); else url.searchParams.delete("q");
+    if (institution) url.searchParams.set("institution", institution); else url.searchParams.delete("institution");
+    if (dept) url.searchParams.set("dept", dept); else url.searchParams.delete("dept");
+    if (domain) url.searchParams.set("domain", domain); else url.searchParams.delete("domain");
+
+    window.location.href = url;
+  }
+
+  document.getElementById("student-search").addEventListener("keyup", function() {
+    clearTimeout(this._timer);
+    this._timer = setTimeout(applyFilters, 500); // debounce
+  });
+  document.getElementById("institution-filter").addEventListener("change", applyFilters);
+  document.getElementById("dept-filter").addEventListener("change", applyFilters);
+  document.getElementById("domain-filter").addEventListener("change", applyFilters);
+  
+  function showStudentDetails(el) {
+    let studentId = el.dataset.id;
+    let no_of_modules_completed = parseInt(el.dataset.modProgress) || 0;
+    let no_of_modules_completed_percentage = no_of_modules_completed > 0 ? Math.round((no_of_modules_completed / 10) * 100) : 0;
+    let stu_ass_score = parseInt(el.dataset.assScore) || 0;
+
+    let detailsBlock = document.getElementById("student-" + studentId);
+    if (!detailsBlock) return;
+
+    // Insert hidden details into side panel
+    document.getElementById("student-details").innerHTML = detailsBlock.innerHTML;
+
+    // --- Module Progress Chart ---
+    let modulesProgressChart = document.getElementById("student-details").querySelector(`#studentModulesProgressChart-${studentId}`);
+    if (modulesProgressChart) {
+        let progressData = {};
+        try {
+            progressData = el.dataset.moduleProgress ? JSON.parse(el.dataset.moduleProgress) : {};
+        } catch(e) {
+            progressData = {};
+        }
+
+        let labels = Object.keys(progressData);
+        let data = Object.values(progressData);
+
+        if(labels.length > 0){
+            new Chart(modulesProgressChart.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Module Score',
+                        data: data,
+                        backgroundColor: '#0b5394'
+                    }]
+                },
+                options: {
+                    responsive: false,
+                    plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const value = context.raw; // bar value
+                                const status = value === 100 ? 'Completed' : 'In Progress';
+                                return `${value}% - ${status}`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                  y: {
+                    beginAtZero: true,
+                    max: 100,  // keep max 100 since your scores are percentages
+                    ticks: {
+                        callback: function(score) {
+                            if (score <= 0) return '0';
+                            if (score <= 20) return 't1';
+                            if (score <= 40) return 't2';
+                            if (score <= 60) return 't3';
+                            if (score <= 80) return 'pv';
+                            return 'ass';
+                        }
+                    }
+                  }
+                }
+              }
+            });
+        } else {
+            modulesProgressChart.insertAdjacentHTML("beforebegin", `<p class="text-gray-500 text-sm">No module scores available</p>`);
+            modulesProgressChart.remove();
+        }
+    }
+
+    // --- Assessment Score Chart ---
+    let assessCanvas = document.getElementById("student-details").querySelector(`#studentAssessScoreChart-${studentId}`);
+    if (assessCanvas) {
+        new Chart(assessCanvas.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Score', 'Remaining'],
+                datasets: [{
+                    data: [stu_ass_score, 100 - stu_ass_score],
+                    backgroundColor: ['#0b5394', '#E5E7EB'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                cutout: '70%',
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } }
+            },
+            plugins: [{
+                id: 'centerText',
+                beforeDraw(chart) {
+                    const { width, height } = chart;
+                    const ctx = chart.ctx;
+                    ctx.save();
+                    ctx.font = 'bold 30px sans-serif';
+                    ctx.fillStyle = '#0b5394';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(`${stu_ass_score}%`, width / 2, height / 2);
+                    ctx.restore();
+                }
+            }]
+      });
+      
+    }
+
+    // --- Module Scores Bar Chart ---
+    let modulesChart = document.getElementById("student-details").querySelector(`#studentModulesChart-${studentId}`);
+    if (modulesChart) {
+        let scores = {};
+        try {
+            scores = el.dataset.moduleScores ? JSON.parse(el.dataset.moduleScores) : {};
+        } catch(e) {
+            scores = {};
+        }
+
+        let labels = Object.keys(scores);
+        let data = Object.values(scores);
+
+        if(labels.length > 0){
+            new Chart(modulesChart.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Module Score',
+                        data: data,
+                        backgroundColor: '#0b5394'
+                    }]
+                },
+                options: {
+                    responsive: false,
+                    plugins: {
+                        legend: { display: false }  // <-- hides the legend
+                    },
+                    scales: { y: { beginAtZero: true, max: 100 } }
+                }
+            });
+        } else {
+            modulesChart.insertAdjacentHTML("beforebegin", `<p class="text-gray-500 text-sm">No module scores available</p>`);
+            modulesChart.remove();
+        }
+    }
+
+
+}
+
+
+</script>
+
+{% endblock content %}

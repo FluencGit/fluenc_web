@@ -695,8 +695,15 @@ class Student(TimeStampedModel):
     stu_onboard = models.ForeignKey(
         "InvoiceApproval", on_delete=models.CASCADE, blank=True, null=True
     )
+    last_seen = models.DateTimeField(null=True, blank=True)
 
     history = HistoricalRecords()
+
+    def mark_seen(self):
+        """Update student last seen timestamp"""
+        self.last_seen = now()
+        self.save(update_fields=["last_seen"])
+
 
     def save(self, *args, **kwargs):
         """Automatically calculate and store the duration in days."""

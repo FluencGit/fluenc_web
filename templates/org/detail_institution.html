@@ -6,15 +6,87 @@
 
 
     {% include "org/_inst_tabs.html" %}
+    <div class="margin-sm sm:p-5">
 
-    <div class="grid grid-cols-1 gap-y-4">
+      <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-4 p-4 mx-auto text-gray-900 dark:text-white margin-sm sm:p-0 mb-5">
+        <div class="col-span-2 md:col-span-2 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-5 p-4 h-40">
+          <div class="mb-3 text-xl font-semibold">Summary at a Glance</div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mt-1">
+            <div class="flex flex-col items-center justify-center bg-white border-gray-100 rounded-lg shadow dark:bg-gray-100">
+              <dt class="mb-3 text-2xl font-extrabold">{{stu_count}}</dt>
+              <dd class="mb-3">Total Students</dd>
+            </div>
+            <div class="flex flex-col items-center justify-center bg-white border-gray-100 rounded-lg shadow dark:bg-gray-100">
+              <dt class="mb-3 text-2xl font-extrabold">{{act_stu_count}}</dt>
+              <dd class="mb-3">Active Students</dd>
+            </div>
+            <div class="flex flex-col items-center justify-center bg-white border-gray-100 rounded-lg shadow dark:bg-gray-100 ">
+              <dt class="mb-3 text-2xl font-extrabold">{{expired_stu_count}}</dt>
+              <dd class="mb-3">Expired Students</dd>
+            </div>
+            <div class="flex flex-col items-center justify-center bg-white border-gray-100 rounded-lg shadow dark:bg-gray-100">
+              <dt class="mb-3 text-2xl font-extrabold">{{np_stu_count}}</dt>
+              <dd class="mb-3" >Unpaid Students</dd>
+            </div>
+          </div>
+        </div>
+        
+        
 
+        <div class="w-full col-span-3 md:col-span-3 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-5 p-1 h-40">
+          <div class="grid grid-cols-1 md:grid-cols-4">
+            <div class="flex flex-col items-center justify-center mt-0">
+              <dd class="mb-2">Active students Today</dd>
+              <canvas id="studentsChart" style="width: 110px; height: 110px;"></canvas>
+            </div>
 
+            <div class="flex flex-col items-center justify-center">
+              <dd class="mb-8">Course Completion</dd>
+              <dt class="mb-10 text-5xl font-extrabold">{{course_completed_stu_count}}</dt>
+            </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3">
-        <div><span class="font-semibold">Title:</span> {{inst.title}}</div>
-        <div><span class="font-semibold">Id:</span> {{inst.uniq_id}}</div>
-        <div><span class="font-semibold">Status:</span>
+            <div class="col-span-2 md:col-span-2 p-0">
+              <div class="flex flex-col items-center justify-center">
+                <dd class="mb-3">Students Course will Expire in days </dd>
+                <div class="grid grid-cols-3 gap-10">
+                  <div class="items-center rounded-md flex flex-col">
+                    <!-- <canvas id="expiry30Chart" style="width: 90px; height: 90px; cursor: pointer;"></canvas> -->
+                    {% if limit_inst %}
+                      <canvas id="expiry30Chart" style="width: 90px; height: 90px; cursor: default;"></canvas>
+                    {% else %}
+                      <canvas id="expiry30Chart" style="width: 90px; height: 90px; cursor: pointer;"></canvas>
+                    {% endif %}
+                    <dd class="mt-1">30 Days</dd>
+                  </div>
+                  <div class="items-center rounded-md flex flex-col">
+                    {% if limit_inst %}
+                      <canvas id="expiry15Chart" style="width: 90px; height: 90px; cursor: default;"></canvas>
+                    {% else %}
+                      <canvas id="expiry15Chart" style="width: 90px; height: 90px; cursor: pointer;"></canvas>
+                    {% endif %}
+                    <dd class="mt-1">15 Days</dd>
+                  </div>
+                  <div class=" items-center rounded-md flex flex-col">
+                    {% if limit_inst %}
+                      <canvas id="expiry7Chart" style="width: 90px; height: 90px; cursor: default;"></canvas>
+                    {% else %}
+                      <canvas id="expiry7Chart" style="width: 90px; height: 90px; cursor: pointer;"></canvas>
+                    {% endif %}
+                    <dd class="mt-1">7 Days</dd>
+                  </div>
+                </div>
+              </div>
+            </div>
+    
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mt-3 border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-5">
+        <div class="col-span-2 md:col-span-2"><span class="font-semibold mr-2 text-xl font-extrabold">General Info</span></div>
+        <div class="col-span-2 md:col-span-2"><span class="font-semibold mr-2">Id:</span> {{inst.uniq_id}}</div>
+        <div ><span class="font-semibold mr-2">Status:</span>
 
           {% if inst.status == "new" %}
 
@@ -35,62 +107,63 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3">
-        <div style="width: 1000px;max-height: 50px;display: flex;align-items: center;">
-          <span class="font-semibold" style="margin-right:20px ;">Logo: </span>
-          <span>
-            {% if inst.logo %}
-    
-              <img src="{{inst.logo.url}}" style="max-height: 50px;" alt="">
+
+      <div class="grid grid-cols-1 gap-y-4 mt-1 border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-5">
+        <div class="grid grid-cols-1 md:grid-cols-5">
+            <div class="col-span-2 md:col-span-2"><span class="font-semibold mr-2">Title:</span> {{inst.title}}</div>
+            <div class="grid grid-cols-1 md:grid-cols-3">
+              <div style="width: 950px;max-height: 50px;display: flex;align-items: center;">
+                <span class="font-semibold" style="margin-right:20px ;">Logo: </span>
+                <span>
+                  {% if inst.logo %}
+          
+                    <img src="{{inst.logo.url}}" style="max-height: 50px;" alt="">
+                  {% endif %}
+              </span>
+              </div>
+          
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5">
+          <div class="col-span-2 md:col-span-2"><span class="font-semibold">Domains:</span>
+            {% for dom in inst.domains.all %}
+              {{dom.title|default_if_none:""}},
+            {% endfor %}
+          </div>
+        <!-- <div><span class="font-semibold">Paid:</span> {{inst.paid_ind|default_if_none:""}}</div> -->
+        </div>
+
+
+        <div class="grid grid-cols-1 md:grid-cols-5">
+          <div class="col-span-2 md:col-span-2"><span class="font-semibold">Address: </span>{{inst.line1|default_if_none:""}} {{inst.line2|default_if_none:""}} {{inst.area|default_if_none:""}} {{inst.city|default_if_none:""}} {{inst.state_prov|default_if_none:""}} {{inst.pincode|default_if_none:""}}</span></div>
+          <div class="col-span-2 md:col-span-2"><span class="font-semibold">Pan No.: </span>{{inst.pan_no|default_if_none:""}}</div>
+          <div><span class="font-semibold">Gst No.: </span>{{inst.gst_no|default_if_none:""}}</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5">
+          <div class="col-span-2 md:col-span-2"><span class="font-semibold">Contact:</span> {{inst.contact|default_if_none:""}}</div>
+          <div class="col-span-2 md:col-span-2"><span class="font-semibold">Email:</span> {{inst.email|default_if_none:""}}</div>
+          <div><span class="font-semibold">Ph:</span> {{inst.ph|default_if_none:""}}</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5">
+          <div class="col-span-2 md:col-span-2"><span class="font-semibold">Sales:</span> {{inst.sales|default_if_none:""}}</div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-5">
+          <div class="col-span-2 md:col-span-2"><span class="font-semibold">Contract: </span>
+
+            {% if inst.contract %}
+              <a class="text-blue-600 visited:text-purple-600" href="{{inst.contract.url}}"> View Contract</a>
             {% endif %}
-        </span>
-        </div>
-    
-      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3"> <span><span class="font-semibold">Address:</span>
-        {{inst.line1|default_if_none:""}} {{inst.line2|default_if_none:""}} {{inst.area|default_if_none:""}} {{inst.city|default_if_none:""}} {{inst.state_prov|default_if_none:""}} {{inst.pincode|default_if_none:""}}</span>
-      </div>
+          </div>
+          <div class="col-span-2 md:col-span-2"><span class="font-semibold">Proforma Invoice:</span>
 
-      <div class="grid grid-cols-1 md:grid-cols-3">
-
-        <div><span class="font-semibold">Pan No.: </span>{{inst.pan_no|default_if_none:""}}</div>
-        <div><span class="font-semibold">Gst No.: </span>{{inst.gst_no|default_if_none:""}}</div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3">
-        <div><span class="font-semibold">Contact:</span> {{inst.contact|default_if_none:""}}</div>
-        <div><span class="font-semibold">Email:</span> {{inst.email|default_if_none:""}}</div>
-        <div><span class="font-semibold">Ph:</span> {{inst.ph|default_if_none:""}}</div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3">
-        <div><span class="font-semibold">Domains:</span>
-          {% for dom in inst.domains.all %}
-            {{dom.title|default_if_none:""}},
-          {% endfor %}
-        </div>
-      <!-- <div><span class="font-semibold">Paid:</span> {{inst.paid_ind|default_if_none:""}}</div> -->
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3">
-        <div><span class="font-semibold">Total number of students:</span> {{stu_count}}</div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3">
-        <div><span class="font-semibold">Sales:</span> {{inst.sales|default_if_none:""}}</div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3">
-        <div><span class="font-semibold">Contract: </span>
-
-          {% if inst.contract %}
-            <a class="text-blue-600 visited:text-purple-600" href="{{inst.contract.url}}"> View Contract</a>
-          {% endif %}
-
-        </div>
-        <div><span class="font-semibold">Proforma Invoice:</span>
-
-          {% if inst.proforma_inv %}
-            <a class="text-blue-600 visited:text-purple-600" href="{{inst.proforma_inv.url}}"> View Proforma Invoice</a>
-          {% endif %}
+            {% if inst.proforma_inv %}
+              <a class="text-blue-600 visited:text-purple-600" href="{{inst.proforma_inv.url}}"> View Proforma Invoice</a>
+            {% endif %}
+          </div>
         </div>
       </div>
     </div>
@@ -114,5 +187,156 @@
     </div>
   </section>
 -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Get values from Django context safely
+  const totalStudents = parseInt("{{ stu_count|default:0 }}");
+  const activeStudents = parseInt("{{ act_stu_today_count|default:0 }}");
+  const inactiveStudents = totalStudents - activeStudents;
+  const limitInst = "{{ limit_inst|default_if_none:'False' }}".toLowerCase() === "true";
+
+  // Calculate percentage
+  const activePercentage = totalStudents > 0 ? Math.round((activeStudents / totalStudents) * 100) : 0;
+
+  const ctx = document.getElementById('studentsChart').getContext('2d');
+
+  // Plugin to draw text in the center
+  const centerTextPlugin = {
+    id: 'centerText',
+    beforeDraw(chart) {
+      const { width } = chart;
+      const { height } = chart;
+      const ctx = chart.ctx;
+      ctx.save();
+
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillStyle = '#111827'; // dark text
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${activePercentage}%`, width / 2, height / 2);
+
+      ctx.restore();
+    }
+  };
+
+  const studentsChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      datasets: [{
+        data: [activeStudents, inactiveStudents],
+        backgroundColor: ['#0b5394', 'rgba(211, 211, 211, 1)'], // green for active, gray for inactive
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: false,
+      cutout: '70%',
+      plugins: {
+        legend: {
+          position: 'bottom'
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              let value = context.raw;
+              let percentage = ((value / totalStudents) * 100).toFixed(2);
+              return `${context.label}: ${value} (${percentage}%)`;
+            }
+          }
+        }
+      }
+    },
+    plugins: [centerTextPlugin]
+  });
+
+
+  const expiryData = JSON.parse('{{ expiry_data_json|escapejs }}');
+
+  // Function to redirect to notification page with query params
+  function redirectToNotification(expiryKey) {
+    const students = expiryData[expiryKey].students;
+    const count = expiryData[expiryKey].count;
+
+    const query = new URLSearchParams();
+    students.forEach(id => query.append("roll", id));
+    query.append("expiry_count", count);
+    query.append("institution_id", "{{ inst.id }}");
+
+    // Add title & message based on expiry group
+    let title = "";
+    let message = "";
+
+    if (expiryKey === "expiry_30") {
+      title = "Expiry in 30 Days";
+      message = "These students will expire in the next 30 days.";
+    } else if (expiryKey === "expiry_15") {
+      title = "Expiry in 15 Days";
+      message = "These students will expire in the next 15 days.";
+    } else if (expiryKey === "expiry_7") {
+      title = "Expiry in 7 Days";
+      message = "These students will expire in the next 7 days.";
+    }
+    if (title) query.append("title", title);
+    if (message) query.append("message", message);
+
+
+    console.log("Title:", title, "Message:", message,expiryKey);
+
+
+    // Navigate to your existing notification page (GET request)
+    window.location.href = "{% url 'send_notification' %}?" + query.toString();
+  }
+
+  function createExpiryChart(canvasId, color, value) {
+    new Chart(document.getElementById(canvasId), {
+      type: 'doughnut',
+      data: {
+        datasets: [{
+          data: [100],                 // 👈 full circle only
+          backgroundColor: [color],    // 👈 single color
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: false,        
+        maintainAspectRatio: false, 
+        cutout: '90%', // Thickness of donut
+        plugins: {
+          legend: { display: false },
+          tooltip: { enabled: false },
+        }
+      },
+      plugins: [{
+        id: 'centerText',
+        beforeDraw(chart) {
+          const {ctx, width} = chart;
+          ctx.restore();
+          const fontSize = (width / 2).toFixed(2);
+          ctx.font = fontSize + "px sans-serif";
+          // ctx.fillStyle = color;
+          ctx.textBaseline = "middle";
+          const text = value;
+          const textX = Math.round((width - ctx.measureText(text).width) / 2);
+          const textY = chart.chartArea.height / 2 + chart.chartArea.top;
+          ctx.fillText(text, textX, textY);
+          ctx.save();
+        }
+      }]
+    });
+  }
+
+  // Example usage with numbers
+  createExpiryChart("expiry30Chart", "yellow", expiryData.expiry_30.count);
+  createExpiryChart("expiry15Chart", "orange", expiryData.expiry_15.count);
+  createExpiryChart("expiry7Chart", "red", expiryData.expiry_7.count);
+
+  if (!limitInst){
+    document.getElementById("expiry30Chart").addEventListener("click", () => redirectToNotification("expiry_30"));
+    document.getElementById("expiry15Chart").addEventListener("click", () => redirectToNotification("expiry_15"));
+    document.getElementById("expiry7Chart").addEventListener("click", () => redirectToNotification("expiry_7"));
+  }
+</script>
+
 
 {% endblock content %}
