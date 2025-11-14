@@ -8037,10 +8037,11 @@ def prepare_stu_mas(inst_id, dom_id, dept_id, student_search,stu_ids, inst_ids, 
             topic_uniq_id__isnull=False
         ).order_by("-created").first()
         mod_percentage = 0
+        percentage = 0 
         if latest and latest.mod_uniq_id:
-            match = re.search(r'\d+',latest.mod_uniq_id)
+            match = re.search(r'\d+', latest.mod_uniq_id)
             if match:
-                mod_number = match.group() 
+                mod_number = match.group()
                 mod = f"m{mod_number}"
             else:
                 mod = "fas"
