@@ -259,9 +259,9 @@ urlpatterns = [
     ),
     path("stu_score_report/", views.stu_score_report, name="stu_score_report"),
     path(
-        "stu_mod_comp_report_dom_wise/",
-        views.stu_mod_comp_report_dom_wise,
-        name="stu_mod_comp_report_dom_wise",
+        "stu_time_taken_report/",
+        views.stu_time_taken_report,
+        name="stu_time_taken_report",
     ),
     path(
         "stu_mod_comp_report_inst_wise/",

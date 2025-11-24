@@ -257,6 +257,9 @@
   function redirectToNotification(expiryKey) {
     const students = expiryData[expiryKey].students;
     const count = expiryData[expiryKey].count;
+    const expiry_next_7_days_date = expiryData["expiry_7"].next_7_days_date;
+    const expiry_next_15_days_date = expiryData["expiry_15"].next_15_days_date;
+    const expiry_next_30_days_date = expiryData["expiry_30"].next_30_days_date;
 
     const query = new URLSearchParams();
     students.forEach(id => query.append("roll", id));
@@ -268,14 +271,14 @@
     let message = "";
 
     if (expiryKey === "expiry_30") {
-      title = "Expiry in 30 Days";
-      message = "These students will expire in the next 30 days.";
+      title = "FluenC access update";
+      message = "Your account remains active for 30 more days, until " +expiry_next_30_days_date+". Complete the modules before access ends.";
     } else if (expiryKey === "expiry_15") {
-      title = "Expiry in 15 Days";
-      message = "These students will expire in the next 15 days.";
+      title = "FluenC access update";
+      message = "Your account remains active for 15 more days, until " +expiry_next_15_days_date+". Complete the modules before access ends.";
     } else if (expiryKey === "expiry_7") {
-      title = "Expiry in 7 Days";
-      message = "These students will expire in the next 7 days.";
+      title = "FluenC access update";
+      message = "Your account remains active for 7 more days, until " +expiry_next_7_days_date+". Complete the modules before access ends.";
     }
     if (title) query.append("title", title);
     if (message) query.append("message", message);
