@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 # import whisper
 from dotenv import load_dotenv
+from celery.schedules import crontab
 # import firebase_admin
 # from firebase_admin import credentials
 load_dotenv()
@@ -79,6 +80,7 @@ MIDDLEWARE = [
     "simple_history.middleware.HistoryRequestMiddleware",
     "org.middleware.NotifyMiddleware",
     "org.middleware.LastActivityMiddleware",
+    'drfpasswordless.middleware.RequestResponseLoggingMiddleware'
 ]
 ROOT_URLCONF = "fluenc_web.urls"
 TEMPLATES = [
@@ -310,4 +312,11 @@ FIREBASE_JSON = {
     "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
     "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-y1dzk%40fluenc-84539.iam.gserviceaccount.com",
     "universe_domain": "googleapis.com",
+}
+
+CELERY_BEAT_SCHEDULE = {
+    'delete-old-request-logs-every-midnight': {
+        'task': 'myapp.tasks.delete_old_logs',
+        'schedule': crontab(minute=0, hour=0),  # Runs every day 12:00 AM
+    },
 }

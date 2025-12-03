@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.urls import reverse
 
-from drfpasswordless.models import CallbackToken
+from drfpasswordless.models import CallbackToken,RequestLog
 
 
 class UserLinkMixin(object):
@@ -59,3 +59,18 @@ class CallbackTokenAdmin(admin.ModelAdmin):
     )
     list_filter = ("created_at", "is_active")
     date_hierarchy = "created_at"
+
+class AdminRequestLog(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "method",
+        "url",
+        "response_status",
+        "duration",
+        "timestamp",
+    )
+    search_fields = ("url", "method")
+    list_filter = ("method", "response_status")
+    date_hierarchy = "timestamp"
+    readonly_fields = ("timestamp",)
+admin.site.register(RequestLog, AdminRequestLog)
