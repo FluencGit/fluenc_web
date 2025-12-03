@@ -65,12 +65,13 @@ class AdminRequestLog(admin.ModelAdmin):
         "id",
         "method",
         "url",
+        "user_token",
         "response_status",
         "duration",
         "timestamp",
     )
-    search_fields = ("url", "method")
-    list_filter = ("method", "response_status")
+    search_fields = ("method","user_token")
+    list_filter = ("method", "response_status","user_token", "timestamp")
     date_hierarchy = "timestamp"
     readonly_fields = ("timestamp",)
 admin.site.register(RequestLog, AdminRequestLog)

@@ -5,21 +5,48 @@ from django.utils.deprecation import MiddlewareMixin
 from django.utils.encoding import force_str
 from .models import RequestLog
 
+def get_request_data(request, raw_body):
+    """Format full request data as a single string."""
+    # Query params
+    query_params = {k: request.GET.getlist(k) for k in request.GET.keys()}
+
+    # Headers
+    headers = {k: v for k, v in request.headers.items()}
+
+    # Cookies
+    cookies = request.COOKIES
+
+    # Client IP
+    client_ip = request.META.get("REMOTE_ADDR")
+
+    data = {
+        "method": request.method,
+        "url": request.build_absolute_uri(),
+        "path": request.path,
+        "query_params": query_params,
+        "headers": headers,
+        "cookies": cookies,
+        "client_ip": client_ip,
+        "body": raw_body,
+    }
+
+    return "REQUEST DATA:\n" + json.dumps(data, indent=2, default=str)
+
+
 class RequestResponseLoggingMiddleware(MiddlewareMixin):
 
     def process_request(self, request):
         request._start_time = time.time()
         request._method = request.method
-        
-        # FULL URL WITH QUERY PARAMETERS
         request._full_url = request.build_absolute_uri()
+        request._user_token = request.headers.get("Authorization", "").split(" ")[-1] if "Authorization" in request.headers else None
         
 
     def process_response(self, request, response):
         duration = time.time() - getattr(request, "_start_time", time.time())
         method = getattr(request, "_method", "")
         full_url = getattr(request, "_full_url", request.path)
-
+        usr_token = getattr(request, "_user_token", None)
         path = request.path
 
         # Skip static files, admin, media, favicon
@@ -54,13 +81,16 @@ class RequestResponseLoggingMiddleware(MiddlewareMixin):
         # Get request body safely
         try:
             if request.content_type == "application/json":
-                body = force_str(request.body, errors="replace")
+                raw_body = force_str(request.body, errors="replace")
             elif request.content_type and request.content_type.startswith("multipart/form-data"):
-                body = "Multipart form data not logged"
+                raw_body = "Multipart form data not logged"
             else:
-                body = force_str(request.body, errors="replace")
+                raw_body = force_str(request.body, errors="replace")
         except Exception as e:
-            body = f"Failed to read body: {str(e)}"
+            raw_body = f"Failed to read body: {str(e)}"
+        
+        # Format full request data
+        formatted_body = get_request_data(request, raw_body)
 
         # 5️⃣ Response details
         response_status = response.status_code
@@ -69,8 +99,9 @@ class RequestResponseLoggingMiddleware(MiddlewareMixin):
         # 6️⃣ Save log to DB
         RequestLog.objects.create(
             method=method,
-            url=full_url,            # FULL URL stored here
-            body=body,
+            url=full_url,
+            user_token=usr_token,
+            body=formatted_body,
             duration=duration,
             response_status=response_status,
             response_body=response_body,
