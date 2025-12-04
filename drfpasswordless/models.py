@@ -72,6 +72,8 @@ class RequestLog(models.Model):
     method = models.CharField(max_length=10)
     url = models.TextField()
     user_token = models.CharField(max_length=40, null=True, blank=True)
+    user = models.CharField(max_length=255, null=True, blank=True)
+    ph = models.CharField(max_length=20, null=True, blank=True)
     body = models.TextField(null=True, blank=True)
     duration = models.FloatField()
     response_status = models.IntegerField()

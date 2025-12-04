@@ -4,6 +4,7 @@ from django.urls import resolve, Resolver404
 from django.utils.deprecation import MiddlewareMixin
 from django.utils.encoding import force_str
 from .models import RequestLog
+from rest_framework.authtoken.models import Token
 
 def get_request_data(request, raw_body):
     """Format full request data as a single string."""
@@ -48,6 +49,18 @@ class RequestResponseLoggingMiddleware(MiddlewareMixin):
         full_url = getattr(request, "_full_url", request.path)
         usr_token = getattr(request, "_user_token", None)
         path = request.path
+        user = None
+        ph = None
+
+        if usr_token:
+            try:
+                token_obj = Token.objects.get(key=usr_token)
+                user_obj= token_obj.user
+                user = user_obj.email if hasattr(user_obj, "email") else "Unknown User"
+                ph = user_obj.mobile if hasattr(user_obj, "mobile") else ""
+            except Token.DoesNotExist:
+                token_obj = None
+
 
         # Skip static files, admin, media, favicon
         skip_prefixes = (
@@ -69,6 +82,9 @@ class RequestResponseLoggingMiddleware(MiddlewareMixin):
 
         # Skip OPTIONS (CORS preflight)
         if request.method == "OPTIONS":
+            return response
+        
+        if path == "/":
             return response
 
         # Check if URL is a REAL Django endpoint
@@ -92,15 +108,17 @@ class RequestResponseLoggingMiddleware(MiddlewareMixin):
         # Format full request data
         formatted_body = get_request_data(request, raw_body)
 
-        # 5️⃣ Response details
+        # Response details
         response_status = response.status_code
         response_body = force_str(response.content, errors="replace") if response.content else ""
 
-        # 6️⃣ Save log to DB
+        # Save log to DB
         RequestLog.objects.create(
             method=method,
             url=full_url,
             user_token=usr_token,
+            user=user,
+            ph=ph,
             body=formatted_body,
             duration=duration,
             response_status=response_status,
