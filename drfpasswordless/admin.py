@@ -63,16 +63,16 @@ class CallbackTokenAdmin(admin.ModelAdmin):
 class AdminRequestLog(admin.ModelAdmin):
     list_display = (
         "id",
+        "timestamp",
         "method",
         "url",
         "user",
         "ph",
         "response_status",
         "duration",
-        "timestamp",
     )
     search_fields = ("method","user","ph")
-    list_filter = ("method", "response_status","user", "ph")
+    list_filter = ("method", "response_status")
     date_hierarchy = "timestamp"
     readonly_fields = ("timestamp",)
 admin.site.register(RequestLog, AdminRequestLog)

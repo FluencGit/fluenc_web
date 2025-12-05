@@ -110,7 +110,14 @@ class RequestResponseLoggingMiddleware(MiddlewareMixin):
 
         # Response details
         response_status = response.status_code
-        response_body = force_str(response.content, errors="replace") if response.content else ""
+
+        # Determine response body safely
+        content_type = response.get("Content-Type", "")
+
+        if content_type.startswith(("application/pdf", "image/", "application/octet-stream")):
+            response_body = "[BINARY DATA NOT LOGGED]"
+        else:
+            response_body = force_str(response.content, errors="replace") if response.content else ""
 
         # Save log to DB
         RequestLog.objects.create(
