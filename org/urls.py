@@ -38,6 +38,7 @@ urlpatterns = [
     path("stuaudioupload/", views.student_audio_list),
     path("stuaudiouploadtranscription/", views.student_audio_transcription),
     path("stumodassessid/", views.stumodassess),
+    path("fasretakecount/<int:stu_id>/<str:fas_id>/", views.fasRetakeCount),
     path("stureg/", views.student_reg),
     # path("pricing/", views.pricing_detail),
     path("pricing/", views.get_order_amount),

@@ -415,6 +415,26 @@ def stumodassess(request):
         success_progs = [prog for prog in progs if prog.assess.get("alreadytaken") is True ]
         serializer = StuModAssessSerializer(success_progs, many=True)
         return Response(serializer.data)
+    
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def fasRetakeCount(request, stu_id, fas_id):
+
+    student = get_object_or_404(Student, id=stu_id)
+
+    # Get the latest record based on created timestamp
+    latest_record = (
+        StuModAssess.objects
+        .filter(student=student, uniq_id=fas_id)
+        .order_by("-created")
+        .first()
+    )
+
+    if not latest_record:
+        return Response({"detail": "No assessment records found"}, status=404)
+
+    serializer = StuModAssessSerializer(latest_record)
+    return Response(serializer.data)
 
 
 # used
