@@ -431,7 +431,7 @@ def fasRetakeCount(request, stu_id, fas_id):
     )
 
     if not latest_record:
-        return Response({"detail": "No assessment records found"}, status=404)
+        return Response({}, status=200)
 
     serializer = StuModAssessSerializer(latest_record)
     return Response(serializer.data)
