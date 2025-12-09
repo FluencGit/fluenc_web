@@ -66,6 +66,7 @@ INSTALLED_APPS = [
     # "custauth",
     "verification",
     "notification",
+    'django_crontab',
 ]
 SITE_ID = 1
 MIDDLEWARE = [
@@ -314,9 +315,7 @@ FIREBASE_JSON = {
     "universe_domain": "googleapis.com",
 }
 
-CELERY_BEAT_SCHEDULE = {
-    'delete-old-request-logs-every-midnight': {
-        'task': 'myapp.tasks.delete_old_logs',
-        'schedule': crontab(minute=0, hour=0),  # Runs every day 12:00 AM
-    },
-}
+
+CRONJOBS = [
+    ('0 0 * * *', 'drfpasswordless.tasks.delete_old_logs'),  # Run every day at 12 AM
+]
