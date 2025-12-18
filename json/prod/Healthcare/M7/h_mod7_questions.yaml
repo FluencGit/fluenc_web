@@ -1,0 +1,174 @@
+mod: Module 7
+uniq_id: hm7
+read-write-corrected-version:
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Active</b><br>1. The doctor removed the tumor from the patient's lung.<br><b>Passive</b>
+              ans:
+                - The tumor was removed from the patient's lung by the doctor.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>2. The nurse gave the patient an injection.<br><b>Passive</b>
+              ans:
+                - An injection was given to the patient by the nurse.
+                - An injection was given by the nurse to the patient.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>3. The patient was made to exercise the injured joint by the Physiotherapist.<br><b>Active</b>
+              ans:
+                - The physiotherapist made the patient exercise the injured joint.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>4. The dentist fixed the hole in the patient's tooth.<br><b>Passive</b>
+              ans:
+                - The hole in the patient's tooth was fixed by the dentist.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>5. The medicine was given to the customer by the pharmacist.<br><b>Active</b>
+              ans:
+                - The pharmacist gave the medicine to the customer.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Active</b><br>1. The doctor treats the patients with care.<br><b>Passive</b>                     
+              ans:
+                - The patients are treated with care by the doctor.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>2. Dr. Smitha diagnosed the patient with pneumonia.<br><b>Passive</b>                      
+              ans:
+                - The patient was diagnosed with pneumonia by Dr. Smitha.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>3. The doctor was assisted in the emergency procedure by Ovia.<br><b>Passive</b>
+              ans:
+                - Ovia assisted the doctor in the emergency procedure.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>4. The dentist examines Hira's teeth for cavities at each check-up.<br><b>Passive</b>  
+              ans:
+                - Hira's teeth were examined for cavities by the dentist at each check-up.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>5. The patient's oxygen levels were monitored closely by Harsha.<br><b>Active</b>
+              ans:
+                - Harsha monitored the patient's oxygen levels closely. 
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Active</b><br>1. The nurse administered the vaccine to the child.<br><b>Passive</b>                     
+              ans:
+                - The vaccine was administered to the child by the nurse.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>2. The anesthesiologist monitored Sita's vital signs during surgery.<br><b>Passive</b>                      
+              ans:
+                - Sita's vital signs were monitored by the anesthesiologist during surgery.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>3. Blood tests were conducted for multiple patients by Kavitha.<br><b>Active</b>
+              ans:
+                - Kavitha conducted blood tests for multiple patients.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>4. The physical therapist guided the patient through rehabilitation exercises.<br><b>Passive</b>  
+              ans:
+                - The patient was guided through rehabilitation exercises by the physical therapist.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>5. The nursing staff was instructed on the new protocol by Dr. Rejesh.<br><b>Active</b>
+              ans:
+                - Dr. Rejesh instructed the nursing staff on the new protocol.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Passive</b><br>1. The patient was prepared for surgery by Alina.<br><b>Active</b>                     
+              ans:
+                - Alina prepared the patient for surgery. 
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>2. The surgeon took out the tumor from Likith's lung.<br><b>Passive</b>                      
+              ans:
+                - The tumor was taken out from Likith's lung by the surgeon.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>3. The scientist conducted experiments in the laboratory.<br><b>Passive</b>
+              ans:
+                - Experiments were conducted by the scientist in the laboratory.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>4. The patient's x-rays were examined carefully by Dr. Leela.<br><b>Active</b>  
+              ans:
+                - Dr. Leela examined the patient's x-rays carefully.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>5. Dr. Patel prescribed a new treatment plan for Niti's mother. <br><b>Passive</b>
+              ans:
+                 - A new treatment plan was prescribed for Niti's mother by Dr. Patel.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Active</b><br>1. The nurse gave the medicine to Megha.<br><b>Passive</b>                     
+              ans:
+                - The medicine was given to Megha by the nurse.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>2. The patient's recovery progress was checked by Dr. Ahmed.<br><b>Active</b>                      
+              ans:
+                - Dr. Ahmed checked the patient's recovery progress.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>3. The treatment plan was explained to the patient's family by Dr. Veena.<br><b>Active</b>
+              ans:
+                - Dr. Veena explained the treatment plan to the patient's family. 
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>4. The patient's vital signs were recorded every hour by Sarah.<br><b>Active</b>  
+              ans:
+                - Sarah recorded the patient's vital signs every hour.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>5. The test results were reviewed in the morning by Dr. Rini.<br><b>Active</b>
+              ans:
+                - Dr. Rini reviewed the test results in the morning.
+              user_ans: []
+              is_correct: ''

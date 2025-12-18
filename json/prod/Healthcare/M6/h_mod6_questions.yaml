@@ -1,0 +1,588 @@
+mod: Module 6
+uniq_id: hm6
+q_ans_drop_down:
+  - chunks:
+    - instructions_as_text: For each sentence, choose the single best relationship word as the answer.
+      score: 0
+      content:
+        - questions: 
+            - question: 1. I'll be ready to leave $select$ about twenty minutes.
+              ans:
+              - I'll be ready to leave in about twenty minutes.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - I'll be ready to leave <span style="background:lightgreen;">in</span> about twenty minutes.
+              options:
+
+                - in
+                - "on"
+                - at
+
+            - question: 2. I think she spent the entire afternoon $select$ the phone.
+              ans:
+              - I think she spent the entire afternoon on the phone.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - I think she spent the entire afternoon <span style="background:lightgreen;">on</span> the phone.  
+              options:
+
+                - "on"
+                - in
+                - at
+            - question: 3. The lifespan of a building is determined by the quality $select$ the materials used in its construction.
+              ans: 
+              - The lifespan of a building is determined by the quality of the materials used in its construction.                    
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The lifespan of a building is determined by the quality <span style="background:lightgreen;">of</span> the materials used in its construction.                      
+              options:
+
+                - about
+                - to
+                - of
+            - question: 4. Gavi stayed up $select$ two in the morning to finish the assignment.
+              ans:
+              - Gavi stayed up until two in the morning to finish the assignment.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - Gavi stayed up <span style="background:lightgreen;">until</span> two in the morning to finish the assignment.
+              options:
+
+                - since
+                - for
+                - until
+            - question: 5. Ankit usually travels to his hometown from the hostel $select$ train.
+              ans:
+              - Ankit usually travels to his hometown from the hostel by train.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - Ankit usually travels to his hometown from the hostel <span style="background:lightgreen;">by</span> train.
+              options:
+
+                - by
+                - at
+                - with
+            - question: 6. The professor from South Africa amazed the engineering students $select$ her stories.
+              ans:
+              - The professor from South Africa amazed the engineering students with her stories.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The professor from South Africa amazed the engineering students <span style="background:lightgreen;">with</span> her stories.
+              options:
+
+                - from
+                - of
+                - with
+            - question: 7. It's been raining $select$ yesterday morning.
+              ans:
+              - It's been raining since yesterday morning.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - It's been raining <span style="background:lightgreen;">since</span> yesterday morning.
+              options:
+
+                - since
+                - for
+                - until
+            - question: 8. The software is programmed to retrieve data $select$ multiple sources.
+              ans: 
+              - The software is programmed to retrieve data from multiple sources.                  
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The software is programmed to retrieve data <span style="background:lightgreen;">from</span> multiple sources.   
+              options:
+
+                - for
+                - from
+                - of
+  - chunks:
+    - instructions_as_text: For each sentence, choose the single best relationship word as the answer.
+      score: 0
+      content:
+        - questions: 
+            - question: 1. He'll complete the marathon $select$ roughly three hours.
+              ans:
+              - He'll complete the marathon in roughly three hours.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - He'll complete the marathon <span style="background:lightgreen;">in</span> roughly three hours.
+              options:
+
+                - in
+                - "on"
+                - at
+
+            - question: 2. We decided to spend the entire vacation $select$ the beach.
+              ans:
+              - We decided to spend the entire vacation on the beach.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - We decided to spend the entire vacation <span style="background:lightgreen;">on</span> the beach. 
+              options:
+
+                - "on"
+                - in
+                - at
+            - question: 3. The value $select$ a diamond is determined by its clarity and cut.
+              ans:
+              - The value of a diamond is determined by its clarity and cut.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The value <span style="background:lightgreen;">of</span> a diamond is determined by its clarity and cut. 
+              options:
+
+                - about
+                - to
+                - of
+            - question: 4. They danced at the party $select$ the music stopped.
+              ans:
+              - They danced at the party until the music stopped. 
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - They danced at the party <span style="background:lightgreen;">until</span> the music stopped.
+              options:
+
+                - since
+                - for
+                - until
+            - question: 5. The nurse will assist you $select$ filling out the consent form.
+              ans:
+              - The nurse will assist you with filling out the consent form.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The nurse will assist you <span style="background:lightgreen;">with</span> filling out the consent form.
+              options:
+
+                - at
+                - with
+                - by
+            - question: 6. The hospital is located just $select$ the corner from the pharmacy.
+              ans:
+              - The hospital is located just around the corner from the pharmacy.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The hospital is located just <span style="background:lightgreen;">around</span> the corner from the pharmacy.
+              options:
+
+                - from
+                - of
+                - around
+            - question: 7. We have been friends $select$ kindergarten.
+              ans:
+              - We have been friends since kindergarten.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - We have been friends <span style="background:lightgreen;">since</span> kindergarten.
+              options:
+
+                - for
+                - until
+                - since
+            - question: 8. Always take medication $select$ meals to avoid stomach upset.
+              ans:
+              - Always take medication after meals to avoid stomach upset.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - Always take medication <span style="background:lightgreen;">after</span> meals to avoid stomach upset.
+              options:
+
+                - for
+                - after
+                - of 
+            
+  - chunks:
+    - instructions_as_text: For each sentence, choose the single best relationship word as the answer.
+      score: 0
+      content:
+        - questions: 
+            - question: 1. They'll reach the summit $select$ approximately five hours.
+              ans:
+              - They'll reach the summit in approximately five hours.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - They'll reach the summit <span style="background:lightgreen;">in</span> approximately five hours.
+              options:
+
+                - in
+                - "on"
+                - at
+
+            - question: 2. She invested the entire week $select$ her new medical venture.
+              ans:
+              - She invested the entire week on her new medical venture.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - She invested the entire week <span style="background:lightgreen;">on</span> her new medical venture. 
+              options:
+
+                - "on"
+                - in
+                - at
+            - question: 3. The safety $select$ the patients is the priority of the hospital staff.
+              ans:
+              - The safety of the patients is the priority of the hospital staff.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The safety <span style="background:lightgreen;">of</span> the patients is the priority of the hospital staff.
+              options:
+
+                - about
+                - to
+                - of
+            - question: 4. We chatted by the fireplace $select$ it was time to go to bed.
+              ans:
+              - We chatted by the fireplace until it was time to go to bed.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - We chatted by the fireplace <span style="background:lightgreen;">until</span> it was time to go to bed.
+              options:
+
+                - since
+                - for
+                - until
+            - question: 5. They arrived at the hospital $select$ ambulance.
+              ans:
+              - They arrived at the hospital by ambulance.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - They arrived at the hospital <span style="background:lightgreen;">by</span> ambulance.
+              options:
+
+                - by
+                - at
+                - with
+            - question: 6. The professor inspired her students $select$ her passion for healthcare.
+              ans:
+              - The professor inspired her students with her passion for healthcare.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The professor inspired her students <span style="background:lightgreen;">with</span> her passion for healthcare.
+              options:
+
+                - from
+                - of
+                - with
+            - question: 7. She has been practicing the piano $select$ she was five years old.
+              ans:
+              - She has been practicing the piano since she was five years old.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - She has been practicing the piano <span style="background:lightgreen;">since</span> she was five years old.
+              options:
+
+                - since
+                - for
+                - until
+            - question: 8. The information in the final report was obtained $select$ various tests.
+              ans:
+              - The information in the final report was obtained from various tests.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The information in the final report was obtained <span style="background:lightgreen;">from</span> various tests.
+              options:
+
+                - for
+                - from
+                - of
+  - chunks:
+    - instructions_as_text: For each sentence, choose the single best relationship word as the answer.
+      score: 0
+      content:
+        - questions: 
+            - question: 1. The train is expected to arrive $select$ about fifteen minutes.
+              ans:
+              - The train is expected to arrive in about fifteen minutes.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The train is expected to arrive <span style="background:lightgreen;">in</span> about fifteen minutes.
+              options:
+
+                - in
+                - "on"
+                - at
+
+            - question: 2. The prescription must be renewed $select$ the end of each month.
+              ans:
+              - The prescription must be renewed at the end of each month.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The prescription must be renewed <span style="background:lightgreen;">at</span> the end of each month. 
+              options:
+
+                - at
+                - in
+                - "on"
+            - question: 3. The richness of the soil contributes to the fertility $select$ the land.
+              ans:
+              - The richness of the soil contributes to the fertility of the land.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The richness of the soil contributes to the fertility <span style="background:lightgreen;">of</span> the land.
+              options:
+
+                - about
+                - to
+                - of
+            - question: 4. She kept studying $select$ she understood the concept completely.
+              ans:
+              - She kept studying until she understood the concept completely.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - She kept studying <span style="background:lightgreen;">until</span> she understood the concept completely.
+              options:
+
+                - since
+                - for
+                - until
+            - question: 5. The tourists toured the city $select$ double-decker bus.
+              ans:
+              - The tourists toured the city by double-decker bus.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The tourists toured the city <span style="background:lightgreen;">by</span> double-decker bus.
+              options:
+
+                - by
+                - at
+                - with
+            - question: 6. The surgeon performed the operation $select$ precision and care.
+              ans:
+              - The surgeon performed the operation with precision and care.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The surgeon performed the operation <span style="background:lightgreen;">with</span> precision and care.
+              options:
+
+                - from
+                - of
+                - with
+            - question: 7. The report will be available $select$ 24 hours.
+              ans:
+              - The report will be available within 24 hours.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The report will be available <span style="background:lightgreen;">within</span> 24 hours.
+              options:
+
+                - within
+                - for
+                - until
+            - question: 8. The healthcare team is responsible $select$ monitoring the patient's recovery.
+              ans:
+              - The healthcare team is responsible for monitoring the patient's recovery.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The healthcare team is responsible <span style="background:lightgreen;">for</span> monitoring the patient's recovery.
+              options:
+
+                - from
+                - for 
+                - of
+  - chunks:
+    - instructions_as_text: For each sentence, choose the single best relationship word as the answer.
+      score: 0
+      content:
+        - questions: 
+            - question: 1. She'll be back from her trip $select$ roughly a week. 
+              ans:
+              - She'll be back from her trip in roughly a week. 
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - She'll be back from her trip <span style="background:lightgreen;">in</span> roughly a week. 
+              options:
+
+                - in
+                - "on"
+                - at
+
+            - question: 2. He focused the entire night $select$ his research.
+              ans:
+              - He focused the entire night on his research.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - He focused the entire night <span style="background:lightgreen;">on</span> his research.
+              options:
+
+                - "on"
+                - in
+                - at
+            - question: 3. The accuracy report relies on the precision $select$ the test.
+              ans:
+              - The accuracy report relies on the precision of the test.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The accuracy report relies on the precision <span style="background:lightgreen;">of</span> the test. 
+              options:
+
+                - about
+                - to
+                - of
+            - question: 4. He continued to jog $select$ he reached the finish line.
+              ans:
+              - He continued to jog until he reached the finish line.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - He continued to jog <span style="background:lightgreen;">until</span> he reached the finish line.
+              options:
+
+                - since
+                - for
+                - until
+            - question: 5. It is important to schedule follow-up appointments $select$ the treatment period.
+              ans:
+              - It is important to schedule follow-up appointments during the treatment period.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - It is important to schedule follow-up appointments <span style="background:lightgreen;">during</span> the treatment period.
+              options:
+
+                - during
+                - at
+                - with
+            - question: 6. The medicine should be taken $select$ bedtime for best results. 
+              ans:
+              - The medicine should be taken before bedtime for best results.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The medicine should be taken <span style="background:lightgreen;">before</span> bedtime for best results.
+              options:
+
+                - with
+                - of
+                - before
+            - question: 7. The patient was discharged $select$ the hospital after a week.
+              ans:
+              - The patient was discharged from the hospital after a week.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The patient was discharged <span style="background:lightgreen;">from</span> the hospital after a week.
+              options:
+
+                - for
+                - until
+                - from
+            - question: 8. The healthcare team worked tirelessly $select$ the night to stabilize the patient.
+              ans:
+              - The healthcare team worked tirelessly throughout the night to stabilize the patient.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The healthcare team worked tirelessly <span style="background:lightgreen;">throughout</span> the night to stabilize the patient.
+              options:
+
+                - in
+                - throughout
+                - of
+
+
+form_story_using_words:
+  - chunks:
+    - instructions_as_text: |
+        Use at least 3 conjunctions and 3 prepositions from the list to write a short story (10–12 sentences) about Sam, Sid, and Dia. Make sure the story flows well and naturally includes the selected words.<br>            
+    
+      listen_now: yes
+      audio_url: hm6/HM6_AR1_1.mp3
+      voiceover: |
+        <ol>
+          <li>Sam is the silent but dependable person in the group.</li>
+          <li>Sid is the irritating person in the group and always thinks he is right. But he usually takes care of everyone.</li>
+          <li>Dia is sweet but she always forgets things and worries.</li></ol>
+
+    
+      content:
+        - questions:
+            - question:
+                <b>Prepositions</b><br>
+                by, for, among, in spite of, during, in, at, on, with, except, through, according to<br>
+                <b>Conjunctions</b><br>
+                and, but, by, for, as well as, however, because, or, so that, after, than, if 
+                      
+                
+
+              claude_instruction: Check if the story includes all three characters—Sam, Sid, and Dia—and reflects their described personalities:Sam should come across as quiet but reliable.Sid should appear irritating and overconfident but caring.Dia should be sweet, forgetful, and prone to worrying.
+
+
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              write_here: yes
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 10
+              record_time_limit_in_mins: 1
+              multi_word_phrases: true
+              no_of_prowords : 3
+              no_of_conwords : 3
+              prowords:
+              - by
+              - from
+              - among
+              - in spite of
+              - during
+              - in
+              - at
+              - "on"
+              - with
+              - except
+              - through
+              - according to
+              conwords :
+              - and
+              - but
+              - by 
+              - for 
+              - as well as 
+              - however
+              - because 
+              - or 
+              - so that
+              - after
+              - than
+              - if

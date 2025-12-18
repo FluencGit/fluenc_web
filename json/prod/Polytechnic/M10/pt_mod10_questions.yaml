@@ -1,0 +1,567 @@
+mod: Module 10
+uniq_id: ptm10 
+read-write-corrected-version:
+  - chunks:
+    - instructions_as_text: |
+        Complete the exercise by correcting the sentences given below. They could have wrong words or incorrect grammar.
+      content:
+        - questions:
+
+          - question: 1. There is many tasks to complete before the deadline.
+            user_ans: []
+            ans:
+              - There are many tasks to complete before the deadline.
+            is_correct: 
+
+          - question:  2. He don't like working late hours.
+            user_ans: []
+            ans:
+              - He doesn't like working late hours.
+            is_correct: 
+
+          - question:  3. Neela can sings very well.
+            user_ans: []
+            ans:
+              - Neela can sing very well.
+            is_correct: 
+
+          - question: 4.  The team were excited about the results.
+            user_ans: []
+            ans:
+              - The team was excited about the results.
+            is_correct: 
+
+          - question: 5. We discussed about the project proposal in the meeting.
+            user_ans: []
+            ans:
+              - We discussed the project proposal in the meeting.
+            is_correct: 
+
+          - question: 6. The engineer explained us the process clearly.
+            user_ans: []
+            ans:
+              - The engineer explained the process to us clearly.
+            is_correct: 
+
+          - question: 7. He always arrives more earlier than everyone else.
+            user_ans: []
+            ans:
+              - He always arrives earlier than everyone else.
+            is_correct: 
+
+          - question: 8. I haven't seen him since three weeks.
+            user_ans: []
+            ans:
+              - I haven't seen him for three weeks.
+            is_correct: 
+
+          - question: 9. I will join the meeting by 3 PM sharp.
+            user_ans: []
+            ans:
+              - I will join the meeting at 3 PM sharp.
+            is_correct: 
+
+          - question: 10. I will revert back to you on this matter.
+            user_ans: []
+            ans:
+              - I will revert to you on this matter.
+            is_correct: 
+  - chunks:
+    - instructions_as_text: |
+        Complete the exercise by correcting the sentences given below. They could have wrong words or incorrect grammar.
+      content:
+        - questions:
+
+          - question: 1. Could you coming to the construction site with us?
+            user_ans: []
+            ans:
+              - Can you come to the construction site with us?
+            is_correct: 
+
+          - question:  2. This is them engineering office.
+            user_ans: []
+            ans:
+              - This is their engineering office.
+            is_correct:
+
+          - question:  3. I inspected the blueprint on the mirror.
+            user_ans: []
+            ans:
+              - I inspected the blueprint in the mirror.
+            is_correct: 
+
+          - question: 4. She's more skilled in engineer than her colleague.
+            user_ans: []
+            ans:
+              - She's more skilled in engineering than her colleague.
+            is_correct: 
+
+          - question: 5. I have exciting engineered news for you.
+            user_ans: []
+            ans:
+              - I have exciting engineering news for you.
+            is_correct: 
+
+          - question: 6. I will planning my structural analysis today, am I?
+            user_ans: []
+            ans:
+              - I will plan my structural analysis today.
+            is_correct: 
+
+          - question: 7. Don't making any errors in the engineer calculations, will you?
+            user_ans: []
+            ans:
+              - Don't make any errors in the engineering calculations.
+            is_correct: 
+
+          - question: 8. The workshop have new tools.
+            user_ans: []
+            ans:
+              - The workshop has new tools.
+            is_correct: 
+
+          - question: 9. We was learning welding yesterday.
+            user_ans: []
+            ans:
+              - We were learning welding yesterday.
+            is_correct:
+
+          - question: 10. He don't know how to use the lathe.
+            user_ans: []
+            ans:
+              - He doesn't know how to use the lathe.
+            is_correct:
+
+  - chunks:
+    - instructions_as_text: |
+        Complete the exercise by correcting the sentences given below. They could have wrong words or incorrect grammar.
+      content:
+        - questions:
+
+          - question: 1. I don't know the correct mathematic solution.
+            user_ans: []
+            ans:
+              - I don't know the correct mathematical solution.
+            is_correct: 
+
+          - question:  2. This is them school classroom.
+            user_ans: []
+            ans:
+              - This is their school classroom.
+            is_correct: 
+
+          - question:  3. I have exciting scientific news for you.
+            user_ans: []
+            ans:
+              - I have exciting science news for you.
+            is_correct: 
+
+          - question: 4. The machines is very heavy.
+            user_ans: []
+            ans:
+              - The machines are very heavy.
+            is_correct: 
+
+          - question: 5. Teacher give us assignment.
+            user_ans: []
+            ans:
+              - The teacher gave us an assignment.
+            is_correct: 
+
+          - question: 6. The project were completed by us.
+            user_ans: []
+            ans:
+              - The project was completed by us.
+            is_correct: 
+
+          - question: 7. They doesn't knows the circuit.
+            user_ans: []
+            ans:
+              - They don't know the circuit.
+            is_correct: 
+
+          - question: 8. He was build a model.
+            user_ans: []
+            ans:
+              - He built a model.
+            is_correct: 
+
+          - question: 9. A student are drawing in the lab.
+            user_ans: []
+            ans:
+              - A student is drawing in the lab.
+            is_correct: 
+
+          - question: 10. The classroom equipments are modern.
+            user_ans: []
+            ans:
+              - The classroom equipment is modern.
+            is_correct: 
+  - chunks:
+    - instructions_as_text: |
+        Complete the exercise by correcting the sentences given below. They could have wrong words or incorrect grammar.
+      content:
+        - questions:
+
+          - question: 1. We doesn't finished the task.
+            user_ans: []
+            ans:
+              - We didn't finish the task.
+            is_correct: 
+
+          - question:  2. The motor was runs fast.
+            user_ans: []
+            ans:
+              - The motor runs fast.
+            is_correct: 
+
+          - question:  3. She is good in electricals.
+            user_ans: []
+            ans:
+              - She is good at electricals.
+            is_correct: 
+
+          - question: 4. We are study in polytechnic college.
+            user_ans: []
+            ans:
+              - We study in a polytechnic college.
+            is_correct: 
+
+          - question: 5. The tool were not sharp.
+            user_ans: []
+            ans:
+              - The tool was not sharp.
+            is_correct: 
+
+          - question: 6. He cutted the metal wrong.
+            user_ans: []
+            ans:
+              - He cut the metal wrong.
+            is_correct: 
+
+          - question: 7. We was visited the factory last week.
+            user_ans: []
+            ans:
+              - We visited the factory last week.
+            is_correct: 
+
+          - question: 8. A computer have many softwares.
+            user_ans: []
+            ans:
+              - A computer has many software programs.
+            is_correct: 
+
+          - question: 9. He don't did the homework.
+            user_ans: []
+            ans:
+              - He didn't do the homework.
+            is_correct: 
+
+          - question: 10. Our sir teach us practicals everyday.
+            user_ans: []
+            ans:
+              - Our sir teaches us practicals everyday.
+            is_correct: 
+  - chunks:
+    - instructions_as_text: |
+        Complete the exercise by correcting the sentences given below. They could have wrong words or incorrect grammar.
+      content:
+        - questions:
+
+          - question: 1. The machine don't work properly.
+            user_ans: []
+            ans:
+              - The machine doesn't work properly.
+            is_correct: 
+
+          - question:  2. He was draw a wrong diagram.
+            user_ans: []
+            ans:
+              - He drew a wrong diagram.
+            is_correct: 
+
+          - question:  3. We doesn't goes to the lab today.
+            user_ans: []
+            ans:
+              - We didn't go to the lab today.
+            is_correct: 
+
+          - question: 4. The tools is on the table.
+            user_ans: []
+            ans:
+              - The tools are on the table.
+            is_correct: 
+
+          - question: 5. Our teacher give us homeworks.
+            user_ans: []
+            ans:
+              - Our teacher gave us homework.
+            is_correct: 
+
+          - question: 6. They was fix the motor yesterday.
+            user_ans: []
+            ans:
+              - They fixed the motor yesterday.
+            is_correct: 
+
+          - question: 7. A student are absent today.
+            user_ans: []
+            ans:
+              - A student is absent today.
+            is_correct: 
+
+          - question: 8. She don't understands the workshop safety rules.
+            user_ans: []
+            ans:
+              - She doesn't understand the workshop safety rules.
+            is_correct: 
+
+          - question: 9. We was completed the circuit wrongly.
+            user_ans: []
+            ans:
+              - We completed the circuit wrongly.
+            is_correct: 
+
+          - question: 10. The computer softwares slow.
+            user_ans: []
+            ans:
+              - The computer software is slow.
+            is_correct: 
+
+
+picture_narration:
+  -
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: PT10_AS1_friends_new_image_1.jpeg
+                  claude_instruction: The image shows a group whose body language, clothing, and overall demeanor give a general impression of being at ease and engaged with one another. Their posture, expressions, and casual appearance suggest an informal and friendly setting. Determine if the user’s response provides a broadly reasonable interpretation of the group’s body language and overall atmosphere.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: EM10_AS2_people_greeting.jpg
+                  claude_instruction: Check if the response gives a clear and reasonable sense of the group’s body language—such as posture, expressions, gestures, clothing, or overall demeanor. It should capture the impression of a relaxed, positive interaction, showing signs of comfort, friendliness, or attentiveness. The description can be brief, as long as it conveys the general atmosphere and key indicators of engagement.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+  -
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: em10/V2_image_1.jpeg
+                  claude_instruction: The image shows a group whose body language, clothing, and overall demeanor give a general impression of being at ease and engaged with one another. Their posture, expressions, and casual appearance suggest an informal and friendly setting. Determine if the user’s response provides a broadly reasonable interpretation of the group’s body language and overall atmosphere.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: em10/V2_image_2.jpeg
+                  claude_instruction: The image shows a group whose body language, clothing, and overall demeanor give a general impression of being at ease and engaged with one another. Their posture, expressions, and casual appearance suggest an informal and friendly setting. Determine if the user’s response provides a broadly reasonable interpretation of the group’s body language and overall atmosphere.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+  -
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: em10/V3_image_1.jpeg
+                  claude_instruction: The image shows a group whose body language, clothing, and overall demeanor give a general impression of being at ease and engaged with one another. Their posture, expressions, and casual appearance suggest an informal and friendly setting. Determine if the user’s response provides a broadly reasonable interpretation of the group’s body language and overall atmosphere.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: em10/V3_image_2.jpeg
+                  claude_instruction: The image shows a group whose body language, clothing, and overall demeanor give a general impression of being at ease and engaged with one another. Their posture, expressions, and casual appearance suggest an informal and friendly setting. Determine if the user’s response provides a broadly reasonable interpretation of the group’s body language and overall atmosphere.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+  -
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: em10/V4_image_1.jpeg
+                  claude_instruction: The image shows a group whose body language, clothing, and overall demeanor give a general impression of being at ease and engaged with one another. Their posture, expressions, and casual appearance suggest an informal and friendly setting. Determine if the user’s response provides a broadly reasonable interpretation of the group’s body language and overall atmosphere.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: em10/V4_image_2.jpeg
+                  claude_instruction: The image shows a group whose body language, clothing, and overall demeanor give a general impression of being at ease and engaged with one another. Their posture, expressions, and casual appearance suggest an informal and friendly setting. Determine if the user’s response provides a broadly reasonable interpretation of the group’s body language and overall atmosphere.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+  -
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: em10/V5_image_1.jpeg
+                  claude_instruction: The image shows a group whose body language, clothing, and overall demeanor give a general impression of being at ease and engaged with one another. Their posture, expressions, and casual appearance suggest an informal and friendly setting. Determine if the user’s response provides a broadly reasonable interpretation of the group’s body language and overall atmosphere.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: em10/V5_image_2.jpeg
+                  claude_instruction: The image shows a group whose body language, clothing, and overall demeanor give a general impression of being at ease and engaged with one another. Their posture, expressions, and casual appearance suggest an informal and friendly setting. Determine if the user’s response provides a broadly reasonable interpretation of the group’s body language and overall atmosphere.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3

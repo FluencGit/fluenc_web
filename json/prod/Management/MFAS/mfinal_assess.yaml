@@ -184,7 +184,7 @@ assess:
               questions:                
                 - question: |
                     <b>1.</b> 
-                  claude_instruction: Check if the user gives actual question (not statement) that show curiosity about digital banking. The question should be broadly relevant to digital banking topics like tech, systems, security, or customer experience. They don’t need to be deep—just genuine and clearly linked to the digital banking setting.
+                  claude_instruction: Check if the user gives real question (not statement) that show some curiosity about digital banking, technology, or modern financial services. The question don’t need to be very technical—anything loosely connected to banking systems, security, or innovations is acceptable.
                   ans: []
                   grammar_check: yes
                   user_ans: []
@@ -194,7 +194,7 @@ assess:
 
                 - question: |
                     <b>2.</b> 
-                  claude_instruction: Check if the user gives actual question (not statement) that show curiosity about digital banking. The question should be broadly relevant to digital banking topics like tech, systems, security, or customer experience. They don’t need to be deep—just genuine and clearly linked to the digital banking setting.
+                  claude_instruction: Check if the user gives real question (not statement) that show some curiosity about digital banking, technology, or modern financial services. The question don’t need to be very technical—anything loosely connected to banking systems, security, or innovations is acceptable.
                   ans: []
                   grammar_check: yes
                   user_ans: []
@@ -204,7 +204,7 @@ assess:
 
                 - question: |
                     <b>3.</b> 
-                  claude_instruction: Check if the user gives actual question (not statement) that show curiosity about digital banking. The question should be broadly relevant to digital banking topics like tech, systems, security, or customer experience. They don’t need to be deep—just genuine and clearly linked to the digital banking setting.
+                  claude_instruction: Check if the user gives real question (not statement) that show some curiosity about digital banking, technology, or modern financial services. The question don’t need to be very technical—anything loosely connected to banking systems, security, or innovations is acceptable.
                   ans: []
                   grammar_check: yes
                   user_ans: []

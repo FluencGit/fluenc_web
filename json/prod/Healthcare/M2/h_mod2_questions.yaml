@@ -1,0 +1,442 @@
+mod: Module 2
+uniq_id: hm2
+rearrange-sentence:
+  - chunks:
+    - content:
+      - questions:
+        - question: 1. therapy / noted / Riya / progress. / the
+          user_ans: []
+          is_correct: ''
+          ans:
+            - Riya noted the therapy progress.
+        - question: 2. room / equipment. / had / new / rehab / The
+          user_ans: []
+          is_correct: ''
+          ans:
+            - The rehab room had new equipment.
+        - question: 3. Dr.Amar /plan. / made / diet / a
+          user_ans: []
+          is_correct: ''
+          ans:
+            - Dr.Amar made a diet plan.
+        - question: 4. plan / meals. / healthy / Nutrition / students
+          user_ans: []
+          is_correct: ''
+          ans:
+            - Nutrition students plan healthy meals.
+        - question: 5. lab. / X-rays / took / Amit / in / the
+          user_ans: []
+          is_correct: ''
+          ans:
+            - Amit took X-rays in the lab.
+        - question: 6. team / clinical / joined / rounds. / ward / The
+          user_ans: []
+          is_correct: ''
+          ans:
+            - The clinical team joined ward rounds.
+        - question: 7. lecture. / notes / Sonal / the / during / wrote
+          user_ans: []
+          is_correct: ''
+          ans:
+            - Sonal wrote notes during the lecture.
+        - question: 8. session / stretching. / morning / included / The
+          user_ans: []
+          is_correct: ''
+          ans:
+            - The morning session included stretching.
+  - chunks:
+    - content:
+        - questions:
+            - question: 1. Tuesday. / Anatomy / class / on / is
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Anatomy class is on Tuesday.
+            - question: 2. therapy. / during / tasks / practiced / Ravi
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Ravi practiced tasks during therapy.
+            - question: 3. held / City Hospital / The / camp. / a
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The City Hospital held a camp.
+            - question: 4. team / lab / The / checked / tools.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The lab team checked tools.
+            - question: 5. Meera / medicine. / In / ward, / the / took
+              user_ans: []
+              is_correct: ''
+              ans:
+                - In the ward, Meera took medicine.
+            - question: 6. day, / stayed / rooms / the / Each / clean.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Each day, the rooms stayed clean.
+            - question: 7. held / therapy / The / session. / center/ a
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The therapy center held a session.
+            - question: 8. food / Healthy / strong. / us / keeps
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Healthy food keeps us strong.
+  - chunks:
+    - content:
+        - questions:
+            - question: 1. teach / Exercise / moves. / good / therapists
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Exercise therapists teach good moves.
+            - question: 2. advice / after / Meena / checkup. / gave / the
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Meena gave advice after the checkup.
+            - question: 3. changed / nurse / sheets. / ward / The 
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The ward nurse changed sheets.
+            - question: 4. blood / Sara / prepared / sample. / the
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Sara prepared the blood sample.
+            - question: 5. after / notes / Ravi / class. / wrote
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Ravi wrote notes after class.
+            - question: 6. ward / Every / hygiene / followed / rules.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Every ward followed hygiene rules.
+            - question: 7. injection. / got / patient / The / an
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The patient got an injection.
+            - question: 8. guided / breathing / Neela / exercise. / underwent
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Neela underwent guided breathing exercise.
+  - chunks:
+    - content:
+        - questions:
+            - question: 1. noted / tests. / Ravi / the / after / results
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Ravi noted results after the tests.
+            - question: 2. therapy. / balance / helps / Mamtha / in / with
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Mamtha helps with balance in therapy.
+            - question: 3. to / therapist. / Tejas / studying / a / be / is
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Tejas is studying to be a therapist.
+            - question: 4. health / The / team / college / held / camp. / a
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The college team held a health camp.
+            - question: 5. pain. / Raj / rounds, / During / reported
+              user_ans: []
+              is_correct: ''
+              ans:
+                - During rounds, Raj reported pain.
+            - question: 6. helped / Lavanya / with / puzzles / session. / in
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Lavanya helped with puzzles in session.
+            - question: 7. study / Physiology / of / body / the / is / normal / function.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Physiology is the study of normal body function.
+            - question: 8. rest / after / Dr. Kiran / advised / check-up.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Dr. Kiran advised rest after check-up.
+  - chunks:
+    - content:
+        - questions:
+            - question: 1. arranged / tools. / surgical / The / student
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The student arranged surgical tools.
+            - question: 2. surgery. / well / after / Arun / recovered
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Arun recovered well after surgery.
+            - question: 3. students / talk. / gave / class / Medical / a
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Medical class students gave a talk.
+            - question: 4. stethoscope. / used / Dr. Neel / a
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Dr. Neel used a stethoscope.
+            - question: 5. gloves / before / surgery. / wore / Meena
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Meena wore gloves before surgery.
+            - question: 6. after / Ravi / duty. / cleans / tools
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Ravi cleans tools after duty.
+            - question: 7. follows / ward / safety / rules. / The / general
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The general ward follows safety rules.
+            - question: 8. charts. / therapy / will / A / student / make / lab
+              user_ans: []
+              is_correct: ''
+              ans:
+                - A therapy lab student will make charts.
+
+  
+listen_and_answer_questions:
+  - chunks:
+      - audio_url: hm2/HM2_AR1.mp3
+        instructions_as_text: |
+          <p>These are the components of Verbal communication as we have already understood.</p>
+          <ul><li>Thought process</li>
+              <li>Diction and Vocabulary</li>
+              <li>Grammatical correctness</li>
+              <li>Fluency – flow and efficiency in communication</li>
+              <li>Listening and comprehension</li></ul>
+          <p>Keep these points in mind as you listen to the conversation.</p>
+
+        voiceover: |
+          <p><b>Anne</b>: What kind of things do you like to do in your free time?</p>
+          <p><b>Darshan</b>: I like playing basketball. I play on a city team every Saturday afternoon.</p>
+          <p><b>Mansoor</b>: I didn't know that. How long have you been playing?</p>
+          <p><b>Darshan</b>: For about a year now. But it's not the only thing I like to do. I also enjoy painting. It's great for relieving stress.</p>
+          <p><b>Anne</b>: Really? Are you pretty good at it?</p>
+          <p><b>Darshan</b>: Not too bad. But I'm not a Picasso or MF Hussain. How about you guys? What do you like to do as a hobby?</p>
+          <p><b>Mansoor</b>: Well, a couple of times a month I go up to the North Hill with some friends and go hang gliding.</p>
+          <p><b>Anne</b>: No way! You do? That sounds dangerous! Aren't you scared?</p>
+          <p><b>Mansoor</b>: Not at all. It's fascinating. It's so beautiful up there. I feel as free as a bird. You should try it sometime.</p>
+          <p><b>Anne</b>: It sounds awesome, but I think I'm too much of a scaredy cat to try it.</p>
+          <p><b>Darshan</b>: Wow! I might want to try it sometime. Do you think I could?</p>
+          <p><b>Mansoor</b>: Sure, how about this Saturday? I'll let you know the details later.</p>
+          <p><b>Darshan</b>: Sounds great! I can't believe I'm going to do it. By the way Anne, you never told us what you do in your spare time.</p>
+          <p><b>Anne</b>: Well, uh, I like to try cooking vegetarian fusion…</p>
+
+        listen_now: yes
+
+
+      - instructions_as_text: |
+          Let’s check your understanding now. Answer the questions below by choosing true or false.
+        tech: |
+          Tech – Once the users choose True or False – highlight the correct answer in green and wrong in red. The conversation will be on screen as they listen.
+
+        content:
+          - question_passage: |
+
+              <p><b>Anne</b>: What kind of things do you like to do in your free time?</p>
+              <p><b>Darshan</b>: I like playing basketball. I play on a city team every Saturday afternoon.</p>
+              <p><b>Mansoor</b>: I didn't know that. How long have you been playing?</p>
+              <p><b>Darshan</b>: For about a year now. But it's not the only thing I like to do. I also enjoy painting. It's great for relieving stress.</p>
+              <p><b>Anne</b>: Really? Are you pretty good at it?</p>
+              <p><b>Darshan</b>: Not too bad. But I'm not a Picasso or MF Hussain. How about you guys? What do you like to do as a hobby?</p>
+              <p><b>Mansoor</b>: Well, a couple of times a month I go up to the North Hill with some friends and go hang gliding.</p>
+              <p><b>Anne</b>: No way! You do? That sounds dangerous! Aren't you scared?</p>
+              <p><b>Mansoor</b>: Not at all. It's fascinating. It's so beautiful up there. I feel as free as a bird. You should try it sometime.</p>
+              <p><b>Anne</b>: It sounds awesome, but I think I'm too much of a scaredy cat to try it.</p>
+              <p><b>Darshan</b>: Wow! I might want to try it sometime. Do you think I could?</p>
+              <p><b>Mansoor</b>: Sure, how about this Saturday? I'll let you know the details later.</p>
+              <p><b>Darshan</b>: Sounds great! I can't believe I'm going to do it. By the way Anne, you never told us what you do in your spare time.</p>
+              <p><b>Anne</b>: Well, uh, I like to try cooking vegetarian fusion…</p>
+
+          - questions:
+            - question: 1.  Mansoor likes to play basketball.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'False'
+            - question: 2.  Darshan thinks basketball is great for relieving stress.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'False'
+            - question: 3. Mansoor goes hang gliding every Saturday.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'False'
+            - question: 4. Anne doesn't want to try hang gliding.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'True'
+            - question: 5. Mansoor and Darshan will go hang gliding on Sunday.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'False'
+            - question: 6. Anne can make things with vegetables.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'True'
+  
+          
+speak_now: 
+  - chunks:
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>What kind of things do you like to do in your free time? Speak about this in 6 to 10 sentences.</b>
+              claude_instruction: Evaluate the given input_sentence and check if the content is relevant to what one does in their free time. Check if the content focuses on the topic. The response should show a logical flow and relevance to the topic
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 6
+              record_time_limit_in_mins: 1
+  - chunks:
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>Share a memorable experience you had in school or college.? Speak about this in 6 to 10 sentences.</b>
+              claude_instruction: Evaluate the given input_sentence and check if the content is relevant to memorable experience the user had in school or college. Check if the content focuses on the topic. The response should show a logical flow and relevance to the topic
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 6
+              record_time_limit_in_mins: 1
+  - chunks:
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>What is your favorite type of food, and why do you enjoy it? Speak about this in 6 to 10 sentences.</b>
+              claude_instruction: Evaluate the given input_sentence and check if the content is relevant to what is ones favourite food, type of food or cuisine. Check if the content focuses on the topic. The response should show a logical flow and relevance to the topic
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 6
+              record_time_limit_in_mins: 1
+  - chunks:
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>Talk about a hobby or skill you would like to learn and why.  Speak about this in 6 to 10 sentences.</b>
+              claude_instruction: Evaluate the given input_sentence and check if the content is relevant to a hobby or skill the user would like to learn and why. Check if the content focuses on the topic. The response should show a logical flow and relevance to the topic
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 6
+              record_time_limit_in_mins: 1
+  - chunks:
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>What is your favorite movie or TV show, and what do you like about it? Speak about this in 6 to 10 sentences.</b>
+              claude_instruction: Evaluate the given input_sentence and check if the content is relevant to the users favorite movie or TV show, or anything around the same. Check if the content focuses on the topic. The response should show a logical flow and relevance to the topic
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 6
+              record_time_limit_in_mins: 1
+  

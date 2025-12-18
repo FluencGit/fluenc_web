@@ -1,0 +1,529 @@
+mod: Module 4
+uniq_id: ptm4
+topics:
+  - name: Topic 3
+    title: The Articles
+    uniq_id: ptm4t3
+    order: 3    
+    video:
+      uniq_id: ptm4t3in
+      url: m4/m4t3/M4T3.mp4
+      voiceover: |
+        Did you know that the word "the" is the most frequently used  one in the English language?
+        Even this sentence has used the word more than once.
+        A, An and The - are the three articles that are used before a noun to indicate whether the noun refers to a specific or unspecific item or items. They are also adjectives as we have understood in the previous topic.
+        When speaking or writing in English, using the correct article can make you sound more fluent and natural.
+        Articles are important in English because they can help to clarify the meaning of a sentence and make it easier to understand.
+
+        'The' is called the definite article because it usually precedes a specific or previously mentioned noun.
+        'A' and 'An' are called indefinite articles because they are used to refer to something in a less specific manner.
+        Observe this example,
+        I saw a girl walk by the store. The girl returned to ask for an orange.
+        Let's explore each of them.
+
+    sections:
+      - title: Read
+        uniq_id: ptm4t3r1
+        instructions_as_text: |
+          The - The Definite Article
+        type: "text-reading"
+        chunks:
+          - content: 
+            - image_url: pt4/m4t3/The_sun.jpg
+            - |
+              <br><b>Let us learn when and how to use it.</b>
+              <ul>
+               <li><b>Use "the" for specific nouns:</b> When talking about something particular or unique.</li>
+               <li><b>Use "the" for one-of-a-kind things:</b> Like <i>the sun</i> or <i>the moon.</i></li>
+               <li><b>Use "the" for something mentioned earlier:</b> If you refer to it again, use <i>the.</i></li>
+               <li><b>Use "the" for repeated references:</b> First mention may use <i>a/an,</i> but later use <i>the.</i></li>
+               <li><b>Use "the" for known context:</b> When the reader or listener already knows what you're talking about.</li></ul>
+
+          - content: 
+            - |
+              <br><b>The four sources of Definiteness</b><br>
+              There are five main ways a reader or listener can understand exactly what a noun refers to.<br>
+              <b><ol><li>The noun has been previously mentioned.</b><br>
+                    "I’d like a glass of  juice, please," Sharan said,<br>
+                    "I have put <b>the</b> glass of juice on the counter already," Sheila replied</li><br>
+                  <b><li>A superlative that clearly identifies the noun.</b><br>
+                    Reva is <b>the</b> tallest girl in <b>the</b> class.</li>
+                  <b><li>The noun describes a unique person, place, or thing.</b><br>
+                    <b>The</b> Sun sets at dusk.<br>
+                    <b>The</b> President arrives tomorrow.</li>
+                  <b><li>"The" is used with specific proper nouns.</b></li></ol>                  
+              <ul><li>Pluralized names - family, teams: The Jones, The Royal challengers</li>
+                  <li>Public institutions, groups - The TATA institute, The JPS group of companies</li>
+                  <li>Newspapers - The Hindu, The Times</li>
+                  <li>Geographical places: The Alps, The Ganges</li></ul>
+                  
+
+          - content: 
+            - |
+              <br><b>When NOT to use "the":</b>
+              <ol>
+                <li><b>Meals as part of a routine:</b><br>
+                  <ul><li>Don’t use "the" when talking about daily meals.</li></ul>
+                  <br>Example: 
+                  <ul><li><i>I have lunch at the college canteen at 1 PM. (Not the lunch)</i></li></ul>
+                </li>
+                <li><b>General plural nouns:</b><br>
+                  <ul><li>Don’t use "the" with plurals in a general sense.</li></ul>
+                  <br>Example: 
+                  <ul><li><i>Students in polytechnic colleges work on practical projects. (Not the students)</i></li></ul>
+                </li>
+                <li><b>Games:</b><br>
+                  <ul><li>Don’t use "the" before the names of games or sports.</li></ul>
+                  <br>Example: 
+                  <ul><li><i>Rahul plays cricket after college. (Not the cricket)</i></li></ul>
+                </li> 
+                <li><b>Countries:</b><br>
+                  <ul><li>Don’t use "the" with country names, unless the name refers to a group of states or regions.</li></ul>
+                  <br>Examples:
+                  <ul><li><i>Our college team is participating in a competition in India. (Not the India)</i></li>
+                    <li><i>They dream of studying in the United States.</i></li></ul>
+                </li>
+                <li><b>Mountains and ranges:</b><br>
+                  <ul><li>Use "the" for mountain ranges but not single mountains.</li></ul>
+                  <br>Example:
+                  <ul><li><i>Mount Abu is a popular hill station.</i></li>
+                    <li><i>The Western Ghats have rich biodiversity.</i></li></ul>
+                </li>
+                <li><b>Proper nouns:</b><br>
+                  <ul><li>Don’t use "the" before names of people, cities, states, or single lakes.</li></ul>
+                  <br>Example: 
+                  <ul><li><i>Ramesh is from Chennai.</i></li>
+                    <li><i>Lake Chilika is in Odisha.</i></li></ul>
+                </li>
+                <li><b>Uncountable or abstract nouns:</b><br>
+                  <ul><li>Don’t use "the" when talking about these in general.</li></ul>
+                  <br>Example: 
+                  <ul><li><i>Knowledge of technology is important for engineers. (Not the knowledge)</i></li>
+                    <li><i>Hard work leads to success. (Not the success)</i></li></ul>
+                </li>
+              </ol> 
+
+              
+      - instructions_as_text: |
+          'A' or 'An' - Indefinite Articles
+        uniq_id: ptm4t3r2
+        title: Read
+        type: text-reading
+        chunks:
+          - content: 
+            - |
+              <b>Simple Rules for Using "a" and "an":</b>
+              <br>1. <b>Basic Rule:</b>
+              <ul><li>Use <b>"a"</b> before words that start with a consonant sound.</li>
+                <li>Use <b>"an"</b> before words that start with a vowel sound.</li></ul>
+              <br>Examples:
+            - image_url: pt4/m4t3/an_icecream.jpg
+              text: |
+                <ul><li><i>I ate an icecream.</i></li></ul>
+            - image_url: pt4/m4t3/a_phone.jpg
+              text: |
+                <ul><li><i>She bought a phone.</i></li></ul>
+            - |
+              <br>2. <b>Sound Matters, Not Spelling:</b>
+              <ul><li>Some words may start with a vowel but sound like a consonant, and vice versa.</li></ul>
+              <br>3. <b>Easy Examples with Abbreviations:</b>
+              <ul><li>Say the abbreviation out loud to decide.</li></ul>
+              <br>Examples:
+              <ul><li><i>I saw an ATM nearby.</i> ("ATM" sounds like "ay-tee-em," starting with a vowel sound).</li>
+                <li><i>We have a USB cable.</i> ("USB" sounds like "yoo-es-bee," starting with a consonant sound).</li>
+                <li><i>He sent an SMS.</i> ("SMS" sounds like "es-em-es," starting with a vowel sound).</li></ul>
+      
+      - title: Read
+        uniq_id: ptm4t3r3        
+        type: "text-reading"
+        chunks:
+          - content: 
+            - |
+              <br><b>Remember:</b>
+              <br>Focus on the sound at the beginning of the word, not how it’s written!
+              
+            - listen_now: yes
+              audio_url: em4/em4t3/EM4_T3_R2_2.mp3
+
+            - table:
+              -
+                - <b>Consonant Sounds</b>
+                - <b>Vowel Sounds</b>
+
+              -
+                - A heroic couple (h sound)
+                - An honest man (o sound)
+              -
+                - A one rupee note (w sound) 
+                - An only child (o sound)
+              -
+                - A universal problem (y sound)
+                - An unusual insect (u sound)
+              -
+                - A papaya (p sound)
+                - An interesting film (i sound)
+              -
+                - A big button (b sound)
+                - An eggy flavour(e sound)
+              -
+                - A weird smell (w sound)
+                - An M.com graduate(e sound)
+      - title: Read
+        uniq_id: ptm4t3r4        
+        type: "text-reading"
+        chunks:
+          - content: 
+            - |
+              <br><b>How to Use "a" and "an" - Indefinite articles</b>
+              <ol>
+                <li><b>For New or General Things:</b>
+                  <ul><li>Use "a" or "an" when talking about something for the first time or something general.</li></ul>
+                  <br>Examples:
+                  <ul><li><i>I saw a machine in the workshop.</i></li>
+                    <li><i>An engineer uses tools every day.</i></li></ul>
+                </li>
+                <li><b>For Quantities:</b>
+                  <ul><li>Use "a" or "an" with amounts or things you measure.</li></ul>
+                  <br>Examples:
+                  <ul><li><i>A bag of cement is heavy.</i></li>
+                    <li><i>We need a litre of paint for the project.</i></li></ul>
+                </li>
+                <li><b>With Fractions or Numbers:</b>
+                  <ul><li>Use "a" with fractions or small numbers.</li></ul>
+                  <br>Examples:
+                  <ul><li><i>A quarter of the class finished early.</i></li>
+                    <li><i>A half-hour is enough for this task.</i></li></ul>
+                </li>
+                <li><b>For Price, Speed, or Ratio:</b>
+                  <ul><li>Use "a" or "an" to describe cost, speed, or comparison.</li></ul>
+                  <br>Examples:
+                  <ul><li><i>The wire costs Rs.50 a metre.</i></li>
+                    <li><i>The ratio of boys to girls in the lab is 2 to 1.</i></li></ul>
+                </li>
+              </ol>
+
+
+      - instructions_as_text: Zero articles
+        uniq_id: ptm4t3r5
+        type: text-reading
+        title: Read
+        chunks:
+          - content: 
+            - |
+              <br><b>Nouns That Don't Use Articles. </b>
+              <ol>
+                <li><b>Languages:</b>
+                  <ul><li>Don’t use an article with the names of languages.</li></ul>
+                  <br>Examples:
+                  <ul><li><i>He is learning English.</i></li>
+                    <li><i>She studies Hindi in college.</i></li></ul>
+                </li>
+                <li><b>Sports:</b>
+                  <ul><li>Don’t use an article with names of sports.</li></ul>
+                  <br>Examples:
+                  <ul><li><i>Ravi plays football after class.</i></li>
+                    <li><i>He enjoys cricket on weekends.</i></li></ul>
+                </li>
+                <li><b>Academic Subjects:</b>
+                  <ul><li>Don’t use an article with names of subjects.</li></ul>
+                  <br>Examples:
+                  <ul><li><i>She is studying Mechanical Engineering.</i></li>
+                    <li><i>He is good at Mathematics.</i></li></ul>
+                </li>
+                <li><b>Institutions:</b>
+                  <ul><li>Don’t use an article with places like church, college, jail, or class.</li></ul>
+                  <br>Examples:
+                  <ul><li><i>He is in college now.</i></li>
+                    <li><i>She went to class early today.</i></li></ul>
+                </li>
+                <li><b>Meals:</b>
+                  <ul><li>Don’t use an article with names of meals.</li></ul>
+                  <br>Examples:
+                  <ul><li><i>Breakfast was served at 8 AM.</i></li>
+                    <li><i>We had lunch in the canteen.</i></li></ul>
+                </li>
+                <li><b>Diseases:</b>
+                  <ul><li>Don’t use an article with names of diseases.</li></ul>
+                  <br>Examples:
+                  <ul><li><i>He had tuberculosis last year.</i></li>
+                    <li><i>She recovered from malaria quickly.</i></li></ul>
+                </li>
+                <li><b>Time of Day:</b>
+                  <ul><li>Don’t use an article with parts of the day.</li></ul>
+                  <br>Examples:
+                  <ul><li><i>We work mostly at night.</i></li>
+                    <li><i>The class starts in the morning.</i></li></ul>
+                </li>
+              </ol>
+              <br>These rules help you avoid using articles where they aren't needed!
+
+
+      - title: Write
+        subtitle: Practice 1
+        uniq_id: ptm4t3p1
+        tech: |
+          Tech instructions – Let users be able to type in 'a, an'. After submission, mistakes to be highlighted in red and correct versions shown with articles highlighted."
+        instructions_as_text: |
+          Choose “a” or “an” to complete these sentences.
+        compare_sentence: yes
+        type: q_ans_drop_down
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  - question: 1. There is $select$ new student in the class.
+                    options:
+                      - a
+                      - an 
+                    ans:
+                      - There is a new student in the class.
+                    bold_ans:
+                      - There is <span style="background:lightgreen;">a</span> new student in the class.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 2. I saw $select$ interesting movie last night.
+                    options:
+                      - a
+                      - an 
+                    ans: 
+                      - I saw an interesting movie last night.
+                    bold_ans:
+                      - I saw <span style="background:lightgreen;">an</span> interesting movie last night.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 3. He needs $select$ pen to write the exam.
+                    options:
+                      - a
+                      - an           
+                    ans:
+                      - He needs a pen to write the exam.
+                    bold_ans:
+                      - He needs <span style="background:lightgreen;">a</span> pen to write the exam.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 4. They bought $select$ new laptop for their studies.
+                    options:
+                      - a
+                      - an
+                    ans:
+                      - They bought a new laptop for their studies.
+                    bold_ans:
+                      - They bought <span style="background:lightgreen;">a</span> new laptop for their studies.   
+                    user_ans: []
+                    is_correct: ''
+                  - question: 5. She gave me $select$ helpful suggestion.
+                    options:
+                      - a
+                      - an
+                    ans:
+                      - She gave me a helpful suggestion.
+                    bold_ans:
+                      - She gave me <span style="background:lightgreen;">a</span> helpful suggestion.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 6. The engineer used $select$ new welding machine for the project.
+                    options:
+                      - a
+                      - an
+                    ans:
+                      - The engineer used a new welding machine for the project.
+                    bold_ans:
+                      - The engineer used <span style="background:lightgreen;">a</span> new welding machine for the project.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 7. He has to complete $select$ assignment on hydraulics.
+                    options:
+                      - a
+                      - an
+                    ans:
+                      - He has to complete an assignment on hydraulics.
+                    bold_ans:
+                      - He has to complete <span style="background:lightgreen;">an</span> assignment on hydraulics.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 8. $select$ technician fixed the broken equipment in the lab.
+                    options:
+                      - a
+                      - an 
+                    ans:
+                      - A technician fixed the broken equipment in the lab.
+                    bold_ans:
+                      - <span style="background:lightgreen;">A</span> technician fixed the broken equipment in the lab.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 9. The student is using $select$ advanced 3D printer for his project.
+                    options:
+                      - a
+                      - an     
+                    ans:
+                      - The student is using an advanced 3D printer for his project.
+                    bold_ans:
+                      - The student is using <span style="background:lightgreen;">an</span> advanced 3D printer for his project.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 10. We are learning $select$ new software for CAD designs.
+                    options:
+                      - a
+                      - an  
+                    ans:
+                      - We are learning a new software for CAD designs.
+                    bold_ans:
+                      - We are learning<span style="background:lightgreen;">a</span> new software for CAD designs.
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Write
+        subtitle: Practice 2
+        tech: |
+          Tech - Let users be able to type in 'a', 'an' and 'the' in the blanks. After submission, mistakes to be highlighted in red and correct versions shown with articles highlighted.
+        instructions_as_text: |
+          Choose either ‘the'  ‘a' or ‘an'  to complete the sentences in the following conversation. If an article is not needed you can leave the space empty.
+        type: multiple_fill_in_blanks
+        uniq_id: ptm4t3wp2
+        capture_q_a: yes
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                       A:Did you have $blank$ nice holiday?<br>B:Yes, it was $blank$ best holiday.
+                    ans: 
+                      - A:Did you have a nice holiday?
+                      - B:Yes, it was the best holiday.
+                    bold_ans: |
+                       A:Did you have <span style="background:lightgreen;">a</span> nice holiday?<br>B:Yes, it was <span style="background:lightgreen;">the</span> best holiday.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                        A:Hey, have you made any progress on $blank$ bug fix?<br>B:Yeah, I found $blank$ root cause of the issue.
+                    ans: 
+                      - A:Hey, have you made any progress on the bug fix?
+                      - B:Yeah, I found the root cause of the issue.
+                    bold_ans: |
+                       A:Hey, have you made any progress on <span style="background:lightgreen;">the</span> bug fix?<br>B:Yeah, I found <span style="background:lightgreen;">the</span> root cause of the issue.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                        A:Let's keep $blank$ eye on the production process to avoid any further deviations.<br>B:Sounds like $blank$ plan. Thanks for your diligent work on this.
+                    ans: 
+                      - A:Let's keep an eye on the production process to avoid any further deviations.
+                      - B:Sounds like a plan. Thanks for your diligent work on this.
+                    bold_ans: |
+                      A:Let's keep <span style="background:lightgreen;">an</span> eye on the production process to avoid any further deviations.<br>B:Sounds like <span style="background:lightgreen;">a</span> plan. Thanks for your diligent work on this.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                        A:Hey, did you get $blank$ latest update on the power distribution project?<br>B:Ohh, yes! The client is requesting $blank$ additional load capacity.
+                    ans: 
+                      - A:Hey, did you get the latest update on the power distribution project?
+                      - B:Ohh, yes! The client is requesting an additional load capacity.
+                    bold_ans: |
+                      A:Hey, did you get <span style="background:lightgreen;">the</span> latest update on the power distribution project?<br>B:Ohh, yes! The client is requesting <span style="background:lightgreen;">an</span> additional load capacity.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                        A:Do you often listen to $blank$ radio?<br>B:No. In fact I haven't got $blank$ radio.
+                    ans: 
+                      - A:Do you often listen to the radio?
+                      - B:No. In fact I haven't got a radio.
+                    bold_ans: |
+                      A:Do you often listen to <span style="background:lightgreen;">the</span> radio?<br>B:No. In fact I haven't got <span style="background:lightgreen;">a</span> radio.
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Listen
+        subtitle: Practice 3
+        tech: |
+          Tech instructions – users will listen and then write the correct version. Mistakes to be highlighted in red using grammar check."
+
+        uniq_id: ptm4t3lp3
+        type: listen-write-correct-version
+
+        chunks:
+          - instructions_as_text: |
+              Story retelling: Listen to this short story. Some articles are missing. Rewrite the story by adding the correct articles in the blanks below. This will help you understand using articles in the right context.
+
+            listen_now: yes
+            audio_url: em4/em4t3/PTM4T3R3.mp3
+            voiceover: |
+              Yesterday, I went to polytechnic college to meet my friend. He is studying civil engineering and working on project about bridges. He showed me blueprint he designed for his assignment. Later, we went to  library to find some reference books. He borrowed book on structural analysis. Then, we went to canteen for quick snack. We talked about new software the college is using for CAD. It was interesting day!</p>
+
+            content:
+              - questions:
+                  - instructions_as_text: |
+                      Fill in the blanks with the appropriate articles (a, an ,the)  to see the corrected version here.
+                    question: |
+                      Yesterday, I went to $blank$ polytechnic college to meet my friend. He is studying civil engineering and working on $blank$ project about bridges. He showed me $blank$ blueprint he designed for his assignment. Later, we went to $blank$ library to find some reference books. He borrowed $blank$ book on structural analysis. Then, we went to $blank$ canteen for $blank$ quick snack. We talked about $blank$ new software the college is using for CAD. It was $blank$ interesting day!
+                    ans: 
+                      Yesterday, I went to a polytechnic college to meet my friend. He is studying civil engineering and working on a project about bridges. He showed me a blueprint he designed for his assignment. Later, we went to the library to find some reference books. He borrowed a book on structural analysis. Then, we went to the canteen for a quick snack. We talked about the new software the college is using for CAD. It was an interesting day!
+                    bold_ans:
+                      Yesterday, I went to <span style="background:lightgreen;">a</span> polytechnic college to meet my friend. He is studying civil engineering and working on <span style="background:lightgreen;">a</span> project about bridges. He showed me <span style="background:lightgreen;">a</span> blueprint he designed for his assignment. Later, we went to <span style="background:lightgreen;">the</span> library to find some reference books. He borrowed <span style="background:lightgreen;">a</span> book on structural analysis. Then, we went to <span style="background:lightgreen;">the</span> canteen for <span style="background:lightgreen;">a</span> quick snack. We talked about <span style="background:lightgreen;">the</span> new software the college is using for CAD. It was <span style="background:lightgreen;">an</span> interesting day!
+
+      - title: Speak
+        subtitle: Practice 4
+        uniq_id: ptm4t3sp4
+        tech: |
+          Tech instructions – Grammar check
+        instructions_as_text: |
+          Below is a picture featuring various objects and people. You will also find a list of words with articles attached. Using these words, describe the picture in 10-12 sentences, ensuring you incorporate the items and people clearly. First, write your description, and then practice speaking it out loud for better fluency and clarity.
+        type: picture-narration
+        capture_q_a: yes
+        capture_audio: yes
+        no_of_sentences: 10
+        chunks:
+
+          - content:
+              - questions:
+                   
+                  - image_url: pt4/m4t3/picture_image_new.png               
+                    claude_instruction: Check if the description loosely relates to a park — mentioning people, greenery, benches, playgrounds, or other outdoor elements. It doesn’t have to match exactly, just feel relevant and clear.         
+                    words_desc: Articles
+                    words:
+                      - a woman
+                      - a pond
+                      - the children
+                      - a bicycle
+                      - the trees
+                      - a book
+                      - a dog
+                      - a ball
+                      - the chairs
+                      - a carpet
+                      - the lights
+                      - the grass
+                      - a fountain
+                      - a coffee
+                      - a pen
+                      - the karate class
+                      - a dustbin
+                      - an old couple  
+                      - the bushes
+                      - a boy
+                      - a girl
+
+
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: '' 
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 10
+                    record_time_limit_in_mins: 1
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 3.</b><br>
+        <b>All the best for pronunciation and vocabulary!</b>
+      </p>

@@ -1,0 +1,442 @@
+mod: Module 2
+uniq_id: mm2
+rearrange-sentence:
+  - chunks:
+    - content:
+      - questions:
+        - question: 1. our / Every / college / year / shows / results. / the best
+          user_ans: []
+          is_correct: ''
+          ans:
+            - Every year our college shows the best results.
+        - question: 2. things / spare time. / We do / in our / lots of
+          user_ans: []
+          is_correct: ''
+          ans:
+            - We do lots of things in our spare time.
+        - question: 3. inaugurated / Who / fest? / college / the
+          user_ans: []
+          is_correct: ''
+          ans:
+            - Who inaugurated the college fest?
+        - question: 4. multiple / our / We / benefits. / with / provide / employees
+          user_ans: []
+          is_correct: ''
+          ans:
+            - We provide our employees with multiple benefits.
+        - question: 5. presentation. / their / prepared / group / The / for
+          user_ans: []
+          is_correct: ''
+          ans:
+            - The group prepared for their presentation.
+        - question: 6. notes. / The / marketing / class / took
+          user_ans: []
+          is_correct: ''
+          ans:
+            - The class took marketing notes.
+        - question: 7. assignment / accounts / their / submitted / students / today. / The
+          user_ans: []
+          is_correct: ''
+          ans:
+            - The students submitted their accounts assignment today.
+        - question: 8. report. / a / prepared / team / The / financial
+          user_ans: []
+          is_correct: ''
+          ans:
+            - The team prepared a financial report.
+  - chunks:
+    - content:
+        - questions:
+            - question: 1. won / medal / first / the / He / in / race. / the
+              user_ans: []
+              is_correct: ''
+              ans:
+                - He won the first medal in the race.
+            - question: 2. competition. / business / the / in / participated / Students
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Students participated in the business competition.
+            - question: 3. seminar. / attended / a / students / management / The
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The management students attended a seminar.
+            - question: 4. internship / summer. / finance / a / He / did / in
+              user_ans: []
+              is_correct: ''
+              ans:
+                - He did a finance internship in summer.
+            - question: 5. project. / discussed / a / team / The / management / new
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The management team discussed a new project.
+            - question: 6. case. / studied / an / class / interesting / The
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The class studied an interesting case.
+            - question: 7. offer / job / from / a / placement. / received / She
+              user_ans: []
+              is_correct: ''
+              ans:
+                - She received a job offer from placement.
+            - question: 8. presentation. / marketing / class / a / prepared / The
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The class prepared a marketing presentation.
+  - chunks:
+    - content:
+        - questions:
+            - question: 1. goals./ long-term / set / helps / thinking / Strategic
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Strategic thinking helps set long-term goals.
+            - question: 2. serve /did not / parents. / his old / He
+              user_ans: []
+              is_correct: ''
+              ans:
+                - He did not serve his old parents.
+            - question: 3. debate. / group / classroom / The / had a
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The group had a classroom debate.
+            - question: 4. report. / The / teacher / appreciated / project / their
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The teacher appreciated their project report.
+            - question: 5. workshop. / a business / attended / We
+              user_ans: []
+              is_correct: ''
+              ans:
+                - We attended a business workshop.
+            - question: 6. accountancy / problems. / students / solved / The
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The students solved accountancy problems.
+            - question: 7. stall. / organized / a college / Their / group
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Their group organized a college stall.
+            - question: 8. interview. / a mock / gave / She
+              user_ans: []
+              is_correct: ''
+              ans:
+                - She gave a mock interview.
+  - chunks:
+    - content:
+        - questions:
+            - question: 1. roadmap / for / success. / provide / Strategic / goals / a
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Strategic goals provide a roadmap for success.
+            - question: 2. morning / beautiful / It was a / yesterday.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - It was a beautiful morning yesterday.
+            - question: 3. increases / Efficient / productivity. / management / time
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Efficient time management increases productivity.
+            - question: 4. a cake / birthday. / for her / baking / She was
+              user_ans: []
+              is_correct: ''
+              ans:
+                - She was baking a cake for her birthday.
+            - question: 5. on the table. / keys / left the / She had
+              user_ans: []
+              is_correct: ''
+              ans:
+                - She had left the keys on the table.
+            - question: 6. data / Excel. / analyzed / Students / using
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Students analyzed data using Excel.
+            - question: 7. wrote / Economics / students / paper. / a research
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Economics students wrote a research paper.
+            - question: 8. cultural / event. / annual / the / celebrated / We
+              user_ans: []
+              is_correct: ''
+              ans:
+                - We celebrated the annual cultural event.
+  - chunks:
+    - content:
+        - questions:
+            - question: 1. Forgot / umbrella. / He / to bring the
+              user_ans: []
+              is_correct: ''
+              ans:
+                - He forgot to bring the umbrella.
+            - question: 2. After the rain, / went across / the sky. / a rainbow
+              user_ans: []
+              is_correct: ''
+              ans:
+                - After the rain, a rainbow went across the sky.
+            - question: 3. achieving / is / Planning / objectives. / crucial / for
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Planning is crucial for achieving objectives.
+            - question: 4. choices. / options / make / assess / Decision / makers / to
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Decision makers assess options to make choices.
+            - question: 5. productivity. / enhances / management / Time
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Time management enhances productivity.
+            - question: 6. to / success. / contribute / Motivated / employees
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Motivated employees contribute to success.
+            - question: 7. resources. / and / tasks / managers / coordinate / Project
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Project managers coordinate tasks and resources.
+            - question: 8. positive / fosters / Conflict / resolution / a / workplace.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Conflict resolution fosters a positive workplace.
+
+  
+listen_and_answer_questions:
+  - chunks:
+      - audio_url: mm2/MM2_AR1.mp3
+        instructions_as_text: |
+          <p>These are the components of Verbal communication as we have already understood.</p>
+          <ul><li>Thought process</li>
+              <li>Diction and Vocabulary</li>
+              <li>Grammatical correctness</li>
+              <li>Fluency – flow and efficiency in communication</li>
+              <li>Listening and comprehension</li></ul>
+          <p>Keep these points in mind as you listen to the conversation.</p>
+
+        voiceover: |
+          <p><b>Anne</b>: What kind of things do you like to do in your free time?</p>
+          <p><b>Darshan</b>: I like playing basketball. I play on a city team every Saturday afternoon.</p>
+          <p><b>Mansoor</b>: I didn't know that. How long have you been playing?</p>
+          <p><b>Darshan</b>: For about a year now. But it's not the only thing I like to do. I also enjoy painting. It's great for relieving stress.</p>
+          <p><b>Anne</b>: Really? Are you pretty good at it?</p>
+          <p><b>Darshan</b>: Not too bad. But I'm not a Picasso or MF Hussain. How about you guys? What do you like to do as a hobby?</p>
+          <p><b>Mansoor</b>: Well, a couple of times a month I go up to the North Hill with some friends and go hang gliding.</p>
+          <p><b>Anne</b>: No way! You do? That sounds dangerous! Aren't you scared?</p>
+          <p><b>Mansoor</b>: Not at all. It's fascinating. It's so beautiful up there. I feel as free as a bird. You should try it sometime.</p>
+          <p><b>Anne</b>: It sounds awesome, but I think I'm too much of a scaredy cat to try it.</p>
+          <p><b>Darshan</b>: Wow! I might want to try it sometime. Do you think I could?</p>
+          <p><b>Mansoor</b>: Sure, how about this Saturday? I'll let you know the details later.</p>
+          <p><b>Darshan</b>: Sounds great! I can't believe I'm going to do it. By the way Anne, you never told us what you do in your spare time.</p>
+          <p><b>Anne</b>: Well, uh, I like to try cooking vegetarian fusion…</p>
+
+        listen_now: yes
+
+
+      - instructions_as_text: |
+          Let’s check your understanding now. Answer the questions below by choosing true or false.
+        tech: |
+          Tech – Once the users choose True or False – highlight the correct answer in green and wrong in red. The conversation will be on screen as they listen.
+
+        content:
+          - question_passage: |
+
+              <p><b>Anne</b>: What kind of things do you like to do in your free time?</p>
+              <p><b>Darshan</b>: I like playing basketball. I play on a city team every Saturday afternoon.</p>
+              <p><b>Mansoor</b>: I didn't know that. How long have you been playing?</p>
+              <p><b>Darshan</b>: For about a year now. But it's not the only thing I like to do. I also enjoy painting. It's great for relieving stress.</p>
+              <p><b>Anne</b>: Really? Are you pretty good at it?</p>
+              <p><b>Darshan</b>: Not too bad. But I'm not a Picasso or MF Hussain. How about you guys? What do you like to do as a hobby?</p>
+              <p><b>Mansoor</b>: Well, a couple of times a month I go up to the North Hill with some friends and go hang gliding.</p>
+              <p><b>Anne</b>: No way! You do? That sounds dangerous! Aren't you scared?</p>
+              <p><b>Mansoor</b>: Not at all. It's fascinating. It's so beautiful up there. I feel as free as a bird. You should try it sometime.</p>
+              <p><b>Anne</b>: It sounds awesome, but I think I'm too much of a scaredy cat to try it.</p>
+              <p><b>Darshan</b>: Wow! I might want to try it sometime. Do you think I could?</p>
+              <p><b>Mansoor</b>: Sure, how about this Saturday? I'll let you know the details later.</p>
+              <p><b>Darshan</b>: Sounds great! I can't believe I'm going to do it. By the way Anne, you never told us what you do in your spare time.</p>
+              <p><b>Anne</b>: Well, uh, I like to try cooking vegetarian fusion…</p>
+
+          - questions:
+            - question: 1.  Mansoor likes to play basketball.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'False'
+            - question: 2.  Darshan thinks basketball is great for relieving stress.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'False'
+            - question: 3. Mansoor goes hang gliding every Saturday.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'False'
+            - question: 4. Anne doesn't want to try hang gliding.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'True'
+            - question: 5. Mansoor and Darshan will go hang gliding on Sunday.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'False'
+            - question: 6. Anne can make things with vegetables.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'True'
+  
+          
+speak_now: 
+  - chunks:
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>What kind of things do you like to do in your free time? Speak about this in 6 to 10 sentences.</b>
+              claude_instruction: Evaluate the given input_sentence and check if the content is relevant to what one does in their free time. Check if the content focuses on the topic. The response should show a logical flow and relevance to the topic
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 6
+              record_time_limit_in_mins: 1
+  - chunks:
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>What is your favourite type of food, and why do you enjoy it? Speak about this in 6 to 10 sentences.</b>
+              claude_instruction: Evaluate the given input_sentence and check if the content is relevant to what is ones favourite food, type of food or cuisine. Check if the content focuses on the topic. The response should show a logical flow and relevance to the topic
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 6
+              record_time_limit_in_mins: 1
+  - chunks:
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>Describe your dream vacation destination and what you would do there. Speak about this in 6 to 10 sentences.</b>
+              claude_instruction: Evaluate the given input_sentence and check if the content is relevant to the users dream vacation destination and what they would do there? Check if the content focuses on the topic. The response should show a logical flow and relevance to the topic
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 6
+              record_time_limit_in_mins: 1
+  - chunks:
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>Talk about a hobby or skill you would like to learn and why. Speak about this in 6 to 10 sentences.</b>
+              claude_instruction: Evaluate the given input_sentence and check if the content is relevant to a hobby or skill the user would like to learn and why. Check if the content focuses on the topic. The response should show a logical flow and relevance to the topic
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 6
+              record_time_limit_in_mins: 1
+  - chunks:
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>What is your favorite movie or TV show, and what do you like about it? Speak about this in 6 to 10 sentences.</b>
+              claude_instruction: Evaluate the given input_sentence and check if the content is relevant to the users favorite movie or TV show, or anything around the same. Check if the content focuses on the topic. The response should show a logical flow and relevance to the topic
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 6
+              record_time_limit_in_mins: 1
+  

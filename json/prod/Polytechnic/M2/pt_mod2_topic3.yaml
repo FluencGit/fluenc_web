@@ -1,0 +1,443 @@
+mod: Module 2
+uniq_id: ptm2
+topics:
+- uniq_id: ptm2t3
+  order: 3
+  name: Topic 3
+  title: Words as Different Parts of Speech
+  video:
+    url: m2/m2t3/M2T3_V1.mp4
+    code: ''
+    voiceover: |
+      How many of you cook?
+
+      Well even if you don't, we all enjoy eating, don't we?
+      We have our favourite dishes and we know what goes into them, like sugar, vegetables or nuts.
+      Let's take an example of a common dish like fried rice for example. We use various ingredients to make the dish tasty and complete. It could be water, rice, veggies, oil or more. Although we need these, we could still make the dish if we avoid certain ingredients like oil or veggies. We can even replace some ingredients with others like rice with millets. However, we cannot replace salt as it gives taste to the dish. Whatever you add, if there is no salt, the dish cannot be eaten. A tiny pinch of salt even enhances the taste of a sweet dish. All these ingredients, especially salt, play a certain role to make this a whole dish and define its taste.
+      Similarly, in English, each word in a sentence plays a role. They are given names like nouns, pronouns, and adjectives based on their functions.
+
+      The foundation to learning any language lies in using grammar correctly, in order to
+      give the correct message and avoid misunderstandings.
+
+      Did you know that words are divided into these classes called parts of speech according to their grammatical properties?
+      These are called the Parts of Speech.
+      Words belonging to different parts of speech have distinct roles in a sentence: verbs
+      express action, while nouns denote things and adjectives their qualities.
+      The verb is the most important as it gives meaning to sentences much like salt gives taste to a dish.
+      Knowing the role that each word has in a sentence structure clearly helps to understand sentences and also to construct them properly.
+  sections:
+  - uniq_id: ptm2t3r1
+    tech: |
+      The below text can take the form of a doodle or animated character that will speak of these steps in conversation boxes one after the other.
+    title: Read
+    type: text-reading
+    chunks:
+      - content:
+          - instructions_as_text: |
+              Let's understand the Parts of Speech.
+            cards:
+              - parts_of_speech:
+                  text: Noun
+                  image_url: pt2/m2t3/Noun_image_2.jpeg
+
+                usage: |
+                  <p>It names a person, a place, or a thing that includes all objects that,
+                    <ul><li>we can see, hear, taste, touch, or smell</li>
+                        <li>we can think of, like an idea, but cannot touch or feel.</li></ul></p>
+                ex: |
+                  <ul><li><u>Rome</u> is the capital of <u>Italy</u>.</li>
+                      <li><u>Liberty</u> is important for everyone.</li></ul>
+              - parts_of_speech:
+                  text: Pronoun
+                  image_url: pt2/m2t3/pronoun_image_2.jpeg
+
+                usage: |
+                  <p>A pronoun is a part of a speech which functions as a replacement for a noun.</p>
+                ex: |
+                  <ul><li>The green apple is <u>mine</u>.</li>
+                      <li><u>I</u> am an engineer.</li></ul>
+              - parts_of_speech:
+                  text: Adjective
+                  image_url: pt2/m2t3/adjectives_image_2.jpeg
+
+                usage: |
+                  <p>Adjectives are used to describe a noun or a pronoun. They can specify the quality, the size, and the number of nouns or pronouns.</p>
+                ex: |
+                  <ul><li>The buildings are <u>impressive.</u>.</li>
+                      <li>I have <u>four</u> siblings.</li></ul>
+              - parts_of_speech:
+                  text: Verb
+                  image_url: pt2/m2t3/Verb_image_1.jpeg
+
+                usage: |
+                  <p>Verb is a word that shows an action (physical or mental) or state of being of the subject in a sentence.</p>
+                ex: |
+                  <ul><li>Sanjay <u>is</u> a smart student.</li>
+                      <li>Arjun <u>writes</u> creatively.</li></ul>
+              - parts_of_speech:
+                  text: Adverb
+                  image_url: pt2/m2t3/Adverb_image_1.jpeg
+
+                usage: <p>Adverbs are used to describe verbs.</p>
+                ex: |
+                  <ul><li>Vikram drives very <u>carefully.</u></li>
+                      <li>Ravi ran <u>quickly</u> to the park.</li></ul>
+              - parts_of_speech:
+                  text: Preposition
+                  image_url: pt2/m2t3/Preposition_image_2.jpeg
+
+                usage: |
+                  <p>Preposition refers to words that specify a location, direction, place, time or relationship with another person or object.</p>
+                ex: |
+                  <ul><li>Kiran moved <u>towards</u> the college.</li>
+                      <li>Ravi is standing <u>behind</u> the door.</li></ul>
+              - parts_of_speech:
+                  text: Conjunction
+                  image_url: pt2/m2t3/conjunction_image_2.jpeg
+
+                usage: <p>The conjunction joins words, phrases, or clauses together.</p>
+                ex: |
+                  <ul><li>Jaideep has to restart the experiment <u>because</u> he didn’t follow the lab manual.</li>
+                      <li>He likes reading <u>and</u> writing stories.</li></ul>
+
+              - parts_of_speech:
+                  text: Interjection
+                  image_url: pt2/m2t3/Interjection_image_1.jpeg
+
+                usage: <p>Interjection refers to words which express emotions.</p>
+                ex: |
+                  <ul><li><u>Finally!</u> Time to wrap things up.</li>
+                      <li><u>Wow!</u> We did it!</li></ul>
+
+
+  - uniq_id: ptm2t3p1
+    capture_q_a: yes
+    type: multiple_choice_q_a
+    title: Write
+    subtitle: Practice 1
+    tech: they will have 8 below each sentence. Check box or colour coding.
+    instructions_as_text: Identify the parts of speech of the words underlined in the sentences below using the drop down list.
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: |
+                  1. <u>Oh,</u> I didn’t realize the deadline was today!
+                options:
+                - Noun
+                - Pronoun
+                - Verb
+                - Adverb
+                - Adjective
+                - Interjection
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Interjection
+              - question: |
+                  2. She <u>writes</u> in her journal every night before bed.
+                options:
+                - Noun
+                - Pronoun
+                - Verb
+                - Adverb
+                - Adjective
+                - Interjection
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Verb
+              - question: |
+                  3. <u>We</u> need to collaborate better to achieve our goals.
+                options:
+                - Noun
+                - Pronoun
+                - Verb
+                - Adverb
+                - Adjective
+                - Interjection
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Pronoun
+              - question: |
+                  4. The <u>vibrant</u> flowers in the garden caught everyone's attention.
+                options:
+                - Noun
+                - Pronoun
+                - Verb
+                - Adverb
+                - Adjective
+                - Interjection
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Adjective
+              - question: |
+                  5. She finished the race <u>quickly</u> despite the challenges.
+                options:
+                - Noun
+                - Pronoun
+                - Verb
+                - Adverb
+                - Adjective
+                - Interjection
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Adverb
+              - question: |
+                  6. The book is <u>under</u> the table in the living room.
+                options:
+                - Noun
+                - Pronoun
+                - Verb
+                - Adverb
+                - Adjective
+                - Interjection
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Preposition
+              - question: |
+                  7. I’ll join you for the movie <u>if</u> I finish my work on time.
+                options:
+                - Noun
+                - Pronoun
+                - Verb
+                - Adverb
+                - Adjective
+                - Interjection
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Conjunction
+              - question: |
+                  8. The <u>computer</u> on my desk is brand new.
+                options:
+                - Noun
+                - Pronoun
+                - Verb
+                - Adverb
+                - Adjective
+                - Interjection
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Noun
+  - uniq_id: ptm2t3r2
+    instructions_as_text: Same words as different Parts of speech.
+    type: text-reading
+    title: Read
+    chunks:
+    - content: |
+
+        <p>In English, many words can serve different roles in a sentence, depending on how they are used. Their part of speech changes based on their function in that context.</p>
+        <p>For example:</p>
+        <p><b>The word "work" can be:</b>
+                    <ul><li>A <b>verb:</b> "I work hard every day."</li>
+                        <li>A <b>verb:</b> "I work hard every day."</li></ul></p>
+        <p><b>The word "well" can be:</b>
+          <ul><li>An <b>adjective:</b> "He is well now."</li>
+              <li>An <b>adverb:</b> "She sings well."</li>
+              <li>An <b>interjection:</b> "Well, that was unexpected!"</li></ul></p>
+        <p>Many <b>nouns</b> can also act as <b>adjectives:</b>
+          <ul><li>"A school bus" (here, school describes the bus).</li></ul>
+        <p>The part of speech depends entirely on how the word is used in a sentence.</p>
+          <em>To understand the part of speech, answer this question: "What job/role is this word doing in this sentence?"</em>
+
+  - uniq_id: ptm2t3wp2
+    title: Write
+    subtitle: Practice 2
+    tech: They will have two options to choose below each sentence. Correct answer is marked in green for your reference.
+    instructions_as_text: Identify the parts of speech of the words in these 8 sentences. Read the sentence, understand the role of the underlined word and select the correct option.
+    type: multiple_choice_q_a
+    capture_q_a: yes
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: |
+                  1. <u>Running</u> is good exercise.
+                options:
+                - Noun
+                - Verb
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Noun
+              - question: |
+                  2. Dev is <u>running</u> very fast.
+                options:
+                - Adverb
+                - Verb
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Verb
+              - question: |
+                  3. The team is <u>engineering</u> a new product for the market.
+                options:
+                - Adjective
+                - Verb
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Verb
+              - question: |
+                  4. I am studying chemical <u>engineering</u>.
+                options:
+                - Noun
+                - Verb
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Noun
+              - question: |
+                  5. I am going to <u>fast</u> for 16 hours.
+                options:
+                - Noun
+                - Verb
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Verb
+              - question: |
+                  6. Richa drove the car <u>fast</u>.
+                options:
+                - Noun
+                - Adverb
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Adverb
+              - question: |
+                  7. He plays sports <u>like</u> basketball and soccer.
+                options:
+                - Conjunction
+                - Preposition
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Preposition
+              - question: |
+                  8. Do you <u>like</u> working as a backend developer?
+                options:
+                - Adverb
+                - Verb
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Verb
+  - uniq_id: ptm2t3lp3
+    capture_q_a: yes
+    title: Listen 
+    subtitle: Practice 3
+    instructions_as_text: |
+      Listen to the story carefully. As you listen, identify the missing words based on their roles in the sentence. These words will belong to any of the eight parts of speech. Once you have finished listening, choose the correct words from the list below to complete the story. This exercise will help you understand how different parts of speech function within a sentence.
+    type: listen_and_fill_in_blanks
+    score: 0
+    chunks:
+      - voiceover: |
+          <p>Rachel had always been _____ by the way buildings were designed and built and she landed a job in construction company. _____ spent her days working on building plans and made sure that everything was perfect. One day, Rachel was _____ to a special project. The city needed a new bridge built _____ a river, and Rachel was tasked with leading the project. Rachel spent countless hours designing the bridge and finished the project _____. When the _____ was finally completed, it was a masterpiece. It was a beautiful structure that made life easier for everyone who used it and no doubt everyone said '_____!'. Rachel was proud of what she had accomplished, _____ she knew that the bridge would be a landmark for generations to come.</p>
+        listen_now: yes
+        audio_url: em2/em2t3/EM2_T3_R2.mp3
+
+      - content:
+          - questions:
+            - options:
+              - Quickly
+              - Wow
+              - She
+              - Over
+              - Fascinated
+              - Bridge
+              - And
+              - Assigned
+              question: |
+                Rachel had always been $select$ by the way buildings were designed and built and she landed a job in construction company. $select$ spent her days working on building plans and made sure that everything was perfect. One day, Rachel was $select$ to a special project. The city needed a new bridge built $select$ a river, and Rachel was tasked with leading the project. Rachel spent countless hours designing the bridge and finished the project $select$ . When the $select$ was finally completed, it was a masterpiece. It was a beautiful structure that made life easier for everyone who used it and no doubt everyone said '$select$!'. Rachel was proud of what she had accomplished, $select$ she knew that the bridge would be a landmark for generations to come.
+              ans:
+              - Rachel had always been fascinated by the way buildings were designed and built and she landed a job in construction company. She spent her days working on building plans and made sure that everything was perfect. One day, Rachel was assigned to a special project. The city needed a new bridge built over a river, and Rachel was tasked with leading the project. Rachel spent countless hours designing the bridge and finished the project quickly . When the bridge was finally completed, it was a masterpiece. It was a beautiful structure that made life easier for everyone who used it and no doubt everyone said 'wow!'. Rachel was proud of what she had accomplished, and she knew that the bridge would be a landmark for generations to come.
+              user_ans: []
+              is_correct: ''
+              bold_ans: 
+              - Rachel had always been <span style="background:lightgreen;">fascinated</span> by the way buildings were designed and built and she landed a job in construction company. <span style="background:lightgreen;">She</span> spent her days working on building plans and made sure that everything was perfect. One day, Rachel was <span style="background:lightgreen;">assigned</span> to a special project. The city needed a new bridge built <span style="background:lightgreen;">over</span> a river, and Rachel was tasked with leading the project. Rachel spent countless hours designing the bridge and finished the project <span style="background:lightgreen;">quickly</span> . When the <span style="background:lightgreen;">bridge</span> was finally completed, it was a masterpiece. It was a beautiful structure that made life easier for everyone who used it and no doubt everyone said '<span style="background:lightgreen;">wow</span>!'. Rachel was proud of what she had accomplished, <span style="background:lightgreen;">and</span> she knew that the bridge would be a landmark for generations to come.
+  - uniq_id: ptm2t3sp4
+    capture_audio: yes
+    title: Speak
+    subtitle: Practice 4
+    tech: |
+      the users will listen to the instructions. Give them time to read and understand the words. Then the buttons can pop up. They can record, listen three times before they finally submit. Grammarly check - backend.
+    instructions_as_text_and_voiceover: |
+
+      You have understood and identified the different parts of speech so far. The list of words contains all 8 parts of speech. Now use at least 10 of the 25 words listed below to create an interesting story of your own. Make sure you understand the role of the word as you use it.
+      You can record and listen three times before you submit. So use it well.
+    type: form_story_using_words
+    chunks:
+      - content:
+          - questions:
+              - question:
+                ans: []
+                user_ans: []
+                user_audio_1_url: ''
+                user_audio_2_url: ''
+                user_audio_3_url: ''
+                user_audio_final_url: ''
+                user_audio_final_to_text: []
+                grammar_checked_ans: []
+                is_correct: ''
+                write_here: yes
+                speak_now: yes
+                grammar_check: yes
+                no_of_words: 10            
+                no_of_retries: 3
+                record_time_limit_in_mins: 1
+                no_times_recorded: 0
+                words:
+                - House
+                - Book
+                - City
+                - Friend
+                - He
+                - She
+                - They
+                - We
+                - Run
+                - Eat
+                - Talk
+                - Think
+                - Happy
+                - Bright
+                - Small
+                - Quickly
+                - Happily
+                - Under
+                - Over
+                - Inside
+                - And
+                - But
+                - Because
+                - Wow
+                - Oh
+
+
+  closing: |
+    <p>
+      <b>You have successfully completed Topic 3.</b><br>
+      <b>All the best for pronunciation and vocabulary!</b><br></p>

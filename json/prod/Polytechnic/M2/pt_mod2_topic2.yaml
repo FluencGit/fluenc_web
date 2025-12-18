@@ -1,0 +1,234 @@
+mod: Module 2
+uniq_id: ptm2
+topics:
+- uniq_id: ptm2t2in
+  order: 2
+  name: Topic 2
+  title: Verbal Communication
+  video:
+    url: m2/m2t2/M2T2_V1.mp4
+    code: ''
+    voiceover: |
+      • Verbal communication is the communication that we use to express our views, share information, and ideas in the form of sound and words. It can be, face to face, telephonic conversation, or video conferences.
+      • It can also be one way through media and movies.
+      • The different forms of verbal communication, are one-to-one communication between two individuals, communication that occurs internally, communication within groups and public forums
+      Verbal communication is most effective when it has these five components
+      1. Thought process
+      2. Diction and Vocabulary
+      3. Grammatical correctness
+      4. Fluency – flow and efficiency in communication
+      5. Listening and comprehension
+  sections:
+  - uniq_id: ptm2t2r1
+    tech: ''
+    title: Read
+    type: text-reading
+    chunks:
+    - instructions_as_text: Now that we know the components, let us read about them.
+      content:
+        - image_url: pt2/m2t2/Thought_process_image_2.jpeg
+          text: |
+            <br><b>1. Thought process</b>
+            <ul>
+             <li>Close your eyes as you listen and think of a beautiful experience in your life.</li>
+             <li>What language did you think in?</li>
+             <li>It wasn't any language right. It was like a film, it was visual.</li></ul></p>
+            <p>We first think in pictures, and words come later. This means we can think in the language we want to speak.So, we can learn any language from the beginning, without translating from other languages.<br>
+            English is especially easy to learn this way.
+            
+
+
+    - instructions_as_text: Let us continue reading.
+
+      content:
+        - image_url: pt2/m2t2/Vocab._image_2.jpeg
+          text: |
+            <br><b>2. Diction and Vocabulary</b><br>
+            We know many English words. Some we use, and some we only understand.<br>
+            All the words we know are called "vocabulary." The skill of choosing the right words is called "diction."<br>
+            Both are important, but they are used differently depending on whether the situation is formal or informal.<br>
+            For example-
+            <ul>
+             <li>Formal – It was a privilege meeting you today</li>
+             <li>Informal – Nice meeting you</li></ul>            
+            <p>Vocabulary or the number of words you know is constant effort that you have to keep updating. Diction, the choice of words you will make,  will come with practice.</p>
+
+    - content:
+        - image_url: pt2/m2t2/Grammatical_correctness_new_image.jpeg
+          text: |
+            <br><b>3. Grammatical correctness</b><br>
+            Grammar is very important in both speaking and writing. To communicate well, you need to make sure your message is clear. Too many grammar mistakes can make it hard for people to understand you.<br>
+            For example- a common tenses error.
+              <ul><li>Incorrect: I went to a restaurant with my sister. We will eat fancy food.</li>
+                  <li>Correct: I went to a restaurant with my sister. We ate fancy food.</li></ul>
+            <p>We can avoid these mistakes if we learn to use tenses, articles, parts of speech and other grammatical aspects.</p>
+
+    - content:
+        - image_url: pt2/m2t2/Listening_new_1.jpeg
+          text: |
+            <br><b>4. Listening and comprehension</b><br>
+            Hearing is something we do without thinking. We hear noises and conversations around us, but we might not be paying attention. Listening, on the other hand, is something we do on purpose. It means not only hearing, but also understanding what is being said.<br>
+            Listening comprehension is the ability to understand, summarize, and respond well.<br>
+            For example-
+              <ul><li>For example, Ravi is in an online interview. He needs to listen actively, not just answer questions but also make eye contact, ask questions, and say things like "I understand" or "Thank you." This helps make the conversation better.</li></ul>
+            <p>By improving your listening skills, you can become a great communicator.</p>
+
+    - content:
+        - image_url: pt2/m2t2/Fluency_new_2.jpeg
+          text: |
+            <br><b>5. Fluency – flow and efficiency</b><br>
+            Fluency means speaking clearly and quickly with few mistakes. It involves thinking well before speaking, using the right words, making fewer grammar mistakes, and being a good listener.<br>
+            To improve fluency, remember the Smart tips you've learned, prepare well, and practice as much as possible. Always take the chance to speak.<br>
+
+
+  - uniq_id: ptm2t2wp1
+    tech: ''
+    title: Write
+    subtitle : Practice 1
+    instructions_as_text: Drag and drop to unjumble the sentences.
+    type: rearrange-sentence
+    capture_q_a: yes
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. TV / you watch / at night? / Do
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Do you watch TV at night?
+              - question: 2. as a / work / software developer. / I
+                user_ans: []
+                is_correct: ''
+                ans:
+                - I work as a software developer.
+              - question: 3. pays / well. / job / The analyst
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The analyst job pays well.
+              - question: 4. I am / Python. / learning 
+                user_ans: []
+                is_correct: ''
+                ans:
+                - I am learning Python.
+              - question: 5. in / electronic engineering. / He majors
+                user_ans: []
+                is_correct: ''
+                ans:
+                - He majors in electronic engineering.
+              - question: 6. Can we / a movie tonight? / watch
+                user_ans: []
+                is_correct: ''
+                ans:
+                -  Can we watch a movie tonight?
+              - question: 7. a civil engineer, / his house. / Henry, / designed
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Henry, a civil engineer, designed his house.
+              - question: 8.  to an / architecture firm. / subcontracted / Deena
+                user_ans: []
+                is_correct: ''
+                ans:
+                -  Deena subcontracted to an architecture firm.
+              - question: 9.  project presentation? / Have you completed your
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Have you completed your project presentation?
+              - question: 10.   Amir / classmate. / is my / engineering
+                user_ans: []
+                is_correct: ''
+                ans:
+                -  Amir is my engineering classmate.
+  - uniq_id: ptm2t2lp2
+    title: Listen
+    subtitle: Practice 2
+    type: audio_bytes
+    chunks:
+      - instructions_as_text: Listen to the examples to understand the components better.
+        listen_now: yes
+        audio_url: em2/em2t2/EM2_T2_R2.mp3
+        voiceover: |
+          <ol><li><p><b>Think before you speak</b><br>
+                        My colleague at work presented an idea in a meeting that I strongly disagreed with. I felt that the idea is poorly thought out and will not be effective. I was tempted to immediately voice my disagreement and criticise the idea. However, I paused and took a moment to think before I spoke. I expressed my disagreement in a constructive and respectful way. I acknowledged his creativity and then gave a few suggestions. By doing so, I avoided causing conflict or tension and worked towards finding a better solution together.</li></p>
+                    <li><p><b>Being clear and precise with the correct word choice</b><br>
+                        Imagine that you are a technical writer working on a user manual of a bluetooth speaker. In the manual, you need to describe the usage instructions to the end-user. If you use vague or imprecise language, the user may not understand how to use the device properly, which can result in safety hazards or failure. For example, instead of saying "Use the button to turn on device" you should use clear and specific language such as "Long press the power button for 3 seconds to turn on the device". By using precise terminology and language, you can ensure that the user knows exactly how to use the device safely and effectively.</li></p>
+                    <li><p><b>Grammatical correctness for better understanding</b><br>
+                        When I asked Ira if she had completed the project, she replied ‘I finished the project tomorrow’. I was confused and couldn't understand if she has already completed or if she will be completing by tomorrow.  Grammatical correctness is very important for better understanding because it helps ensure that sentences and messages are clear, logical, and easy to comprehend.</li></p>
+                    <li><p><b>Fluency – flow and efficiency in communication</b><br>
+                        Ram was able to communicate his thoughts and ideas in a way that is easy to understand and follow. He did a lot of practice before that. By practising public speaking and by writing regularly, Ram improved his fluency and became a more confident and effective communicator. He also got placed in a good job with ease. I am really proud of him.</li></p>
+                    <li><p><b>Active listening and response </b><br>
+                        Yesterday I was on the way to the Banjara mountains and I lost my way. I got stuck in a village and there was no network. I enquired about the route to the villagers and it was a complex one. By actively listening to what the villagers told me, I was able to reach the destination successfully. </li></ol></p>
+
+  - uniq_id: ptm2t2sp3
+    title: Speak 
+    subtitle: Practice 3
+    instructions_as_text_and_voiceover: |
+      It's time to speak. Keep the points below in mind before you do so. Also remember what you have learnt so far.             
+      • Think before you speak
+      • Use correct words      
+      • Mind your tone     
+      • Be an active listener    
+      • Speak with confidence      
+      Now speak for 60 seconds on any one of the images shown below.
+    tech: Refer images in ppt
+    tech2: Record button will be enabled. We can set a time limit of 75 seconds for the recording. Once they start, the done/submit button can come up or get enabled. After that a listen to your Self-introduction button should come up and we can give them the AI based feedback and 2 more chances to re-record.
+    type: speaking-on-a-topic
+    speak_now: yes
+    write_here: yes    
+    capture_audio: yes
+    capture_q_a: yes
+    no_of_retries: 3
+    no_times_recorded: 0
+    no_of_sentences: 8
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question:
+
+                ans: []
+                user_ans: []
+                user_audio_1_url: ''
+                user_audio_2_url: ''
+                user_audio_3_url: ''
+                user_audio_final_url: ''
+                user_audio_final_to_text: []                
+                grammar_checked_ans: []
+                user_selected_topic: ''
+                no_of_retries: 3
+                no_times_recorded: 0
+                no_of_sentences: 8
+                record_time_limit_in_mins: 1
+                is_correct: ''
+                topics:
+                - topic: |
+                    1. Social Media -  Interactive technologies that facilitate the sharing of information through virtual communities and networks.
+                  image_url: pt2/m2t2/Social_media_image_1.jpeg
+                - topic: |
+                    2. Pizza - A dish of Italian origin with a round and flat base, made of wheat-based dough.
+                  image_url: pt2/m2t2/Pizza.jpeg
+                - topic: |
+                    3. Extra Curricular Activities
+                  image_url: pt2/m2t2/Extra_Curricular_Activities.jpeg
+                - topic: |
+                    4. Travelling!
+                  image_url: pt2/m2t2/Travelling_new_image_1.jpeg
+                - topic: |
+                    5. How to build self-confidence.
+                  image_url: pt2/m2t2/How_to_build_self-confidence._new_image_1.jpeg                                
+
+                claude_instruction:
+                  - Evaluate if the user's response is relevant to the topic Social Media
+                  - Evaluate if the user's response is relevant to the topic Pizza
+                  - Evaluate if the user's response is relevant to the topic Extra Curricular Activities 
+                  - Evaluate if the user's response is relevant to the topic Travelling!
+                  - Evaluate if the user's response is relevant to the topic How to build self-confidence.                              
+
+
+  closing: |
+    <p>
+      <b>You have successfully completed Topic 2.</b><br>
+      <b>All the best for Topic 3!</b><br></p>

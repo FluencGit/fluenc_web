@@ -1,0 +1,483 @@
+mod: Module 6
+uniq_id: ptm6
+topics:
+  - name: Topic 1
+    uniq_id: ptm6t1
+    order: 1    
+    title: Relationship words
+    video:
+      uniq_id: ptm6t1in
+      url: m6/m6t1/M6T1.mp4
+      voiceover: |
+        Prepositions are often called the biggest small words in English because although they are generally short words, they are very important to the meaning of the sentence. A misused
+        prepositions can make a big difference between a clearly stated sentence and a confusing  jumble of words. When used properly, however, prepositions provide the glue between parts of a sentence that allows you to share your thoughts more precisely and professionally.
+
+        Prepositions are words that show the relationship between a noun or pronoun and other words in a sentence. They often indicate the position or location of the noun or pronoun in relation to another object or person.
+        For example,
+        "The book is on the table" uses the preposition "on" to show the location of the book in relation to the table.
+
+        So, a Preposition is - "a word or group of words that is used with a noun or pronoun to show direction, location, or time, or to introduce an object".
+        Prepositions express relationships such as place, position,  direction, time, or figurative location.
+        A preposition always has an object,usually a noun or pronoun.
+
+    sections:
+      - title: Read
+        uniq_id: ptm6t1r1
+        type: text-reading
+        instructions_as_text: Usage of Prepositions
+        chunks:
+          - content:
+              - |
+                <br><b>A preposition is a word that connects a noun, pronoun, or phrase to another word in a sentence. It shows the relationship between the two, such as direction, location, time, or the way something happens.</b><br>
+              - |
+                <i>For example:</i>
+              - image_url: pt6/m6t1/new_image_1.jpg
+                text: |
+                  <ul>
+                   <li> The pen is <b>on</b> the table. (place)</li>
+                   <li>We will meet <b>at</b> 5 PM.(time)</li>
+                   <li>She wrote the letter <b>with</b> a pen.(manner)</li></ul>
+
+              - |
+                <p>Prepositions are used in many different ways in English.</p>
+
+              - |
+                <p><b>The following are the common relations indicated by prepositions.</b></p>
+
+              - image_url: pt6/m6t1/place_new_image_2.jpeg
+                text: |
+                  <ul><li>Place</li></ul>
+
+              - image_url: pt6/m6t1/Location_new_image_1.jpeg
+                text: |
+                  <ul><li>Location</li></ul>
+
+              - image_url: pt6/m6t1/directions_new_image_1.jpeg
+                text: |
+                  <ul><li>Direction</li></ul>
+
+              - image_url: pt6/m6t1/time_new_image_2.jpeg
+                text: |
+                  <ul><li>Time</li></ul>
+
+              - image_url: m6/m6t1/Manner.png
+                text: |
+                  <ul><li>Manner</li></ul>
+
+              - image_url: pt6/m6t1/cause_new_image.jpg
+                text: |
+                  <ul><li>Cause, Reason, Purpose</li></ul>
+
+              - image_url: pt6/m6t1/Possession_new_image.png
+                text: |
+                  <ul><li>Possession</li></ul>
+
+              - image_url: pt6/m6t1/Measure_new_image_1.jpeg
+                text: |
+                  <ul><li>Measure, Rate, Value, Standard</li></ul>
+
+              - image_url: pt6/m6t1/Source_New_image.png
+                text: |
+                  <ul><li>Inference, Source or Origin</li></ul>
+
+              - image_url: pt6/m6t1/Relationships_new_image_1.jpeg
+                text: |
+                  <ul><li>Relationships</li></ul>
+
+          - instructions_as_text: <br>List of common prepositions
+            content:
+              - table:
+                  -
+                    - About
+                    - Across
+                    - Among
+                    - Above
+                  -
+                    - At
+                    - According to
+                    - Along with
+                    - Around
+                  -
+                    - Before
+                    - Behind
+                    - Below
+                    - Beneath
+                  -
+                    - Beside
+                    - Between
+                    - By
+                    - Because of
+                  -
+                    - During
+                    - Except
+                    - For
+                    - From
+                  -
+                    - In
+                    - Inside
+                    - Into
+                    - In addition to
+                  -
+                    - In front of
+                    - In place of
+                    - In spite of
+                    - Instead of
+                  -
+                    - Of
+                    - "Off"
+                    - "On"
+                    - Over
+                  -
+                    - On account of
+                    - Through
+                    - To
+                    - Toward
+                  -                     
+                    - Under
+                    - With
+                    - ""
+                    - ""
+
+          - instructions_as_text: <br>Note how these common prepositions are used.
+            content:
+              - table:
+                  -
+
+                    - <b>Preposition</b>
+                    - <b>Usage</b>
+                    - <b>Example</b>
+                  -
+
+                    - Between
+                    - Between is used with two nouns.
+                    - The teacher encouraged open communication <b>between</b> the students.
+                  -
+
+                    - Among
+                    - Among is used with three or more nouns or a plural form of noun.
+                    - The tasks are divided <b>among</b> Raj, Vijay and Gayathri.
+                  -
+
+                    - In, on, at
+                    - |
+                      <b>Place</b>
+                      Remember that in, on, and at have similar meanings, but they are used with different kinds of places.
+
+                      'in' is used before middle-sized places like a city, state or country.
+
+                      'at' is used before numbers in addresses and specific locations.
+
+                      'on' for surfaces or streets.
+                    - |
+
+                      I live <b>in</b> Bangalore.
+
+                      The event is <b>at</b> the convention centre.
+
+                      The building is <b>on</b> avenue street.
+                  -
+                    - In, on, at
+                    - |
+                      <b>Time</b>
+                      Remember that in, on, and at have similar meanings, but they are used with different times.
+
+                      "In" is used to indicate a general period of time that is longer.
+
+                      "On" is used to indicate a specific day, date, or day of the week.
+
+                      "At" is used to indicate a precise point in time or a particular time of day.
+
+                      Idiomatic phrases such as 'in the morning, in the afternoon, in the evening, at night, at noon', must be learned individually like vocabulary.
+                    - |
+                      They are going on vacation <b>in</b> July.
+
+                      The meeting is <b>on</b> July 10th.
+
+                      The train arrives <b>at</b> 9 a.m.
+                  -
+                    - Till
+                    - |
+                      'Till' is used for time.
+                    - |
+                      I slept <b>till</b> 8 o'clock.
+                  -
+                    - To
+                    - |
+                      'To' is used for places.
+                    - He walked <b>to</b> the office.
+                  -
+                    - With
+                    - |
+                      'With' denotes connection
+                    - The bike comes <b>with</b> a manual that explains all the features.
+                  -
+                    - By
+                    - |
+                      'By' denotes by whom.
+                    - The car was designed <b>by</b> a newbie.
+                  -
+                    - Since
+                    - |
+                      'Since' is used before a noun or phrase denoting some point of time.
+                    - We have not worked <b>since</b> the last update.
+                  -
+                    - Beside/Besides
+                    - |
+                      'Beside' means by the side of/near. 'Besides' also means in addition to.
+                    - |
+                      The class is <b>beside</b> the ground.
+                      <b>Besides</b> being an engineer, she is also a painter.
+                  -
+                    - But, except
+                    - |
+                      'But' and 'except' denote exceptions.
+                    -  The app works well, <b>but</b> it could use some improvements in speed.
+                  -
+                    - Instead of, instead
+                    - |
+                      'Instead of' and 'instead' denote replacement.
+                    - She chose tea <b>instead of</b> coffee for a lighter start to her day.
+                  -
+                    - Such as
+                    - |
+                      'Such as' means example.
+                    - Akil loves activities <b>such as</b> painting and reading in his free time.
+                  -
+                    - For
+                    - |
+                      'For' denotes purpose.
+                    - We used a new type of alloy <b>for</b> the aircraft engine.
+                  -
+                    - From
+                    - |
+                      'From' denotes cause.
+                    - The material was sourced <b>from</b> a local supplier.
+                  -
+                    - Because, Because of
+                    - |
+                      'Because' and 'Because of'  denote cause.
+                    - The project was delayed <b>because</b> of the shortage of raw materials.
+
+      - title: Write
+        subtitle: Practice 1
+        tech: "Tech instructions - Users will drag and drop the words into the blanks. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        uniq_id: ptm6t1p1
+        type: q_ans_drop_down
+        capture_q_a: yes
+        instructions_as_text: |
+          Choose the correct prepositions from the dropdown list.          
+
+        chunks:
+          - content:
+              - questions:
+
+                  - question: 1. The student is $select$ the lecture hall.
+                    ans:
+                    - The student is in the lecture hall.
+                    bold_ans:
+                    - The student is <span style="background:lightgreen;">in</span> the lecture hall.
+                    user_ans: []
+                    is_correct: ''                    
+                    options:
+                    - in
+                    - "on"
+                    - at  
+
+                  - question: 2. The assignment is $select$ the professor's desk.
+                    ans:
+                    - The assignment is on the professor's desk.
+                    user_ans: []
+                    is_correct: ''                    
+                    bold_ans:
+                    - The assignment is <span style="background:lightgreen;">on</span> the professor's desk.
+                    options:
+                    - in
+                    - "on"
+                    - at 
+
+                  - question: 3. The group study session is $select$ the library.
+                    ans:
+                    - The group study session is at the library.
+                    user_ans: [] 
+                    is_correct: ''                   
+                    bold_ans:
+                    - The group study session is <span style="background:lightgreen;">at</span> the library.
+                    options:
+                    - in
+                    - "on"
+                    - at 
+
+                  - question: 4. The class schedule is $select$ the calendar.
+                    ans:
+                    - The class schedule is in the calendar.
+                    user_ans: []
+                    is_correct: ''                    
+                    bold_ans:
+                    - The class schedule is <span style="background:lightgreen;">in</span> the calendar.
+                    options:
+                    - in
+                    - "on"
+                    - at 
+                
+                  - question: 5. The presentation is $select$ Monday.
+                    ans:
+                    - The presentation is on Monday.
+                    user_ans: [] 
+                    is_correct: ''                   
+                    bold_ans:
+                    - The presentation is <span style="background:lightgreen;">on</span> Monday.
+                    options:
+                    - in
+                    - "on"
+                    - at 
+
+                  - question: 6. The meeting with the advisor is $select$ 3 PM.
+                    ans:
+                    - The meeting with the advisor is at 3 PM.
+                    user_ans: [] 
+                    is_correct: ''                   
+                    bold_ans:
+                    - The meeting with the advisor is <span style="background:lightgreen;">at</span> 3 PM.
+                    options:
+                    - in
+                    - "on"
+                    - at  
+
+      - title: Write
+        subtitle: Practice 2
+        uniq_id: ptm6t1wp2
+        tech: "Tech instructions  - Users should be able to choose one option from the two options provided. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version. Correct answers are in green."
+        type: q_ans_drop_down
+        capture_q_a: yes
+        instructions_as_text: Choose the correct preposition.
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  - question: 1. The student walked $select$ to the library.
+                    ans:
+                    - The student walked over to the library.
+                    bold_ans:
+                    - The student walked <span style="background:lightgreen;">over</span> to the library.
+
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - till
+                      - over
+                  - question: 2. She reviewed the lecture notes $select$ her classmates.
+                    ans:
+                    - She reviewed the lecture notes with her classmates.
+                    bold_ans:
+                    - She reviewed the lecture notes <span style="background:lightgreen;">with</span> her classmates.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - with
+                      - to
+                  - question: 3. The class worked $select$ the difficult problems.
+                    ans:
+                    - The class worked through the difficult problems.
+                    bold_ans:
+                    - The class worked <span style="background:lightgreen;">through</span> the difficult problems.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - through
+                      - among
+                  - question: 4. The party is $select$ the student lounge.
+                    ans:
+                    - The party is inside the student lounge.
+                    bold_ans:
+                    - The party is <span style="background:lightgreen;">inside</span> the student lounge.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - beside
+                      - inside
+                  - question: 5. The university is $select$ the top institutions.
+                    ans:
+                    - The university is among the top institutions.
+                    bold_ans:
+                    - The university is <span style="background:lightgreen;">among</span> the top institutions.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - among
+                      - for
+
+      - title: Listen
+        subtitle: Practice 3
+        uniq_id: ptm6t1lp3
+        tech: "Tech - After final submission, highlight correct answers in green and wrong answers in red and then display the correct version. After listening they should be able to make edits or changes in the paragraph that is shown to them, text that appears."
+        type: fill_in_blanks_ans
+        capture_q_a: yes
+        score: 0
+        chunks:
+          - instructions_as_text: |
+               Listen to the following passage. The prepositions may not be correct. Once you have listened, fill in the blanks with the correct prepositions.
+            listen_now: yes
+            audio_url: em6/em6t1/EM6_T1_R2.mp3
+            voiceover: |
+              <br>My friend and I went <b>in</b> a camping trip in the mountains last weekend. We drove <b>at</b> my car and arrived <b>in</b> the campsite in the afternoon. We set up our tent <b>from</b> the woods and built a campfire <b>at</b> the evening.<br>
+              The next day, we went for a hike <b>in</b> the trail <b>for</b> the highest point of the peak. It was a challenging hike, but the views <b>on</b> the top were breathtaking. We took some photos <b>on</b> the scenery and then hiked back down <b>in</b> the campsite.<br>
+              That night, we cooked dinner <b>about</b> the fire and then sat <b>above</b> the stars. We talked <b>with</b> our lives and plans <b>inside</b> the future. It was a great trip and we both agreed that we should do it again sometime.
+
+          - content:
+              - questions:
+                  - question: |
+                       My friend and I went $blank$ a camping trip in the mountains last weekend. We drove $blank$ my car and arrived $blank$ the campsite in the afternoon. We set up our tent $blank$ the woods and built a campfire $blank$ the evening. The next day, we went for a hike $blank$ the trail $blank$ the highest point of the peak. It was a challenging hike, but the views $blank$ the top were breathtaking. We took some photos $blank$ the scenery and then hiked back down $blank$ the campsite. That night, we cooked dinner $blank$ the fire and then sat $blank$ the stars. We talked $blank$ our lives and plans $blank$ the future. It was a great trip and we both agreed that we should do it again sometime.
+                    ans:
+                    -  My friend and I went on a camping trip in the mountains last weekend. We drove in my car and arrived at the campsite in the afternoon. We set up our tent in the woods and built a campfire in the evening. The next day, we went for a hike on the trail to the highest point of the peak. It was a challenging hike, but the views from the top were breathtaking. We took some photos of the scenery and then hiked back down to the campsite. That night, we cooked dinner over the fire and then sat under the stars. We talked about our lives and plans for the future. It was a great trip and we both agreed that we should do it again sometime.
+                    user_ans: []
+                    is_correct: ''
+                    bold_ans: |
+                       My friend and I went <span style="background:lightgreen;">on</span> a camping trip in the mountains last weekend. We drove <span style="background:lightgreen;">in</span> my car and arrived <span style="background:lightgreen;">at</span> the campsite in the afternoon. We set up our tent <span style="background:lightgreen;">in</span> the woods and built a campfire <span style="background:lightgreen;">in</span> the evening.<br>
+                       The next day, we went for a hike <span style="background:lightgreen;">on</span> the trail <span style="background:lightgreen;">to</span> the highest point of the peak. It was a challenging hike, but the views <span style="background:lightgreen;">from</span> the top were breathtaking. We took some photos <span style="background:lightgreen;">of</span> the scenery and then hiked back down <span style="background:lightgreen;">to</span> the campsite.<br>
+                       That night, we cooked dinner <span style="background:lightgreen;">over</span> the fire and then sat <span style="background:lightgreen;">under</span> the stars. We talked <span style="background:lightgreen;">about</span> our lives and plans <span style="background:lightgreen;">for</span> the future. It was a great trip and we both agreed that we should do it again sometime.
+
+
+      - title: Speak
+        subtitle: Practice 4
+        uniq_id: ptm6t1sp4
+        tech: "Tech instructions - Grammar check"
+        type: picture-narration
+        capture_q_a: yes
+        instructions_as_text: |
+          Look at the picture carefully. Use the Show and Tell method to describe the people and objects in the picture, and how they are connected. Try to use as many prepositions as you can. You can first write about it in 10–12 sentences for your reference and then speak for about 60 seconds.
+
+        write_here: yes
+        speak_now: yes
+        grammar_check: yes
+
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                      The show and tell method is used to show objects that we know and use them to tell - that is define the relationship between the objects and people. The types of show and tell applied are show and tell using personal objects, favourite foods, photos, direction, place, images and more. 
+                    claude_instruction: Evaluate if the user’s description is broadly connected to a factory setting. The description should mention something related to work, machines, or the factory environment in any way. The check is only for general relevance, not for specific details, grammar, or wording.
+                    image_url: pt6/m6t1/M6T1_P4_New.jpeg                  
+                    ans: []
+                    user_ans: []                  
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    write_here: yes
+                    speak_now: yes
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1
+                    no_of_sentences: 10
+                    
+
+    closing: |
+      <p>
+       <b>You have successfully completed Topic 1.</b><br>
+       <b>All the best for Topic 2!</br></b></p>                 
+
+
+

@@ -1,0 +1,182 @@
+mod: Module 10
+uniq_id: em10 
+assess:
+  title: Assessment10
+  uniq_id: em10as
+  pass_weightage: 40
+  sections: 
+    - title: Read and write
+      capture_q_a: yes
+      score_weightage: 40
+      score_obtained: ''
+      uniq_id: em10asrw1
+      tech: |
+        Tech – Provide space for users to type in the correct forms of the sentences given. Highlight correct answers in green and wrong answers in red.
+
+      type: read-write-corrected-version
+      chunks:
+        - instructions_as_text: |
+            Complete the exercise by correcting the sentences given below. They could have wrong words or incorrect grammar.
+          content:
+            - questions:
+
+                - question: 1. Can you come with we?
+                  user_ans: []
+                  ans:
+                    - Can you come with us?
+                    - Can we come with you?
+                  is_correct: 
+
+                - question:  2. I doesn't know the correct answer.
+                  user_ans: []
+                  ans:
+                    - I don't know the correct answer.
+                  is_correct: 
+
+                - question:  3. This is they're house.
+                  user_ans: []
+                  ans:
+                    - This is their house.
+                  is_correct: 
+
+                - question: 4.  I looked at me in the mirror.
+                  user_ans: []
+                  ans:
+                    - I looked at myself in the mirror.
+                  is_correct: 
+
+                - question: 5. She is taller compared to her sister.
+                  user_ans: []
+                  ans:
+                    - She is taller than her sister.
+                  is_correct: 
+
+                - question: 6. The hot weather has no affect on me.
+                  user_ans: []
+                  ans:
+                    - The hot weather has no effect on me.
+                  is_correct: 
+
+                - question: 7. Can you pass me too apples from the basket?
+                  user_ans: []
+                  ans:
+                    - Can you pass me two apples from the basket?
+                  is_correct: 
+
+                - question: 8. I have a good news for you.
+                  user_ans: []
+                  ans:
+                    - I have good news for you.
+                  is_correct: 
+
+                - question: 9. I will cut my hair today.
+                  user_ans: []
+                  ans:
+                    - I will get my haircut today.
+                  is_correct: 
+
+                - question: 10. Don't do any mistakes in the math exam.
+                  user_ans: []
+                  ans:
+                    - Don't make any mistakes in the math exam.
+                  is_correct: 
+
+    - title: Listen and Speak
+      uniq_id: em10asls1
+      type: picture_narration
+      score_weightage: 20
+      tech: |
+        Tech - Grammar check      
+      capture_q_a: yes  
+      chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: M10_AS1_friends.jpg
+                  claude_instruction: Check if the response gives a clear, accurate sense of the body language shown—such as handshakes, smiles, eye contact, posture, and gestures. It should reflect a professional, positive interaction like greeting, agreement, or attentiveness. The description can be brief but should still cover key signs of engagement and respect.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+    
+    - title: Listen and Speak
+      uniq_id: em10asls1a
+      type: picture_narration
+      score_weightage: 20
+      tech: |
+        Tech - Grammar check
+      type: picture_narration
+      capture_q_a: yes  
+      chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: EM10_AS2_people_greeting.jpg
+                  claude_instruction: In the image, the body language of the people suggests a professional and positive interaction. One woman is standing and reaching out to shake hands with another woman seated at the table, which indicates a greeting or agreement. The others are seated with upright postures, smiling, and making eye contact, showing attentiveness and engagement. The overall body language—firm handshakes, smiles, and open gestures—reflects a collaborative and respectful business environment.  Determine if the user's response accurately describes the body language of the individuals in the image.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+
+    - title: Listen and Speak
+      type: speaking-on-a-topic
+      tech: |
+        Tech - Grammar check
+      uniq_id: em10asp2
+      score_weightage: 20      
+      chunks:
+        - instructions_as_text: |
+            Listen to this audio byte and explain in your own words the visual, verbal and vocal aspects of communication in the conversation. You have 60 seconds to do this.
+          listen_now: yes
+          audio_url: em10/EM10_AR1.mp3
+          voiceover: |
+            Narang and Anitha were worried about the results of their final exams. Narang had a worried frown on his face and Anitha was looking down and tapping her feet against the floor.
+            <br>Sheela, their senior, came there and saw that they were worried. In a calm voice she asked them to stop as it was of no use now. She told them that, whatever the results were, they will succeed in life. She also told them that she believed in them and was sure that they would pass with flying colours. Her soothing tone gave them confidence.
+            <br>Just then, they heard someone running towards them. It was their friend Ruth. Ruth had a big smile on her face and she waved her hands in excitement. She told them that everyone in class had passed with a first class. Anitha clapped her hands in glee and Narang broke out into a happy dance and called his mother. His tone was so happy that his mother knew that the result was positive immediately. The four friends hugged each other and skipped away towards their classes.
+        - content:
+            - questions:
+                - question: 
+                  claude_instruction: Narang and Anitha were worried about the results of their final exams. Narang had a worried frown on his face and Anitha was looking down and tapping her feet against the floor. Sheela, their senior, came there and saw that they were worried. In a calm voice she asked them to stop as it was of no use now. She told them that, whatever the results were, they will succeed in life. She also told them that she believed in them and was sure that they would pass with flying colours. Her soothing tone gave them confidence. Just then, they heard someone running towards them. It was their friend Ruth. Ruth had a big smile on her face and she waved her hands in excitement. She told them that everyone in class had passed with a first class. Anitha clapped her hands in glee and Narang broke out into a happy dance and called his mother. His tone was so happy that his mother knew that the result was positive immediately. The four friends hugged each other and skipped away towards their  classes.Evaluate whether the user's response meaningfully describes the visual, verbal, and vocal aspects of communication in the story. The response should mention how characters used body language or facial expressions (visual), what they said (verbal), and how they said it (vocal). Check if the answer captures the emotions and interactions clearly, even if not labeled separately. The response should stay relevant to the story and reflect an understanding of how communication helped express feelings and move the story forward.
+ 
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 0
+

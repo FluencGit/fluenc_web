@@ -1,0 +1,297 @@
+mod: Module 9
+uniq_id: ptm9
+form_sentence_using_modal_qus:
+  - chunks: 
+    - question_passage: |
+        Rohan, a 20-year-old Computer Science diploma student, attends a polytechnic college with classes from 9 am to 4 pm, commuting by college bus. His best friend, Akash, 21, studies Mechanical Engineering at the same college, and they both live in a nearby hostel.<br>
+        Last week, they showcased their projects at the college’s technical festival and returned to their routine classes yesterday.<br>
+        Next week, they are excited to visit their hometown, Pune, during the semester break to reunite with family and friends. They also look forward to attending the polytechnic alumni meet, where they will interact with seniors now working in top companies.
+      content:
+        - instructions_as_text: <b>Write your questions using the given question words.</b>
+          questions:                
+          
+            - question: What
+              claude_instruction: Rohan, a 20-year-old Computer Science diploma student, attends a polytechnic college with classes from 9 am to 4 pm, commuting by college bus. His best friend, Akash, 21, studies Mechanical Engineering at the same college, and they both live in a nearby hostel.Last week, they showcased their projects at the college’s technical festival and returned to their routine classes yesterday.Next week, they are excited to visit their hometown, Pune, during the semester break to reunite with family and friends. They also look forward to attending the polytechnic alumni meet, where they will interact with seniors now working in top companies.Check if the user asks about specific actions, events, or details mentioned in the passage—like what projects they showcased, what their class timings are, what transport they use, what they plan for the break, or even their ages. Any relevant “what” aspect of their lives or activities is valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Where
+              claude_instruction: Rohan, a 20-year-old Computer Science diploma student, attends a polytechnic college with classes from 9 am to 4 pm, commuting by college bus. His best friend, Akash, 21, studies Mechanical Engineering at the same college, and they both live in a nearby hostel.Last week, they showcased their projects at the college’s technical festival and returned to their routine classes yesterday.Next week, they are excited to visit their hometown, Pune, during the semester break to reunite with family and friends. They also look forward to attending the polytechnic alumni meet, where they will interact with seniors now working in top companies.Check if the question asks about locations from the passage, such as where they study, where they live (hostel), where they are going (Pune), or where the alumni meet is being held. Any place-related question tied to the story is acceptable.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: When
+              claude_instruction: Rohan, a 20-year-old Computer Science diploma student, attends a polytechnic college with classes from 9 am to 4 pm, commuting by college bus. His best friend, Akash, 21, studies Mechanical Engineering at the same college, and they both live in a nearby hostel.Last week, they showcased their projects at the college’s technical festival and returned to their routine classes yesterday.Next week, they are excited to visit their hometown, Pune, during the semester break to reunite with family and friends. They also look forward to attending the polytechnic alumni meet, where they will interact with seniors now working in top companies.Check if the question relates to the timeline provided, such as when they attend classes, when the technical festival happened, when they returned to routine, or when they plan to travel home. Age-related timing (e.g., when Rohan turned 20) is also valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Who
+              claude_instruction: Rohan, a 20-year-old Computer Science diploma student, attends a polytechnic college with classes from 9 am to 4 pm, commuting by college bus. His best friend, Akash, 21, studies Mechanical Engineering at the same college, and they both live in a nearby hostel.Last week, they showcased their projects at the college’s technical festival and returned to their routine classes yesterday.Next week, they are excited to visit their hometown, Pune, during the semester break to reunite with family and friends. They also look forward to attending the polytechnic alumni meet, where they will interact with seniors now working in top companies.Check if the question asks about people mentioned in the passage—like who Rohan’s best friend is, who studies Mechanical Engineering, or who they will meet at the alumni event. Any question involving identity or relationships is valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: How
+              claude_instruction: Rohan, a 20-year-old Computer Science diploma student, attends a polytechnic college with classes from 9 am to 4 pm, commuting by college bus. His best friend, Akash, 21, studies Mechanical Engineering at the same college, and they both live in a nearby hostel.Last week, they showcased their projects at the college’s technical festival and returned to their routine classes yesterday.Next week, they are excited to visit their hometown, Pune, during the semester break to reunite with family and friends. They also look forward to attending the polytechnic alumni meet, where they will interact with seniors now working in top companies.Check if the question asks about how something is done—such as how they commute to college, how they showcased their projects, how they plan to spend the semester break, or how they balance studies and travel. Any “how” tied to methods, routines, or approaches is valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+  - chunks: 
+    - question_passage: |
+        This is Shalini. She is twenty-two years old. She is studying Computer Engineering at a polytechnic in Delhi. She attends classes from 10 am to 4 pm and spends extra time in the library to prepare for competitive exams. Her best friend is Meera, who is also twenty-two years old. Meera is studying Civil Engineering in the same college. She prefers group study sessions and often calls friends to her rented room for discussions. Both of them are from Lucknow but live in Delhi for their diploma. Last month, they went on a Delhi Metro trip to explore the city. They came back with many good memories. Next week, they are planning to go home to Lucknow as their exams will be over.
+      content:
+        - instructions_as_text: <b>Write your questions using the given question words.</b>
+          questions:                
+          
+            - question: What
+              claude_instruction: This is Shalini. She is twenty-two years old. She is studying Computer Engineering at a polytechnic in Delhi. She attends classes from 10 am to 4 pm and spends extra time in the library to prepare for competitive exams. Her best friend is Meera, who is also twenty-two years old. Meera is studying Civil Engineering in the same college. She prefers group study sessions and often calls friends to her rented room for discussions. Both of them are from Lucknow but live in Delhi for their diploma. Last month, they went on a Delhi Metro trip to explore the city. They came back with many good memories. Next week, they are planning to go home to Lucknow as their exams will be over. Check if the question refers to any specific action, fact, or detail from the passage—like what they study (Computer Engineering, Civil Engineering), what hours they attend class, what study methods they prefer (library, group study), what happened last month (Metro trip), what they’re planning next (trip to Lucknow), or even their ages. Any relevant “what” aspect of their lives or activities is valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Where
+              claude_instruction: This is Shalini. She is twenty-two years old. She is studying Computer Engineering at a polytechnic in Delhi. She attends classes from 10 am to 4 pm and spends extra time in the library to prepare for competitive exams. Her best friend is Meera, who is also twenty-two years old. Meera is studying Civil Engineering in the same college. She prefers group study sessions and often calls friends to her rented room for discussions. Both of them are from Lucknow but live in Delhi for their diploma. Last month, they went on a Delhi Metro trip to explore the city. They came back with many good memories. Next week, they are planning to go home to Lucknow as their exams will be over. Check if the question asks about any place mentioned or related to the story—such as where they live (Delhi), where they’re from (Lucknow), where they study (polytechnic in Delhi), where they prepare (library, rented room), or where they explored (Delhi Metro). Questions tied to any of these locations are acceptable.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: When
+              claude_instruction: This is Shalini. She is twenty-two years old. She is studying Computer Engineering at a polytechnic in Delhi. She attends classes from 10 am to 4 pm and spends extra time in the library to prepare for competitive exams. Her best friend is Meera, who is also twenty-two years old. Meera is studying Civil Engineering in the same college. She prefers group study sessions and often calls friends to her rented room for discussions. Both of them are from Lucknow but live in Delhi for their diploma. Last month, they went on a Delhi Metro trip to explore the city. They came back with many good memories. Next week, they are planning to go home to Lucknow as their exams will be over. Check if the question relates to any timeline or time-based detail—like when their classes run (10 am to 4 pm), when they explored the city (last month), or when they plan to visit home (next week after exams). Age-related timing is valid too.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Who
+              claude_instruction: This is Shalini. She is twenty-two years old. She is studying Computer Engineering at a polytechnic in Delhi. She attends classes from 10 am to 4 pm and spends extra time in the library to prepare for competitive exams. Her best friend is Meera, who is also twenty-two years old. Meera is studying Civil Engineering in the same college. She prefers group study sessions and often calls friends to her rented room for discussions. Both of them are from Lucknow but live in Delhi for their diploma. Last month, they went on a Delhi Metro trip to explore the city. They came back with many good memories. Next week, they are planning to go home to Lucknow as their exams will be over. Check if the question is about any person mentioned—like who Shalini or Meera is, who prepares for exams in the library, who prefers group study, or who went on the Metro trip. Any question involving identity or relationship fits.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: How
+              claude_instruction: This is Shalini. She is twenty-two years old. She is studying Computer Engineering at a polytechnic in Delhi. She attends classes from 10 am to 4 pm and spends extra time in the library to prepare for competitive exams. Her best friend is Meera, who is also twenty-two years old. Meera is studying Civil Engineering in the same college. She prefers group study sessions and often calls friends to her rented room for discussions. Both of them are from Lucknow but live in Delhi for their diploma. Last month, they went on a Delhi Metro trip to explore the city. They came back with many good memories. Next week, they are planning to go home to Lucknow as their exams will be over. Check if the question refers to the way something is done—such as how Shalini studies (extra time in the library), how Meera studies (group sessions in her room), how they explored the city (by Metro), or how they plan to go home (after exams). Any “how” related to method, means, or routine is valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+  - chunks: 
+    - question_passage: |
+        This is Priya. She is nineteen years old. She studies Automobile Engineering at a polytechnic college in Chennai. Her classes usually finish by 3:30 pm, and after that, she practices badminton on the college ground. Her best friend is Anusha, who is twenty years old and studying Electronics. Anusha enjoys singing and spends her evenings practicing in the college auditorium. Both of them are from Coimbatore but stay in Chennai for their studies. Last week, they participated in their college annual fest—Priya in the sports events and Anusha in the singing competition. They both won prizes. Next weekend, they plan to visit Marina Beach with their classmates.
+      content:
+        - instructions_as_text: <b>Write your questions using the given question words.</b>
+          questions:                
+          
+            - question: What
+              claude_instruction: This is Priya. She is nineteen years old. She studies Automobile Engineering at a polytechnic college in Chennai. Her classes usually finish by 3:30 pm, and after that, she practices badminton on the college ground. Her best friend is Anusha, who is twenty years old and studying Electronics. Anusha enjoys singing and spends her evenings practicing in the college auditorium. Both of them are from Coimbatore but stay in Chennai for their studies. Last week, they participated in their college annual fest—Priya in the sports events and Anusha in the singing competition. They both won prizes. Next weekend, they plan to visit Marina Beach with their classmates. Check if the question refers to any specific action, fact, or detail from the passage—like what they study (Automobile Engineering, Electronics), what Priya does after class (badminton), what Anusha does (singing practice), what happened last week (annual fest), what they’re planning next (trip to Marina Beach), or even their ages. Any relevant “what” aspect of their lives or activities is valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Where
+              claude_instruction: This is Priya. She is nineteen years old. She studies Automobile Engineering at a polytechnic college in Chennai. Her classes usually finish by 3:30 pm, and after that, she practices badminton on the college ground. Her best friend is Anusha, who is twenty years old and studying Electronics. Anusha enjoys singing and spends her evenings practicing in the college auditorium. Both of them are from Coimbatore but stay in Chennai for their studies. Last week, they participated in their college annual fest—Priya in the sports events and Anusha in the singing competition. They both won prizes. Next weekend, they plan to visit Marina Beach with their classmates. Check if the question asks about any place mentioned or related to the story—such as where they live (Chennai), where they’re from (Coimbatore), where they study (polytechnic in Chennai), where they practice (college ground, auditorium), or where they plan to go (Marina Beach). Questions tied to any of these locations are acceptable.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: When
+              claude_instruction: This is Priya. She is nineteen years old. She studies Automobile Engineering at a polytechnic college in Chennai. Her classes usually finish by 3:30 pm, and after that, she practices badminton on the college ground. Her best friend is Anusha, who is twenty years old and studying Electronics. Anusha enjoys singing and spends her evenings practicing in the college auditorium. Both of them are from Coimbatore but stay in Chennai for their studies. Last week, they participated in their college annual fest—Priya in the sports events and Anusha in the singing competition. They both won prizes. Next weekend, they plan to visit Marina Beach with their classmates. Check if the question relates to any timeline or time-based detail—like when Priya’s classes finish (3:30 pm), when they participated in the fest (last week), or when they plan to go to Marina Beach (next weekend). Age-related timing is valid too.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Who
+              claude_instruction: This is Priya. She is nineteen years old. She studies Automobile Engineering at a polytechnic college in Chennai. Her classes usually finish by 3:30 pm, and after that, she practices badminton on the college ground. Her best friend is Anusha, who is twenty years old and studying Electronics. Anusha enjoys singing and spends her evenings practicing in the college auditorium. Both of them are from Coimbatore but stay in Chennai for their studies. Last week, they participated in their college annual fest—Priya in the sports events and Anusha in the singing competition. They both won prizes. Next weekend, they plan to visit Marina Beach with their classmates. Check if the question is about any person mentioned—like who Priya or Anusha is, who plays badminton, who sings, or who won prizes. Any question involving identity or relationship fits.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: How
+              claude_instruction: This is Priya. She is nineteen years old. She studies Automobile Engineering at a polytechnic college in Chennai. Her classes usually finish by 3:30 pm, and after that, she practices badminton on the college ground. Her best friend is Anusha, who is twenty years old and studying Electronics. Anusha enjoys singing and spends her evenings practicing in the college auditorium. Both of them are from Coimbatore but stay in Chennai for their studies. Last week, they participated in their college annual fest—Priya in the sports events and Anusha in the singing competition. They both won prizes. Next weekend, they plan to visit Marina Beach with their classmates. Check if the question refers to the way something is done—such as how Priya spends her evenings (badminton), how Anusha spends hers (singing practice), how they took part in the fest (sports and singing), or how they plan to enjoy with classmates (going to Marina Beach). Any “how” related to method, means, or routine is valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+  - chunks: 
+    - question_passage: |
+        This is Arjun. He is twenty years old. He studies in a polytechnic college in Pune. He attends classes at 9 am and usually finishes by 4 pm. He stays in the college hostel. His best friend is Sameer, who is nineteen years old. Sameer is also a polytechnic student in the same college but specializes in Mechanical Engineering. He stays as a paying guest near the campus. Both of them are from Nagpur. Last month, they attended a robotics workshop in their college. They enjoyed working on small projects together. This weekend, they are planning to go home to Nagpur to meet their families.
+      content:
+        - instructions_as_text: <b>Write your questions using the given question words.</b>
+          questions:                
+          
+            - question: What
+              claude_instruction: This is Arjun. He is twenty years old. He studies in a polytechnic college in Pune. He attends classes at 9 am and usually finishes by 4 pm. He stays in the college hostel. His best friend is Sameer, who is nineteen years old. Sameer is also a polytechnic student in the same college but specializes in Mechanical Engineering. He stays as a paying guest near the campus. Both of them are from Nagpur. Last month, they attended a robotics workshop in their college. They enjoyed working on small projects together. This weekend, they are planning to go home to Nagpur to meet their families. Check if the question refers to any specific action, fact, or detail from the passage—like what they study (polytechnic, Mechanical Engineering), what time they attend or finish classes, what happened last month (robotics workshop), what they usually do (work on projects), what they’re planning next (trip to Nagpur), or even their ages. Any relevant “what” aspect of their lives or activities is valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Where
+              claude_instruction: This is Arjun. He is twenty years old. He studies in a polytechnic college in Pune. He attends classes at 9 am and usually finishes by 4 pm. He stays in the college hostel. His best friend is Sameer, who is nineteen years old. Sameer is also a polytechnic student in the same college but specializes in Mechanical Engineering. He stays as a paying guest near the campus. Both of them are from Nagpur. Last month, they attended a robotics workshop in their college. They enjoyed working on small projects together. This weekend, they are planning to go home to Nagpur to meet their families. Check if the question asks about any place mentioned or related to the story—such as where they live (college hostel, PG near campus), where they’re from (Nagpur), where they study (polytechnic in Pune), or where they attended the workshop (college). Questions tied to any of these locations are acceptable.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: When
+              claude_instruction: This is Arjun. He is twenty years old. He studies in a polytechnic college in Pune. He attends classes at 9 am and usually finishes by 4 pm. He stays in the college hostel. His best friend is Sameer, who is nineteen years old. Sameer is also a polytechnic student in the same college but specializes in Mechanical Engineering. He stays as a paying guest near the campus. Both of them are from Nagpur. Last month, they attended a robotics workshop in their college. They enjoyed working on small projects together. This weekend, they are planning to go home to Nagpur to meet their families. Check if the question relates to any timeline or time-based detail—like when their classes run (9 am to 4 pm), when they attended the robotics workshop (last month), or when they plan to travel home (this weekend). Age-related timing is valid too.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Who
+              claude_instruction: This is Arjun. He is twenty years old. He studies in a polytechnic college in Pune. He attends classes at 9 am and usually finishes by 4 pm. He stays in the college hostel. His best friend is Sameer, who is nineteen years old. Sameer is also a polytechnic student in the same college but specializes in Mechanical Engineering. He stays as a paying guest near the campus. Both of them are from Nagpur. Last month, they attended a robotics workshop in their college. They enjoyed working on small projects together. This weekend, they are planning to go home to Nagpur to meet their families. Check if the question is about any person mentioned—like who Arjun or Sameer is, who studies Mechanical Engineering, who stays in the hostel, or who is from Nagpur. Any question involving identity or relationship fits.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: How
+              claude_instruction: This is Arjun. He is twenty years old. He studies in a polytechnic college in Pune. He attends classes at 9 am and usually finishes by 4 pm. He stays in the college hostel. His best friend is Sameer, who is nineteen years old. Sameer is also a polytechnic student in the same college but specializes in Mechanical Engineering. He stays as a paying guest near the campus. Both of them are from Nagpur. Last month, they attended a robotics workshop in their college. They enjoyed working on small projects together. This weekend, they are planning to go home to Nagpur to meet their families. Check if the question refers to the way something is done—such as how they stay (hostel, PG), how they attended the workshop (together at college), how they worked on projects, or how they plan to go home (to meet families in Nagpur). Any “how” related to method, means, or routine is valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+  - chunks: 
+    - question_passage: |
+        This is Mehul. He is twenty-one years old. He is doing his Diploma in Civil Engineering. He goes for his internship at a construction site at 9 am and returns by 6 pm. He travels by bus. His close friend is Ravi, who is twenty years old. Ravi is studying Electrical Engineering in the same polytechnic. He is doing his internship at an electrical workshop nearby and travels by bike. Both of them are from Ahmedabad but currently live in Surat for studies. Last week, they both went on an industrial visit to a dam construction site with their classmates. They came back yesterday. Next month, during the holidays, they are planning to return to Ahmedabad to spend time with their families.
+      content:
+        - instructions_as_text: <b>Write your questions using the given question words.</b>
+          questions:                
+          
+            - question: What
+              claude_instruction: This is Mehul. He is twenty-one years old. He is doing his Diploma in Civil Engineering. He goes for his internship at a construction site at 9 am and returns by 6 pm. He travels by bus. His close friend is Ravi, who is twenty years old. Ravi is studying Electrical Engineering in the same polytechnic. He is doing his internship at an electrical workshop nearby and travels by bike. Both of them are from Ahmedabad but currently live in Surat for studies. Last week, they both went on an industrial visit to a dam construction site with their classmates. They came back yesterday. Next month, during the holidays, they are planning to return to Ahmedabad to spend time with their families. Check if the question refers to any specific action, fact, or detail from the passage—like what they study (Civil Engineering, Electrical Engineering), what internships they are doing (construction site, electrical workshop), what time they go and return, what happened last week (industrial visit to a dam site), what they’re planning next (trip to Ahmedabad), or even their ages. Any relevant “what” aspect of their lives or activities is valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Where
+              claude_instruction: This is Mehul. He is twenty-one years old. He is doing his Diploma in Civil Engineering. He goes for his internship at a construction site at 9 am and returns by 6 pm. He travels by bus. His close friend is Ravi, who is twenty years old. Ravi is studying Electrical Engineering in the same polytechnic. He is doing his internship at an electrical workshop nearby and travels by bike. Both of them are from Ahmedabad but currently live in Surat for studies. Last week, they both went on an industrial visit to a dam construction site with their classmates. They came back yesterday. Next month, during the holidays, they are planning to return to Ahmedabad to spend time with their families. Check if the question asks about any place mentioned or related to the story—such as where they live (Surat), where they’re from (Ahmedabad), where they study (polytechnic), where they intern (construction site, electrical workshop), or where they went for the industrial visit (dam construction site). Questions tied to any of these locations are acceptable.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: When
+              claude_instruction: This is Mehul. He is twenty-one years old. He is doing his Diploma in Civil Engineering. He goes for his internship at a construction site at 9 am and returns by 6 pm. He travels by bus. His close friend is Ravi, who is twenty years old. Ravi is studying Electrical Engineering in the same polytechnic. He is doing his internship at an electrical workshop nearby and travels by bike. Both of them are from Ahmedabad but currently live in Surat for studies. Last week, they both went on an industrial visit to a dam construction site with their classmates. They came back yesterday. Next month, during the holidays, they are planning to return to Ahmedabad to spend time with their families. Check if the question relates to any timeline or time-based detail—like when Mehul goes and returns (9 am to 6 pm), when Ravi does his internship, when they traveled for the visit (last week), when they came back (yesterday), or when they plan to return home (next month). Age-related timing is valid too.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Who
+              claude_instruction: This is Mehul. He is twenty-one years old. He is doing his Diploma in Civil Engineering. He goes for his internship at a construction site at 9 am and returns by 6 pm. He travels by bus. His close friend is Ravi, who is twenty years old. Ravi is studying Electrical Engineering in the same polytechnic. He is doing his internship at an electrical workshop nearby and travels by bike. Both of them are from Ahmedabad but currently live in Surat for studies. Last week, they both went on an industrial visit to a dam construction site with their classmates. They came back yesterday. Next month, during the holidays, they are planning to return to Ahmedabad to spend time with their families. Check if the question is about any person mentioned—like who Mehul or Ravi is, who studies Civil or Electrical Engineering, who does which internship, or who their families are. Any question involving identity or relationship fits.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: How
+              claude_instruction: This is Mehul. He is twenty-one years old. He is doing his Diploma in Civil Engineering. He goes for his internship at a construction site at 9 am and returns by 6 pm. He travels by bus. His close friend is Ravi, who is twenty years old. Ravi is studying Electrical Engineering in the same polytechnic. He is doing his internship at an electrical workshop nearby and travels by bike. Both of them are from Ahmedabad but currently live in Surat for studies. Last week, they both went on an industrial visit to a dam construction site with their classmates. They came back yesterday. Next month, during the holidays, they are planning to return to Ahmedabad to spend time with their families. Check if the question refers to the way something is done—such as how they commute (bus, bike), how they do their internships (on-site, workshop), how they traveled for the industrial visit, or how they plan to go home during the holidays. Any “how” related to method, means, or routine is valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+
+speaking-on-a-topic:
+  - chunks:
+    - instructions_as_text: |
+        Listen to the conversation between two co-passengers in a train. Paraphrase the conversation by summarizing it in your own words in about 10-12 sentences. You can first write your summary, and then speak it out loud.
+      listen_now: yes
+      audio_url: em9/EM9_AR1.mp3
+      voiceover: |
+
+        <span><b>Bency:</b>  Do you like watching movies?</span>
+
+        <span><b>Diksha:</b> Absolutely! I'm a big fan of movies. How about you?</span>
+
+        <span><b>Bency:</b> I love movies too. What's your favourite movie of all time?</span>
+
+        <span><b>Diksha:</b> That's a tough one. But I think I have to go with Kantara. It's a classic.</span>
+
+        <span><b>Bency:</b> That's a great movie. I'm more into sci-fi and action movies myself. Have you seen the latest Marvel movie?</span>
+
+        <span><b>Diksha:</b> Yes, I have. It was awesome. I'm a big fan of the Marvel Cinematic Universe.</span>
+
+        <span><b>Bency:</b> Me too. I can't wait for the next one to come out. But do you watch Indian movies?</span>
+
+        <span><b>Diksha:</b> Ofcourse. Amir Khan’s Lagaan is my favourite. Have you seen it?</span>
+
+        <span><b>Bency:</b> No, I haven't seen it yet. Is it good?</span>
+
+        <span><b>Diksha:</b> It's amazing. The actors have done an excellent job. You should definitely watch it.</span>
+
+        <span><b>Bency:</b> I'll add it to my list. I think I'm going to watch a horror movie tonight. Have you seen any good ones recently?</span>
+
+        <span><b>Diksha:</b> Actually, I just watched The Conjuring. It's a really scary movie, but it's also really well-made. You should give it a try.</span>
+
+        <span><b>Bency:</b> Thanks for the recommendation. I'll check it out. </span>
+
+        <span><b>Diksha:</b> Well, that's my stop. It was nice talking to you about movies.</span>
+
+        <span><b>Bency:</b> Same here. Maybe we will meet again and continue the conversation.</span>
+
+        <span><b>Diksha:</b> That sounds like a plan. See you later!</span>
+
+      content:
+        - questions:
+            - question: 
+              claude_instruction: Diksha:Absolutely! I'm a big fan of movies. How about you? Bency:I love movies too. What's your favourite movie of all time? Diksha:That's a tough one. But I think I have to go with Kantara. It's a classic. Bency:That's a great movie. I'm more into sci-fi and action movies myself. Have you seen the latest Marvel movie? Diksha:Yes, I have. It was awesome. I'm a big fan of the Marvel Cinematic Universe. Bency:Me too. I can't wait for the next one to come out. But do you watch Indian movies? Diksha:Ofcourse. Amir Khan’s Lagaan is my favourite. Have you seen it? Bency:No, I haven't seen it yet. Is it good? Diksha:It's amazing. The actors have done an excellent job. You should definitely watch it. Bency:I'll add it to my list. I think I'm going to watch a horror movie tonight. Have you seen any good ones recently? Diksha:Actually, I just watched The Conjuring. It's a really scary movie, but it's also really well-made. You should give it a try. Bency:Thanks for the recommendation. I'll check it out. Diksha:Well, that's my stop. It was nice talking to you about movies. Bency:Same here. Maybe we will meet again and continue the conversation. Diksha:That sounds like a plan. See you later! Check if the user paraphrases the conversation accurately . The summary should capture the key details of the conversation, such as Diksha and Bency discussing their favorite types of movies, Diksha mentioning Kantara and Lagaan as her favorites, and Bency sharing his interest in sci-fi, action, and horror movies. Additionally, the summary should include Diksha recommending 'The Conjuring' to Bency. Ensure that the paraphrased response reflects the casual nature of their conversation and the exchange of movie recommendations. The paraphrase should be in the user's own words while retaining the original meaning and tone of the conversation.
+              write_here: yes
+              speak_now: yes
+              grammar_check: yes
+
+              ans: []
+              user_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []                  
+              no_of_retries: 3
+              no_times_recorded: 0  
+              no_of_sentences: 10
+              record_time_limit_in_mins: 1

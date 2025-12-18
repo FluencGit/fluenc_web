@@ -1,0 +1,471 @@
+mod: Module 10
+uniq_id: ptm10
+topics:
+  - name: Topic 1
+    uniq_id: ptm10t1
+    order: 1  
+    title: Global vs Local, Common errors in English
+    video:
+      uniq_id: ptm10t1in
+      url: m10/m10t1/M10T1.mp4
+
+      voiceover: |
+        Global English refers to the standard English language that is commonly used in international communication, such as in business, education, and politics. It is often characterised by a neutral accent and a simplified vocabulary and grammar. 
+
+        On the other hand, local English refers to the variety of English that is spoken in a particular region or country, which may include slang, idioms, and unique expressions that are not commonly understood outside of that area.
+
+        Jargon is a type of language that is specific to certain groups, like doctors or scientists. It allows them to communicate complicated ideas more easily with people in their field. However, jargon can be difficult for people outside of that group to understand.
+
+    sections:
+      - title: Read
+        subtitle: 
+        type: text-reading
+        uniq_id: ptm10t1r1
+        chunks:
+          - content: 
+              - |
+                <b><u>Global vs local - common native colloquialisms</u></b><br>
+
+              - image_url: pt10/m10t1/Global_vs_local_new_image_4.jpeg
+              - |
+                <br>Global colloquialisms are widely recognized phrases that work across cultures, like "Break a leg" (meaning good luck).<br>
+                Local colloquialisms are region-specific and may not be understood elsewhere, like "Bob's your uncle" (used in the UK to mean "There you have it").<br>
+                Using global colloquialisms helps connect with people from different cultures, while knowing local ones, like "yaar" (friend in India), builds closer ties within a community.<br>
+                <ul><li>"Piece of cake" (US): Means something is very easy. For example, “That math test was a piece of cake.”</li>
+                  <li>"Chuffed to bits": (UK) Means very pleased or happy. For example, “I’m chuffed to bits with the promotion!”</li>
+                  <li>"Jugad/Jugaad": (India) Refers to a clever solution or quick fix. For example, “We didn’t have a tool, so he used a jugaad to make it work.”</li></ul>
+                <br>Global colloquialisms are useful for working with people from different countries. Local colloquialisms help build deeper connections with specific communities. Such phrases are often adopted globally due to movies, media, or shared experiences.
+                <b>Let us look at some examples for Local vs Global</b>
+                <ul><li>Incorrect - Let's meet at 5:30am in the morning.(local)<br>
+                        Correct -  Let's meet at 5:30am.(global)</li>
+      
+                    <li>Incorrect - His native place is Goa.(local)<br>
+                        Correct - He is from Goa.(global)</li>
+      
+                    <li>Incorrect -  I went there three years back. (local)<br>
+                        Correct - I visited there three years ago.(global)</li>
+      
+                    <li>Incorrect - What is your good name?(local)<br>
+                        Correct - What is your name?(global)</li></ul>
+          - content: 
+              - |
+                <b><u>Jargon</u></b><br>
+              - image_url: pt10/m10t1/Jargon.png
+              - |
+                Jargon refers to technical terms used in specific fields like medicine, law, business, technology, and management. These terms are often hard to understand for people outside those professions. It’s important to explain jargon in simple language to make communication easier.
+                <br><b>Some examples,</b>
+                 <ul>
+                  <li>Medical jargon: CT scan: A detailed X-ray image.</li>
+                  <li>Legal jargon: Subpoena: A document requiring someone to appear in court.</li>
+                  <li>Business jargon: ROI: Return on investment (how much profit you make).</li>
+                  <li>Technology jargon: API: A tool that lets different software work together.</li>
+                  <li>Management jargon: Stakeholder: Anyone involved or affected by a project.</li>
+                  <li>HR Jargon - Human resources (HR): Managing employees and their needs.</li></ul>
+                <br>Breaking jargon into simpler terms ensures better understanding for everyone!
+                
+          - content: 
+              - |
+                <b><u>Common errors</u></b><br> 
+              - image_url: pt10/m10t1/Common_errors.png
+              - |
+                <br>Common English mistakes include grammar, spelling, pronunciation, vocabulary, idiomatic, and register errors. These can involve incorrect tenses, misused words, or using informal language in formal settings. Regular practice through reading, speaking, and listening helps reduce these errors and improves communication skills.<br>
+                <b>Present and Past Tense Error </b><br>
+                  For example: 
+                  <ul>
+                    <li><b>Incorrect:</b> She <b>is</b> working here since 2019.<br>
+                        <b>Correct:</b> She <b>has been</b> working here since 2019.</li>
+
+                    <li><b>Incorrect:</b> He didn’t <b>knew</b> the answer.<br>
+                        <b>Correct:</b> He didn’t <b>know</b> the answer.</li></ul>
+                <b>Confusions with Your and You're</b><br>
+                    “Your” indicates a possession – and defines that something belongs to you.<br>
+                    “You’re” is short for “You are”.
+                <br>For example:
+                  <ul>
+                    <li>Incorrect: <i><b>Your</b> a good student.</i><br>
+                      Correct:<i><b>You’re</b> a good student.</i></li>
+
+                    <li>Incorrect: <i>Do you know when <b>your</b> finishing the project?</i><br> 
+                     Correct: <i>Do you know when <b>you’re</b> finishing the project?</i></li>
+
+                    <li>Incorrect: <i>Rita has <b>you’re</b> tab.</i><br> 
+                      Correct: <i>Rita has <b>your</b> tab.</i></li></ul></p>
+          - content: 
+              - |
+                <b>Confusions with There, Their and They're</b> 
+                 <ul>
+                  <li><i>“There” to refer to a place that isn’t here, for example, “Over there.” </i></li> 
+                  <li><i>“Their” refers to how one owns something – showing that something belongs to that person.</i></li> 
+                  <li><i>“They’re” is a shortened version of “They are”.</i></li></ul> 
+                For example:
+                  <ul><li>Incorrect: <i><b>Their</b> in the lab</i><br> 
+                         Correct: <i><b>They’re</b> in the lab.</i></li>
+
+                    <li>Incorrect: <i>Harsha is <b>they’re</b> friend.</i><br>
+                         Correct: <i>Harsha is <b>their</b> friend.</i></li>  
+
+                    <li>Incorrect: <i>Can we use <b>there</b> app?</i><br>
+                         Correct: <i>Can we use <b>their</b> app?</i></li> 
+
+                    <li>Incorrect: <i><b>They’re</b> is the orange bag.</i><br> 
+                         Correct: <i><b>There</b> is the orange bag.</i></li></ul>
+          - content:
+              - |
+                <b>Using incomplete comparisons</b><br>
+              - image_url: pt10/m10t1/Using_incomplete_comparisons_new_image_2.jpeg
+              - |
+                <br>Incomplete comparisons happen when you don't finish comparing things.
+                <br><b>Example of an incomplete comparison:</b> Kamal is smarter.
+                <br><b>Correct version (complete comparison):</b> Kamal is smarter than his classmates.
+                <br>Always specify what you’re comparing to make the sentence clear!
+  
+
+          - content:        
+              - |
+                <b>Getting adjectives and adverbs confused</b><br>
+              - image_url: pt10/m10t1/Getting_adjectives_and_adverbs_confused_new_image_1.jpeg 
+              - |
+                <br>Confusing adjectives and adverbs is a common mistake, especially with words ending in “-ly.” For example:<br>
+                  <ul><li>Incorrect: "He did good in the exam."<br>
+                          Correct: "He did well in the exam."</li>
+
+                      <li>Incorrect: "The teacher spoke slow during the lecture."<br>
+                          Correct: "The teacher spoke slowly during the lecture."</li></ul>
+          
+          - content:
+              - |
+                <b>Falling into pronoun disagreement</b><br>
+              - image_url: pt10/m10t1/Falling_into_pronoun_disagreement.jpg
+     
+              - |
+                <br>Pronoun disagreement happens when a pronoun doesn't match the noun in number (singular or plural).<br>
+                For example:<br>
+                <b>Singular Noun:</b><br>
+                Incorrect: Every student should bring their book. <br>
+                Correct: Every student should bring his or her book.<br>
+                <b>Plural Noun:</b><br>
+                Incorrect: The team will return to its rooms.<br>
+                Correct: The team will return to their rooms.<br>
+
+          - content:
+              - |
+                <b>Incorrect Use of Preposition</b><br>
+              - image_url: pt10/m10t1/Incorrect_Use_of_Preposition_new_image_2.jpeg 
+              - |
+                <br>Incorrect prepositions happen when the wrong word is used to show how things are related.
+                <br>For example:
+                <ul>
+                  <li>Incorrect: "She is good in tennis."<br>
+                      Correct: "She is good at tennis."</li>
+
+                  <li>Incorrect: "I am excited for the trip."<br>
+                      Correct: "I am excited about the trip."</li></ul>
+
+          - content:            
+              - |
+                <b>Incorrect Use of Articles in a Sentence</b>
+              - image_url: pt10/m10t1/Incorrect_Use_of_Articles_in_a_Sentence.jpg
+
+              - |
+                <br>Incorrect use of articles happens when "a," "an," or "the" are used wrongly in a sentence.
+                <br>For example:
+                <ul>
+                  <li>Incorrect: The India is a very beautiful country.<br>
+                      Correct: India is a beautiful country.</li>
+
+                  <li>Incorrect: "She is a best player in the team."<br>
+                      Correct: "She is the best player in the team."</li></ul>
+              
+      - title: Write
+        subtitle: Practice 1
+        tech: |
+          Tech - After final submission, highlight correct answers in green and wrong answers in red and then display the correct version.
+        uniq_id: ptm10t1p1
+        type: fill_in_blanks_match_ans
+        compare_sentence: yes
+        chunks:
+          - instructions_as_text: |
+              Read the passage and choose the correct forms.
+            content:
+              - questions:                 
+                  - question: |
+                      Ravi and Meera met during (their/they’re) $blank$ first semester at college and (quickly/so quick) $blank$ became close friends. Ravi was passionate (about/on) $blank$ engineering, while Meera was focused on literature. Although their academic paths were different, they often (helped/helping) $blank$ each other with their studies. Ravi would explain complex technical concepts to Meera, and Meera would help Ravi with (his/her) $blank$ writing assignments. They spent countless hours in (the/an) $blank$ library together, discussing everything from books to future careers. They also supported each other during stressful exam periods, (offering/offered) $blank$ encouragement and (a/the) $blank$ sense of calm. While they sometimes disagreed on opinions, their respect for one another always brought (them/they) $blank$ back together. Ravi and Meera's friendship was a reminder that true friendships can form even (in/at) $blank$ the most unlikely places, bringing together people with diverse passions and goals.
+                    ans:
+                    - Ravi and Meera met during their first semester at college and quickly became close friends. Ravi was passionate about engineering, while Meera was focused on literature. Although their academic paths were different, they often helped each other with their studies. Ravi would explain complex technical concepts to Meera, and Meera would help Ravi with his writing assignments. They spent countless hours in the library together, discussing everything from books to future careers. They also supported each other during stressful exam periods, offering encouragement and a sense of calm. While they sometimes disagreed on opinions, their respect for one another always brought them back together. Ravi and Meera's friendship was a reminder that true friendships can form even in the most unlikely places, bringing together people with diverse passions and goals.
+                    bold_ans:
+                    - Ravi and Meera met during <span style="background:lightgreen;">their</span> first semester at college and <span style="background:lightgreen;">quickly</span> became close friends. Ravi was passionate <span style="background:lightgreen;">about</span> engineering, while Meera was focused on literature. Although their academic paths were different, they often <span style="background:lightgreen;">helped</span> each other with their studies. Ravi would explain complex technical concepts to Meera, and Meera would help Ravi with <span style="background:lightgreen;">his</span> writing assignments. They spent countless hours in <span style="background:lightgreen;">the</span> library together, discussing everything from books to future careers. They also supported each other during stressful exam periods, <span style="background:lightgreen;">offering</span> encouragement and <span style="background:lightgreen;">a</span> sense of calm. While they sometimes disagreed on opinions, their respect for one another always brought <span style="background:lightgreen;">them</span> back together. Ravi and Meera's friendship was a reminder that true friendships can form even <span style="background:lightgreen;">in</span> the most unlikely places, bringing together people with diverse passions and goals.  
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Write 
+        subtitle: Practice 2
+        uniq_id: ptm10t1wp2
+        tech: |
+            Tech - After final submission, highlight correct answers in green and wrong answers in red and then display the correct version.
+        type: q_ans_drop_down
+        chunks:
+          - instructions_as_text: Make the right choice of words in the sentences.
+            content:
+              - questions:
+
+                  - question: 1. He skidded because he did not apply the $select$. 
+                    ans:
+                    - He skidded because he did not apply the brake.
+                    bold_ans:
+                    - He skidded because he did not apply the <span style="background:lightgreen;">brake</span>.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - brake
+                    - break  
+
+                  - question: 2. The workers left $select$ tools at the construction site.
+                    ans:
+                    - The workers left their tools at the construction site.
+                    bold_ans:
+                    - The workers left <span style="background:lightgreen;">their</span> tools at the construction site.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - they're
+                    - their
+
+                  - question: 3. The team analysed the $select$ of the new material on the structural integrity of the product.
+                    ans:
+                    - The team analysed the effect of the new material on the structural integrity of the product.
+                    bold_ans:
+                    - The team analysed the <span style="background:lightgreen;">effect</span> of the new material on the structural integrity of the product.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - affect
+                    - effect  
+
+                  - question: 4. The jacket was $select$ small for him to wear comfortably.
+                    ans:
+                    - The jacket was too small for him to wear comfortably.  
+                    bold_ans:
+                    - The jacket was <span style="background:lightgreen;">too</span> small for him to wear comfortably.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - two 
+                    - too
+
+                  - question: 5. $select$ important to test the new software before implementing it.
+                    ans:
+                    - It's important to test the new software before implementing it.
+                    bold_ans:
+                    - <span style="background:lightgreen;">It's</span> important to test the new software before implementing it.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - It's
+                    - Its
+
+                  - question: 6. The book is $select$ the shelf next to the window.
+                    ans:
+                    - The book is on the shelf next to the window.
+                    bold_ans:
+                    - The book is <span style="background:lightgreen;">on</span> the shelf next to the window.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - in
+                    - "on"
+
+                  - question: 7. The high-tech sensors measured the temperature and humidity levels $select$.
+                    ans:
+                    - The high-tech sensors measured the temperature and humidity levels accurately.
+                    bold_ans:
+                    - The high-tech sensors measured the temperature and humidity levels <span style="background:lightgreen;">accurately</span>.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - accurately
+                    - accurate
+
+                  - question: 8. $select$ required to follow the safety guidelines when working in the lab.
+                    ans:
+                    - You're required to follow the safety guidelines when working in the lab.
+                    bold_ans:
+                    - <span style="background:lightgreen;">You're</span> required to follow the safety guidelines when working in the lab.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - You're 
+                    - Your 
+
+                  - question: 9. The technician disassembled the device and inspected each $select$ for defects.
+                    ans:
+                    - The technician disassembled the device and inspected each piece for defects.
+                    bold_ans:
+                    - The technician disassembled the device and inspected each <span style="background:lightgreen;">piece</span> for defects.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - peace
+                    - piece  
+
+                  - question: 10. The testing results show that the issue lies $select$, in the software algorithm.
+                    ans:
+                    - The testing results show that the issue lies here, in the software algorithm.
+                    bold_ans:
+                    - The testing results show that the issue lies <span style="background:lightgreen;">here</span>, in the software algorithm.  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - here
+                    - hear 
+
+      - title: Listen 
+        subtitle: Practice 3
+        uniq_id: ptm10t1lp3
+        tech: |
+          Tech - Provide space for users to write. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version. 
+        type: listen-ans-q
+        instructions_as_text: Listen to the following local colloquialisms and write the global versions.
+        chunks:          
+          - listen_now: yes
+            audio_url: em10/em10t1/EM10_T1_R2.mp3
+            content:
+              - questions:
+                  - question: 1. Let's meet at 5:30 am in the morning.
+                    ans:
+                    - Let's meet at 5.30 am.
+                    - Let's meet at 5:30 in the morning.
+                    grammar_check: yes 
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 2. The rain is going to come.
+                    ans:
+                    - It is going to rain.
+                    grammar_check: yes 
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 3. You should have got good communication skills.
+                    ans:
+                    - You should have good communication skills.
+                    grammar_check: yes 
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 4. Are you brother of Ravi?
+                    ans:
+                    - Are you Ravi's brother?
+                    grammar_check: yes 
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 5.  You're not in correct mental state.
+                    ans:
+                    - You're not in the right state of mind.
+                    grammar_check: yes 
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Speak
+        subtitle: Practice 4.1
+        uniq_id: ptm10t1sp4
+        tech: |
+          Tech instructions - Grammar check 
+        capture_q_a: yes
+        type: speaking-on-a-topic
+        chunks:
+          - instructions_as_text: |
+              Let’s explore how to use jargon effectively in communication.
+              For each of the topics listed below, speak for about 60 seconds or 8–10 sentences. You have to include at least 5 of the jargon terms provided for that topic in your explanation. This will help you practice using workplace-specific language confidently and naturally.
+            content:
+              - questions:
+                  - question: |
+                      <b>Topic: Time Management for Students</b></br>
+                      Jargon to use - 
+                    claude_instruction: Check if the response discusses time management and uses a few related terms (e.g., schedule, deadlines, priorities, planner, productivity). It should show a basic idea of how students can organise their time effectively.
+                    words:
+                    - Prioritization
+                    - Deadline
+                    - Schedule
+                    - Procrastination
+                    - Task List
+                    - Time Blocking
+                    - Focus
+                    - Breaks
+                    - Goal Setting
+                    - Productivity
+ 
+
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []                    
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 8
+                    no_of_words: 5
+                    multi_word_phrases: true
+                    record_time_limit_in_mins: 1
+
+      - title: Speak
+        subtitle: Practice 4.2
+        uniq_id: ptm10t1sp4a
+        tech: |
+          Tech instructions - Grammar check 
+        capture_q_a: yes
+        type: speaking-on-a-topic
+        chunks:
+          - instructions_as_text: |
+              Let’s explore how to use jargon effectively in communication.
+              For each of the topics listed below, speak for about 60 seconds or 8–10 sentences. You have to include at least 5 of the jargon terms provided for that topic in your explanation. This will help you practice using workplace-specific language confidently and naturally.
+            content:
+              - questions:
+                  - question: |
+                      <b>Topic: Basics of Workshop Tools</b><br>
+                      Jargon to use - 
+                    claude_instruction: Check if the response discusses workshop tools and uses a few relevant terms (e.g., hammer, chisel, drill, lathe, spanner, safety gear). It should reflect a basic understanding of their use or importance.
+                    words:
+                    - Wrench
+                    - Hammer
+                    - Screwdriver
+                    - Drill
+                    - Saw
+                    - Measuring Tape
+                    - Lathe
+                    - Angle Grinder
+                    - Pliers
+                    - Level
+ 
+                    
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []                    
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 8
+                    no_of_words: 5
+                    multi_word_phrases: true
+                    record_time_limit_in_mins: 1
+
+
+    closing:
+      <p>
+        <b>You have successfully completed Topic 1.<br>
+           All the best for Topic 2!</b></p>
+
+
+
+

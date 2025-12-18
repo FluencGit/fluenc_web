@@ -1,0 +1,722 @@
+mod: Module 4
+uniq_id: hm4
+read-write-corrected-version:
+  - chunks:
+        - tech: |
+            Tech – After final submission, highlight wrong answers in red and show the correct version.
+          instructions_as_text: Make appropriate article changes and correct the sentences.
+          type: ""
+          score: 0
+          content:
+            - questions:
+                - question: I need good nap.
+                  ans:
+                    - I need a good nap.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: Learning the English is easy.
+                  ans:
+                    - Learning English is easy.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: Give me an another pen.
+                  ans:
+                    - Give me another pen.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: What is difference between these cars?
+                  ans:
+                    - What is the difference between these cars?
+                  user_ans: []
+                  is_correct: ''
+
+                - question: She returned after the hour.
+                  ans:
+                    - She returned after an hour.
+                  user_ans: []
+                  is_correct: ''
+  - chunks:
+        - tech: |
+            Tech – After final submission, highlight wrong answers in red and show the correct version.
+          instructions_as_text: Make appropriate article changes and correct the sentences.
+          type: ""
+          score: 0
+          content:
+            - questions:
+                - question: The cat is sleeping the couch.
+                  ans:
+                    - The cat is sleeping on the couch.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: I need pencil to complete my homework.
+                  ans:
+                    - I need a pencil to complete my homework.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: A apple a day keeps the doctor away.
+                  ans:
+                    - An apple a day keeps the doctor away.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: The sun is shining brightly in sky.
+                  ans:
+                    - The sun is shining brightly in the sky.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: I saw beautiful flower in garden.
+                  ans:
+                    - I saw a beautiful flower in the garden.
+                  user_ans: []
+                  is_correct: ''
+  - chunks:
+        - tech: |
+            Tech – After final submission, highlight wrong answers in red and show the correct version.
+          instructions_as_text: Make appropriate article changes and correct the sentences.
+          type: ""
+          score: 0
+          content:
+            - questions:
+                - question: Learning the English is easy.
+                  ans:
+                    - Learning English is easy.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: He went to an hospital after the accident.
+                  ans:
+                    - He went to the hospital after the accident.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: Can you pass me salt, please?
+                  ans:
+                    - Can you pass me the salt, please?
+                  user_ans: []
+                  is_correct: ''
+
+                - question: I found interesting website on internet.
+                  ans:
+                    - I found an interesting website on the internet.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: She's wearing red dress for party.
+                  ans:
+                    - She's wearing a red dress for the party.
+                  user_ans: []
+                  is_correct: ''
+  - chunks:
+        - tech: |
+            Tech – After final submission, highlight wrong answers in red and show the correct version.
+          instructions_as_text: Make appropriate article changes and correct the sentences.
+          type: ""
+          score: 0
+          content:
+            - questions:
+                - question: A elephant is large mammal.
+                  ans:
+                    - An elephant is a large mammal.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: Movie we watched last night was very entertaining.
+                  ans:
+                    - The movie we watched last night was very entertaining.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: They visited museum last Saturday.
+                  ans:
+                    - They visited the museum last Saturday.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: I need pen to write a letter.
+                  ans:
+                    - I need a pen to write a letter.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: Sun is shining brightly today.
+                  ans:
+                    - The sun is shining brightly today.
+                  user_ans: []
+                  is_correct: ''
+  - chunks:
+        - tech: |
+            Tech – After final submission, highlight wrong answers in red and show the correct version.
+          instructions_as_text: Make appropriate article changes and correct the sentences.
+          type: ""
+          score: 0
+          content:
+            - questions:
+                - question: I need glass of water after my run.
+                  ans:
+                    - I need a glass of water after my run.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: Umbrella is useful when it's raining.
+                  ans:
+                    - An umbrella is useful when it's raining.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: Interesting book was recommended to me by librarian.
+                  ans:
+                    - An interesting book was recommended to me by the librarian.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: Flowers in the garden are blooming beautifully.
+                  ans:
+                    - The flowers in the garden are blooming beautifully.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: She is wearing red dress for the party.
+                  ans:
+                    - She is wearing a red dress for the party.
+                  user_ans: []
+                  is_correct: ''
+
+
+fill_in_blanks_ans:
+  - uniq_id: hm4asrw2
+    title: Read and write
+    type: fill_in_blanks_ans
+    score_weightage: 30
+    chunks:
+      - tech: |
+          Tech – After final submission, highlight wrong answers in red and show the correct version.
+        instructions_as_text: Add the correct pronouns in the blanks
+        content:
+          - questions:
+
+              - question: 1. The matter is between Chris and $blank$.
+                ans:
+                - The matter is between Chris and me.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - The matter is between Chris and <span style="background:lightgreen;">me</span>.
+
+              - question: 2. The dog covered $blank$ with dirt.
+                ans:
+                - The dog covered itself with dirt.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - The dog covered <span style="background:lightgreen;">itself</span> with dirt.
+
+              - question: 3. $blank$ were you speaking to?
+                ans:
+                - Whom were you speaking to?
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - <span style="background:lightgreen;">Whom</span> were you speaking to?  
+        
+              - question: 4. $blank$ is an endangered species now.
+                ans:
+                - It is an endangered species now.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - <span style="background:lightgreen;">It</span> is an endangered species now.  
+
+              - question: 5. Only $blank$ are allowed to attend the party.
+                ans:
+                - Only you are allowed to attend the party.
+                - Only they are allowed to attend the party.
+                - Only we are allowed to attend the party.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - Only <span style="background:lightgreen;">you</span> are allowed to attend the party.<br>Only <span style="background:lightgreen;">they</span> are allowed to attend the party.<br>Only <span style="background:lightgreen;">we</span> are allowed to attend the party.  
+
+  - uniq_id: hm4asrw2
+    title: Read and write
+    type: fill_in_blanks_ans
+    score_weightage: 30
+    chunks:
+      - tech: |
+          Tech – After final submission, highlight wrong answers in red and show the correct version.
+        instructions_as_text: Add the correct pronouns in the blanks
+        content:
+          - questions:
+
+              - question: 1. $blank$ should be proud of your accomplishments.
+                ans:
+                - You should be proud of your accomplishments.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - <span style="background:lightgreen;">You</span> should be proud of your accomplishments.
+
+              - question: 2. $blank$ did you consult for the design changes?
+                ans:
+                - Whom did you consult for the design changes?
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - <span style="background:lightgreen;">Whom</span> did you consult for the design changes?
+
+              - question: 3. $blank$ team is practicing hard for the championship.  
+                ans:
+                -  The team is practicing hard for the championship.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - <span style="background:lightgreen;">The</span> team is practicing hard for the championship. 
+         
+              - question: 4. I can't find $blank$ keys, have you seen them?
+                ans:
+                - I can't find my keys, have you seen them?
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - I can't find <span style="background:lightgreen;">my</span> keys, have you seen them? 
+
+              - question: 5. Harish gave $blank$ a pat on the back for completing the task.
+                ans:
+                - Harish gave himself a pat on the back for completing the task.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - Harish gave <span style="background:lightgreen;">himself</span> a pat on the back for completing the task.
+
+
+  - uniq_id: hm4asrw2
+    title: Read and write
+    type: fill_in_blanks_ans
+    score_weightage: 30              
+    chunks:
+      - tech: |
+          Tech – After final submission, highlight wrong answers in red and show the correct version.
+        instructions_as_text: Add the correct pronouns in the blanks
+        content:
+          - questions:
+
+              - question: 1. My sister and $blank$ are going on a road trip together.
+                ans:
+                - My sister and I are going on a road trip together.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - My sister and <span style="background:lightgreen;">I</span> are going on a road trip together.
+
+              - question: 2. Who will $blank$ collaborate with on this assignment? 
+                ans:
+                - Who will you collaborate with on this assignment? 
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - Who will <span style="background:lightgreen;">you</span> collaborate with on this assignment? 
+
+              - question: 3. $blank$ wins the prize will have to thank $blank$.
+                ans:
+                - Whoever wins the prize will have to thank us.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - <span style="background:lightgreen;">Whoever</span> wins the prize will have to thank <span style="background:lightgreen;">us</span>.
+         
+              - question: 4. Anil is the person $blank$ I trust most.
+                ans:
+                - Anil is the person whom I trust most.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - Anil is the person <span style="background:lightgreen;">whom</span> I trust most.
+
+              - question: 5. We analyzed the results before making $blank$ recommendations.
+                ans:
+                - We analyzed the results before making our recommendations.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - We analyzed the results before making <span style="background:lightgreen;">our</span> recommendations.
+
+
+  - uniq_id: hm4asrw2
+    title: Read and write
+    type: fill_in_blanks_ans
+    score_weightage: 30
+    chunks:
+      - tech: |
+          Tech – After final submission, highlight wrong answers in red and show the correct version.
+        instructions_as_text: Add the correct pronouns in the blanks
+        content:
+          - questions:
+
+              - question: 1. Can $blank$ please pass the salt?
+                ans:
+                - Can you please pass the salt?
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - Can <span style="background:lightgreen;">you</span> please pass the salt?
+
+              - question: 2. $blank$ is said that the bridge has stood the test of time and weather.
+                ans:
+                - It is said that the bridge has stood the test of time and weather.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - <span style="background:lightgreen;">It</span> is said that the bridge has stood the test of time and weather.
+
+              - question: 3. Shaila and $blank$ have always worked well together.
+                ans:
+                - Shaila and I have always worked well together.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - Shaila and <span style="background:lightgreen;">I</span> have always worked well together. 
+         
+              - question: 4. $blank$ left their bag in the office?
+                ans:
+                - Who left their bag in the office?
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - <span style="background:lightgreen;">Who</span> left their bag in the office? 
+
+              - question: 5. Harsha gave $blank$ a pat on the back for completing the task.
+                ans:
+                - Harsha gave himself a pat on the back for completing the task.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - Harsha gave <span style="background:lightgreen;">himself</span> a pat on the back for completing the task.
+  - uniq_id: hm4asrw2
+    title: Read and write
+    type: fill_in_blanks_ans
+    score_weightage: 30
+    chunks:
+      - tech: |
+          Tech – After final submission, highlight wrong answers in red and show the correct version.
+        instructions_as_text: Add the correct pronouns in the blanks
+        content:
+          - questions:
+
+              - question: 1. $blank$ are going on a trip to Europe.
+                ans:
+                - They are going on a trip to Europe.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - <span style="background:lightgreen;">They</span> are going on a trip to Europe.
+
+              - question: 2. The teacher praised $blank$ for his efforts.
+                ans:
+                - The teacher praised him for his efforts.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - The teacher praised <span style="background:lightgreen;">him</span> for his efforts.
+
+              - question: 3. $blank$ is an innovative approach to solving the problem. 
+                ans:
+                - It is an innovative approach to solving the problem. 
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - <span style="background:lightgreen;">It</span> is an innovative approach to solving the problem. 
+         
+              - question: 4. Only $blank$ can ensure the safety measures are in place. 
+                ans:
+                - Only we can ensure the safety measures are in place.
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - Only <span style="background:lightgreen;">we</span> can ensure the safety measures are in place.  
+
+              - question: 5. $blank$ phone is ringing?
+                ans:
+                - Whose phone is ringing?
+                user_ans: []
+                is_correct: ''
+                bold_ans:
+                - <span style="background:lightgreen;">Whose</span> phone is ringing?
+
+
+speaking-on-a-topic:
+  - chunks:          
+    - audio_url: hm4/HM4_AR1.mp3
+      listen_now: yes
+      voiceover: |
+        He was widely regarded as the "People's President" due to his down-to-earth personality, approachability, and connection with the common people of India. He was known for his vision and contribution to science, technology, and education. He was an accomplished scientist and engineer, specializing in aeronautical engineering. He made significant contributions to India's missile and space programs. He was a visionary leader, an accomplished scientist, and a stronger advocate of education, youth empowerment, and national development. His humility, integrity, and dedication to public service continue to inspire generations of people around the globe.<br>
+        Can you guess the person?<br>
+        He is the renowned Indian scientist, and former President of India,  Dr. APJ Abdul Kalam.          
+    
+    - audio_url: em4/EM4_AR2_EAcFLPJ.mp3    
+      listen_now: yes
+      voiceover: |
+        It is a vibrant and joyous spring festival celebrated with colors, music, and dance. It is a time for unity, forgiveness, and renewal, and carries deep cultural and religious significance, while also spreading the message of joy, love, and inclusivity beyond cultural boundaries. It is usually celebrated in the month of March, and it typically lasts for several days, marking the arrival of spring and the victory of good over evil.<br>
+        Can you guess the name of the event?<br>
+        It's Holi, the festival of colours.
+
+    - instructions_as_text:
+
+        <br>Now that you’ve listened, choose any one of the topics below. Think about what you want to say and try to use as many adjectives as you can, including different degrees of comparison. You may write 8 to 10 sentences in the write section first.When you’re ready, speak out!
+      score: 0
+      
+      content:
+        - questions:
+            - question: 
+
+              topics:
+                - Describe your morning so far.
+                - Describe what you had for lunch.
+                - Tell us about your favourite holiday destination.
+                - Describe your role model.
+                - Speak about your favourite film star.
+              claude_instruction: 
+              - Evaluate if the user's response is relevant to the topic Describe your morning so far.
+              - Evaluate if the user's response is relevant to the topic Describe what you had for lunch.
+              - Evaluate if the user's response is relevant to the topic Tell us about your favourite holiday destination.
+              - Evaluate if the user's response is relevant to the topic Describe your role model.
+              - Evaluate if the user's response is relevant to the topic Speak about your favourite film star.
+
+              ans: []
+              user_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              user_selected_topic: ''
+              grammar_checked_ans: []
+              is_correct: '' 
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 10
+              record_time_limit_in_mins: 1
+              write_here: yes
+              speak_now: yes
+              grammar_check: yes
+  - chunks:          
+    - audio_url: hm4/HM4_AR1.mp3
+      listen_now: yes
+      voiceover: |
+        He was widely regarded as the "People's President" due to his down-to-earth personality, approachability, and connection with the common people of India. He was known for his vision and contribution to science, technology, and education. He was an accomplished scientist and engineer, specializing in aeronautical engineering. He made significant contributions to India's missile and space programs. He was a visionary leader, an accomplished scientist, and a stronger advocate of education, youth empowerment, and national development. His humility, integrity, and dedication to public service continue to inspire generations of people around the globe.<br>
+        Can you guess the person?<br>
+        He is the renowned Indian scientist, and former President of India,  Dr. APJ Abdul Kalam.          
+    
+    - audio_url: em4/EM4_AR2_EAcFLPJ.mp3    
+      listen_now: yes
+      voiceover: |
+        It is a vibrant and joyous spring festival celebrated with colors, music, and dance. It is a time for unity, forgiveness, and renewal, and carries deep cultural and religious significance, while also spreading the message of joy, love, and inclusivity beyond cultural boundaries. It is usually celebrated in the month of March, and it typically lasts for several days, marking the arrival of spring and the victory of good over evil.<br>
+        Can you guess the name of the event?<br>
+        It's Holi, the festival of colours.
+
+    - instructions_as_text:
+
+        <br>Now that you’ve listened, choose any one of the topics below. Think about what you want to say and try to use as many adjectives as you can, including different degrees of comparison. You may write 8 to 10 sentences in the write section first.When you’re ready, speak out!
+      score: 0
+      
+      content:
+        - questions:
+            - question: 
+
+              topics:
+                - Talk about a hobby you’re passionate about.
+                - Describe a memorable experience you had with a friend.
+                - Share a funny story from your childhood.
+                - Tell us about a book that changed your perspective.
+                - Describe a time when you learned something unexpected.
+              claude_instruction: 
+              - Evaluate if the user's response is relevant to the topic Talk about a hobby you’re passionate about.
+              - Evaluate if the user's response is relevant to the topic Describe a memorable experience you had with a friend.
+              - Evaluate if the user's response is relevant to the topic Share a funny story from your childhood.
+              - Evaluate if the user's response is relevant to the topic Tell us about a book that changed your perspective.
+              - Evaluate if the user's response is relevant to the topic Describe a time when you learned something unexpected.
+
+
+              ans: []
+              user_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              user_selected_topic: ''
+              grammar_checked_ans: []
+              is_correct: '' 
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 10
+              record_time_limit_in_mins: 1
+              write_here: yes
+              speak_now: yes
+              grammar_check: yes
+  - chunks:          
+    - audio_url: hm4/HM4_AR1.mp3
+      listen_now: yes
+      voiceover: |
+        He was widely regarded as the "People's President" due to his down-to-earth personality, approachability, and connection with the common people of India. He was known for his vision and contribution to science, technology, and education. He was an accomplished scientist and engineer, specializing in aeronautical engineering. He made significant contributions to India's missile and space programs. He was a visionary leader, an accomplished scientist, and a stronger advocate of education, youth empowerment, and national development. His humility, integrity, and dedication to public service continue to inspire generations of people around the globe.<br>
+        Can you guess the person?<br>
+        He is the renowned Indian scientist, and former President of India,  Dr. APJ Abdul Kalam.          
+    
+    - audio_url: em4/EM4_AR2_EAcFLPJ.mp3    
+      listen_now: yes
+      voiceover: |
+        It is a vibrant and joyous spring festival celebrated with colors, music, and dance. It is a time for unity, forgiveness, and renewal, and carries deep cultural and religious significance, while also spreading the message of joy, love, and inclusivity beyond cultural boundaries. It is usually celebrated in the month of March, and it typically lasts for several days, marking the arrival of spring and the victory of good over evil.<br>
+        Can you guess the name of the event?<br>
+        It's Holi, the festival of colours.
+
+    - instructions_as_text:
+
+        <br>Now that you’ve listened, choose any one of the topics below. Think about what you want to say and try to use as many adjectives as you can, including different degrees of comparison. You may write 8 to 10 sentences in the write section first.When you’re ready, speak out!
+      score: 0
+      
+      content:
+        - questions:
+            - question: 
+
+              topics:
+                - Speak about a place in your city you’d recommend to a visitor.
+                - Share your thoughts on a well known figure you admire.
+                - Talk about your ideal weekend.
+                - Describe a skill you’d love to learn and why.
+                - Tell us about a time you overcame a challenge.
+              claude_instruction: 
+              - Evaluate if the user's response is relevant to the topic Speak about a place in their city you would recommend to a visitor.
+              - Evaluate if the user's response is relevant to the topic Share their thoughts on a well known figure you admire.
+              - Evaluate if the user's response is relevant to the topic A Talk about you ideal weekend.
+              - Evaluate if the user's response is relevant to the topic Describe a skill you would love to learn and why.
+              - Evaluate if the user's response is relevant to the topic Tell us about a time you overcame a challenge.
+
+              ans: []
+              user_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              user_selected_topic: ''
+              grammar_checked_ans: []
+              is_correct: '' 
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 10
+              record_time_limit_in_mins: 1
+              write_here: yes
+              speak_now: yes
+              grammar_check: yes
+  - chunks:          
+    - audio_url: hm4/HM4_AR1.mp3
+      listen_now: yes
+      voiceover: |
+        He was widely regarded as the "People's President" due to his down-to-earth personality, approachability, and connection with the common people of India. He was known for his vision and contribution to science, technology, and education. He was an accomplished scientist and engineer, specializing in aeronautical engineering. He made significant contributions to India's missile and space programs. He was a visionary leader, an accomplished scientist, and a stronger advocate of education, youth empowerment, and national development. His humility, integrity, and dedication to public service continue to inspire generations of people around the globe.<br>
+        Can you guess the person?<br>
+        He is the renowned Indian scientist, and former President of India,  Dr. APJ Abdul Kalam.          
+    
+    - audio_url: em4/EM4_AR2_EAcFLPJ.mp3    
+      listen_now: yes
+      voiceover: |
+        It is a vibrant and joyous spring festival celebrated with colors, music, and dance. It is a time for unity, forgiveness, and renewal, and carries deep cultural and religious significance, while also spreading the message of joy, love, and inclusivity beyond cultural boundaries. It is usually celebrated in the month of March, and it typically lasts for several days, marking the arrival of spring and the victory of good over evil.<br>
+        Can you guess the name of the event?<br>
+        It's Holi, the festival of colours.
+
+    - instructions_as_text:
+
+        <br>Now that you’ve listened, choose any one of the topics below. Think about what you want to say and try to use as many adjectives as you can, including different degrees of comparison. You may write 8 to 10 sentences in the write section first.When you’re ready, speak out!
+      score: 0
+      
+      content:
+        - questions:
+            - question: 
+
+              topics:
+                - Share your favorite family tradition.
+                - Speak about a project or goal you’re currently working on.
+                - Describe the best gift you’ve ever received.
+                - Tell us about a time when you were really proud of yourself.
+                - Talk about a food or dish you could eat every day.
+              claude_instruction: 
+              - Evaluate if the user's response is relevant to the topic Share your favorite family tradition.
+              - Evaluate if the user's response is relevant to the topic Speak about a project or goal you are currently working on.
+              - Evaluate if the user's response is relevant to the topic Describe the best gift you’ve ever received.
+              - Evaluate if the user's response is relevant to the topic .Tell us about a time when you were really proud of yourself.
+              - Evaluate if the user's response is relevant to the topic Talk about a food or dish they could eat every day.
+
+              ans: []
+              user_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              user_selected_topic: ''
+              grammar_checked_ans: []
+              is_correct: '' 
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 10
+              record_time_limit_in_mins: 1
+              write_here: yes
+              speak_now: yes
+              grammar_check: yes
+  - chunks:          
+    - audio_url: hm4/HM4_AR1.mp3
+      listen_now: yes
+      voiceover: |
+        He was widely regarded as the "People's President" due to his down-to-earth personality, approachability, and connection with the common people of India. He was known for his vision and contribution to science, technology, and education. He was an accomplished scientist and engineer, specializing in aeronautical engineering. He made significant contributions to India's missile and space programs. He was a visionary leader, an accomplished scientist, and a stronger advocate of education, youth empowerment, and national development. His humility, integrity, and dedication to public service continue to inspire generations of people around the globe.<br>
+        Can you guess the person?<br>
+        He is the renowned Indian scientist, and former President of India,  Dr. APJ Abdul Kalam.          
+    
+    - audio_url: em4/EM4_AR2_EAcFLPJ.mp3    
+      listen_now: yes
+      voiceover: |
+        It is a vibrant and joyous spring festival celebrated with colors, music, and dance. It is a time for unity, forgiveness, and renewal, and carries deep cultural and religious significance, while also spreading the message of joy, love, and inclusivity beyond cultural boundaries. It is usually celebrated in the month of March, and it typically lasts for several days, marking the arrival of spring and the victory of good over evil.<br>
+        Can you guess the name of the event?<br>
+        It's Holi, the festival of colours.
+
+    - instructions_as_text:
+
+        <br>Now that you’ve listened, choose any one of the topics below. Think about what you want to say and try to use as many adjectives as you can, including different degrees of comparison. You may write 8 to 10 sentences in the write section first.When you’re ready, speak out!
+      score: 0
+      
+      content:
+        - questions:
+            - question: 
+
+              topics:
+                - Describe your dream job.
+                - Share a goal you have for the next five years.
+                - Tell us about a movie or show that inspires you.
+                - Speak about a friend or family member who has influenced you.
+                - Describe the perfect day if you could plan it however you liked.
+              claude_instruction: 
+              - Evaluate if the user's response is relevant to the topic Describe your dream job.
+              - Evaluate if the user's response is relevant to the topic Share a goal they have for the next five years.
+              - Evaluate if the user's response is relevant to the topic Tell us about a movie or show that inspires you.
+              - Evaluate if the user's response is relevant to the topic Speak about a friend or family member who has influenced you.
+              - Evaluate if the user's response is relevant to the topic Describe the perfect day if you could plan it however you liked.
+
+              ans: []
+              user_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              user_selected_topic: ''
+              grammar_checked_ans: []
+              is_correct: '' 
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 10
+              record_time_limit_in_mins: 1
+              write_here: yes
+              speak_now: yes
+              grammar_check: yes

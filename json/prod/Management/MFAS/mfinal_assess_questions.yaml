@@ -1,0 +1,1491 @@
+title: Final Assessment  
+uniq_id: mfas
+q_ans_drop_down:
+  -
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  As  MBA students, we was always excited about our upcoming projects and assignments. Last semester, we have learned many important concepts in our classes, and it will help us in our future careers. I remember the first time I will attend an Advanced presentation skills workshop, and I feel  so nervous. It was an incredible experience, and I discover so much during that event.
+
+                  This semester, we will going to work on a challenging project that requires a lot of research and analysis. We had been developing a new  strategic organizational risks approach that will improve the efficiency of a company's process.
+
+                  I hope that we was be able to successfully completed this project, and it will be a great addition to our portfolios.
+
+                questions:
+                  - question: |
+                      As MBA students, we $select$ always excited about our upcoming projects and assignments. Last semester, we $select$ many important concepts in our classes, and it will help us in our future careers. I remember the first time I $select$ an Advanced presentation skills workshop, and I $select$  so nervous. It was an incredible experience, and I $select$ so much during that event. <br> This semester, we will $select$ on a challenging project that requires a lot of research and analysis. We $select$ been developing a new  strategic organizational risks approach that will improve the efficiency of a company's process. <br> I hope that we $select$ able to successfully $select$ this project, and it will be a great addition to our portfolios.
+                    tech: corrected version
+                    ans: 
+                    -  As MBA students, we are always excited about our upcoming projects and assignments. Last semester, we learnt many important concepts in our classes, and it will help us in our future careers. I remember the first time I attended an Advanced presentation skills workshop, and I felt  so nervous. It was an incredible experience, and I discovered so much during that event. <br> This semester, we will "be working" on a challenging project that requires a lot of research and analysis. We have been developing a new  strategic organizational risks approach that will improve the efficiency of a company's process. <br> I hope that we "will be" able to successfully complete this project, and it will be a great addition to our portfolios.
+                    bold_ans: |
+                      As MBA students, we <span style="background:lightgreen;">are</span> always excited about our upcoming projects and assignments. Last semester, we <span style="background:lightgreen;">learnt</span> many important concepts in our classes, and it will help us in our future careers. I remember the first time I <span style="background:lightgreen;">attended</span> an  Advanced presentation skills workshop, and I <span style="background:lightgreen;">felt</span>  so nervous. It was an incredible experience, and I <span style="background:lightgreen;">discovered</span> so much during that event.<br>This semester, we will <span style="background:lightgreen;">be working</span> on a challenging project that requires a lot of research and analysis. We <span style="background:lightgreen;">have</span> been developing a new strategic organizational risks approach that will improve the efficiency of a company's process.<br>I hope that we <span style="background:lightgreen;">will be</span> able to successfully <span style="background:lightgreen;">complete</span> this project, and it will be a great addition to our portfolios.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - are
+                    - discovered                  
+                    - learnt
+                    - be working
+                    - attended
+                    - felt
+                    - have
+                    - will be
+                    - complete
+                    correct_options:
+                    - are
+                    - learnt
+                    - attended
+                    - felt
+                    - discovered
+                    - be working
+                    - have
+                    - will be
+                    - complete
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  As management students, we are constantly exposed to real-world business scenarios that challenging our thinking. Last semester, we focus on financial modeling and market analysis, which give us a strong foundation. I still remembered how nervous I was feeling during my first case study presentation—it push me out of my comfort zone.
+                  
+                  This semester, we is collaborating on a market entry strategy for a start-up brand. It involve in-depth research, competitor benchmarking, and consumer behavior analysis. We hopes our findings gives valuable insights, and this project strengthen our strategic thinking and decision-making skills.
+
+                questions:
+                  - question: |
+                      As management students, we are constantly exposed to real-world business scenarios that $select$ our thinking. Last semester, we $select$ on financial modeling and market analysis, which $select$ us a strong foundation. I still $select$ how nervous I $select$ during my first case study presentation—it pushed me out of my comfort zone. <br> This semester, we $select$ on a market entry strategy for a start-up brand. It $select$ in-depth research, competitor benchmarking, and consumer behavior analysis. We $select$ our findings $select$ valuable insights, and this project $select$ our strategic thinking and decision-making skills.
+                    tech: corrected version
+                    ans: 
+                    -  As management students, we are constantly exposed to real-world business scenarios that challenge our thinking. Last semester, we focused on financial modeling and market analysis, which gave us a strong foundation. I still remember how nervous I felt during my first case study presentation—it pushed me out of my comfort zone. <br> This semester, we "are collaborating" on a market entry strategy for a start-up brand. It involves in-depth research, competitor benchmarking, and consumer behavior analysis. We hope our findings "will offer" valuable insights, and this project "will strengthen" our strategic thinking and decision-making skills.
+                    bold_ans: |
+                      As management students, we are constantly exposed to real-world business scenarios that <span style="background:lightgreen;">challenge</span> our thinking. Last semester, we <span style="background:lightgreen;">focused</span> on financial modeling and market analysis, which <span style="background:lightgreen;">gave</span> us a strong foundation. I still <span style="background:lightgreen;">remember</span> how nervous I <span style="background:lightgreen;">felt</span> during my first case study presentation—it pushed me out of my comfort zone. <br> This semester, we <span style="background:lightgreen;">are collaborating</span> on a market entry strategy for a start-up brand. It <span style="background:lightgreen;">involves</span> in-depth research, competitor benchmarking, and consumer behavior analysis. We <span style="background:lightgreen;">hope</span> our findings <span style="background:lightgreen;">will offer</span> valuable insights, and this project <span style="background:lightgreen;">will strengthen</span> our strategic thinking and decision-making skills.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - gave 
+                    - felt 
+                    - will offer 
+                    - will strengthen 
+                    - remember 
+                    - hope 
+                    - involves 
+                    - are collaborating 
+                    - focused 
+                    - challenge 
+                    correct_options:
+                    - challenge
+                    - focused                 
+                    - gave
+                    - remember
+                    - felt
+                    - are collaborating
+                    - involves
+                    - hope
+                    - will offer
+                    - will strengthen 
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  Being commerce students, we is constantly engaged in discussions around finance, trade, business ethics, and economic policies. Last semester, we explores organizational behavior, which give us deeper insights into how teams functions in a business environment. I were initially anxious during our group negotiation workshop, but it turn out to be one of the most engaging and practical sessions.
+
+                  This semester, we are work on a corporate social responsibility (CSR) project in collaboration with a local company. It help us understand how businesses aligns profitability with social impact. I believes this initiative will not only enhance our practical learning but also shape our perspective as responsible professionals in the world of commerce.
+
+                questions:
+                  - question: |
+                      Being commerce students, we $select$ constantly engaged in discussions around finance, trade, business ethics, and economic policies. Last semester, we $select$ organizational behavior, which $select$ us deeper insights into how teams $select$ in a business environment. I $select$ initially anxious during our group negotiation workshop, but it $select$ out to be one of the most engaging and practical sessions. <br> This semester, we $select$ on a corporate social responsibility (CSR) project in collaboration with a local company. It $select$ us understand how businesses $select$ profitability with social impact. I $select$ this initiative will not only enhance our practical learning but also shape our perspective as responsible professionals in the world of commerce.
+                    tech: corrected version
+                    ans: 
+                    -  Being commerce students, we are constantly engaged in discussions around finance, trade, business ethics, and economic policies. Last semester, we explored organizational behavior, which gave us deeper insights into how teams function in a business environment. I was initially anxious during our group negotiation workshop, but it turned out to be one of the most engaging and practical sessions. <br> This semester, we working on a corporate social responsibility (CSR) project in collaboration with a local company. It "is helping" us understand how businesses "can align" profitability with social impact. I believe this initiative will not only enhance our practical learning but also shape our perspective as responsible professionals in the world of commerce.
+                    bold_ans: |
+                      Being commerce students, we <span style="background:lightgreen;">are</span> constantly engaged in discussions around finance, trade, business ethics, and economic policies. Last semester, we <span style="background:lightgreen;">explored</span> organizational behavior, which <span style="background:lightgreen;">gave</span> us deeper insights into how teams <span style="background:lightgreen;">function</span> in a business environment. I <span style="background:lightgreen;">was</span> initially anxious during our group negotiation workshop, but it <span style="background:lightgreen;">turned</span> out to be one of the most engaging and practical sessions. <br> This semester, we <span style="background:lightgreen;">working</span> on a corporate social responsibility (CSR) project in collaboration with a local company. It <span style="background:lightgreen;">is helping</span> us understand how businesses <span style="background:lightgreen;">can align</span> profitability with social impact. I <span style="background:lightgreen;">believe</span> this initiative will not only enhance our practical learning but also shape our perspective as responsible professionals in the world of commerce.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - are 
+                    - gave 
+                    - function 
+                    - turned 
+                    - was 
+                    - believe 
+                    - working 
+                    - can align 
+                    - is helping 
+                    - explored 
+                    correct_options:
+                    - are
+                    - explored                  
+                    - gave
+                    - function
+                    - was
+                    - turned
+                    - working
+                    - is helping
+                    - can align
+                    - believe
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  Our journey as management and commerce students are filled with diverse learning experiences, both inside and outside the classroom. Last semester, we explore brand management and creates mock marketing campaigns. I vividly remembers our branding pitch—it were intense, yet exciting and a great test of our creativity and collaboration.
+                  
+                  Currently, we are works on a supply chain optimization project, analyze how logistics influences cost efficiency and overall business performance. The project demand in-depth research, cross-functional teamwork, and the ability to apply concepts in real-world contexts. We is confident this experience deepen our understanding of operations and boosts our problem-solving skills.
+                
+                questions:
+                  - question: |
+                      Our journey as management and commerce students $select$ filled with diverse learning experiences, both inside and outside the classroom. Last semester, we $select$ brand management and $select$ mock marketing campaigns. I vividly $select$ our branding pitch—it $select$ intense, yet exciting and a great test of our creativity and collaboration. <br> Currently, we $select$ on a supply chain optimization project, $select$ how logistics $select$ cost efficiency and overall business performance. The project $select$ in-depth research, cross-functional teamwork, and the ability to apply concepts in real-world contexts. We $select$ confident this experience $select$ our understanding of operations and $select$ our problem-solving skills.              
+                    tech: corrected version
+                    ans: 
+                    - Our journey as management and commerce students is filled with diverse learning experiences, both inside and outside the classroom. Last semester, we explored brand management and created mock marketing campaigns. I vividly remember our branding pitch—it was intense, yet exciting and a great test of our creativity and collaboration. <br> Currently, we "are working" on a supply chain optimization project, analyzing how logistics influence cost efficiency and overall business performance. The project demands in-depth research, cross-functional teamwork, and the ability to apply concepts in real-world contexts. We are confident this experience "will deepen" our understanding of operations and boost our problem-solving skills.
+                    bold_ans: |
+                      Our journey as management and commerce students <span style="background:lightgreen;">is</span> filled with diverse learning experiences, both inside and outside the classroom. Last semester, we <span style="background:lightgreen;">explored</span> brand management and <span style="background:lightgreen;">created</span> mock marketing campaigns. I vividly <span style="background:lightgreen;">remember</span> our branding pitch—it <span style="background:lightgreen;">was</span> intense, yet exciting and a great test of our creativity and collaboration. <br> Currently, we <span style="background:lightgreen;">are working</span> on a supply chain optimization project, <span style="background:lightgreen;">analyzing</span> how logistics <span style="background:lightgreen;">influence</span> cost efficiency and overall business performance. The project <span style="background:lightgreen;">demands</span> in-depth research, cross-functional teamwork, and the ability to apply concepts in real-world contexts. We <span style="background:lightgreen;">are</span> confident this experience <span style="background:lightgreen;">will deepen</span> our understanding of operations and <span style="background:lightgreen;">boost</span> our problem-solving skills.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - are working 
+                    - is 
+                    - was 
+                    - boost 
+                    - will deepen 
+                    - explored 
+                    - remember 
+                    - created 
+                    - influence 
+                    - analyzing 
+                    - demands 
+                    - are
+                    correct_options:                    
+                    - is
+                    - explored
+                    - created
+                    - remember
+                    - was
+                    - are working
+                    - analyzing
+                    - influence
+                    - demands
+                    - are
+                    - will deepen
+                    - boost
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  As aspiring business professionals, we looks forward to every assignment that challenge us to think critically. Last semester, our focus were on managerial economics, which change how we looks at market trends. The economic simulation game we plays was intense, but highly rewarding.
+
+                  This semester, we prepare a crisis management framework for a retail chain. It involve identifying potential risks, build response strategies, and develops a communication plan. This project help us understand the importance of preparedness and adaptability in leadership roles.
+                
+                questions:
+                  - question: |
+                      As aspiring business professionals, we $select$ forward to every assignment that $select$ us to think critically. Last semester, our focus $select$ on managerial economics, which $select$ how we $select$ at market trends. The economic simulation game we $select$ was intense, but highly rewarding. <br> This semester, we $select$ a crisis management framework for a retail chain. It $select$ identifying potential risks, $select$ response strategies, and $select$ a communication plan. This project is $select$ us understand the importance of preparedness and adaptability in leadership roles. 
+                    tech: corrected version
+                    ans: 
+                    - As aspiring business professionals, we look forward to every assignment that challenges us to think critically. Last semester, our focus was on managerial economics, which changed how we looked at market trends. The economic simulation game we played was intense, but highly rewarding. <br> This semester, we "are developing" a crisis management framework for a retail chain. It involves identifying potential risks, preparing response strategies, and building a communication plan. This project is helping us understand the importance of preparedness and adaptability in leadership roles. 
+                    bold_ans: |
+                      As aspiring business professionals, we <span style="background:lightgreen;">look</span> forward to every assignment that <span style="background:lightgreen;">challenges</span> us to think critically. Last semester, our focus <span style="background:lightgreen;">was</span> on managerial economics, which <span style="background:lightgreen;">changed</span> how we <span style="background:lightgreen;">looked</span> at market trends. The economic simulation game we <span style="background:lightgreen;">played</span> was intense, but highly rewarding. <br> This semester, we <span style="background:lightgreen;">are developing</span> a crisis management framework for a retail chain. It <span style="background:lightgreen;">involves</span> identifying potential risks, <span style="background:lightgreen;">preparing</span> response strategies, and <span style="background:lightgreen;">building</span> a communication plan. This project is <span style="background:lightgreen;">helping</span> us understand the importance of preparedness and adaptability in leadership roles.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - building 
+                    - look 
+                    - helping 
+                    - involves 
+                    - changed 
+                    - was 
+                    - played 
+                    - preparing 
+                    - looked 
+                    - are developing 
+                    - challenges
+                    correct_options:                    
+                    - look
+                    - challenges
+                    - was
+                    - changed
+                    - looked
+                    - played
+                    - are developing
+                    - involves
+                    - preparing
+                    - building
+                    - helping
+
+  -
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. The company will upgrade $select$ computer information systems next month.                
+                  ans:
+                  - The company will upgrade their computer information systems next month.
+                  bold_ans:
+                  - The company will upgrade <span style="background:lightgreen;">their</span> computer information systems next month.</b>
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - there
+                  - their
+                  - they're 
+                               
+                - question: 2. The meeting will begin $select$ fifteen minutes.                
+                  ans:
+                  - The meeting will begin in fifteen minutes.
+                  bold_ans:
+                  - The meeting will begin <span style="background:lightgreen;">in</span> fifteen minutes.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - by
+                  - in
+                  - at  
+
+                - question: 3. I $select$ an enlightening time at the “International Industry Connect Program” event last night.                 
+                  ans:
+                  - I had an enlightening time at the “International Industry Connect Program” event last night.
+                  bold_ans:
+                  - I <span style="background:lightgreen;">had</span> an enlightening time at the “International Industry Connect Program” event last night.   
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - have
+                  - had
+                  - am having  
+                
+                - question: 4. I have only $select$ Christmas cards to write.              
+                  ans:
+                  - I have only "a few" Christmas cards to write. 
+                  bold_ans:
+                  - I have only <span style="background:lightgreen;">a few</span> Christmas cards to write.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - less
+                  - few
+                  - a few
+
+                - question: 5. Sagar is $select$ in the library this morning.                
+                  ans:
+                  - Sagar is studying in the library this morning. 
+                  bold_ans:
+                  - Sagar is <span style="background:lightgreen;">studying</span> in the library this morning. 
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - study
+                  - studying
+                  - studies  
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. The meeting will begin $select$ fifteen minutes.              
+                  ans:
+                  - The meeting will begin in fifteen minutes.
+                  bold_ans:
+                  - The meeting will begin <span style="background:lightgreen;">in</span> fifteen minutes.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - by
+                  - in 
+                  - at
+                               
+                - question: 2. The event was held $select$ the rooftop venue.                
+                  ans:
+                  - The event was held at the rooftop venue.
+                  bold_ans:
+                  - The event was held <span style="background:lightgreen;">at</span> the rooftop venue.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - in
+                  - at
+                  - "on"
+
+                - question: 3. I've been working here $select$ six months.                 
+                  ans:
+                  - I've been working here for six months.
+                  bold_ans:
+                  - I've been working here <span style="background:lightgreen;">for</span> six months.   
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - since
+                  - for
+                  - from
+                
+                - question: 4. The report is due $select$ 5 PM today.            
+                  ans:
+                  - The report is due by 5 PM today.
+                  bold_ans:
+                  - The report is due <span style="background:lightgreen;">by</span> 5 PM today.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - in
+                  - at
+                  - by
+
+                - question: 5. I have only $select$ slides left to design for tomorrow’s pitch.               
+                  ans:
+                  - I have only "a few" slides left to design for tomorrow’s pitch.
+                  bold_ans:
+                  - I have only <span style="background:lightgreen;">a few</span> slides left to design for tomorrow’s pitch.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - a few
+                  - few
+                  - less 
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. The finance department will release the budget report $select$ this Friday.               
+                  ans:
+                  - The finance department will release the budget report on this Friday.
+                  bold_ans:
+                  - The finance department will release the budget report <span style="background:lightgreen;">on</span> this Friday.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - "on"
+                  - at
+                  - in
+                               
+                - question: 2. The team meeting will resume $select$ the coffee break.               
+                  ans:
+                  - The team meeting will resume after the coffee break.
+                  bold_ans:
+                  - The team meeting will resume <span style="background:lightgreen;">after</span> the coffee break.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - after
+                  - in
+                  - by
+
+                - question: 3. I had a great time attending the leadership webinar $select$ Tuesday.                 
+                  ans:
+                  - I had a great time attending the leadership webinar on Tuesday.
+                  bold_ans:
+                  - I had a great time attending the leadership webinar <span style="background:lightgreen;">on</span> Tuesday.   
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - "on"
+                  - at
+                  - in
+                
+                - question: 4. I have a few reports to submit $select$ the semester ends.                
+                  ans:
+                  - I have a few reports to submit before the semester ends.
+                  bold_ans:
+                  - I have a few reports to submit <span style="background:lightgreen;">before</span> the semester ends.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - before
+                  - by
+                  - in
+
+                - question: 5. Raj is reviewing last year's market trends $select$ the project.            
+                  ans:
+                  - Raj is reviewing last year's market trends for the project.
+                  bold_ans:
+                  - Raj is reviewing last year's market trends <span style="background:lightgreen;">for</span> the project.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - for
+                  - "on"
+                  - in
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. Our group will $select$ the supply chain analysis this evening.               
+                  ans:
+                  - Our group will present the supply chain analysis this evening.
+                  bold_ans:
+                  - Our group will <span style="background:lightgreen;">present</span> the supply chain analysis this evening.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - present
+                  - presenting
+                  - presents
+                               
+                - question: 2. The seminar on business analytics will begin $select$ .               
+                  ans:
+                  - The seminar on business analytics will begin shortly .
+                  bold_ans:
+                  - The seminar on business analytics will begin <span style="background:lightgreen;">shortly</span> .
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - shortly
+                  - in short
+                  - short 
+                
+                - question: 3. I enjoyed participating $select$ the “Entrepreneurship Development Program” last week.            
+                  ans:
+                  - I enjoyed participating in the “Entrepreneurship Development Program” last week.
+                  bold_ans:
+                  - I enjoyed participating <span style="background:lightgreen;">in</span> the “Entrepreneurship Development Program” last week.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - in
+                  - at
+                  - "on"
+
+                - question: 4. I have only a few edits left to $select$ in our strategy report.               
+                  ans:
+                  - I have only a few edits left to make in our strategy report.
+                  bold_ans:
+                  - I have only a few edits left to <span style="background:lightgreen;">make</span> in our strategy report.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - make
+                  - do
+                  - take
+
+                - question: 5. Sneha is working $select$ her brand management assignment in the lab.               
+                  ans:
+                  - Sneha is working on her brand management assignment in the lab.
+                  bold_ans:
+                  - Sneha is working <span style="background:lightgreen;">on</span> her brand management assignment in the lab.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - "on"
+                  - over
+                  - with
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. The business plan competition will $select$ place next weekend.               
+                  ans:
+                  - The business plan competition will take place next weekend.
+                  bold_ans:
+                  - The business plan competition will <span style="background:lightgreen;">take</span> place next weekend.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - take
+                  - took
+                  - taking
+                               
+                - question: 2. The placement orientation will begin $select$ 11 a.m.                
+                  ans:
+                  - The placement orientation will begin at 11 a.m.
+                  bold_ans:
+                  - The placement orientation will begin <span style="background:lightgreen;">at</span> 11 a.m.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - at
+                  - "on"
+                  - by
+
+                - question: 3. I had an $select$ time attending the panel discussion on global trade.              
+                  ans:
+                  - I had an enriching time attending the panel discussion on global trade.
+                  bold_ans:
+                  - I had an <span style="background:lightgreen;">enriching</span> time attending the panel discussion on global trade.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - enriching
+                  - enriched
+                  - enrichment
+                
+                - question: 4. I still have some final touches to $select$ to my marketing proposal.            
+                  ans:
+                  - I still have some final touches to add to my marketing proposal.
+                  bold_ans:
+                  - I still have some final touches to <span style="background:lightgreen;">add</span> to my marketing proposal.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - add
+                  - make
+                  - put
+
+                - question: 5. Karan is $select$ his public speaking skills in the auditorium right now.            
+                  ans:
+                  - Karan is practicing his public speaking skills in the auditorium right now.
+                  bold_ans:
+                  - Karan is <span style="background:lightgreen;">practicing</span> his public speaking skills in the auditorium right now.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - practicing
+                  - practice
+                  - practices
+                    
+  -
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ the brand update was scheduled for last night, it took longer $select$ expected $select$ complete. $select$ , we managed $select$ work $select$ the issues that arose $select$ successfully rolled out the new logo and typography to our users. We are almost there $select$ we need another hour $select$ the release. We appreciate everyone's patience $select$ the update is over.
+                ans: 
+                - Although the brand update was scheduled for last night, it took longer than expected to complete. However , we managed to work through the issues that arose and successfully rolled out the new logo and typography to our users. We are almost there but we need another hour for the release. We appreciate everyone's patience till the update is over. 
+                bold_ans: 
+                - <span style="background:lightgreen;">Although</span> the brand update was scheduled for last night, it took longer <span style="background:lightgreen;">than</span> expected <span style="background:lightgreen;">to</span> complete. <span style="background:lightgreen;">However</span> , we managed <span style="background:lightgreen;">to</span> work <span style="background:lightgreen;">through</span> the issues that arose <span style="background:lightgreen;">and</span> successfully rolled out the new logo and typography to our users. We are almost there <span style="background:lightgreen;">but</span> we need another hour <span style="background:lightgreen;">for</span> the release. We appreciate everyone's patience <span style="background:lightgreen;">till</span> the update is over.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - However
+                - Although
+                - through
+                - to 
+                - than 
+                - till
+                - but 
+                - and
+                - for
+                correct_options:
+                - Although
+                - than
+                - to 
+                - However
+                - to
+                - through
+                - and
+                - but 
+                - for
+                - till
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$the client meeting was planned $select$ early morning, a delay $select$ flight schedules pushed it $select$ the afternoon. $select$ , our team stayed prepared and rehearsed the presentation thoroughly. $select$ the client arrived, we delivered a well-structured proposal $select$ addressed all key points. $select$ we wait $select$ final feedback, we are optimistic $select$ the outcome.
+                ans: 
+                - Although the client meeting was planned for early morning, a delay in flight schedules pushed it to the afternoon. Nevertheless , our team stayed prepared and rehearsed the presentation thoroughly. Once the client arrived, we delivered a well-structured proposal that addressed all key points. While we wait for final feedback, we are optimistic about the outcome.
+                bold_ans: 
+                - <span style="background:lightgreen;">Although</span> the client meeting was planned <span style="background:lightgreen;">for</span> early morning, a delay <span style="background:lightgreen;">in</span> flight schedules pushed it <span style="background:lightgreen;">to</span> the afternoon. <span style="background:lightgreen;">Nevertheless</span> , our team stayed prepared and rehearsed the presentation thoroughly. <span style="background:lightgreen;">Once</span> the client arrived, we delivered a well-structured proposal <span style="background:lightgreen;">that</span> addressed all key points. <span style="background:lightgreen;">While</span> we wait <span style="background:lightgreen;">for</span> final feedback, we are optimistic <span style="background:lightgreen;">about</span> the outcome.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - Nevertheless
+                - about
+                - that
+                - Although
+                - Once
+                - to 
+                - while
+                - in
+                - for
+                correct_options:
+                - Although
+                - for
+                - in 
+                - to
+                - Nevertheless
+                - Once
+                - that
+                - While
+                - for
+                - about 
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ the data analysis phase was scheduled to finish $select$ last week, we came across discrepancies that required deeper investigation $select$ the dataset. $select$ of this, the submission was postponed $select$ two days. $select$ , the insights we uncovered proved to be more accurate and valuable. $select$ a final review and formatting $select$ the revised inputs, we will be ready to present our report $select$ the panel tomorrow, $select$ we expect it to be well-received.
+                ans: 
+                - Although the data analysis phase was scheduled to finish by last week, we came across discrepancies that required deeper investigation into the dataset. Because of this, the submission was postponed for two days. Yet , the insights we uncovered proved to be more accurate and valuable. After a final review and formatting with the revised inputs, we will be ready to present our report to the panel tomorrow, and we expect it to be well-received.
+                bold_ans: 
+                - <span style="background:lightgreen;">Although</span> the data analysis phase was scheduled to finish <span style="background:lightgreen;">by</span> last week, we came across discrepancies that required deeper investigation <span style="background:lightgreen;">into</span> the dataset. <span style="background:lightgreen;">Because</span> of this, the submission was postponed <span style="background:lightgreen;">for</span> two days. <span style="background:lightgreen;">Yet</span> , the insights we uncovered proved to be more accurate and valuable. <span style="background:lightgreen;">After</span> a final review and formatting <span style="background:lightgreen;">with</span> the revised inputs, we will be ready to present our report <span style="background:lightgreen;">to</span> the panel tomorrow, <span style="background:lightgreen;">and</span> we expect it to be well-received.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - Because
+                - into
+                - After
+                - and 
+                - by
+                - with
+                - to 
+                - Yet
+                - Although
+                - for
+                correct_options:
+                - Although
+                - by
+                - into 
+                - Because
+                - for
+                - Yet
+                - After
+                - with
+                - to 
+                - and 
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ the marketing materials were not approved $select$ time, we had to adjust our campaign schedule. $select$ despite the delay, we restructured the timeline and coordinated $select$ the design team efficiently. $select$ the promotional content is finalized, we are preparing to launch the campaign $select$ all platforms. We truly appreciate the team’s flexibility $select$ dedication $select$ the process.
+                ans: 
+                - Since the marketing materials were not approved on time, we had to adjust our campaign schedule. But despite the delay, we restructured the timeline and coordinated with the design team efficiently. "Now that" the promotional content is finalized, we are preparing to launch the campaign across all platforms. We truly appreciate the team’s flexibility and dedication throughout the process.
+                bold_ans: 
+                - <span style="background:lightgreen;">Since</span> the marketing materials were not approved <span style="background:lightgreen;">on</span> time, we had to adjust our campaign schedule. <span style="background:lightgreen;">But</span> despite the delay, we restructured the timeline and coordinated <span style="background:lightgreen;">with</span> the design team efficiently. <span style="background:lightgreen;">Now that</span> the promotional content is finalized, we are preparing to launch the campaign <span style="background:lightgreen;">across</span> all platforms. We truly appreciate the team’s flexibility <span style="background:lightgreen;">and</span> dedication <span style="background:lightgreen;">throughout</span> the process.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - with
+                - But
+                - and
+                - "on" 
+                - throughout 
+                - across
+                - Since
+                - Now that
+                correct_options:
+                - Since
+                - "on"
+                - But
+                - with
+                - Now that
+                - across
+                - and
+                - throughout
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ we expected the internship orientation to go smoothly, a technical glitch $select$ the webinar software caused a short interruption. $select$ , the coordination team quickly resolved the issue, $select$ the session resumed $select$ much delay. $select$ of everyone’s patience $select$ cooperation, we were able to cover all agenda points successfully. The feedback so far has been very encouraging.
+                ans: 
+                - While we expected the internship orientation to go smoothly, a technical glitch in the webinar software caused a short interruption. However , the coordination team quickly resolved the issue, and the session resumed without much delay. Because of everyone’s patience and cooperation, we were able to cover all agenda points successfully. The feedback so far has been very encouraging.
+                bold_ans: 
+                - <span style="background:lightgreen;">While</span> we expected the internship orientation to go smoothly, a technical glitch <span style="background:lightgreen;">in</span> the webinar software caused a short interruption. <span style="background:lightgreen;">However</span> , the coordination team quickly resolved the issue, <span style="background:lightgreen;">and</span> the session resumed <span style="background:lightgreen;">without</span> much delay. <span style="background:lightgreen;">Because</span> of everyone’s patience <span style="background:lightgreen;">and</span> cooperation, we were able to cover all agenda points successfully. The feedback so far has been very encouraging.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - and
+                - However
+                - in 
+                - Because
+                - While
+                - without
+                correct_options:
+                - While
+                - in
+                - However
+                - and
+                - without
+                - Because
+                - and
+                 
+
+
+  -
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: mfasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. The chairperson will $select$ new students to the subcommittee.
+                  ans:
+                  - The chairperson will appoint new students to the subcommittee.
+                  bold_ans:
+                  - The chairperson will <span style="background:lightgreen;">appoint</span> new students to the subcommittee.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - appoint
+                    - disappoint
+                    - dismiss
+                    - discharged
+
+                - question: 2. The critics had to admit that the Data Analytics tool's $select$ was superb.
+                  ans:
+                  - The critics had to admit that the Data Analytics tool's performance was superb.
+                  bold_ans:
+                  - The critics had to admit that the Data Analytics tool's <span style="background:lightgreen;">performance</span> was superb.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - prose
+                    - performance
+                    - protocol
+                    - proof
+
+                - question: 3. Peter says he can't $select$ the invitation to the online class.
+                  ans:
+                  - Peter says he can't accept the invitation to the online class.
+                  bold_ans:
+                  - Peter says he can't <span style="background:lightgreen;">accept</span> the invitation to the online class.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - except
+                    - across
+                    - accept
+                    - access
+
+                - question: 4. The heavy online traffic resulted in $select$ damage to the database.
+                  ans:
+                  - The heavy online traffic resulted in extensive damage to the database.
+                  bold_ans:
+                  - The heavy online traffic resulted in <span style="background:lightgreen;">extensive</span> damage to the database.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - extend
+                    - extended
+                    - extensive
+                    - extension
+
+                - question: 5. The office bus $select$ arrives late during bad weather.
+                  ans:
+                  - The office bus always arrives late during bad weather.
+                  bold_ans:
+                  - The office bus <span style="background:lightgreen;">always</span> arrives late during bad weather.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - every week
+                    - later
+                    - always
+                    - yesterday
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: mfasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. The marketing team will $select$ the campaign strategy tomorrow.
+                  ans:
+                  - The marketing team will present the campaign strategy tomorrow.
+                  bold_ans:
+                  - The marketing team will <span style="background:lightgreen;">present</span> the campaign strategy tomorrow.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - pressent
+                    - pursue
+                    - present
+                    - preserve
+
+                - question: 2. The CEO had to $select$ the launch due to market instability.
+                  ans:
+                  - The CEO had to postpone the launch due to market instability.
+                  bold_ans:
+                  - The CEO had to <span style="background:lightgreen;">postpone</span> the launch due to market instability.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - propose 
+                    - protect
+                    - prepare
+                    - postpone
+
+                - question: 3. The project team couldn't $select$ the report before the deadline.
+                  ans:
+                  - The project team couldn't submit the report before the deadline.
+                  bold_ans:
+                  - The project team couldn't <span style="background:lightgreen;">submit</span> the report before the deadline.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - subdue
+                    - substitute
+                    - submit
+                    - suggest
+
+                - question: 4. The HR manager will $select$ the interview process for the new interns.
+                  ans:
+                  - The HR manager will conduct the interview process for the new interns.
+                  bold_ans:
+                  - The HR manager will <span style="background:lightgreen;">conduct</span> the interview process for the new interns. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - conduct
+                    - conclude
+                    - contact
+                    - connect
+
+                - question: 5. The company's profits showed a $select$ increase last quarter.
+                  ans:
+                  - The company's profits showed a significant increase last quarter.
+                  bold_ans:
+                  - The company's profits showed a <span style="background:lightgreen;">significant</span> increase last quarter. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - severe
+                    - subtle
+                    - significant
+                    - simple
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: mfasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. We were asked to $select$ the customer feedback carefully.
+                  ans:
+                  - We were asked to analyze the customer feedback carefully.
+                  bold_ans:
+                  - We were asked to <span style="background:lightgreen;">analyze</span> the customer feedback carefully.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - advertise
+                    - process
+                    - analyze
+                    - adjust
+
+                - question: 2. The team needs to $select$ their communication skills.
+                  ans:
+                  - The team needs to improve their communication skills.
+                  bold_ans:
+                  - The team needs to <span style="background:lightgreen;">improve</span> their communication skills.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - improvise
+                    - improve
+                    - impress
+                    - better
+
+                - question: 3. The financial analyst will $select$ the risks before the investment.
+                  ans:
+                  - The financial analyst will evaluate the risks before the investment.
+                  bold_ans:
+                  - The financial analyst will <span style="background:lightgreen;">evaluate</span> the risks before the investment.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - express
+                    - access 
+                    - elevate
+                    - evaluate
+
+                - question: 4. The intern forgot to $select$ the client about the meeting schedule.
+                  ans:
+                  - The intern forgot to inform the client about the meeting schedule.
+                  bold_ans:
+                  - The intern forgot to <span style="background:lightgreen;">inform</span> the client about the meeting schedule.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - inform
+                    - say
+                    - send
+                    - invite
+
+                - question: 5. The business plan was $select$ by the advisory board.
+                  ans:
+                  - The business plan was approved by the advisory board.
+                  bold_ans:
+                  - The business plan was <span style="background:lightgreen;">approved</span> by the advisory board.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - understand
+                    - done
+                    - adapted
+                    - approved
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: mfasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. The manager will $select$ the task among the team members.
+                  ans:
+                  - The manager will delegate the task among the team members.
+                  bold_ans:
+                  - The manager will <span style="background:lightgreen;">delegate</span> the task among the team members.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - give
+                    - shift
+                    - delegate
+                    - develop
+
+                - question: 2. We had to $select$ the budget due to unexpected expenses.
+                  ans:
+                  - We had to revise the budget due to unexpected expenses.
+                  bold_ans:
+                  - We had to <span style="background:lightgreen;">revise</span> the budget due to unexpected expenses.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - split
+                    - reverse
+                    - assess
+                    - revise
+
+                - question: 3. The sales team will $select$ the monthly performance results today.
+                  ans:
+                  - The sales team will discuss the monthly performance results today.
+                  bold_ans:
+                  - The sales team will <span style="background:lightgreen;">discuss</span> the monthly performance results today. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - distribute
+                    - discuss
+                    - understand
+                    - process
+
+                - question: 4. The professor asked us to $select$ the case study by next week.
+                  ans:
+                  - The professor asked us to submit the case study by next week.
+                  bold_ans:
+                  - The professor asked us to <span style="background:lightgreen;">submit</span> the case study by next week.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - support
+                    - succeed
+                    - start
+                    - submit
+
+                - question: 5. They decided to $select$ a digital payment method for faster transactions.
+                  ans:
+                  - They decided to adopt a digital payment method for faster transactions.
+                  bold_ans:
+                  - They decided to <span style="background:lightgreen;">adopt</span> a digital payment method for faster transactions.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - adapt
+                    - affect
+                    - adopt
+                    - accept
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: mfasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. The seminar on leadership skills was extremely $select$ . 
+                  ans:
+                  - The seminar on leadership skills was extremely insightful .
+                  bold_ans:
+                  - The seminar on leadership skills was extremely <span style="background:lightgreen;">insightful</span> .
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - intelligent
+                    - interaction
+                    - insightful
+                    - processed
+
+                - question: 2. Our team must $select$ closely with the logistics department.
+                  ans:
+                  - Our team must collaborate closely with the logistics department.
+                  bold_ans:
+                  - Our team must <span style="background:lightgreen;">collaborate</span> closely with the logistics department.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - connect
+                    - discuss
+                    - collaborate
+                    - contract
+
+                - question: 3. The market research revealed a $select$ in consumer interest.
+                  ans:
+                  - The market research revealed a decline in consumer interest.
+                  bold_ans:
+                  - The market research revealed a <span style="background:lightgreen;">decline</span> in consumer interest. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - upgrade
+                    - demand
+                    - delay
+                    - decline
+
+                - question: 4. The strategic meeting was held to $select$ future expansion plans.
+                  ans:
+                  - The strategic meeting was held to discuss future expansion plans.
+                  bold_ans:
+                  - The strategic meeting was held to <span style="background:lightgreen;">discuss</span> future expansion plans. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - discuss
+                    - discover
+                    - display
+                    - enhance
+
+                - question: 5. The analyst used various tools to $select$ data from different sources.
+                  ans:
+                  - The analyst used various tools to collect data from different sources.
+                  bold_ans: 
+                  - The analyst used various tools to <span style="background:lightgreen;">collect</span> data from different sources.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - connect
+                    - correct
+                    - protect
+                    - collect
+    
+
+  -
+    - title: Vocabulary
+      subtitle: 2. Management Concepts - A Day with a Leadership team 
+      type: q_ans_drop_down
+      uniq_id: mfasrw6
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks
+      score_weightage: 10
+      score_obtained: ''
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/Leadership_meeting.jpg  
+              questions:
+                - question: |
+                     Today, as a management student, I had the opportunity to observe a dynamic day at a leading company's corporate office. The day started with a $select$ meeting where the senior executives discussed the company's long-term goals and how to achieve them. It was evident that $select$ played a crucial role in setting the direction for the organization. <br> One of the key discussions centered around conducting a $select$ to evaluate the company's strengths, weaknesses, opportunities, and threats. This $select$ tool was used to assess the current business environment and identify potential areas for improvement. <br> In the afternoon, the $select$ process became apparent as the managers made important choices related to resource allocation and project prioritization. The challenge of balancing limited resources while maximizing outcomes was a central aspect of the day. <br> The $select$ team was busy with recruitment, training, and employee relations. I witnessed how important it is to foster a positive $select$ that supports employee growth and development. Towards the end of the day, the management team delved into $select$ , focusing on how to engage with stakeholders and communicate the company's mission and objectives effectively. <br> The finance department was deep into $select$ , ensuring that financial resources were allocated efficiently and that the company's $select$  were being met.                  
+                  ans: 
+                  -  Today, as a management student, I had the opportunity to observe a dynamic day at a leading company's corporate office. The day started with a "Strategic Planning" meeting where the senior executives discussed the company's long-term goals and how to achieve them. It was evident that Leadership played a crucial role in setting the direction for the organization. <br> One of the key discussions centered around conducting a "SWOT Analysis" to evaluate the company's strengths, weaknesses, opportunities, and threats. This "Organizational Culture" tool was used to assess the current business environment and identify potential areas for improvement. <br> In the afternoon, the "Decision Making" process became apparent as the managers made important choices related to resource allocation and project prioritization. The challenge of balancing limited resources while maximizing outcomes was a central aspect of the day. <br> The "Human Resources" team was busy with recruitment, training, and employee relations. I witnessed how important it is to foster a positive "Change Management" that supports employee growth and development. Towards the end of the day, the management team delved into "Stakeholder Engagement" , focusing on how to engage with stakeholders and communicate the company's mission and objectives effectively. <br> The finance department was deep into Budgeting , ensuring that financial resources were allocated efficiently and that the company's "Performance Metrics" were being met.
+                  bold_ans: |
+                     Today, as a management student, I had the opportunity to observe a dynamic day at a leading company's corporate office. The day started with a <span style="background:lightgreen;">Strategic Planning</span> meeting where the senior executives discussed the company's long-term goals and how to achieve them. It was evident that <span style="background:lightgreen;">Leadership</span> played a crucial role in setting the direction for the organization.<br>One of the key discussions centered around conducting a <span style="background:lightgreen;">SWOT Analysis</span> to evaluate the company's strengths, weaknesses, opportunities, and threats. This <span style="background:lightgreen;">Organizational Culture</span> tool was used to assess the current business environment and identify potential areas for improvement.<br>In the afternoon, the <span style="background:lightgreen;">Decision Making</span> process became apparent as the managers made important choices related to resource allocation and project prioritization. The challenge of balancing limited resources while maximizing outcomes was a central aspect of the day.<br>The <span style="background:lightgreen;">Human Resources</span> team was busy with recruitment, training, and employee relations. I witnessed how important it is to foster a positive <span style="background:lightgreen;">Change Management</span> that supports employee growth and development. Towards the end of the day, the management team delved into <span style="background:lightgreen;">Stakeholder Engagement</span> , focusing on how to engage with stakeholders and communicate the company's mission and objectives effectively.<br>The finance department was deep into <span style="background:lightgreen;">Budgeting</span> , ensuring that financial resources were allocated efficiently and that the company's <span style="background:lightgreen;">Performance Metrics</span> were being met. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - Strategic Planning 
+                  - Change Management 
+                  - Budgeting 
+                  - Stakeholder Engagement 
+                  - Performance Metrics 
+                  - Organizational Culture 
+                  - Decision Making 
+                  - Human Resources 
+                  - Leadership 
+                  - SWOT Analysis
+                  correct_options:
+                  - Strategic Planning
+                  - Leadership
+                  - SWOT Analysis
+                  - Organizational Culture
+                  - Decision Making
+                  - Human Resources
+                  - Change Management
+                  - Stakeholder Engagement
+                  - Budgeting
+                  - Performance Metrics
+    - title: Vocabulary
+      subtitle: 2. Management Concepts - Operations Day at a Retail Chain 
+      type: q_ans_drop_down
+      uniq_id: mfasrw6
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks
+      score_weightage: 10
+      score_obtained: ''
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/V2_Operations_Day_at_a_Retail_Chain.jpeg
+              questions:
+                - question: |
+                     During my internship, I visited the operations team of a large retail chain. The morning started with a review of $select$ , where managers analyzed delivery timelines and product availability. Effective $select$ ensured smooth coordination between suppliers and stores. <br> They emphasized the importance of $select$ to keep shelves stocked without overloading the storage. The team monitored $select$ to evaluate how efficiently operations were being handled. <br> A separate team managed $select$ , ensuring that the right products were sourced at the best price. Proper $select$ helped reduce waste and cost overruns. <br> The afternoon was spent dealing with $select$ , addressing quality and delivery issues with suppliers. The team also focused on $select$ , measuring how well their service impacted the overall shopping experience. <br> Effective $select$ played a crucial role in balancing tasks throughout the day. Finally, the finance officer reviewed $select$ to ensure the operations department stayed within limits.        
+                  ans:
+                  -  During my internship, I visited the operations team of a large retail chain. The morning started with a review of "Operations Management" , where managers analyzed delivery timelines and product availability. Effective Logistics ensured smooth coordination between suppliers and stores. <br> They emphasized the importance of Inventory to keep shelves stocked without overloading the storage. The team monitored "Performance Metrics" to evaluate how efficiently operations were being handled. <br> A separate team managed Procurement , ensuring that the right products were sourced at the best price. Proper Budgeting helped reduce waste and cost overruns. <br> The afternoon was spent dealing with "Vendor Relations" , addressing quality and delivery issues with suppliers. The team also focused on "Customer Satisfaction" , measuring how well their service impacted the overall shopping experience. <br> Effective "Time Management" played a crucial role in balancing tasks throughout the day. Finally, the finance officer reviewed "Supply Chain" to ensure the operations department stayed within limits.
+                  bold_ans: |
+                     During my internship, I visited the operations team of a large retail chain. The morning started with a review of <span style="background:lightgreen;">Operations Management</span> , where managers analyzed delivery timelines and product availability. Effective <span style="background:lightgreen;">Logistics</span> ensured smooth coordination between suppliers and stores. <br> They emphasized the importance of <span style="background:lightgreen;">Inventory</span> to keep shelves stocked without overloading the storage. The team monitored <span style="background:lightgreen;">Performance Metrics</span> to evaluate how efficiently operations were being handled. <br> A separate team managed <span style="background:lightgreen;">Procurement</span> , ensuring that the right products were sourced at the best price. Proper <span style="background:lightgreen;">Budgeting</span> helped reduce waste and cost overruns. <br> The afternoon was spent dealing with <span style="background:lightgreen;">Vendor Relations</span> , addressing quality and delivery issues with suppliers. The team also focused on <span style="background:lightgreen;">Customer Satisfaction</span> , measuring how well their service impacted the overall shopping experience. <br> Effective <span style="background:lightgreen;">Time Management</span> played a crucial role in balancing tasks throughout the day. Finally, the finance officer reviewed <span style="background:lightgreen;">Supply Chain</span> to ensure the operations department stayed within limits. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - Time Management 
+                  - Supply Chain 
+                  - Customer Satisfaction 
+                  - Inventory 
+                  - Performance Metrics 
+                  - Logistics 
+                  - Vendor Relations 
+                  - Budgeting 
+                  - Operations Management 
+                  - Procurement
+
+                  correct_options:
+                  - Operations Management
+                  - Logistics
+                  - Inventory
+                  - Performance Metrics
+                  - Procurement
+                  - Budgeting
+                  - Vendor Relations
+                  - Customer Satisfaction
+                  - Time Management
+                  - Supply Chain
+    - title: Vocabulary
+      subtitle: 2. Management Concepts - Marketing Strategy Session 
+      type: q_ans_drop_down
+      uniq_id: mfasrw6
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks
+      score_weightage: 10
+      score_obtained: ''
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/V3_Marketing_Strategy_Session.jpeg
+              questions:
+                - question: |
+                     As part of my project, I attended a marketing strategy session. The session began with a presentation on $select$ , showing how the brand is positioned in consumers’ minds. <br> The team used $select$ to gather data on target audiences and trends. By studying $select$ , they could tailor campaigns more effectively. <br> A section was dedicated to $select$ , comparing rival products and market positioning. Ideas for $select$ were discussed, including launches of new product lines. <br> The team also focused on $select$ , outlining where and how promotions would be carried out. $select$ efforts such as online ads and influencer partnerships were key focus areas. <br> The company had recently conducted $select$ to predict future sales volumes. After this, the marketing team reviewed $select$ for different campaigns and ensured each activity aligned with the overall $select$ strategy.
+                  ans:
+                  -  As part of my project, I attended a marketing strategy session. The session began with a presentation on Branding , showing how the brand is positioned in consumers’ minds. <br> The team used "Market Research" to gather data on target audiences and trends. By studying "Consumer Behavior" , they could tailor campaigns more effectively. <br> A section was dedicated to "Competitive Analysis" , comparing rival products and market positioning. Ideas for "Product Development" were discussed, including launches of new product lines. <br> The team also focused on Promotion , outlining where and how promotions would be carried out. "Digital Marketing" efforts such as online ads and influencer partnerships were key focus areas. <br> The company had recently conducted "Sales Forecasting" to predict future sales volumes. After this, the marketing team reviewed Budgeting for different campaigns and ensured each activity aligned with the overall "Public Relations" strategy.
+                  bold_ans: |
+                     As part of my project, I attended a marketing strategy session. The session began with a presentation on <span style="background:lightgreen;">Branding</span> , showing how the brand is positioned in consumers’ minds. <br> The team used <span style="background:lightgreen;">Market Research</span> to gather data on target audiences and trends. By studying <span style="background:lightgreen;">Consumer Behavior</span> , they could tailor campaigns more effectively. <br> A section was dedicated to <span style="background:lightgreen;">Competitive Analysis</span> , comparing rival products and market positioning. Ideas for <span style="background:lightgreen;">Product Development</span> were discussed, including launches of new product lines. <br> The team also focused on <span style="background:lightgreen;">Promotion</span> , outlining where and how promotions would be carried out. <span style="background:lightgreen;">Digital Marketing</span> efforts such as online ads and influencer partnerships were key focus areas. <br> The company had recently conducted <span style="background:lightgreen;">Sales Forecasting</span> to predict future sales volumes. After this, the marketing team reviewed <span style="background:lightgreen;">Budgeting</span> for different campaigns and ensured each activity aligned with the overall <span style="background:lightgreen;">Public Relations</span> strategy.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - Promotion 
+                  - Branding 
+                  - Market Research 
+                  - Consumer Behavior 
+                  - Digital Marketing 
+                  - Competitive Analysis 
+                  - Product Development 
+                  - Sales Forecasting 
+                  - Public Relations 
+                  - Budgeting
+
+                  correct_options:
+                  - Branding
+                  - Market Research
+                  - Consumer Behavior
+                  - Competitive Analysis
+                  - Product Development
+                  - Promotion
+                  - Digital Marketing
+                  - Sales Forecasting
+                  - Budgeting
+                  - Public Relations
+    - title: Vocabulary
+      subtitle: 2. Management Concepts - HR Department Induction 
+      type: q_ans_drop_down
+      uniq_id: mfasrw6
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks
+      score_weightage: 10
+      score_obtained: ''
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/V4_HR_Department_Induction.jpeg
+              questions:
+                - question: |
+                     I joined the HR team for a day to understand employee lifecycle management. It began with a session on $select$ , where new employees were introduced to company processes and culture. <br> The HR manager explained $select$ , which involves sourcing and hiring top talent. Post hiring, maintaining high $select$ was critical to keep employees motivated and productive. <br> During the meeting, they discussed frameworks for $select$ , helping employees upskill and grow. The role of $select$ in resolving interpersonal issues was also emphasized. <br> Strategies for $select$ were in place to ensure high-performing employees didn’t leave. A review of $select$ was conducted to assess past performance and goal alignment. <br> There was also a discussion around building an inclusive workplace through $select$ initiatives. Understanding the company's $select$ helped me see how teams collaborate. Finally, they explained how $select$ is benchmarked to industry standards.
+                  ans:
+                  -  I joined the HR team for a day to understand employee lifecycle management. It began with a session on Onboarding , where new employees were introduced to company processes and culture. <br> The HR manager explained "Talent Acquisition" , which involves sourcing and hiring top talent. Post hiring, maintaining high "Employee Engagement" was critical to keep employees motivated and productive. <br> During the meeting, they discussed frameworks for "Learning & Development" , helping employees upskill and grow. The role of "Conflict Resolution" in resolving interpersonal issues was also emphasized. <br> Strategies for Retention were in place to ensure high-performing employees didn’t leave. A review of Appraisals was conducted to assess past performance and goal alignment. <br> There was also a discussion around building an inclusive workplace through Diversity initiatives. Understanding the company's "Organizational Structure" helped me see how teams collaborate. Finally, they explained how Compensation is benchmarked to industry standards.
+                  bold_ans: |
+                     I joined the HR team for a day to understand employee lifecycle management. It began with a session on <span style="background:lightgreen;">Onboarding</span> , where new employees were introduced to company processes and culture. <br> The HR manager explained <span style="background:lightgreen;">Talent Acquisition</span> , which involves sourcing and hiring top talent. Post hiring, maintaining high <span style="background:lightgreen;">Employee Engagement</span> was critical to keep employees motivated and productive. <br> During the meeting, they discussed frameworks for <span style="background:lightgreen;">Learning & Development</span> , helping employees upskill and grow. The role of <span style="background:lightgreen;">Conflict Resolution</span> in resolving interpersonal issues was also emphasized. <br> Strategies for <span style="background:lightgreen;">Retention</span> were in place to ensure high-performing employees didn’t leave. A review of <span style="background:lightgreen;">Appraisals</span> was conducted to assess past performance and goal alignment. <br> There was also a discussion around building an inclusive workplace through <span style="background:lightgreen;">Diversity</span> initiatives. Understanding the company's <span style="background:lightgreen;">Organizational Structure</span> helped me see how teams collaborate. Finally, they explained how <span style="background:lightgreen;">Compensation</span> is benchmarked to industry standards.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - Onboarding
+                  - Talent Acquisition 
+                  - Employee Engagement 
+                  - Compensation 
+                  - Conflict Resolution 
+                  - Learning & Development 
+                  - Appraisals 
+                  - Organizational Structure 
+                  - Diversity 
+                  - Retention
+                  correct_options:
+                  - Onboarding
+                  - Talent Acquisition
+                  - Employee Engagement
+                  - Learning & Development
+                  - Conflict Resolution
+                  - Retention
+                  - Appraisals
+                  - Diversity
+                  - Organizational Structure
+                  - Compensation
+    - title: Vocabulary
+      subtitle: 2. Management Concepts - A Day with the Project Management Office 
+      type: q_ans_drop_down
+      uniq_id: mfasrw6
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks
+      score_weightage: 10
+      score_obtained: ''
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/V5_A_Day_with_the_Project_Management_Office.jpeg 
+              questions:
+                - question: |
+                     During my visit to the Project Management Office (PMO), I observed the process of initiating a new project. The day began with a session on $select$ , where timelines, objectives, and deliverables were discussed. <br> A key part of the morning was $select$ , which ensured everyone understood what the project would and would not include. They then moved on to setting $select$ , breaking the work into phases with measurable outcomes. <br> The project lead emphasized $select$ , making sure people and tools were distributed based on priority needs. Meanwhile, a separate team focused on $select$ to identify potential delays or budget overruns early. <br> Effective $select$ kept all team members aligned, especially across departments. Throughout the day, strong $select$ helped ensure smooth workflows and mutual support. <br> In the afternoon, there was a round of $select$ , evaluating if the work so far met the required standards. A structured approach to $select$ helped avoid last-minute surprises. The day ended with a $select$ , where clients and sponsors provided feedback and asked clarifying questions.
+                  ans:
+                  -  During my visit to the Project Management Office (PMO), I observed the process of initiating a new project. The day began with a session on "Project Planning" , where timelines, objectives, and deliverables were discussed. <br> A key part of the morning was "Scope Definition" , which ensured everyone understood what the project would and would not include. They then moved on to setting Milestones , breaking the work into phases with measurable outcomes. <br> The project lead emphasized "Resource Allocation" , making sure people and tools were distributed based on priority needs. Meanwhile, a separate team focused on "Risk Assessment" to identify potential delays or budget overruns early. <br> Effective Communication kept all team members aligned, especially across departments. Throughout the day, strong "Team Collaboration" helped ensure smooth workflows and mutual support. <br> In the afternoon, there was a round of "Quality Control" , evaluating if the work so far met the required standards. A structured approach to "Time Management" helped avoid last-minute surprises. The day ended with a "Stakeholder Review" , where clients and sponsors provided feedback and asked clarifying questions.
+                  bold_ans: |
+                     During my visit to the Project Management Office (PMO), I observed the process of initiating a new project. The day began with a session on <span style="background:lightgreen;">Project Planning</span> , where timelines, objectives, and deliverables were discussed. <br> A key part of the morning was <span style="background:lightgreen;">Scope Definition</span> , which ensured everyone understood what the project would and would not include. They then moved on to setting <span style="background:lightgreen;">Milestones</span> , breaking the work into phases with measurable outcomes. <br> The project lead emphasized <span style="background:lightgreen;">Resource Allocation</span> , making sure people and tools were distributed based on priority needs. Meanwhile, a separate team focused on <span style="background:lightgreen;">Risk Assessment</span> to identify potential delays or budget overruns early. <br> Effective <span style="background:lightgreen;">Communication</span> kept all team members aligned, especially across departments. Throughout the day, strong <span style="background:lightgreen;">Team Collaboration</span> helped ensure smooth workflows and mutual support. <br> In the afternoon, there was a round of <span style="background:lightgreen;">Quality Control</span> , evaluating if the work so far met the required standards. A structured approach to <span style="background:lightgreen;">Time Management</span> helped avoid last-minute surprises. The day ended with a <span style="background:lightgreen;">Stakeholder Review</span> , where clients and sponsors provided feedback and asked clarifying questions.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - Milestones 
+                  - Project Planning 
+                  - Time Management 
+                  - Resource Allocation 
+                  - Stakeholder Review 
+                  - Risk Assessment  
+                  - Scope Definition 
+                  - Communication 
+                  - Quality Control 
+                  - Team Collaboration
+                  correct_options:
+                  - Project Planning
+                  - Scope Definition
+                  - Milestones
+                  - Resource Allocation
+                  - Risk Assessment
+                  - Communication
+                  - Team Collaboration
+                  - Quality Control
+                  - Time Management
+                  - Stakeholder Review
+
+
+
+write_qus:
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: mfasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine that you have an opportunity to visit futuristic Digital Banking setup. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/online-banking.jpg  
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about digital banking, technology, or modern financial services. The questions don’t need to be very technical—anything loosely connected to banking systems, security, or innovations is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about digital banking, technology, or modern financial services. The questions don’t need to be very technical—anything loosely connected to banking systems, security, or innovations is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about digital banking, technology, or modern financial services. The questions don’t need to be very technical—anything loosely connected to banking systems, security, or innovations is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: mfasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4.  Imagine that you have an opportunity to visit a Startup Incubation Center. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/V2_Startup_Incubation_Center.jpeg
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about startups, mentoring, or business support. The questions can be broad—anything loosely related to entrepreneurship, funding, or how startups grow is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about startups, mentoring, or business support. The questions can be broad—anything loosely related to entrepreneurship, funding, or how startups grow is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about startups, mentoring, or business support. The questions can be broad—anything loosely related to entrepreneurship, funding, or how startups grow is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: mfasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine that you have an opportunity to visit Day in a Corporate Office. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/V3_Day_in_a_Corporate_Office.jpeg 
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about corporate life, teamwork, or office culture. The questions can be simple—anything loosely connected to work environment, processes, or daily operations is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about corporate life, teamwork, or office culture. The questions can be simple—anything loosely connected to work environment, processes, or daily operations is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about corporate life, teamwork, or office culture. The questions can be simple—anything loosely connected to work environment, processes, or daily operations is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: mfasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine that you have an opportunity to visit a Live Stock Market Trading Session. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/V4_Live_Stock_Market_Trading_Session.png
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about stock trading, markets, or finance. The questions don’t need to be detailed—anything loosely related to trading, investment, or market movements is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about stock trading, markets, or finance. The questions don’t need to be detailed—anything loosely related to trading, investment, or market movements is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about stock trading, markets, or finance. The questions don’t need to be detailed—anything loosely related to trading, investment, or market movements is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: mfasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4.  Imagine that you have an opportunity to visit A day in an Advertising agency. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/V5_A_day_in_an_Advertising_agency.jpeg  
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about advertising, creativity, or campaigns. The questions can be general—anything loosely connected to ads, clients, or how campaigns are made is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about advertising, creativity, or campaigns. The questions can be general—anything loosely connected to ads, clients, or how campaigns are made is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about advertising, creativity, or campaigns. The questions can be general—anything loosely connected to ads, clients, or how campaigns are made is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  
+

@@ -1,0 +1,295 @@
+mod: Module 9
+uniq_id: hm9
+form_sentence_using_modal_qus:
+  - chunks: 
+    - question_passage: |
+        This is Naveen. He is twenty-two years old. He works in a construction company. He goes to work at 9 am and returns home at 6 pm. He travels by bus. His best friend is Kishore. He is twenty-four years old. Kishore is an electrical Engineer. He works in a company that is far from home, but goes by office cab. They are both from Sholapur but live in Bangalore for work.  Last week, they both went to Hyderabad for a common friend’s wedding. They returned yesterday. Next week is the long weekend and they are planning to visit their hometown, Sholapur as their parents live there. 
+      content:
+        - instructions_as_text: <b>Write your questions using the given question words.</b>
+          questions:                
+          
+            - question: What
+              claude_instruction: This is Naveen. He is twenty-two years old. He works in a construction company. He goes to work at 9 am and returns home at 6 pm. He travels by bus. His best friend is Kishore. He is twenty-four years old. Kishore is an electrical engineer. He works in a company that is far from home, but goes by office cab. They are both from Sholapur but live in Bangalore for work. Last week, they both went to Hyderabad for a common friend’s wedding. They returned yesterday. Next week is the long weekend and they are planning to visit their hometown, Sholapur as their parents live there.Check if the question refers to any specific action, fact, or detail from the passage—like what they do for work, what time they travel, what happened last week, what they’re planning next, or even their ages. Any relevant “what” aspect of their lives or activities is valid. 
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Where
+              claude_instruction: This is Naveen. He is twenty-two years old. He works in a construction company. He goes to work at 9 am and returns home at 6 pm. He travels by bus. His best friend is Kishore. He is twenty-four years old. Kishore is an electrical engineer. He works in a company that is far from home, but goes by office cab. They are both from Sholapur but live in Bangalore for work. Last week, they both went to Hyderabad for a common friend’s wedding. They returned yesterday. Next week is the long weekend and they are planning to visit their hometown, Sholapur as their parents live there. Check if the question asks about any place mentioned or related to the story—such as where they live (Bangalore), where they’re from (Sholapur), where they work, or where they went for the wedding (Hyderabad). Questions tied to any of these locations are acceptable.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: When
+              claude_instruction: This is Naveen. He is twenty-two years old. He works in a construction company. He goes to work at 9 am and returns home at 6 pm. He travels by bus. His best friend is Kishore. He is twenty-four years old. Kishore is an electrical engineer. He works in a company that is far from home, but goes by office cab. They are both from Sholapur but live in Bangalore for work. Last week, they both went to Hyderabad for a common friend’s wedding. They returned yesterday. Next week is the long weekend and they are planning to visit their hometown, Sholapur as their parents live there. Check if the question relates to any timeline or time-based detail—like when they go to work, when they traveled, when they returned, when the wedding was, or when they plan to visit home. Age-related timing is valid too. 
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Who
+              claude_instruction: This is Naveen. He is twenty-two years old. He works in a construction company. He goes to work at 9 am and returns home at 6 pm. He travels by bus. His best friend is Kishore. He is twenty-four years old. Kishore is an electrical engineer. He works in a company that is far from home, but goes by office cab. They are both from Sholapur but live in Bangalore for work. Last week, they both went to Hyderabad for a common friend’s wedding. They returned yesterday. Next week is the long weekend and they are planning to visit their hometown, Sholapur as their parents live there. Check if the question is about any person mentioned—like who Naveen or Kishore is, who got married, or who their best friend or family is. Any question involving identity or relationship fits.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: How
+              claude_instruction: This is Naveen. He is twenty-two years old. He works in a construction company. He goes to work at 9 am and returns home at 6 pm. He travels by bus. His best friend is Kishore. He is twenty-four years old. Kishore is an electrical engineer. He works in a company that is far from home, but goes by office cab. They are both from Sholapur but live in Bangalore for work. Last week, they both went to Hyderabad for a common friend’s wedding. They returned yesterday. Next week is the long weekend and they are planning to visit their hometown, Sholapur as their parents live there. Check if the question refers to the way something is done—such as how they commute, how they traveled to the wedding, how they manage their day, or how they plan to go home. Any “how” related to method, means, or routine is valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+  - chunks: 
+    - question_passage: |
+        This is Rajesh, a forty-five-year-old dentist. He runs his own dental clinic, and his workday typically starts at 8 am and ends at 6 pm. Rajesh commutes to his clinic by car. His closest friend, Sanjay Patel, is forty-three years old and works as a radiologist. Sanjay is employed at a diagnostic center that's located a considerable distance from his home, but he commutes to work by taxi. Both friends originally come from Surat but have chosen to live in Mumbai due to their careers. Last week, they attended a medical seminar in Pune. They returned yesterday, and during the upcoming extended weekend, they are eager to visit their hometown, Surat, where their parents still reside.
+      content:
+        - instructions_as_text: <b>Write your questions using the given question words.</b>
+          questions:                
+          
+            - question: What
+              claude_instruction: This is Rajesh, a forty-five-year-old dentist. He runs his own dental clinic, and his workday typically starts at 8 am and ends at 6 pm. Rajesh commutes to his clinic by car. His closest friend, Sanjay Patel, is forty-three years old and works as a radiologist. Sanjay is employed at a diagnostic center that's located a considerable distance from his home, but he commutes to work by taxi. Both friends originally come from Surat but have chosen to live in Mumbai due to their careers. Last week, they attended a medical seminar in Pune. They returned yesterday, and during the upcoming extended weekend, they are eager to visit their hometown, Surat, where their parents still reside. Check if the question refers to any specific action, fact, or detail from the passage—like their professions, daily routines, the recent seminar they attended, or their upcoming travel plans. Any questions asking for details such as age, work hours, or events are valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Where
+              claude_instruction: This is Rajesh, a forty-five-year-old dentist. He runs his own dental clinic, and his workday typically starts at 8 am and ends at 6 pm. Rajesh commutes to his clinic by car. His closest friend, Sanjay Patel, is forty-three years old and works as a radiologist. Sanjay is employed at a diagnostic center that's located a considerable distance from his home, but he commutes to work by taxi. Both friends originally come from Surat but have chosen to live in Mumbai due to their careers. Last week, they attended a medical seminar in Pune. They returned yesterday, and during the upcoming extended weekend, they are eager to visit their hometown, Surat, where their parents still reside. Check if the question asks about any place mentioned in the story—such as where they live (Mumbai), where they’re from (Surat), where their parents live (Surat), or where they recently traveled (Pune). All location-based details must match the passage exactly.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: When
+              claude_instruction: This is Rajesh, a forty-five-year-old dentist. He runs his own dental clinic, and his workday typically starts at 8 am and ends at 6 pm. Rajesh commutes to his clinic by car. His closest friend, Sanjay Patel, is forty-three years old and works as a radiologist. Sanjay is employed at a diagnostic center that's located a considerable distance from his home, but he commutes to work by taxi. Both friends originally come from Surat but have chosen to live in Mumbai due to their careers. Last week, they attended a medical seminar in Pune. They returned yesterday, and during the upcoming extended weekend, they are eager to visit their hometown, Surat, where their parents still reside. Check if the question relates to any timing or sequence in the story—such as their daily schedule, the timing of their Pune trip (last week), their return (yesterday), or their future plans for next weekend. Questions about their age also count as valid time references.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Who
+              claude_instruction: This is Rajesh, a forty-five-year-old dentist. He runs his own dental clinic, and his workday typically starts at 8 am and ends at 6 pm. Rajesh commutes to his clinic by car. His closest friend, Sanjay Patel, is forty-three years old and works as a radiologist. Sanjay is employed at a diagnostic center that's located a considerable distance from his home, but he commutes to work by taxi. Both friends originally come from Surat but have chosen to live in Mumbai due to their careers. Last week, they attended a medical seminar in Pune. They returned yesterday, and during the upcoming extended weekend, they are eager to visit their hometown, Surat, where their parents still reside. Check if the question is about any individual in the story—like who Rajesh or Sanjay is, who their closest friend is, who attended the seminar, or who lives in their hometown. Any identity or relationship-based question must be based on the specific names and roles given in the passage.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: How
+              claude_instruction: This is Rajesh, a forty-five-year-old dentist. He runs his own dental clinic, and his workday typically starts at 8 am and ends at 6 pm. Rajesh commutes to his clinic by car. His closest friend, Sanjay Patel, is forty-three years old and works as a radiologist. Sanjay is employed at a diagnostic center that's located a considerable distance from his home, but he commutes to work by taxi. Both friends originally come from Surat but have chosen to live in Mumbai due to their careers. Last week, they attended a medical seminar in Pune. They returned yesterday, and during the upcoming extended weekend, they are eager to visit their hometown, Surat, where their parents still reside. Check if the question refers to the way or method something is done—like how they commute to work (car or taxi), how they traveled to Pune, or how they plan to travel to Surat during the long weekend. Any question involving method, means, or routine must align with the specific details in the passage.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+  - chunks: 
+    - question_passage: |
+        This is Maya, a thirty-five-year-old surgeon. She works at a renowned Medical college  firm and starts her workday at 9 am, usually returning home around 6 pm. Maya prefers to commute to the office by car. Her best friend, Ravi Gupta, is thirty-eight years old and is a Doctor. Ravi works for a small hospital located quite a distance from his home but uses his bicycle for the daily commute. Both friends originally come from Chandigarh but have chosen to reside in Delhi due to their professional commitments. Last week, they attended a construction industry conference in Jaipur. They returned yesterday, and next week, during the long weekend, they plan to visit their hometown, Chandigarh, as their parents still live there.
+      content:
+        - instructions_as_text: <b>Write your questions using the given question words.</b>
+          questions:                
+          
+            - question: What
+              claude_instruction: This is Maya, a thirty-five-year-old surgeon. She works at a renowned Medical college  firm and starts her workday at 9 am, usually returning home around 6 pm. Maya prefers to commute to the office by car. Her best friend, Ravi Gupta, is thirty-eight years old and is a Doctor. Ravi works for a small hospital located quite a distance from his home but uses his bicycle for the daily commute. Both friends originally come from Chandigarh but have chosen to reside in Delhi due to their professional commitments. Last week, they attended a construction industry conference in Jaipur. They returned yesterday, and next week, during the long weekend, they plan to visit their hometown, Chandigarh, as their parents still live there. Check if the question refers to any specific action, fact, or detail from the passage—like their professions, daily routines, the recent conference they attended, or their upcoming travel plans. Any questions asking for details such as age, work hours, or events are valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Where
+              claude_instruction: This is Maya, a thirty-five-year-old surgeon. She works at a renowned Medical college  firm and starts her workday at 9 am, usually returning home around 6 pm. Maya prefers to commute to the office by car. Her best friend, Ravi Gupta, is thirty-eight years old and is a Doctor. Ravi works for a small hospital located quite a distance from his home but uses his bicycle for the daily commute. Both friends originally come from Chandigarh but have chosen to reside in Delhi due to their professional commitments. Last week, they attended a construction industry conference in Jaipur. They returned yesterday, and next week, during the long weekend, they plan to visit their hometown, Chandigarh, as their parents still live there. Check if the question asks about any place mentioned in the story—such as where they live (Delhi), where they’re from (Chandigarh), where their parents live (Chandigarh), or where they recently traveled (Jaipur). All location-based details must match the passage exactly.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: When
+              claude_instruction: This is Maya, a thirty-five-year-old surgeon. She works at a renowned Medical college  firm and starts her workday at 9 am, usually returning home around 6 pm. Maya prefers to commute to the office by car. Her best friend, Ravi Gupta, is thirty-eight years old and is a Doctor. Ravi works for a small hospital located quite a distance from his home but uses his bicycle for the daily commute. Both friends originally come from Chandigarh but have chosen to reside in Delhi due to their professional commitments. Last week, they attended a construction industry conference in Jaipur. They returned yesterday, and next week, during the long weekend, they plan to visit their hometown, Chandigarh, as their parents still live there. Check if the question relates to any timing or sequence in the story—such as their daily schedule, the timing of their Jaipur trip (last week), their return (yesterday), or their future plans for next weekend. Questions about their age also count as valid time references.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Who
+              claude_instruction: This is Maya, a thirty-five-year-old surgeon. She works at a renowned Medical college  firm and starts her workday at 9 am, usually returning home around 6 pm. Maya prefers to commute to the office by car. Her best friend, Ravi Gupta, is thirty-eight years old and is a Doctor. Ravi works for a small hospital located quite a distance from his home but uses his bicycle for the daily commute. Both friends originally come from Chandigarh but have chosen to reside in Delhi due to their professional commitments. Last week, they attended a construction industry conference in Jaipur. They returned yesterday, and next week, during the long weekend, they plan to visit their hometown, Chandigarh, as their parents still live there. Check if the question is about any individual in the story—like who Maya or Ravi is, who their best friend is, who attended the conference, or who lives in their hometown. Any identity or relationship-based question must be based on the specific names and roles given in the passage.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: How
+              claude_instruction: This is Maya, a thirty-five-year-old surgeon. She works at a renowned Medical college  firm and starts her workday at 9 am, usually returning home around 6 pm. Maya prefers to commute to the office by car. Her best friend, Ravi Gupta, is thirty-eight years old and is a Doctor. Ravi works for a small hospital located quite a distance from his home but uses his bicycle for the daily commute. Both friends originally come from Chandigarh but have chosen to reside in Delhi due to their professional commitments. Last week, they attended a construction industry conference in Jaipur. They returned yesterday, and next week, during the long weekend, they plan to visit their hometown, Chandigarh, as their parents still live there. Check if the question refers to the way or method something is done—like how they commute to work (car or bicycle), how they attended the conference, or how they plan to travel during the long weekend. Any question involving method, means, or routine must align with the specific details in the passage.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+  - chunks: 
+    - question_passage: |
+        This is Priya, a thirty-nine-year-old clinical researcher. She works at a research institute and begins her workday at 8 am, usually returning home around 5 pm. Priya commutes to the research center by train. Her closest friend, Sanjay Sharma, is forty-two years old and works as a medical lab technician. Sanjay is employed at a medical facility located quite a distance from his home, but he commutes to work using a company-provided cab. Both friends are originally from Udaipur but have chosen to reside in Jaipur due to their professional commitments. Last week, they attended a medical symposium in Delhi. They returned yesterday, and next week, during the long weekend, they are looking forward to visiting their hometown, Udaipur, as their parents still live there.
+      content:
+        - instructions_as_text: <b>Write your questions using the given question words.</b>
+          questions:                
+          
+            - question: What
+              claude_instruction: This is Priya, a thirty-nine-year-old clinical researcher. She works at a research institute and begins her workday at 8 am, usually returning home around 5 pm. Priya commutes to the research center by train. Her closest friend, Sanjay Sharma, is forty-two years old and works as a medical lab technician. Sanjay is employed at a medical facility located quite a distance from his home, but he commutes to work using a company-provided cab. Both friends are originally from Udaipur but have chosen to reside in Jaipur due to their professional commitments. Last week, they attended a medical symposium in Delhi. They returned yesterday, and next week, during the long weekend, they are looking forward to visiting their hometown, Udaipur, as their parents still live there. Check if the question refers to any specific action, fact, or detail from the passage—like their professions, daily routines, the recent symposium they attended, or their upcoming travel plans. Any questions asking for details such as age, work hours, or events are valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Where
+              claude_instruction: This is Priya, a thirty-nine-year-old clinical researcher. She works at a research institute and begins her workday at 8 am, usually returning home around 5 pm. Priya commutes to the research center by train. Her closest friend, Sanjay Sharma, is forty-two years old and works as a medical lab technician. Sanjay is employed at a medical facility located quite a distance from his home, but he commutes to work using a company-provided cab. Both friends are originally from Udaipur but have chosen to reside in Jaipur due to their professional commitments. Last week, they attended a medical symposium in Delhi. They returned yesterday, and next week, during the long weekend, they are looking forward to visiting their hometown, Udaipur, as their parents still live there. Check if the question asks about any place mentioned in the story—such as where they live (Jaipur), where they’re from (Udaipur), where their parents live (Udaipur), or where they recently traveled (Delhi). All location-based details must match the passage exactly.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: When
+              claude_instruction: This is Priya, a thirty-nine-year-old clinical researcher. She works at a research institute and begins her workday at 8 am, usually returning home around 5 pm. Priya commutes to the research center by train. Her closest friend, Sanjay Sharma, is forty-two years old and works as a medical lab technician. Sanjay is employed at a medical facility located quite a distance from his home, but he commutes to work using a company-provided cab. Both friends are originally from Udaipur but have chosen to reside in Jaipur due to their professional commitments. Last week, they attended a medical symposium in Delhi. They returned yesterday, and next week, during the long weekend, they are looking forward to visiting their hometown, Udaipur, as their parents still live there. Check if the question relates to any timing or sequence in the story—such as their daily schedule, the timing of their Delhi trip (last week), their return (yesterday), or their future plans for next weekend. Questions about their age also count as valid time references.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Who
+              claude_instruction: This is Priya, a thirty-nine-year-old clinical researcher. She works at a research institute and begins her workday at 8 am, usually returning home around 5 pm. Priya commutes to the research center by train. Her closest friend, Sanjay Sharma, is forty-two years old and works as a medical lab technician. Sanjay is employed at a medical facility located quite a distance from his home, but he commutes to work using a company-provided cab. Both friends are originally from Udaipur but have chosen to reside in Jaipur due to their professional commitments. Last week, they attended a medical symposium in Delhi. They returned yesterday, and next week, during the long weekend, they are looking forward to visiting their hometown, Udaipur, as their parents still live there. Check if the question is about any individual in the story—like who Priya or Sanjay is, who their closest friend is, who attended the symposium, or who lives in their hometown. Any identity or relationship-based question must be based on the specific names and roles given in the passage.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: How
+              claude_instruction: This is Priya, a thirty-nine-year-old clinical researcher. She works at a research institute and begins her workday at 8 am, usually returning home around 5 pm. Priya commutes to the research center by train. Her closest friend, Sanjay Sharma, is forty-two years old and works as a medical lab technician. Sanjay is employed at a medical facility located quite a distance from his home, but he commutes to work using a company-provided cab. Both friends are originally from Udaipur but have chosen to reside in Jaipur due to their professional commitments. Last week, they attended a medical symposium in Delhi. They returned yesterday, and next week, during the long weekend, they are looking forward to visiting their hometown, Udaipur, as their parents still live there. Check if the question refers to the way or method something is done—like how they commute to work (train or company cab), how they attended the symposium, or how they plan to travel during the long weekend. Any question involving method, means, or routine must align with the specific details in the passage.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+  - chunks: 
+    - question_passage: |
+        This is Deepak, a forty-five-year-old radiographer. He works at a diagnostic imaging center and starts his day at 7 am, typically finishing at 3 pm. Deepak commutes to the center by his own car. His best friend, Priyanka Patel, is forty-three years old and is a medical lab scientist. Priyanka works in a hospital that's quite far from her home, but she commutes using the hospital's shuttle service. Both friends are originally from Ahmedabad but have chosen to live in Mumbai due to their career opportunities. Last week, they attended a medical research conference in Pune. They returned yesterday, and next week, during the long weekend, they plan to visit their hometown, Ahmedabad, as their parents still reside there.
+      content:
+        - instructions_as_text: <b>Write your questions using the given question words.</b>
+          questions:                
+          
+            - question: What
+              claude_instruction: This is Deepak, a forty-five-year-old radiographer. He works at a diagnostic imaging center and starts his day at 7 am, typically finishing at 3 pm. Deepak commutes to the center by his own car. His best friend, Priyanka Patel, is forty-three years old and is a medical lab scientist. Priyanka works in a hospital that's quite far from her home, but she commutes using the hospital's shuttle service. Both friends are originally from Ahmedabad but have chosen to live in Mumbai due to their career opportunities. Last week, they attended a medical research conference in Pune. They returned yesterday, and next week, during the long weekend, they plan to visit their hometown, Ahmedabad, as their parents still reside there. Check if the question refers to any specific action, fact, or detail from the passage—like their professions, daily routines, the recent conference they attended, or their upcoming travel plans. Any questions asking for details such as age, work hours, or events are valid.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Where
+              claude_instruction: This is Deepak, a forty-five-year-old radiographer. He works at a diagnostic imaging center and starts his day at 7 am, typically finishing at 3 pm. Deepak commutes to the center by his own car. His best friend, Priyanka Patel, is forty-three years old and is a medical lab scientist. Priyanka works in a hospital that's quite far from her home, but she commutes using the hospital's shuttle service. Both friends are originally from Ahmedabad but have chosen to live in Mumbai due to their career opportunities. Last week, they attended a medical research conference in Pune. They returned yesterday, and next week, during the long weekend, they plan to visit their hometown, Ahmedabad, as their parents still reside there. Check if the question asks about any place mentioned in the story—such as where they live (Mumbai), where they’re from (Ahmedabad), where their parents live (Ahmedabad), or where they recently traveled (Pune). All location-based details must match the passage exactly.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: When
+              claude_instruction: This is Deepak, a forty-five-year-old radiographer. He works at a diagnostic imaging center and starts his day at 7 am, typically finishing at 3 pm. Deepak commutes to the center by his own car. His best friend, Priyanka Patel, is forty-three years old and is a medical lab scientist. Priyanka works in a hospital that's quite far from her home, but she commutes using the hospital's shuttle service. Both friends are originally from Ahmedabad but have chosen to live in Mumbai due to their career opportunities. Last week, they attended a medical research conference in Pune. They returned yesterday, and next week, during the long weekend, they plan to visit their hometown, Ahmedabad, as their parents still reside there. Check if the question relates to any timing or sequence in the story—such as their daily schedule, the timing of their Pune trip (last week), their return (yesterday), or ther future plans for next weekend. Questions about their age also count as valid time references.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: Who
+              claude_instruction: This is Deepak, a forty-five-year-old radiographer. He works at a diagnostic imaging center and starts his day at 7 am, typically finishing at 3 pm. Deepak commutes to the center by his own car. His best friend, Priyanka Patel, is forty-three years old and is a medical lab scientist. Priyanka works in a hospital that's quite far from her home, but she commutes using the hospital's shuttle service. Both friends are originally from Ahmedabad but have chosen to live in Mumbai due to their career opportunities. Last week, they attended a medical research conference in Pune. They returned yesterday, and next week, during the long weekend, they plan to visit their hometown, Ahmedabad, as their parents still reside there. Check if the question is about any individual in the story—like who Deepak or Priyanka is, who their best friend is, who attended the conference, or who lives in their hometown. Any identity or relationship-based question must be based on the specific names and roles given in the passage.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+            - question: How
+              claude_instruction: This is Deepak, a forty-five-year-old radiographer. He works at a diagnostic imaging center and starts his day at 7 am, typically finishing at 3 pm. Deepak commutes to the center by his own car. His best friend, Priyanka Patel, is forty-three years old and is a medical lab scientist. Priyanka works in a hospital that's quite far from her home, but she commutes using the hospital's shuttle service. Both friends are originally from Ahmedabad but have chosen to live in Mumbai due to their career opportunities. Last week, they attended a medical research conference in Pune. They returned yesterday, and next week, during the long weekend, they plan to visit their hometown, Ahmedabad, as their parents still reside there. Check if the question refers to the way or method something is done—like how they commute to work (car or hospital shuttle), how they attended the conference, or how they plan to travel during the long weekend. Any question involving method, means, or routine must align with the specific details in the passage.
+              ans: []
+              user_ans: []
+              is_correct: ''
+              grammar_corrected_ans: []
+              grammar_check: yes
+
+
+speaking-on-a-topic:
+  - chunks:
+    - instructions_as_text: |
+        Listen to the conversation between two co-passengers in a train. Paraphrase the conversation by summarizing it in your own words in about 10-12 sentences. You can first write your summary, and then speak it out loud.
+      listen_now: yes
+      audio_url: hm9/HM9_AR1.mp3
+      voiceover: |
+
+        <span><b>Bency:</b>  Do you like watching movies?</span>
+
+        <span><b>Diksha:</b> Absolutely! I'm a big fan of movies. How about you?</span>
+
+        <span><b>Bency:</b> I love movies too. What's your favourite movie of all time?</span>
+
+        <span><b>Diksha:</b> That's a tough one. But I think I have to go with Kantara. It's a classic.</span>
+
+        <span><b>Bency:</b> That's a great movie. I'm more into sci-fi and action movies myself. Have you seen the latest Marvel movie?</span>
+
+        <span><b>Diksha:</b> Yes, I have. It was awesome. I'm a big fan of the Marvel Cinematic Universe.</span>
+
+        <span><b>Bency:</b> Me too. I can't wait for the next one to come out. But do you watch Indian movies?</span>
+
+        <span><b>Diksha:</b> Ofcourse. Amir Khan’s Lagaan is my favourite. Have you seen it?</span>
+
+        <span><b>Bency:</b> No, I haven't seen it yet. Is it good?</span>
+
+        <span><b>Diksha:</b> It's amazing. The actors have done an excellent job. You should definitely watch it.</span>
+
+        <span><b>Bency:</b> I'll add it to my list. I think I'm going to watch a horror movie tonight. Have you seen any good ones recently?</span>
+
+        <span><b>Diksha:</b> Actually, I just watched The Conjuring. It's a really scary movie, but it's also really well-made. You should give it a try.</span>
+
+        <span><b>Bency:</b> Thanks for the recommendation. I'll check it out. </span>
+
+        <span><b>Diksha:</b> Well, that's my stop. It was nice talking to you about movies.</span>
+
+        <span><b>Bency:</b> Same here. Maybe we will meet again and continue the conversation.</span>
+
+        <span><b>Diksha:</b> That sounds like a plan. See you later!</span>
+
+      content:
+        - questions:
+            - question: 
+              claude_instruction: Diksha:Absolutely! I'm a big fan of movies. How about you? Bency:I love movies too. What's your favourite movie of all time? Diksha:That's a tough one. But I think I have to go with Kantara. It's a classic. Bency:That's a great movie. I'm more into sci-fi and action movies myself. Have you seen the latest Marvel movie? Diksha:Yes, I have. It was awesome. I'm a big fan of the Marvel Cinematic Universe. Bency:Me too. I can't wait for the next one to come out. But do you watch Indian movies? Diksha:Ofcourse. Amir Khan’s Lagaan is my favourite. Have you seen it? Bency:No, I haven't seen it yet. Is it good? Diksha:It's amazing. The actors have done an excellent job. You should definitely watch it. Bency:I'll add it to my list. I think I'm going to watch a horror movie tonight. Have you seen any good ones recently? Diksha:Actually, I just watched The Conjuring. It's a really scary movie, but it's also really well-made. You should give it a try. Bency:Thanks for the recommendation. I'll check it out. Diksha:Well, that's my stop. It was nice talking to you about movies. Bency:Same here. Maybe we will meet again and continue the conversation. Diksha:That sounds like a plan. See you later! Check if the user paraphrases the conversation accurately . The summary should capture the key details of the conversation, such as Diksha and Bency discussing their favorite types of movies, Diksha mentioning Kantara and Lagaan as her favorites, and Bency sharing his interest in sci-fi, action, and horror movies. Additionally, the summary should include Diksha recommending 'The Conjuring' to Bency. Ensure that the paraphrased response reflects the casual nature of their conversation and the exchange of movie recommendations. The paraphrase should be in the user's own words while retaining the original meaning and tone of the conversation.
+              write_here: yes
+              speak_now: yes
+              grammar_check: yes
+
+              ans: []
+              user_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []                  
+              no_of_retries: 3
+              no_times_recorded: 0  
+              no_of_sentences: 10
+              record_time_limit_in_mins: 1

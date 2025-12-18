@@ -1,0 +1,1477 @@
+title: Final Assessment  
+uniq_id: efas
+q_ans_drop_down:
+  -
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  As engineering students, we was always excited about our upcoming projects and assignments. Last semester, we have learned many important concepts in our classes, and it will help us in our future careers. I remember the first time I will attend a robotics workshop, and I feel so nervous. It was an incredible experience, and I discover so much during that event.
+
+                  This semester, we will going to work on a challenging project that requires a lot of research and analysis. We had been developing a new software program that will improve the efficiency of a company's production process.
+
+                  I hope that we was be able to successfully completed this project, and it will be a great addition to our portfolios.
+
+                questions:
+                  - question: |
+                      As engineering students, we $select$ always excited about our upcoming projects and assignments. Last semester, we $select$ many important concepts in our classes, and it will help us in our future careers. I remember the first time I $select$ a robotics workshop, and I $select$ so nervous. It was an incredible experience, and I $select$ so much during that event. <br> This semester, we will $select$ on a challenging project that requires a lot of research and analysis. We $select$ been developing a new software program that will improve the efficiency of a company's production process. <br> I hope that we $select$ able to successfully $select$ this project, and it will be a great addition to our portfolios.
+                    tech: corrected version
+                    ans: 
+                    -  As engineering students, we are always excited about our upcoming projects and assignments. Last semester, we learnt many important concepts in our classes, and it will help us in our future careers. I remember the first time I attended a robotics workshop, and I felt so nervous. It was an incredible experience, and I discovered so much during that event. <br> This semester, we will "be working" on a challenging project that requires a lot of research and analysis. We have been developing a new software program that will improve the efficiency of a company's production process. <br> I hope that we "will be" able to successfully complete this project, and it will be a great addition to our portfolios.
+                    bold_ans: |
+                      As engineering students, we <span style="background:lightgreen;">are</span> always excited about our upcoming projects and assignments. Last semester, we <span style="background:lightgreen;">learnt</span> many important concepts in our classes, and it will help us in our future careers. I remember the first time I <span style="background:lightgreen;">attended</span> a robotics workshop, and I <span style="background:lightgreen;">felt</span> so nervous. It was an incredible experience, and I <span style="background:lightgreen;">discovered</span> so much during that event.<br>This semester, we will <span style="background:lightgreen;">be working</span> on a challenging project that requires a lot of research and analysis. We <span style="background:lightgreen;">have</span> been developing a new software program that will improve the efficiency of a company's production process.<br>I hope that we <span style="background:lightgreen;">will be</span> able to successfully <span style="background:lightgreen;">complete</span> this project, and it will be a great addition to our portfolios.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - are
+                    - discovered                  
+                    - learnt
+                    - be working
+                    - attended
+                    - felt
+                    - have
+                    - will be
+                    - complete
+                    correct_options:
+                    - are
+                    - learnt
+                    - attended
+                    - felt
+                    - discovered
+                    - be working
+                    - have
+                    - will be
+                    - complete
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  As an engineering student, I was constantly exploring new technologies and innovative ideas. Last month, we participates in a national-level hackathon where we have to design a smart city model. It is the first time we work as a team under pressure, and it teach us the value of collaboration and time management.
+                  
+                  This semester, our focus was on renewable energy systems, and we are planned to build a small-scale solar-powered water purifier. We researches materials and design strategies to make it efficient and eco-friendly.
+                  
+                  We hopes this project was not only help us learn but also bring value to real-world problems.
+
+                questions:
+                  - question: |
+                      As an engineering student, I $select$ constantly exploring new technologies and innovative ideas. Last month, we $select$ in a national-level hackathon where we have to design a smart city model. It is the first time we $select$ as a team under pressure, and it $select$ us the value of collaboration and time management. <br> This semester, our focus was on renewable energy systems, and we $select$ to build a small-scale solar-powered water purifier. We $select$ materials and design strategies to make it efficient and eco-friendly. <br> We $select$ this project $select$ not only help us learn but also bring value to real-world problems.
+                    tech: corrected version
+                    ans: 
+                    -  As an engineering student, I am constantly exploring new technologies and innovative ideas. Last month, we participated in a national-level hackathon where we have to design a smart city model. It is the first time we worked as a team under pressure, and it taught us the value of collaboration and time management. <br> This semester, our focus was on renewable energy systems, and we "are planning" to build a small-scale solar-powered water purifier. We researching materials and design strategies to make it efficient and eco-friendly. <br> We hope this project will not only help us learn but also bring value to real-world problems.
+                    bold_ans: |
+                      As an engineering student, I <span style="background:lightgreen;">am</span> constantly exploring new technologies and innovative ideas. Last month, we <span style="background:lightgreen;">participated</span> in a national-level hackathon where we have to design a smart city model. It is the first time we <span style="background:lightgreen;">worked</span> as a team under pressure, and it <span style="background:lightgreen;">taught</span> us the value of collaboration and time management. <br> This semester, our focus was on renewable energy systems, and we <span style="background:lightgreen;">are planning</span> to build a small-scale solar-powered water purifier. We <span style="background:lightgreen;">researching</span> materials and design strategies to make it efficient and eco-friendly. <br> We <span style="background:lightgreen;">hope</span> this project <span style="background:lightgreen;">will</span> not only help us learn but also bring value to real-world problems.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - are planning
+                    - taught                  
+                    - participated
+                    - am
+                    - will
+                    - researching
+                    - hope
+                    - worked
+                    correct_options:
+                    - am
+                    - participated
+                    - worked
+                    - taught
+                    - are planning
+                    - researching
+                    - hope
+                    - will
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  Being part of the electronics branch, we often engaged in circuit design and testing. One of my most memorable experiences is when we create a mini radar system in our embedded systems lab. At first, I have no clue how to begin, but with the help of my teammates and faculty, we makes it work.
+
+                  Now, we geared up for a new project where we’ll designed an automated home security system using IoT sensors. It’s a big step forward, and we was currently in the prototyping phase. I’m excited to see how far we can push our ideas and technical skills.
+
+                questions:
+                  - question: |
+                      Being part of the electronics branch, we often $select$ in circuit design and testing. One of my most memorable experiences $select$ when we $select$ a mini radar system in our embedded systems lab. At first, I $select$ no clue how to begin, but with the help of my teammates and faculty, we $select$ it work. <br> Now, we $select$ for a new project where we’ll $select$ an automated home security system using IoT sensors. It’s a big step forward, and we $select$ currently in the prototyping phase. I’m excited to see how far we can push our ideas and technical skills.
+                    tech: corrected version
+                    ans: 
+                    -  Being part of the electronics branch, we often engage in circuit design and testing. One of my most memorable experiences was when we created a mini radar system in our embedded systems lab. At first, I had no clue how to begin, but with the help of my teammates and faculty, we made it work. <br> Now, we "are gearing" for a new project where we’ll design an automated home security system using IoT sensors. It’s a big step forward, and we are currently in the prototyping phase. I’m excited to see how far we can push our ideas and technical skills.
+                    bold_ans: |
+                      Being part of the electronics branch, we often <span style="background:lightgreen;">engage</span> in circuit design and testing. One of my most memorable experiences <span style="background:lightgreen;">was</span> when we <span style="background:lightgreen;">created</span> a mini radar system in our embedded systems lab. At first, I <span style="background:lightgreen;">had</span> no clue how to begin, but with the help of my teammates and faculty, we <span style="background:lightgreen;">made</span> it work. <br> Now, we<span style="background:lightgreen;">are gearing</span> for a new project where we’ll <span style="background:lightgreen;">design</span> an automated home security system using IoT sensors. It’s a big step forward, and we <span style="background:lightgreen;">are</span> currently in the prototyping phase. I’m excited to see how far we can push our ideas and technical skills.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - are
+                    - are gearing                  
+                    - had
+                    - created
+                    - made
+                    - engage
+                    - was
+                    - design
+                    correct_options:
+                    - engage
+                    - was
+                    - created
+                    - had
+                    - made
+                    - are gearing
+                    - design
+                    - are
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  Engineering life was full of both pressure and passion. I still recalled the time when we build a basic bridge model in our structural engineering class. It is simple but gives us so much confidence. That hands-on experience makes the theory come alive.
+                  
+                  This term, we were assigning a group project to design a sustainable building layout that met green certification standards. It involved CAD modeling, structural analysis, and even budgeting. We learns to combine creativity with practicality, which is vital for our careers.
+                
+                questions:
+                  - question: |
+                      Engineering life $select$ full of both pressure and passion. I still $select$ the time when we $select$ a basic bridge model in our structural engineering class. It $select$ simple but $select$ us so much confidence. That hands-on experience $select$ the theory come alive. <br> This term, we were $select$ a group project to design a sustainable building layout that $select$ green certification standards. It $select$ CAD modeling, structural analysis, and even budgeting. We $select$ to combine creativity with practicality, which is vital for our careers.             
+                    tech: corrected version
+                    ans: 
+                    -  Engineering life is full of both pressure and passion. I still recall the time when we built a basic bridge model in our structural engineering class. It was simple but gave us so much confidence. That hands-on experience made the theory come alive. <br> This term, we were assigned a group project to design a sustainable building layout that meets green certification standards. It involves CAD modeling, structural analysis, and even budgeting. We "are learning" to combine creativity with practicality, which is vital for our careers.
+                    bold_ans: |
+                      Engineering life <span style="background:lightgreen;">is</span> full of both pressure and passion. I still <span style="background:lightgreen;">recall</span> the time when we <span style="background:lightgreen;">built</span> a basic bridge model in our structural engineering class. It <span style="background:lightgreen;">was</span> simple but <span style="background:lightgreen;">gave</span> us so much confidence. That hands-on experience <span style="background:lightgreen;">made</span> the theory come alive. <br> This term, we were <span style="background:lightgreen;">assigned</span> a group project to design a sustainable building layout that <span style="background:lightgreen;">meets</span> green certification standards. It <span style="background:lightgreen;">involves</span> CAD modeling, structural analysis, and even budgeting. We <span style="background:lightgreen;">are learning</span> to combine creativity with practicality, which is vital for our careers.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - is
+                    - are learning
+                    - assigned
+                    - was
+                    - built
+                    - made
+                    - recall
+                    - gave
+                    - meets
+                    - involves
+                    correct_options:
+                    - is
+                    - recall
+                    - built
+                    - was
+                    - gave
+                    - made
+                    - assigned
+                    - meets
+                    - involves
+                    - are learning
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  As computer engineering students, we were always surrounded by code and algorithms. One of my favourite memories was when we build a chatbot as part of our Artificial Intelligence module. Watching it respond intelligently gives us a great sense of accomplishment.
+
+                  This semester, we worked on a machine learning model that predict traffic patterns to reduce congestion in urban areas. It was complex and data-heavy, but we were enjoying the challenge. We aimed to present our findings in an upcoming tech symposium.
+                
+                questions:
+                  - question: |
+                      As computer engineering students, we $select$ surrounded by code and algorithms. One of my favourite memories $select$ when we $select$ a chatbot as part of our Artificial Intelligence module. Watching it respond intelligently $select$ us a great sense of accomplishment. <br> This semester, we $select$ on a machine learning model that $select$ traffic patterns to reduce congestion in urban areas. It $select$ complex and data-heavy, but we were $select$ the challenge. We $select$ to present our findings in an upcoming tech symposium.
+                    tech: corrected version
+                    ans: 
+                    -  As computer engineering students, we "are always" surrounded by code and algorithms. One of my favourite memories is when we built a chatbot as part of our Artificial Intelligence module. Watching it respond intelligently gave us a great sense of accomplishment. <br> This semester, we "are working" on a machine learning model that predicts traffic patterns to reduce congestion in urban areas. It is complex and data-heavy, but we were enjoying the challenge. We aim to present our findings in an upcoming tech symposium.
+                    bold_ans: |
+                      As computer engineering students, we <span style="background:lightgreen;">are always</span> surrounded by code and algorithms. One of my favourite memories <span style="background:lightgreen;">is</span> when we <span style="background:lightgreen;">built</span> a chatbot as part of our Artificial Intelligence module. Watching it respond intelligently <span style="background:lightgreen;">gave</span> us a great sense of accomplishment. <br> This semester, we <span style="background:lightgreen;">are working</span> on a machine learning model that <span style="background:lightgreen;">predicts</span> traffic patterns to reduce congestion in urban areas. It <span style="background:lightgreen;">is</span> complex and data-heavy, but we were <span style="background:lightgreen;">enjoying</span> the challenge. We <span style="background:lightgreen;">aim</span> to present our findings in an upcoming tech symposium.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - aim
+                    - are working
+                    - built
+                    - enjoying
+                    - are always
+                    - predicts
+                    - is
+                    - gave
+                    - is
+                    correct_options:
+                    - are always
+                    - is
+                    - built
+                    - gave
+                    - are working
+                    - predicts
+                    - is
+                    - enjoying
+                    - aim
+
+  -
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. The company will upgrade $select$ computer information systems next month.                
+                  ans:
+                  - The company will upgrade their computer information systems next month.
+                  bold_ans:
+                  - The company will upgrade <span style="background:lightgreen;">their</span> computer information systems next month.</b>
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - there
+                  - their
+                  - they're 
+                               
+                - question: 2. The meeting will begin $select$ fifteen minutes.                
+                  ans:
+                  - The meeting will begin in fifteen minutes.
+                  bold_ans:
+                  - The meeting will begin <span style="background:lightgreen;">in</span> fifteen minutes.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - by
+                  - in
+                  - at  
+
+                - question: 3. I $select$ an enlightening time at the tech event last night.                 
+                  ans:
+                  - I had an enlightening time at the tech event last night.
+                  bold_ans:
+                  - I <span style="background:lightgreen;">had</span> an enlightening time at the tech event last night.   
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - have
+                  - had
+                  - am having  
+                
+                - question: 4. I have only $select$ Christmas cards to write.              
+                  ans:
+                  - I have only "a few" Christmas cards to write. 
+                  bold_ans:
+                  - I have only <span style="background:lightgreen;">a few</span> Christmas cards to write.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - less
+                  - few
+                  - a few
+
+                - question: 5. Sagar is $select$ in the library this morning.                
+                  ans:
+                  - Sagar is studying in the library this morning. 
+                  bold_ans:
+                  - Sagar is <span style="background:lightgreen;">studying</span> in the library this morning. 
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - study
+                  - studying
+                  - studies  
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. The engineer $select$ the final report tomorrow.               
+                  ans:
+                  - The engineer "will submit" the final report tomorrow.
+                  bold_ans:
+                  - The engineer <span style="background:lightgreen;">will submit</span> the final report tomorrow.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - submitted
+                  - will submit 
+                  - is submitting
+                               
+                - question: 2. She $select$ her presentation in the lab.                
+                  ans:
+                  - She "is preparing" her presentation in the lab.
+                  bold_ans:
+                  - She <span style="background:lightgreen;">is preparing</span> her presentation in the lab.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - prepares
+                  - is preparing
+                  - has prepared
+
+                - question: 3. We $select$ an interesting seminar on AI yesterday.                 
+                  ans:
+                  - We attended an interesting seminar on AI yesterday.
+                  bold_ans:
+                  - We <span style="background:lightgreen;">attended</span> an interesting seminar on AI yesterday.   
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - attend
+                  - will attend
+                  - attended  
+                
+                - question: 4. They $select$ the new server next week.            
+                  ans:
+                  - They "will install" the new server next week. 
+                  bold_ans:
+                  - They <span style="background:lightgreen;">will install</span> the new server next week.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - installed
+                  - will install
+                  - are installing
+
+                - question: 5. He $select$ only a few emails left to respond to.                
+                  ans:
+                  - He has only a few emails left to respond to.
+                  bold_ans:
+                  - He <span style="background:lightgreen;">has</span> only a few emails left to respond to.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - has
+                  - have
+                  - had 
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. The students $select$ for their final exams today.               
+                  ans:
+                  - The students "are revising" for their final exams today.
+                  bold_ans:
+                  - The students <span style="background:lightgreen;">are revising</span> for their final exams today.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - revised
+                  - are revising
+                  - had revised
+                               
+                - question: 2. I $select$ a great time during the industrial visit.                
+                  ans:
+                  - I had a great time during the industrial visit.
+                  bold_ans:
+                  - I <span style="background:lightgreen;">had</span> a great time during the industrial visit.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - have
+                  - am having
+                  - had
+
+                - question: 3. The project review $select$ in ten minutes.                 
+                  ans:
+                  - The project review "will start" in ten minutes.
+                  bold_ans:
+                  - The project review <span style="background:lightgreen;">will start</span> in ten minutes.   
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - starts
+                  - will start
+                  - starte  
+                
+                - question: 4. Rina $select$ an online course on machine learning.            
+                  ans:
+                  - Rina "is attending" an online course on machine learning. 
+                  bold_ans:
+                  - Rina <span style="background:lightgreen;">is attending</span> an online course on machine learning.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - is attending
+                  - attends
+                  - attended
+
+                - question: 5. I $select$ the robotics lab last evening.                
+                  ans:
+                  - I visited the robotics lab last evening.
+                  bold_ans:
+                  - I <span style="background:lightgreen;">visited</span> the robotics lab last evening.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - visit
+                  - visited
+                  - will visit
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. The professor $select$ the assignment details soon.               
+                  ans:
+                  - The professor "will share" the assignment details soon.
+                  bold_ans:
+                  - The professor <span style="background:lightgreen;">will share</span> the assignment details soon.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - shared
+                  - will share
+                  - shares
+                               
+                - question: 2. The team $select$ on a new automation model.                
+                  ans:
+                  - The team "is working" on a new automation model.
+                  bold_ans:
+                  - The team <span style="background:lightgreen;">is working</span> on a new automation model.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - worked
+                  - is working
+                  - was working
+
+                - question: 3. I $select$ a few notes during the lecture.                
+                  ans:
+                  - I wrote a few notes during the lecture.
+                  bold_ans:
+                  - I <span style="background:lightgreen;">wrote</span> a few notes during the lecture.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - write
+                  - wrote
+                  - writing 
+                
+                - question: 4. The technician $select$ the printer this afternoon.            
+                  ans:
+                  - The technician "will repair" the printer this afternoon.
+                  bold_ans:
+                  - The technician <span style="background:lightgreen;">will repair</span> the printer this afternoon.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - will repair
+                  - repaired
+                  - repairs
+
+                - question: 5. They $select$ the prototype in the workshop.               
+                  ans:
+                  - They "are assembling" the prototype in the workshop.
+                  bold_ans:
+                  - They <span style="background:lightgreen;">are assembling</span> the prototype in the workshop.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - assemble
+                  - assembled
+                  - are assembling
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. We $select$ a productive group discussion yesterday.               
+                  ans:
+                  - We had a productive group discussion yesterday.
+                  bold_ans:
+                  - We <span style="background:lightgreen;">had</span> a productive group discussion yesterday.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - have
+                  - are having
+                  - had
+                               
+                - question: 2. The results $select$ by the end of the day.                
+                  ans:
+                  - The results "will be announced" by the end of the day.
+                  bold_ans:
+                  - The results <span style="background:lightgreen;">will be announced</span> by the end of the day.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - will be announced
+                  - will announced
+                  - is announcing
+
+                - question: 3. I $select$ only one more chapter to revise.                
+                  ans:
+                  - I have only one more chapter to revise.
+                  bold_ans:
+                  - I <span style="background:lightgreen;">have</span> only one more chapter to revise. 
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - have
+                  - had
+                  - having
+                
+                - question: 4. He $select$ the circuit diagrams right now.            
+                  ans:
+                  - He "is reviewing" the circuit diagrams right now.
+                  bold_ans:
+                  - He <span style="background:lightgreen;">is reviewing</span> the circuit diagrams right now.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - reviews
+                  - review
+                  - is reviewing
+
+                - question: 5. The coding competition $select$ shortly.               
+                  ans:
+                  - The coding competition "will begin" shortly.
+                  bold_ans:
+                  - The coding competition <span style="background:lightgreen;">will begin</span> shortly.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - will begins
+                  - will beginning
+                  - will begin
+                    
+  -
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ the software update was scheduled for last night, it took longer $select$ expected $select$ complete. $select$ , we managed $select$ work $select$ the issues that arose $select$ successfully rolled out the new features to our users. We are almost there $select$ we need another hour $select$ the release. We appreciate everyone's patience $select$ the update is over.
+                ans: 
+                - Although the software update was scheduled for last night, it took longer than expected to complete. However , we managed to work through the issues that arose and successfully rolled out the new features to our users. We are almost there but we need another hour for the release. We appreciate everyone's patience till the update is over. 
+                bold_ans: 
+                - <span style="background:lightgreen;">Although</span> the software update was scheduled for last night, it took longer <span style="background:lightgreen;">than</span> expected <span style="background:lightgreen;">to</span> complete. <span style="background:lightgreen;">However</span> , we managed <span style="background:lightgreen;">to</span> work <span style="background:lightgreen;">through</span> the issues that arose <span style="background:lightgreen;">and</span> successfully rolled out the new features to our users. We are almost there <span style="background:lightgreen;">but</span> we need another hour <span style="background:lightgreen;">for</span> the release. We appreciate everyone's patience <span style="background:lightgreen;">till</span> the update is over. 
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - However
+                - Although
+                - through
+                - to 
+                - than 
+                - till
+                - but 
+                - and
+                - for
+                correct_options:
+                - Although
+                - than
+                - to 
+                - However
+                - to
+                - through
+                - and
+                - but 
+                - for
+                - till
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ the prototype was supposed to be ready $select$ yesterday, a few components arrived late. $select$ , the assembly process had to be delayed $select$ the afternoon. $select$ the setback, our team worked efficiently and completed most of the setup. $select$ a short break, we resumed work $select$ made good progress. We still have to run a few tests $select$ the final presentation, $select$ we're confident everything will be ready on time $select$ the team's dedication.
+                ans: 
+                - "\"Even though\" the prototype was supposed to be ready by yesterday, a few components arrived late. \"As a result\", the assembly process had to be delayed until the afternoon. Despite the setback, our team worked efficiently and completed most of the setup. After a short break, we resumed work and made good progress. We still have to run a few tests before the final presentation, but we're confident everything will be ready on time \"because of\" the team's dedication."
+                bold_ans: 
+                - <span style="background:lightgreen;">Even though</span> the prototype was supposed to be ready <span style="background:lightgreen;">by</span> yesterday, a few components arrived late. <span style="background:lightgreen;">As a result</span> , the assembly process had to be delayed <span style="background:lightgreen;">until</span> the afternoon. <span style="background:lightgreen;">Despite</span> the setback, our team worked efficiently and completed most of the setup. <span style="background:lightgreen;">After</span> a short break, we resumed work <span style="background:lightgreen;">and</span> made good progress. We still have to run a few tests <span style="background:lightgreen;">before</span> the final presentation, <span style="background:lightgreen;">but</span> we're confident everything will be ready on time <span style="background:lightgreen;">because of</span> the team's dedication.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - until
+                - As a result
+                - because of
+                - and
+                - but
+                - by 
+                - before  
+                - After
+                - Even though
+                - Despite
+                correct_options:
+                - Even though
+                - by
+                - As a result
+                - until
+                - Despite
+                - After
+                - and
+                - before 
+                - but
+                - because of
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ the deadline was approaching, we worked late $select$ the night to finish the updates. We added new features $select$ the requested modifications. $select$ the process was tiring, the results were worth it. The final version is now ready $select$ deployment, $select$ the documentation is still under review. We will upload everything $select$ we receive feedback $select$ the team.
+                ans: 
+                - Because the deadline was approaching, we worked late into the night to finish the updates. We added new features "along with" the requested modifications. "Even though" the process was tiring, the results were worth it. The final version is now ready for deployment, while the documentation is still under review. We will upload everything after we receive feedback from the team.
+                bold_ans: 
+                - <span style="background:lightgreen;">Because</span> the deadline was approaching, we worked late <span style="background:lightgreen;">into</span> the night to finish the updates. We added new features <span style="background:lightgreen;">along with</span> the requested modifications. <span style="background:lightgreen;"> Even though</span> the process was tiring, the results were worth it. The final version is now ready <span style="background:lightgreen;">for</span> deployment, <span style="background:lightgreen;">while</span> the documentation is still under review. We will upload everything <span style="background:lightgreen;">after</span> we receive feedback <span style="background:lightgreen;">from</span> the team.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - Even though
+                - along with
+                - after
+                - into 
+                - from 
+                - while
+                - Because
+                - for
+                correct_options:
+                - Because
+                - into
+                - along with 
+                - Even though
+                - for
+                - while
+                - after
+                - from 
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ the network upgrade was scheduled $select$ the weekend, it faced delays $select$ sudden power interruptions. $select$ the issue affected critical systems, the technicians remained on-site $select$ the evening. $select$ as they kept working, progress continued steadily. $select$ the complications, most systems are now operational. Everything should be fully functional $select$ the next few hours.
+                ans: 
+                - "\"Even if\" the network upgrade was scheduled during the weekend, it faced delays \"due to\" sudden power interruptions. Since the issue affected critical systems, the technicians remained on-site throughout the evening. \"As long\" as they kept working, progress continued steadily. \"In spite of\" the complications, most systems are now operational. Everything should be fully functional within the next few hours."
+                bold_ans:
+                - <span style="background:lightgreen;">Even if</span> the network upgrade was scheduled <span style="background:lightgreen;">during</span> the weekend, it faced delays <span style="background:lightgreen;">due to</span> sudden power interruptions. <span style="background:lightgreen;">Since</span> the issue affected critical systems, the technicians remained on-site <span style="background:lightgreen;">throughout</span> the evening. <span style="background:lightgreen;">As long</span> as they kept working, progress continued steadily. <span style="background:lightgreen;">In spite of</span> the complications, most systems are now operational. Everything should be fully functional <span style="background:lightgreen;">within</span> the next few hours.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - Since
+                - due to
+                - In spite of
+                - during 
+                - within 
+                - As long
+                - Even if
+                - throughout
+                correct_options:
+                - Even if
+                - during
+                - due to 
+                - Since
+                - throughout
+                - As long
+                - In spite of
+                - within 
+     
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ we received the updated design specifications, we had to restart the simulation process. $select$ it seemed like a setback $select$ first, the new inputs actually helped us improve accuracy. $select$ the final analysis is complete, we’re keeping the test environment active. $select$ this phase, we’re running extended tests, $select$ we’ve documented all the changes $select$ future reference, $select$ the next team can build on our work.
+                ans: 
+                - After we received the updated design specifications, we had to restart the simulation process. Although it seemed like a setback at first, the new inputs actually helped us improve accuracy. Until the final analysis is complete, we’re keeping the test environment active. During this phase, we’re running extended tests, and we’ve documented all the changes for future reference, so the next team can build on our work.
+                bold_ans: 
+                - <span style="background:lightgreen;">After</span> we received the updated design specifications, we had to restart the simulation process. <span style="background:lightgreen;">Although</span> it seemed like a setback <span style="background:lightgreen;">at</span> first, the new inputs actually helped us improve accuracy. <span style="background:lightgreen;">Until</span> the final analysis is complete, we’re keeping the test environment active. <span style="background:lightgreen;">During</span> this phase, we’re running extended tests, <span style="background:lightgreen;">and</span> we’ve documented all the changes <span style="background:lightgreen;">for</span> future reference, <span style="background:lightgreen;">so</span> the next team can build on our work.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - Until
+                - at
+                - for
+                - Although 
+                - so 
+                - and
+                - After
+                - During
+                correct_options:
+                - After
+                - Although
+                - at
+                - Until
+                - During
+                - and
+                - for
+                - so 
+
+
+  -
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: efasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. The chairperson will $select$ new students to the subcommittee.
+                  ans:
+                  - The chairperson will appoint new students to the subcommittee.
+                  bold_ans:
+                  - The chairperson will <span style="background:lightgreen;">appoint</span> new students to the subcommittee.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - appoint
+                    - disappoint
+                    - dismiss
+                    - discharged
+
+                - question: 2. The critics had to admit that the App's $select$ was superb.
+                  ans:
+                  - The critics had to admit that the App's performance was superb.
+                  bold_ans:
+                  - The critics had to admit that the App's <span style="background:lightgreen;">performance</span> was superb.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - prose
+                    - performance
+                    - protocol
+                    - proof
+
+                - question: 3. Peter says he can't $select$ the invitation to the online class.
+                  ans:
+                  - Peter says he can't accept the invitation to the online class.
+                  bold_ans:
+                  - Peter says he can't <span style="background:lightgreen;">accept</span> the invitation to the online class.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - except
+                    - across
+                    - accept
+                    - access
+
+                - question: 4. The heavy online traffic resulted in $select$ damage to the database.
+                  ans:
+                  - The heavy online traffic resulted in extensive damage to the database.
+                  bold_ans:
+                  - The heavy online traffic resulted in <span style="background:lightgreen;">extensive</span> damage to the database.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - extend
+                    - extended
+                    - extensive
+                    - extension
+
+                - question: 5. The office bus $select$ arrives late during bad weather.
+                  ans:
+                  - The office bus always arrives late during bad weather.
+                  bold_ans:
+                  - The office bus <span style="background:lightgreen;">always</span> arrives late during bad weather.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - every week
+                    - later
+                    - always
+                    - yesterday
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: efasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. The software team will $select$ the final version before launch.
+                  ans:
+                  - The software team will Test the final version before launch.
+                  bold_ans:
+                  - The software team will <span style="background:lightgreen;">Test</span> the final version before launch.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - taste 
+                    - Test
+                    - Trust
+                    - toast
+
+                - question: 2. The students were impressed by the professor's $select$ explanation.
+                  ans:
+                  - The students were impressed by the professor's Clear explanation.
+                  bold_ans:
+                  - The students were impressed by the professor's <span style="background:lightgreen;">Clear</span> explanation. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - clearly 
+                    - clarity 
+                    - Clear
+                    - clean
+
+                - question: 3. You should always $select$ your password to keep your account safe.
+                  ans:
+                  - You should always Protect your password to keep your account safe.
+                  bold_ans:
+                  - You should always <span style="background:lightgreen;">Protect</span> your password to keep your account safe.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - Provide
+                    - Promote
+                    - Produce
+                    - Protect
+
+                - question: 4. The technician was asked to $select$ the machine before the shift started.
+                  ans:
+                  - The technician was asked to Inspect the machine before the shift started.
+                  bold_ans:
+                  - The technician was asked to <span style="background:lightgreen;">Inspect</span> the machine before the shift started.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - Infect
+                    - Inject
+                    - Inspect
+                    - invent
+
+                - question: 5. The sudden drop in sales had a negative $select$ on the company's revenue.
+                  ans:
+                  - The sudden drop in sales had a negative Effect on the company's revenue.
+                  bold_ans:
+                  - The sudden drop in sales had a negative <span style="background:lightgreen;">Effect</span> on the company's revenue.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - Effect
+                    - Affect
+                    - effort 
+                    - efforted
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: efasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. We must $select$ all instructions carefully before starting the experiment.
+                  ans:
+                  - We must follow all instructions carefully before starting the experiment.
+                  bold_ans:
+                  - We must <span style="background:lightgreen;">follow</span> all instructions carefully before starting the experiment.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - check
+                    - follow
+                    - obey
+                    - review
+
+                - question: 2. The new project was delayed due to a lack of $select$ .
+                  ans:
+                  - The new project was delayed due to a lack of resources .
+                  bold_ans:
+                  - The new project was delayed due to a lack of <span style="background:lightgreen;">resources</span> .  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - support
+                    - funding
+                    - resources
+                    - equipment
+
+                - question: 3. They were asked to $select$ their phones during the test.
+                  ans:
+                  - They were asked to "switch off" their phones during the test.
+                  bold_ans:
+                  - They were asked to <span style="background:lightgreen;">switch off</span> their phones during the test.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - silence
+                    - disable
+                    - switch off
+                    - lock
+
+                - question: 4. After the event, the students helped to $select$ the chairs.
+                  ans:
+                  - After the event, the students helped to arrange the chairs.
+                  bold_ans:
+                  - After the event, the students helped to <span style="background:lightgreen;">arrange</span> the chairs. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - set
+                    - sort
+                    - arrange
+                    - organize
+
+                - question: 5. The guest lecture was canceled because of the speaker's $select$ .
+                  ans:
+                  - The guest lecture was canceled because of the speaker's absence .
+                  bold_ans:
+                  - The guest lecture was canceled because of the speaker's <span style="background:lightgreen;">absence</span> .
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - delay
+                    - absence
+                    - cancellation
+                    - withdrawal
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: efasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. She needs to $select$ more time to complete her research.
+                  ans:
+                  - She needs to spare more time to complete her research.
+                  bold_ans:
+                  - She needs to <span style="background:lightgreen;">spare</span> more time to complete her research.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - spend
+                    - save
+                    - spare
+                    - spread
+
+                - question: 2. The engineers had to $select$ the blueprint due to an error.
+                  ans:
+                  - The engineers had to revise the blueprint due to an error.
+                  bold_ans:
+                  - The engineers had to <span style="background:lightgreen;">revise</span> the blueprint due to an error.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - restore
+                    - retain
+                    - reduce
+                    - revise
+
+                - question: 3. The manager will $select$ the project proposal tomorrow.
+                  ans:
+                  - The manager will review the project proposal tomorrow.
+                  bold_ans:
+                  - The manager will <span style="background:lightgreen;">review</span> the project proposal tomorrow. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - reject
+                    - remind
+                    - review
+                    - revise
+
+                - question: 4. He used several sources to $select$ his report.
+                  ans:
+                  - He used several sources to support his report.
+                  bold_ans:
+                  - He used several sources to <span style="background:lightgreen;">support</span> his report.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - support
+                    - suspect
+                    - supply
+                    - separate
+
+                - question: 5. The online seminar was delayed due to technical $select$.
+                  ans:
+                  - The online seminar was delayed due to technical Issues.
+                  bold_ans:
+                  - The online seminar was delayed due to technical <span style="background:lightgreen;">Issues</span>.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - Inputs
+                    - Instances
+                    - Issues
+                    - ideas
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: efasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. We were amazed by the $select$ of the robot's movements.
+                  ans:
+                  - We were amazed by the precision of the robot's movements.
+                  bold_ans:
+                  - We were amazed by the <span style="background:lightgreen;">precision</span> of the robot's movements.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - prediction
+                    - perception
+                    - precision 
+                    - permission
+
+                - question: 2. Students must $select$ their attendance before 9 AM.
+                  ans:
+                  - Students must mark their attendance before 9 AM.
+                  bold_ans:
+                  - Students must <span style="background:lightgreen;">mark</span> their attendance before 9 AM.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - match
+                    - mark 
+                    - mention
+                    - give
+
+                - question: 3. The principal will $select$ the best-performing students.
+                  ans:
+                  - The principal will honour the best-performing students.
+                  bold_ans:
+                  - The principal will <span style="background:lightgreen;">honour</span> the best-performing students. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - hail
+                    - honour
+                    - handover
+                    - handle
+
+                - question: 4. It's important to $select$ your data before formatting the device.
+                  ans:
+                  - It's important to backup your data before formatting the device.
+                  bold_ans:
+                  - It's important to <span style="background:lightgreen;">backup</span> your data before formatting the device. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - backup
+                    - build
+                    - bring
+                    - backtrack
+
+                - question: 5. During the interview, she was asked to $select$ her strengths.
+                  ans:
+                  - During the interview, she was asked to highlight her strengths.
+                  bold_ans:
+                  - During the interview, she was asked to <span style="background:lightgreen;">highlight</span> her strengths. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - heighten
+                    - illustrate
+                    - highlight
+                    - expose
+    
+
+  -
+    - title: Vocabulary
+      subtitle: 2. Engineering Concepts - A Day in the Lab
+      type: q_ans_drop_down
+      uniq_id: efasrw6
+      score_weightage: 10
+      score_obtained: ''
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks          
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/Lab_-_computer.jpg 
+              questions:
+                - question: |
+                     Today, as an engineering student, I had the opportunity to spend a day in the lab working on an exciting project. We were tasked with designing and testing a new $select$ for a cutting-edge $select$ system. The goal was to minimize $select$ in the system while maximizing energy efficiency. <br> To achieve this, we used the principles of $select$ to identify the system's natural frequency and avoid any unwanted vibrations. Understanding $select$ was crucial in our approach. We had to ensure the airflow around the system was streamlined to reduce drag and turbulence, which is a fundamental aspect of $select$ . <br> Our project involved developing a custom $select$ to control the system's operations efficiently. We had to optimize the $select$ to ensure the device could operate at the desired power levels. It was a challenging task that required in-depth knowledge of $select$ and a deep understanding of $select$ to reduce energy losses.        
+                  ans:
+                  -  Today, as an engineering student, I had the opportunity to spend a day in the lab working on an exciting project. We were tasked with designing and testing a new "Finite Element Analysis" for a cutting-edge thermodynamics system. The goal was to minimize kinematics in the system while maximizing energy efficiency. <br> To achieve this, we used the principles of resonance to identify the system's natural frequency and avoid any unwanted vibrations. Understanding aerodynamics was crucial in our approach. We had to ensure the airflow around the system was streamlined to reduce drag and turbulence, which is a fundamental aspect of robotics . <br> Our project involved developing a custom algorithm to control the system's operations efficiently. We had to optimize the voltage to ensure the device could operate at the desired power levels. It was a challenging task that required in-depth knowledge of prototype and a deep understanding of friction to reduce energy losses.
+                  bold_ans: |
+                     Today, as an engineering student, I had the opportunity to spend a day in the lab working on an exciting project. We were tasked with designing and testing a new <span style="background:lightgreen;">Finite Element Analysis</span> for a cutting-edge <span style="background:lightgreen;">thermodynamics</span> system. The goal was to minimize <span style="background:lightgreen;">kinematics</span> in the system while maximizing energy efficiency.<br>To achieve this, we used the principles of <span style="background:lightgreen;">resonance</span> to identify the system's natural frequency and avoid any unwanted vibrations. Understanding <span style="background:lightgreen;">aerodynamics</span> was crucial in our approach. We had to ensure the airflow around the system was streamlined to reduce drag and turbulence, which is a fundamental aspect of <span style="background:lightgreen;">robotics</span> .<br>Our project involved developing a custom <span style="background:lightgreen;">algorithm</span> to control the system's operations efficiently. We had to optimize the <span style="background:lightgreen;">voltage</span> to ensure the device could operate at the desired power levels. It was a challenging task that required in-depth knowledge of <span style="background:lightgreen;">prototype</span> and a deep understanding of <span style="background:lightgreen;">friction</span> to reduce energy losses.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - algorithm 
+                  - voltage
+                  - prototype
+                  - friction
+                  - thermodynamics
+                  - kinematics
+                  - resonance
+                  - aerodynamics
+                  - Finite Element Analysis
+                  - robotics
+                  correct_options:
+                  - Finite Element Analysis 
+                  - thermodynamics 
+                  - kinematics 
+                  - resonance 
+                  - aerodynamic 
+                  - robotics 
+                  - algorithm 
+                  - voltage
+                  - prototype 
+                  - friction
+    - title: Vocabulary
+      subtitle: 2. Engineering Concepts - Computer Engineering Project
+      type: q_ans_drop_down
+      uniq_id: efasrw6
+      score_weightage: 10
+      score_obtained: ''
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks          
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/Computer_Engineering_Project.jpeg
+              questions:
+                - question: |
+                     As part of our project, we designed an efficient $select$ to solve sorting problems. We selected suitable $select$ to store and access data. <br> Code was optimized through step-by-step $select$. The program had to run seamlessly across the $select$ and support multitasking. <br> We integrated external services using $select$ calls. We stored all records securely in a $select$. <br> We studied secure communication by implementing $select$ methods. Our system also supported $select$ protocols for remote access. <br> To make predictions from data, we implemented a $select$ model. Finally, the app was tested and improved post $select$.        
+                  ans:
+                  -  As part of our project, we designed an efficient Algorithm to solve sorting problems. We selected suitable "Data Structures" to store and access data. <br> Code was optimized through step-by-step Compilation. The program had to run seamlessly across the Debugging and support multitasking. <br> We integrated external services using "Operating System" calls. We stored all records securely in a API. <br> We studied secure communication by implementing "Machine Learning" methods. Our system also supported Networking protocols for remote access. <br> To make predictions from data, we implemented a Encryption model. Finally, the app was tested and improved post Database. 
+                  bold_ans: |
+                     As part of our project, we designed an efficient <span style="background:lightgreen;">Algorithm</span> to solve sorting problems. We selected suitable <span style="background:lightgreen;">Data Structures</span> to store and access data. <br> Code was optimized through step-by-step <span style="background:lightgreen;">Compilation</span>. The program had to run seamlessly across the <span style="background:lightgreen;">Debugging</span> and support multitasking. <br> We integrated external services using <span style="background:lightgreen;">Operating System</span> calls. We stored all records securely in a <span style="background:lightgreen;">API</span>. <br> We studied secure communication by implementing <span style="background:lightgreen;">Machine Learning</span> methods. Our system also supported <span style="background:lightgreen;">Networking</span> protocols for remote access. <br> To make predictions from data, we implemented a <span style="background:lightgreen;">Encryption</span> model. Finally, the app was tested and improved post <span style="background:lightgreen;">Database</span>. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - API
+                  - Debugging
+                  - Operating System
+                  - Compilation
+                  - Machine Learning
+                  - Networking
+                  - Data Structures
+                  - Encryption
+                  - Database
+                  - Algorithm
+
+                  correct_options:
+                  - Algorithm
+                  - Data Structures
+                  - Compilation
+                  - Debugging
+                  - Operating System
+                  - API
+                  - Machine Learning
+                  - Networking
+                  - Encryption
+                  - Database
+    - title: Vocabulary
+      subtitle: 2. Engineering Concepts - Chemical Engineering Plant Visit
+      type: q_ans_drop_down
+      uniq_id: efasrw6
+      score_weightage: 10
+      score_obtained: ''
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks          
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/Chemical_Engineering_Plant_Visit.jpeg 
+              questions:
+                - question: |
+                     At the chemical plant, I saw how a $select$ unit was used to initiate reactions. The operator explained the importance of $select$ in speeding up reactions. <br> We studied $select$ to understand time-dependence of reaction speeds. Downstream, $select$ separated product from impurities. <br> We measured $select$ to ensure material was suitable for pumping. Maintaining optimal $select$ avoided corrosion issues. <br> Engineers monitored the $select$ using sensors. The $select$ determined how fast material was transferred. <br> $select$ checks were done regularly to avoid impurity buildup. The entire system was managed through automated $select$ .
+                  ans:
+                  -  At the chemical plant, I saw how a "Reaction Kinetics" unit was used to initiate reactions. The operator explained the importance of Catalysts in speeding up reactions. <br> We studied Distillation to understand time-dependence of reaction speeds. Downstream, "Heat Exchangers" separated product from impurities. <br> We measured pH to ensure material was suitable for pumping. Maintaining optimal Viscosity avoided corrosion issues. <br> Engineers monitored the Reactor using sensors. The "Flow Rate" determined how fast material was transferred. <br> Contamination checks were done regularly to avoid impurity buildup. The entire system was managed through automated "Process Control" .
+                  bold_ans: |
+                     At the chemical plant, I saw how a <span style="background:lightgreen;">Reaction Kinetics</span> unit was used to initiate reactions. The operator explained the importance of <span style="background:lightgreen;">Catalysts</span> in speeding up reactions. <br> We studied <span style="background:lightgreen;">Distillation</span> to understand time-dependence of reaction speeds. Downstream, <span style="background:lightgreen;">Heat Exchangers</span> separated product from impurities. <br> We measured <span style="background:lightgreen;">pH</span> to ensure material was suitable for pumping. Maintaining optimal <span style="background:lightgreen;">Viscosity</span> avoided corrosion issues. <br> Engineers monitored the <span style="background:lightgreen;">Reactor</span> using sensors. The <span style="background:lightgreen;">Flow Rate</span> determined how fast material was transferred. <br> <span style="background:lightgreen;">Contamination</span> checks were done regularly to avoid impurity buildup. The entire system was managed through automated <span style="background:lightgreen;">Process Control</span> .
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - Distillation
+                  - Reaction Kinetics
+                  - Viscosity 
+                  - pH
+                  - Reactor
+                  - Catalysts
+                  - Flow Rate
+                  - Heat Exchangers
+                  - Contamination
+                  - Process Control
+
+                  correct_options:
+                  - Reaction Kinetics
+                  - Catalysts
+                  - Distillation
+                  - Heat Exchangers
+                  - pH
+                  - Viscosity
+                  - Reactor
+                  - Flow Rate
+                  - Contamination
+                  - Process Control
+    - title: Vocabulary
+      subtitle: 2. Engineering Concepts - Interdisciplinary Engineering Challenge
+      type: q_ans_drop_down
+      uniq_id: efasrw6
+      score_weightage: 10
+      score_obtained: ''
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks          
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/Interdisciplinary_Engineering_Challenge.jpeg
+              questions:
+                - question: |
+                     As part of an innovation challenge, we applied $select$ to brainstorm solutions for a real-world mobility issue. <br> Our team quickly built a basic $select$ to visualize the concept. We then used software for $select$ to test how it would behave under stress. <br> Throughout the process, we worked within time and material $select$, which taught us to prioritize core features. <br> We ran $select$ to test strength under weight and adjust the structure. Effective $select$ among team members helped divide tasks based on strengths. <br> After initial failure, we conducted $select$ to understand what went wrong and improve the design. <br> The improved model focused on better $select$ in measurements and calculations. We then focused on $select$ to reduce resource use while enhancing output. <br> Finally, we performed $select$ to connect mechanical, electrical, and software components into one working system.
+                  ans:
+                  -  As part of an innovation challenge, we applied "Design Thinking" to brainstorm solutions for a real-world mobility issue. <br> Our team quickly built a basic Simulation to visualize the concept. We then used software for Prototype to test how it would behave under stress. <br> Throughout the process, we worked within time and material Constraints, which taught us to prioritize core features. <br> We ran "Load Testing" to test strength under weight and adjust the structure. Effective Collaboration among team members helped divide tasks based on strengths. <br> After initial failure, we conducted "Failure Analysis" to understand what went wrong and improve the design. <br> The improved model focused on better Accuracy in measurements and calculations. We then focused on Optimization to reduce resource use while enhancing output. <br> Finally, we performed "System Integration" to connect mechanical, electrical, and software components into one working system.
+                  bold_ans: |
+                     As part of an innovation challenge, we applied <span style="background:lightgreen;">Design Thinking</span> to brainstorm solutions for a real-world mobility issue. <br> Our team quickly built a basic <span style="background:lightgreen;">Simulation</span> to visualize the concept. We then used software for <span style="background:lightgreen;">Prototype</span> to test how it would behave under stress. <br> Throughout the process, we worked within time and material <span style="background:lightgreen;">Constraints</span>, which taught us to prioritize core features. <br> We ran <span style="background:lightgreen;">Load Testing</span> to test strength under weight and adjust the structure. Effective <span style="background:lightgreen;">Collaboration</span> among team members helped divide tasks based on strengths. <br> After initial failure, we conducted <span style="background:lightgreen;">Failure Analysis</span> to understand what went wrong and improve the design. <br> The improved model focused on better <span style="background:lightgreen;">Accuracy</span> in measurements and calculations. We then focused on <span style="background:lightgreen;">Optimization</span> to reduce resource use while enhancing output. <br> Finally, we performed <span style="background:lightgreen;">System Integration</span> to connect mechanical, electrical, and software components into one working system.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - Simulation
+                  - Prototype
+                  - Collaboration
+                  - Failure Analysis
+                  - Constraints
+                  - Accuracy
+                  - Load Testing
+                  - Optimization
+                  - Design Thinking
+                  - System Integration
+                  correct_options:
+                  - Design Thinking
+                  - Simulation
+                  - Prototype
+                  - Constraints
+                  - Load Testing
+                  - Collaboration
+                  - Failure Analysis
+                  - Accuracy
+                  - Optimization
+                  - System Integration
+    - title: Vocabulary
+      subtitle: 2. Engineering Concepts - A Day at the Engineering Innovation Lab 
+      type: q_ans_drop_down
+      uniq_id: efasrw6
+      score_weightage: 10
+      score_obtained: ''
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks          
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/Engineering_Innovation_Lab.jpeg 
+              questions:
+                - question: |
+                     At the engineering innovation lab, we began our session with a group $select$ session to brainstorm product ideas. <br> Once we finalized the idea, we built a 3D model using $select$ software. Our prototype included embedded $select$ to detect motion and light. <br> The microcontroller was coded through basic $select$ to interpret sensor data and respond in real time. <br> To refine performance, we built a $select$ that would automatically adjust operations based on environmental input. <br> We ran iterative $select$ procedures to check real-world performance. Some issues arose, requiring deep $select$ to isolate and resolve bugs. <br> We focused on $select$ to ensure user comfort and reduce physical strain. Enhancing energy $select$ was a top priority for long-term use. <br>  Before submission, we ensured all components met industry $select$ for safety and compliance.
+                  ans:
+                  -  At the engineering innovation lab, we began our session with a group Ideation session to brainstorm product ideas. <br> Once we finalized the idea, we built a 3D model using CAD software. Our prototype included embedded Sensors to detect motion and light. <br> The microcontroller was coded through basic Programming to interpret sensor data and respond in real time. <br> To refine performance, we built a "Feedback Loop" that would automatically adjust operations based on environmental input. <br> We ran iterative Efficiency procedures to check real-world performance. Some issues arose, requiring deep Testing to isolate and resolve bugs. <br> We focused on Troubleshooting to ensure user comfort and reduce physical strain. Enhancing energy Ergonomics was a top priority for long-term use. <br>  Before submission, we ensured all components met industry "Safety Standards" for safety and compliance.
+                  bold_ans: |
+                     At the engineering innovation lab, we began our session with a group <span style="background:lightgreen;">Ideation</span> session to brainstorm product ideas. <br> Once we finalized the idea, we built a 3D model using <span style="background:lightgreen;">CAD</span> software. Our prototype included embedded <span style="background:lightgreen;">Sensors</span> to detect motion and light. <br> The microcontroller was coded through basic <span style="background:lightgreen;">Programming</span> to interpret sensor data and respond in real time. <br> To refine performance, we built a <span style="background:lightgreen;">Feedback Loop</span> that would automatically adjust operations based on environmental input. <br> We ran iterative <span style="background:lightgreen;">Efficiency</span> procedures to check real-world performance. Some issues arose, requiring deep <span style="background:lightgreen;">Testing</span> to isolate and resolve bugs. <br> We focused on <span style="background:lightgreen;">Troubleshooting</span> to ensure user comfort and reduce physical strain. Enhancing energy <span style="background:lightgreen;">Ergonomics</span> was a top priority for long-term use. <br>  Before submission, we ensured all components met industry <span style="background:lightgreen;">Safety Standards</span> for safety and compliance.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - CAD
+                  - Troubleshooting
+                  - Sensors
+                  - Efficiency
+                  - Testing
+                  - Feedback Loop
+                  - Programming
+                  - Ergonomics
+                  - Safety Standards
+                  - Ideation
+                  correct_options:
+                  - Ideation
+                  - CAD
+                  - Sensors
+                  - Programming
+                  - Feedback Loop
+                  - Efficiency
+                  - Testing
+                  - Troubleshooting
+                  - Ergonomics
+                  - Safety Standards
+
+
+
+write_qus:
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: efasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine that you have an opportunity to visit an advanced Robotics lab. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/Robotics_lab.jpg  
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives real question (not statement) that show interest in robotics or related topics.Question should be at least loosely connected to a robotics lab—like its tools, tech, research, or use. As long as the question clearly linked to robotics in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives real question (not statement) that show interest in robotics or related topics.Question should be at least loosely connected to a robotics lab—like its tools, tech, research, or use. As long as the question clearly linked to robotics in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives real question (not statement) that show interest in robotics or related topics.Question should be at least loosely connected to a robotics lab—like its tools, tech, research, or use. As long as the question clearly linked to robotics in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: efasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine that you have an opportunity to visit a local startup. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/local_startup.jpeg  
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives real question (not statements) that show curiosity about how a startup works. question should at least loosely connect to areas like business model, challenges, team culture, innovation, or growth. As long as the question and linked to startups in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives real question (not statements) that show curiosity about how a startup works. question should at least loosely connect to areas like business model, challenges, team culture, innovation, or growth. As long as the question and linked to startups in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives real question (not statements) that show curiosity about how a startup works. Question should at least loosely connect to areas like business model, challenges, team culture, innovation, or growth. As long as the question and linked to startups in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: efasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine that you have an opportunity to visit a Modern Science museum. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/Modern_Science_museum.jpeg 
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives real question (not statements) that show interest in science exhibits, experiments, or demonstrations. question should at least loosely relate to scientific discoveries, technologies, or how the museum presents knowledge. As long as the question and clearly tied to science or exhibits, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives real question (not statements) that show interest in science exhibits, experiments, or demonstrations. question should at least loosely relate to scientific discoveries, technologies, or how the museum presents knowledge. As long as the question and clearly tied to science or exhibits, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives real question (not statements) that show interest in science exhibits, experiments, or demonstrations. question should at least loosely relate to scientific discoveries, technologies, or how the museum presents knowledge. As long as the question and clearly tied to science or exhibits, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: efasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine that you have an opportunity to visit an Automobile Manufacturing Plant. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/Automobile_Manufacturing_Plant.jpeg
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives real question (not statements) that show interest in the automobile production process. question should at least loosely connect to machinery, assembly, technology, quality control, or innovations in vehicles. As long as the question and relevant to automobile manufacturing, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives real question (not statements) that show interest in the automobile production process. question should at least loosely connect to machinery, assembly, technology, quality control, or innovations in vehicles. As long as the question and relevant to automobile manufacturing, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives real question (not statements) that show interest in the automobile production process. question should at least loosely connect to machinery, assembly, technology, quality control, or innovations in vehicles. As long as the question and relevant to automobile manufacturing, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: efasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine that you have an opportunity to visit an Aerospace  Design & Testing Center What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/Aerospace_Design_&_Testing_Center.jpeg  
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives real question (not statements) that show interest in aerospace design, engineering, or testing. question should at least loosely relate to aircraft/spacecraft design, safety, research, or advanced technologies. As long as the question and connected to aerospace in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives real question (not statements) that show interest in aerospace design, engineering, or testing. question should at least loosely relate to aircraft/spacecraft design, safety, research, or advanced technologies. As long as the question and connected to aerospace in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives real question (not statements) that show interest in aerospace design, engineering, or testing. question should at least loosely relate to aircraft/spacecraft design, safety, research, or advanced technologies. As long as the question and connected to aerospace in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  
+

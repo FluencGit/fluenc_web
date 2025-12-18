@@ -1,0 +1,1496 @@
+title: Final Assessment  
+uniq_id: hfas
+q_ans_drop_down:
+  -
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  As healthcare students, we was always excited about working with patients, especially when it comes to new cases. Last semester, we have learned many important concepts in our classes, and it will help us in our future careers. I remember the first time I will attend a code blue team workshop, and I feel so nervous. It was an incredible experience, and I discover so much during that event.
+
+                  This semester, we will going to work on a challenging communication and documentation project that requires a lot of research and analysis. We had been developing a new system that will improve the efficiency of our process.
+
+                  I hope that we was be able to successfully completed this project, and it will be a great addition to our portfolios.
+
+                questions:
+                  - question: |
+                      As healthcare students, we $select$ always excited about working with patients, especially when it comes to new cases. Last semester, we $select$ many important concepts in our classes, and it will help us in our future careers. I remember the first time I $select$ a code blue team workshop, and I $select$ so nervous. It was an incredible experience, and I $select$ so much during that event. <br> This semester, we will $select$ on a challenging communication and documentation project that requires a lot of research and analysis. We $select$ been developing a new system that will improve the efficiency of our process. <br> I hope that we $select$ able to successfully $select$ this project, and it will be a great addition to our portfolios.
+                    tech: corrected version
+                    ans: 
+                    -  As healthcare students, we are always excited about working with patients, especially when it comes to new cases. Last semester, we learnt many important concepts in our classes, and it will help us in our future careers. I remember the first time I attended a code blue team workshop, and I felt so nervous. It was an incredible experience, and I discovered so much during that event. <br> This semester, we will "be working" on a challenging communication and documentation project that requires a lot of research and analysis. We have been developing a new system that will improve the efficiency of our process. <br> I hope that we "will be" able to successfully complete this project, and it will be a great addition to our portfolios.
+                    bold_ans: |
+                      As healthcare students, we <span style="background:lightgreen;">are</span> always excited about working with patients, especially when it comes to new cases. Last semester, we <span style="background:lightgreen;">learnt</span> many important concepts in our classes, and it will help us in our future careers. I remember the first time I <span style="background:lightgreen;">attended</span> a code blue team workshop, and I <span style="background:lightgreen;">felt</span> so nervous. It was an incredible experience, and I <span style="background:lightgreen;">discovered</span> so much during that event.<br>This semester, we will <span style="background:lightgreen;">be working</span> on a challenging communication and documentation project that requires a lot of research and analysis. We <span style="background:lightgreen;">have</span> been developing a new system that will improve the efficiency of our process.<br>I hope that we <span style="background:lightgreen;">will be</span> able to successfully <span style="background:lightgreen;">complete</span> this project, and it will be a great addition to our portfolios.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - are
+                    - discovered                  
+                    - learnt
+                    - be working
+                    - attended
+                    - felt
+                    - have
+                    - will be
+                    - complete
+                    correct_options:
+                    - are
+                    - learnt
+                    - attended
+                    - felt
+                    - discovered
+                    - be working
+                    - have
+                    - will be
+                    - complete
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  As nursing students, we are always eager to participate in clinical postings, especially in specialized departments. Last semester, we gain a deep understanding of pharmacology and its practical applications. I still remembered my first rotation in the ICU—my hands are  trembled, but I am determined to learn.
+                  
+                  It was a powerful learning moment, and it helps me grow both professionally and emotionally.
+                  
+                  This semester, we work on a case study project that focused on patient safety and infection control. We are collecting data from different wards and compared outcomes. I believe this project helps us become more detail-oriented and responsible caregivers.
+
+                questions:
+                  - question: |
+                      As nursing students, we are always eager to participate in clinical postings, especially in specialized departments. Last semester, we $select$ a deep understanding of pharmacology and its practical applications. I still $select$ my first rotation in the ICU—my hands $select$, but I $select$ determined to learn. <br> It was a powerful learning moment, and it $select$ me grow both professionally and emotionally. <br> This semester, we $select$ on a case study project that $select$ on patient safety and infection control. We are collecting data from different wards and $select$ outcomes. I believe this project $select$ us become more detail-oriented and responsible caregivers.
+                    tech: corrected version
+                    ans: 
+                    -  As nursing students, we are always eager to participate in clinical postings, especially in specialized departments. Last semester, we gained a deep understanding of pharmacology and its practical applications. I still remember my first rotation in the ICU—my hands "were trembling", but I was determined to learn. <br> It was a powerful learning moment, and it helped me grow both professionally and emotionally. <br> This semester, we "are working" on a case study project that focuses on patient safety and infection control. We are collecting data from different wards and comparing outcomes. I believe this project "will help" us become more detail-oriented and responsible caregivers.
+                    bold_ans: |
+                      As nursing students, we are always eager to participate in clinical postings, especially in specialized departments. Last semester, we <span style="background:lightgreen;">gained</span> a deep understanding of pharmacology and its practical applications. I still <span style="background:lightgreen;">remember</span> my first rotation in the ICU—my hands <span style="background:lightgreen;">were trembling</span>, but I <span style="background:lightgreen;">was</span> determined to learn. <br> It was a powerful learning moment, and it <span style="background:lightgreen;">helped</span> me grow both professionally and emotionally. <br> This semester, we <span style="background:lightgreen;">are working</span> on a case study project that <span style="background:lightgreen;">focuses</span> on patient safety and infection control. We are collecting data from different wards and <span style="background:lightgreen;">comparing</span> outcomes. I believe this project <span style="background:lightgreen;">will help</span> us become more detail-oriented and responsible caregivers.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - will help
+                    - gained 
+                    - were trembling 
+                    - remember 
+                    - are working 
+                    - focuses 
+                    - comparing 
+                    - was 
+                    - helped
+                    correct_options:
+                    - gained
+                    - remember                 
+                    - were trembling
+                    - was 
+                    - helped
+                    - are working
+                    - focuses
+                    - comparing
+                    - will help
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  Being public health students, we gets the chance to explore community-based healthcare in real-life settings. Last semester, we study the impact of malnutrition in rural areas and conducts awareness programs. The first time I am visiting a village for a field survey, I was unsure how to approach people, but with time, I grow confident.
+
+                  This semester, we develops an educational campaign focused on maternal health and hygiene. It involved collaboration with NGOs and health workers, and we learn how to communicate effectively with diverse groups. We hopes this initiative creates real change in the communities we serve.
+
+                questions:
+                  - question: |
+                      Being public health students, we $select$ the chance to explore community-based healthcare in real-life settings. Last semester, we $select$ the impact of malnutrition in rural areas and $select$ awareness programs. The first time I $select$ a village for a field survey, I was unsure how to approach people, but with time, I $select$ confident. <br> This semester, we are $select$ an educational campaign focused on maternal health and hygiene. It $select$ collaboration with NGOs and health workers, and we $select$ how to communicate effectively with diverse groups. We $select$ this initiative creates real change in the communities we serve.
+                    tech: corrected version
+                    ans: 
+                    -  Being public health students, we get the chance to explore community-based healthcare in real-life settings. Last semester, we studied the impact of malnutrition in rural areas and conducted awareness programs. The first time I visited a village for a field survey, I was unsure how to approach people, but with time, I grew confident. <br> This semester, we are developing an educational campaign focused on maternal health and hygiene. It involves collaboration with NGOs and health workers, and we "are learning" how to communicate effectively with diverse groups. We hope this initiative creates real change in the communities we serve.
+                    bold_ans: |
+                      Being public health students, we <span style="background:lightgreen;">get</span> the chance to explore community-based healthcare in real-life settings. Last semester, we <span style="background:lightgreen;">studied</span> the impact of malnutrition in rural areas and <span style="background:lightgreen;">conducted</span> awareness programs. The first time I <span style="background:lightgreen;">visited</span> a village for a field survey, I was unsure how to approach people, but with time, I <span style="background:lightgreen;">grew</span> confident. <br> This semester, we are <span style="background:lightgreen;">developing</span> an educational campaign focused on maternal health and hygiene. It <span style="background:lightgreen;">involves</span> collaboration with NGOs and health workers, and we <span style="background:lightgreen;">are learning</span> how to communicate effectively with diverse groups. We <span style="background:lightgreen;">hope</span> this initiative creates real change in the communities we serve.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - get 
+                    - conducted 
+                    - grew 
+                    - developing 
+                    - involves 
+                    - hope 
+                    - are learning 
+                    - visited 
+                    - studied
+                    correct_options:
+                    - get
+                    - studied                  
+                    - conducted
+                    - visited
+                    - grew
+                    - developing
+                    - involves
+                    - are learning
+                    - hope
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  Being allied health science students, we gets the opportunity to apply our classroom learning in real clinical and laboratory settings. Last semester, we study diagnostic techniques and conducts a few screening camps for lifestyle diseases. The first time I am interacting with patients, I feel nervous, but gradually I gain confidence and communication skills.
+                  
+                  This semester, we designs a project to raise awareness about preventive healthcare. It included collaboration with physiotherapists and lab technicians, and we learn to work as a team. We hopes our project will contribute to improving public health outcomes.
+                
+                questions:
+                  - question: |
+                      Being allied health science students, we $select$ the opportunity to apply our classroom learning in real clinical and laboratory settings. Last semester, we $select$ diagnostic techniques and $select$ a few screening camps for lifestyle diseases. The first time I $select$ with patients, I $select$ nervous, but gradually I $select$ confidence and communication skills. <br> This semester, we $select$ a project to raise awareness about preventive healthcare. It $select$ collaboration with physiotherapists and lab technicians, and we $select$ to work as a team. We $select$ our project will contribute to improving public health outcomes. 
+                    tech: corrected version
+                    ans: 
+                    -  Being allied health science students, we get the opportunity to apply our classroom learning in real clinical and laboratory settings. Last semester, we studied diagnostic techniques and conducted a few screening camps for lifestyle diseases. The first time I interacted with patients, I felt nervous, but gradually I gained confidence and communication skills. <br> This semester, we "are designing" a project to raise awareness about preventive healthcare. It includes collaboration with physiotherapists and lab technicians, and we "are learning" to work as a team. We hope our project will contribute to improving public health outcomes. 
+                    bold_ans: |
+                      Being allied health science students, we <span style="background:lightgreen;">get</span> the opportunity to apply our classroom learning in real clinical and laboratory settings. Last semester, we <span style="background:lightgreen;">studied</span> diagnostic techniques and <span style="background:lightgreen;">conducted</span> a few screening camps for lifestyle diseases. The first time I <span style="background:lightgreen;">interacted</span> with patients, I <span style="background:lightgreen;">felt</span> nervous, but gradually I <span style="background:lightgreen;">gained</span> confidence and communication skills. <br> This semester, we <span style="background:lightgreen;">are designing</span> a project to raise awareness about preventive healthcare. It <span style="background:lightgreen;">includes</span> collaboration with physiotherapists and lab technicians, and we <span style="background:lightgreen;">are learning</span> to work as a team. We <span style="background:lightgreen;">hope</span> our project will contribute to improving public health outcomes.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - hope 
+                    - are designing 
+                    - get 
+                    - interacted 
+                    - conducted 
+                    - studied 
+                    - gained 
+                    - felt 
+                    - are learning 
+                    - includes
+                    correct_options:
+                    - get
+                    - studied
+                    - conducted
+                    - interacted
+                    - felt
+                    - gained
+                    - are designing
+                    - includes
+                    - are learning
+                    - hope
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  As allied health students, we often works in fast-paced, multidisciplinary settings where collaboration play a key role. Last semester, we has learned the fundamentals of radiological procedures and was practicing image capturing techniques under supervision. I clearly remembers my first attempt at using an ultrasound machine—it is both challenging and fascinating.
+
+                  This semester, we develop a digital health record platform for our health informatics course. The purpose was to enhance patient data accessibility and improves clinical documentation. We were combining our technical skills and medical knowledge, and we feels proud to contribute to a real-world healthcare solution.
+                
+                questions:
+                  - question: |
+                      As allied health students, we often $select$ in fast-paced, multidisciplinary settings where collaboration $select$ a key role. Last semester, we $select$ the fundamentals of radiological procedures and $select$ practicing image capturing techniques under supervision. I clearly $select$ my first attempt at using an ultrasound machine—it $select$ both challenging and fascinating. <br> This semester, we $select$ a digital health record platform for our health informatics course. The purpose $select$ to enhance patient data accessibility and $select$ clinical documentation. We $select$ our technical skills and medical knowledge, and we $select$ proud to contribute to a real-world healthcare solution. 
+                    tech: corrected version
+                    ans: 
+                    -  As allied health students, we often work in fast-paced, multidisciplinary settings where collaboration plays a key role. Last semester, we learned the fundamentals of radiological procedures and were practicing image capturing techniques under supervision. I clearly remember my first attempt at using an ultrasound machine—it was both challenging and fascinating. <br> This semester, we "are developing" a digital health record platform for our health informatics course. The purpose is to enhance patient data accessibility and improve clinical documentation. We "are combining" our technical skills and medical knowledge, and we feel proud to contribute to a real-world healthcare solution. 
+                    bold_ans: |
+                      As allied health students, we often <span style="background:lightgreen;">work</span> in fast-paced, multidisciplinary settings where collaboration <span style="background:lightgreen;">plays</span> a key role. Last semester, we <span style="background:lightgreen;">learned</span> the fundamentals of radiological procedures and <span style="background:lightgreen;">were</span> practicing image capturing techniques under supervision. I clearly <span style="background:lightgreen;">remember</span> my first attempt at using an ultrasound machine—it <span style="background:lightgreen;">was</span> both challenging and fascinating. <br> This semester, we <span style="background:lightgreen;">are developing</span> a digital health record platform for our health informatics course. The purpose <span style="background:lightgreen;">is</span> to enhance patient data accessibility and <span style="background:lightgreen;">improve</span> clinical documentation. We <span style="background:lightgreen;">are combining</span> our technical skills and medical knowledge, and we <span style="background:lightgreen;">feel</span> proud to contribute to a real-world healthcare solution.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - was 
+                    - are combining 
+                    - feel 
+                    - are developing 
+                    - work 
+                    - plays 
+                    - is 
+                    - learned 
+                    - were 
+                    - remember 
+                    - improve
+                    correct_options:
+                    - work
+                    - plays
+                    - learned
+                    - were
+                    - remember
+                    - was
+                    - are developing
+                    - is
+                    - improve
+                    - are combining
+                    - feel
+
+  -
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. The clinic will upgrade $select$ computer information systems next month.                
+                  ans:
+                  - The clinic will upgrade their computer information systems next month.
+                  bold_ans:
+                  - The clinic will upgrade <span style="background:lightgreen;">their</span> computer information systems next month.</b>
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - there
+                  - their
+                  - they're  
+                               
+                - question: 2. The meeting will begin $select$ fifteen minutes.                
+                  ans:
+                  - The meeting will begin in fifteen minutes.
+                  bold_ans:
+                  - The meeting will begin <span style="background:lightgreen;">in</span> fifteen minutes.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - by
+                  - in
+                  - at  
+
+                - question: 3. I $select$ an enlightening time at the Basic life support refresher training last week.                 
+                  ans:
+                  - I had an enlightening time at the Basic life support refresher training last week.
+                  bold_ans:
+                  - I <span style="background:lightgreen;">had</span> an enlightening time at the Basic life support refresher training last week.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - have
+                  - had
+                  - am having  
+                
+                - question: 4. I have only $select$ Christmas cards to write.              
+                  ans:
+                  - I have only "a few" Christmas cards to write. 
+                  bold_ans:
+                  - I have only <span style="background:lightgreen;">a few</span> Christmas cards to write.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - less
+                  - few
+                  - a few
+
+                - question: 5. Sagar is $select$ in the library this morning.                
+                  ans:
+                  - Sagar is studying in the library this morning. 
+                  bold_ans:
+                  - Sagar is <span style="background:lightgreen;">studying</span> in the library this morning. 
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - study
+                  - studying
+                  - studies  
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. Each nurse should update $select$ patient records after every shift.               
+                  ans:
+                  - Each nurse should update their patient records after every shift.
+                  bold_ans:
+                  - The engineer <span style="background:lightgreen;">their</span> patient records after every shift.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - her
+                  - his 
+                  - their
+                               
+                - question: 2. The patient said $select$ welcome after we thanked her.               
+                  ans:
+                  - The patient said you're welcome after we thanked her.
+                  bold_ans:
+                  - The patient said <span style="background:lightgreen;">you're</span> welcome after we thanked her.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - your
+                  - you're
+                  - yours
+
+                - question: 3. We conducted the training session $select$ the conference room.                 
+                  ans:
+                  - We conducted the training session in the conference room.
+                  bold_ans:
+                  - We conducted the training session <span style="background:lightgreen;">in</span> the conference room.   
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - at
+                  - in
+                  - "on" 
+                
+                - question: 4. $select$ going to demonstrate the new infusion pump.            
+                  ans:
+                  -  They're going to demonstrate the new infusion pump. 
+                  bold_ans:
+                  - <span style="background:lightgreen;">They're</span> going to demonstrate the new infusion pump. 
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - There
+                  - Their
+                  - They're
+
+                - question: 5. The doctor asked the intern to check $select$ temperature regularly.                
+                  ans:
+                  - The doctor asked the intern to check its temperature regularly.
+                  bold_ans:
+                  - The doctor asked the intern to check <span style="background:lightgreen;">its</span> temperature regularly.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - it's
+                  - its
+                  - its
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. The physiotherapy team will conduct $select$ session at 4 PM.              
+                  ans:
+                  - The physiotherapy team will conduct their session at 4 PM.
+                  bold_ans:
+                  - The physiotherapy team will conduct <span style="background:lightgreen;">their</span> session at 4 PM.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - their
+                  - its
+                  - it's
+                               
+                - question: 2. The lab technician submitted $select$ blood test results yesterday.                
+                  ans:
+                  - The lab technician submitted their blood test results yesterday.
+                  bold_ans:
+                  - The lab technician submitted <span style="background:lightgreen;">their</span> blood test results yesterday.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - their
+                  - his
+                  - her
+
+                - question: 3. I attended a seminar $select$ mental health awareness last weekend.                
+                  ans:
+                  - I attended a seminar on mental health awareness last weekend.
+                  bold_ans:
+                  - I attended a seminar <span style="background:lightgreen;">on</span> mental health awareness last weekend.   
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - "on"
+                  - in
+                  - at  
+                
+                - question: 4. The pharmacy will restock $select$ essential medicines tomorrow.            
+                  ans:
+                  - The pharmacy will restock their essential medicines tomorrow.
+                  bold_ans:
+                  - The pharmacy will restock <span style="background:lightgreen;">their</span> essential medicines tomorrow. 
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - their
+                  - there
+                  - they're
+
+                - question: 5. Our group is presenting $select$ project on diabetes management this Friday.                
+                  ans:
+                  - Our group is presenting a project on diabetes management this Friday.
+                  bold_ans:
+                  - Our group is presenting <span style="background:lightgreen;">a</span> project on diabetes management this Friday.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - a
+                  - an
+                  - the
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. The midwife will join $select$ antenatal care meeting shortly.               
+                  ans:
+                  - The midwife will join the antenatal care meeting shortly.
+                  bold_ans:
+                  - The midwife will join <span style="background:lightgreen;">the</span> antenatal care meeting shortly.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - the
+                  - a
+                  - an
+                               
+                - question: 2. We had $select$ training in wound dressing techniques yesterday.               
+                  ans:
+                  - We had hands-on training in wound dressing techniques yesterday.
+                  bold_ans:
+                  - We had <span style="background:lightgreen;">hands-on</span> training in wound dressing techniques yesterday.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - hands-on
+                  - hand-on
+                  - hands of
+
+                - question: 3. I have $select$ clinical skills exam scheduled for next Monday.                
+                  ans:
+                  - I have a clinical skills exam scheduled for next Monday.
+                  bold_ans:
+                  - I have <span style="background:lightgreen;">a</span> clinical skills exam scheduled for next Monday.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - a
+                  - an
+                  - the
+                
+                - question: 4. The hospital will launch $select$ vaccination drive next week.            
+                  ans:
+                  - The hospital will launch it's vaccination drive next week.
+                  bold_ans:
+                  - The hospital will launch <span style="background:lightgreen;">it's</span> vaccination drive next week.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - its
+                  - it's
+                  - their
+
+                - question: 5. She is preparing discharge summaries $select$ the records department.               
+                  ans:
+                  - She is preparing discharge summaries in the records department.
+                  bold_ans:
+                  - She is preparing discharge summaries <span style="background:lightgreen;">in</span> the records department.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - in
+                  - "on"
+                  - at
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. We are participating $select$ a health camp in the nearby village this weekend.              
+                  ans:
+                  - We are participating in a health camp in the nearby village this weekend.
+                  bold_ans:
+                  - We are participating <span style="background:lightgreen;">in</span> a health camp in the nearby village this weekend.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - in
+                  - at
+                  - "on"
+                               
+                - question: 2. The surgeon completed $select$ successful procedures this morning.                
+                  ans:
+                  - The surgeon completed three successful procedures this morning.
+                  bold_ans:
+                  - The surgeon completed <span style="background:lightgreen;">three</span> successful procedures this morning.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - three
+                  - third
+                  - thrice
+
+                - question: 3. I had $select$ opportunity to observe a live laparoscopic surgery last month.               
+                  ans:
+                  - I had the opportunity to observe a live laparoscopic surgery last month.
+                  bold_ans:
+                  - I had <span style="background:lightgreen;">the</span> opportunity to observe a live laparoscopic surgery last month. 
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - the
+                  - a
+                  - an
+                
+                - question: 4. The students will attend $select$ CPR drill after lunch.           
+                  ans:
+                  - The students will attend a CPR drill after lunch.
+                  bold_ans:
+                  - The students will attend <span style="background:lightgreen;">a</span> CPR drill after lunch.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - a
+                  - an
+                  - the
+
+                - question: 5. The intern is shadowing the resident doctor $select$ the ICU today.               
+                  ans:
+                  - The intern is shadowing the resident doctor in the ICU today.
+                  bold_ans:
+                  - The intern is shadowing the resident doctor <span style="background:lightgreen;">in</span> the ICU today.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - in
+                  - at
+                  - "on"
+                    
+  -
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ the surgery was scheduled for last night, it took longer $select$ expected $select$ get the patient in condition to do so. $select$ , the team managed $select$ work $select$ the issues that arose $select$ successfully began the complicated process. We have completed the surgery, $select$ we need another hour $select$ the family to be able to see the patient. We appreciate everyone's patience $select$ the time comes.
+                ans: 
+                - Although the surgery was scheduled for last night, it took longer than expected to get the patient in condition to do so. However , the team managed to work through the issues that arose and successfully began the complicated process. We have completed the surgery, but we need another hour for the family to be able to see the patient. We appreciate everyone's patience till the time comes.
+                bold_ans: 
+                - <span style="background:lightgreen;">Although</span> the surgery was scheduled for last night, it took longer <span style="background:lightgreen;">than</span> expected <span style="background:lightgreen;">to</span>  get the patient in condition to do so. <span style="background:lightgreen;">However</span>, the team managed <span style="background:lightgreen;">to</span> work <span style="background:lightgreen;">through</span> the issues that arose <span style="background:lightgreen;">and</span> successfully began the complicated process. We have completed the surgery, <span style="background:lightgreen;">but</span> we need another hour <span style="background:lightgreen;">for</span> the family to be able to see the patient. We appreciate everyone's patience<span style="background:lightgreen;">till</span> the time comes.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - However
+                - Although
+                - through
+                - to 
+                - than 
+                - till
+                - but 
+                - and
+                - for
+                correct_options:
+                - Although
+                - than
+                - to 
+                - However
+                - to
+                - through
+                - and
+                - but 
+                - for
+                - till
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   Even $select$ the ambulance was called on time, the heavy traffic $select$ the main road caused an unexpected delay $select$ reaching the emergency department. $select$ the situation was tense, the trauma team was fully prepared and began treatment immediately $select$ arrival. We managed to stabilize the patient $select$ the golden hour, $select$ we still need to monitor him closely $select$ the next few hours. $select$ we continue to assess his condition, we ask the family to remain calm and wait in the consultation area $select$ a medical attendant. And if there are any changes, they will be informed immediately.
+                ans: 
+                - Even though the ambulance was called on time, the heavy traffic on the main road caused an unexpected delay in reaching the emergency department. Although the situation was tense, the trauma team was fully prepared and began treatment immediately upon arrival. We managed to stabilize the patient within the golden hour, but we still need to monitor him closely for the next few hours. While we continue to assess his condition, we ask the family to remain calm and wait in the consultation area with a medical attendant. And if there are any changes, they will be informed immediately.
+                bold_ans: 
+                - Even <span style="background:lightgreen;">though</span> the ambulance was called on time, the heavy traffic <span style="background:lightgreen;">on</span> the main road caused an unexpected delay <span style="background:lightgreen;">in</span> reaching the emergency department. <span style="background:lightgreen;">Although</span> the situation was tense, the trauma team was fully prepared and began treatment immediately <span style="background:lightgreen;">upon</span> arrival. We managed to stabilize the patient <span style="background:lightgreen;">within</span> the golden hour, <span style="background:lightgreen;">but</span> we still need to monitor him closely <span style="background:lightgreen;">for</span> the next few hours. <span style="background:lightgreen;">While</span> we continue to assess his condition, we ask the family to remain calm and wait in the consultation area <span style="background:lightgreen;">with</span> a medical attendant. And if there are any changes, they will be informed immediately.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - in
+                - though
+                - "on" 
+                - with
+                - but
+                - within
+                - upon
+                - While
+                - Although
+                - for
+                correct_options:
+                - though
+                - "on"
+                - in
+                - Although 
+                - upon
+                - within
+                - but
+                - for
+                - While
+                - with
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ the vaccination drive was planned $select$ the morning, $select$ delay in cold storage delivery pushed the start time to early afternoon. $select$ the schedule was disrupted, the healthcare workers remained organized and vaccinated over 200 people $select$ the end $select$ the day. $select$ the initial round is now complete, we are preparing $select$ the follow-up doses, which will take place next month. We thank the community $select$ their cooperation $select$ the process, $select$ we look forward to continued support.
+                ans: 
+                - While the vaccination drive was planned for the morning, the delay in cold storage delivery pushed the start time to early afternoon. "Even though" the schedule was disrupted, the healthcare workers remained organized and vaccinated over 200 people by the end of the day. Since the initial round is now complete, We are preparing "ahead of" the follow-up doses, which will take place next month. We thank the community for their cooperation throughout the process, and we look forward to continued support.
+                bold_ans: 
+                - <span style="background:lightgreen;">While</span> the vaccination drive was planned <span style="background:lightgreen;">for</span> the morning, <span style="background:lightgreen;">the</span> delay in cold storage delivery pushed the start time to early afternoon. <span style="background:lightgreen;">Even though</span> the schedule was disrupted, the healthcare workers remained organized and vaccinated over 200 people <span style="background:lightgreen;">by</span> the end <span style="background:lightgreen;">of</span> the day. <span style="background:lightgreen;">Since</span> the initial round is now complete, we are preparing <span style="background:lightgreen;">ahead of</span> the follow-up doses, which will take place next month. We thank the community <span style="background:lightgreen;">for</span> their cooperation <span style="background:lightgreen;">throughout</span> the process, <span style="background:lightgreen;">and</span> we look forward to continued support.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - and
+                - Even though
+                - throughout
+                - Since
+                - ahead of
+                - of
+                - the
+                - by
+                - for
+                - While 
+                correct_options:
+                - While
+                - for
+                - the
+                - Even though 
+                - by 
+                - of
+                - Since
+                - ahead of
+                - for
+                - throughout
+                - and
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ the patient was admitted $select$ severe dehydration, we had to begin IV fluid therapy $select$ running other tests. $select$ the lab results took longer than expected $select$ system maintenance, we managed to initiate the required treatment $select$ symptoms. $select$ the patient is responding well, further evaluation will be done $select$ the electrolyte balance is restored. We appreciate the family’s understanding $select$ this time, $select$ we remain committed to transparent communication.
+                ans: 
+                - Because the patient was admitted with severe dehydration, we had to begin IV fluid therapy "prior to" running other tests. Though the lab results took longer than expected "due to" system maintenance, we managed to initiate the required treatment "based on" symptoms. "Now that" the patient is responding well, further evaluation will be done after the electrolyte balance is restored. We appreciate the family’s understanding during this time, and we remain committed to transparent communication.
+                bold_ans: 
+                - <span style="background:lightgreen;">Because</span> the patient was admitted <span style="background:lightgreen;">with</span> severe dehydration, we had to begin IV fluid therapy <span style="background:lightgreen;">prior to</span> running other tests. <span style="background:lightgreen;">Though</span> the lab results took longer than expected <span style="background:lightgreen;">due to</span> system maintenance, we managed to initiate the required treatment <span style="background:lightgreen;">based on</span> symptoms. <span style="background:lightgreen;">Now that</span> the patient is responding well, further evaluation will be done <span style="background:lightgreen;">after</span> the electrolyte balance is restored. We appreciate the family’s understanding <span style="background:lightgreen;">during</span> this time, <span style="background:lightgreen;">and</span> we remain committed to transparent communication.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - Now that
+                - Though
+                - with
+                - during
+                - Because
+                - after
+                - based on
+                - and
+                - prior to
+                - due to 
+                correct_options:
+                - Because
+                - with
+                - prior to
+                - Though 
+                - due to 
+                - based on
+                - Now that
+                - after
+                - during
+                - and
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ an unexpected change in the patient’s condition, we had to delay the diagnostic scan $select$ vital signs were stabilized. $select$ , the nursing team responded promptly $select$ providing continuous care $select$ the critical phase. $select$ the patient’s status improved, the scan was completed, $select$ the required treatment was started. $select$ the moment, the patient remains $select$ observation $select$ the next 24 hours.
+                ans: 
+                - '"Due to" an unexpected change in the patient’s condition, we had to delay the diagnostic scan until vital signs were stabilized. However , the nursing team responded promptly by providing continuous care throughout the critical phase. Once the patient’s status improved, the scan was completed, and the required treatment was started. At the moment, the patient remains under observation for the next 24 hours.'
+                bold_ans: 
+                - <span style="background:lightgreen;">Due to</span> an unexpected change in the patient’s condition, we had to delay the diagnostic scan <span style="background:lightgreen;">until</span> vital signs were stabilized. <span style="background:lightgreen;">However</span> , the nursing team responded promptly <span style="background:lightgreen;">by</span> providing continuous care <span style="background:lightgreen;">throughout</span> the critical phase. <span style="background:lightgreen;">Once</span> the patient’s status improved, the scan was completed, <span style="background:lightgreen;">and</span> the required treatment was started. <span style="background:lightgreen;">At</span> the moment, the patient remains <span style="background:lightgreen;">under</span> observation <span style="background:lightgreen;">for</span> the next 24 hours.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - and
+                - by
+                - until
+                - under
+                - Due to
+                - At
+                - Once
+                - for
+                - However
+                - throughout
+                correct_options:
+                - Due to
+                - until
+                - However
+                - by 
+                - throughout
+                - Once
+                - and
+                - At
+                - under
+                - for
+
+
+  -
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: hfasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. The chairperson will $select$ new students to the subcommittee.
+                  ans:
+                  - The chairperson will appoint new students to the subcommittee.
+                  bold_ans:
+                  - The chairperson will <span style="background:lightgreen;">appoint</span> new students to the subcommittee.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - appoint
+                    - disappoint
+                    - dismiss
+                    - discharged
+
+                - question: 2. The critics had to admit that the new drug's $select$ was superb.
+                  ans:
+                  - The critics had to admit that the new drug's performance was superb.
+                  bold_ans:
+                  - The critics had to admit that the new drug's <span style="background:lightgreen;">performance</span> was superb.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - prose
+                    - performance
+                    - protocol
+                    - proof
+
+                - question: 3. Peter says he can't $select$ the invitation to the online class.
+                  ans:
+                  - Peter says he can't accept the invitation to the online class.
+                  bold_ans:
+                  - Peter says he can't <span style="background:lightgreen;">accept</span> the invitation to the online class.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - except
+                    - across
+                    - accept
+                    - access
+
+                - question: 4. The heavy rain resulted in $select$ damage to the ground floor in the Central hospital.
+                  ans:
+                  - The heavy rain resulted in extensive damage to the ground floor in the Central hospital.
+                  bold_ans:
+                  - The heavy rain resulted in <span style="background:lightgreen;">extensive</span> damage to the ground floor in the Central hospital.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - extend
+                    - extended
+                    - extensive
+                    - extension
+
+                - question: 5. The college bus $select$ arrives late during bad weather.
+                  ans:
+                  - The college bus always arrives late during bad weather.
+                  bold_ans:
+                  - The college bus <span style="background:lightgreen;">always</span> arrives late during bad weather.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - every week
+                    - later
+                    - always
+                    - yesterday
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: hfasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. The nurse will $select$ the patient's vital signs every hour.
+                  ans:
+                  - The nurse will check the patient's vital signs every hour.
+                  bold_ans:
+                  - The nurse will <span style="background:lightgreen;">check</span> the patient's vital signs every hour.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - took
+                    - check
+                    - charge
+                    - take
+
+                - question: 2. The surgeon decided to $select$ the procedure after reviewing the scans.
+                  ans:
+                  - The surgeon decided to perform the procedure after reviewing the scans.
+                  bold_ans:
+                  - The surgeon decided to <span style="background:lightgreen;">perform</span> the procedure after reviewing the scans.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - preview 
+                    - do
+                    - prevent
+                    - perform
+
+                - question: 3. The patient was advised to $select$ the medication twice daily.
+                  ans:
+                  - The patient was advised to take the medication twice daily.
+                  bold_ans:
+                  - The patient was advised to <span style="background:lightgreen;">take</span> the medication twice daily. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - take
+                    - fetch
+                    - choose
+                    - accept
+
+                - question: 4. The new treatment method has shown $select$ results in recent trials.
+                  ans:
+                  - The new treatment method has shown promising results in recent trials.
+                  bold_ans:
+                  - The new treatment method has shown <span style="background:lightgreen;">promising</span> results in recent trials.   
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - pressurising
+                    - precious
+                    - promising
+                    - pressing
+
+                - question: 5. The doctor asked the intern to $select$ the lab reports before rounds.
+                  ans:
+                  - The doctor asked the intern to review the lab reports before rounds.
+                  bold_ans:
+                  - The doctor asked the intern to <span style="background:lightgreen;">review</span> the lab reports before rounds. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - review
+                    - remove
+                    - renew 
+                    - rescue
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: hfasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. The health campaign aims to $select$ awareness about hygiene.
+                  ans:
+                  - The health campaign aims to raise awareness about hygiene.
+                  bold_ans:
+                  - The health campaign aims to <span style="background:lightgreen;">raise</span> awareness about hygiene.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - rise
+                    - race
+                    - raise
+                    - reach
+
+                - question: 2. The X-ray showed an $select$ in the patient’s right lung.
+                  ans:
+                  - The X-ray showed an abnormality in the patient’s right lung.
+                  bold_ans:
+                  - The X-ray showed an <span style="background:lightgreen;">abnormality</span> in the patient’s right lung.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - ability
+                    - activity
+                    - arrangement
+                    - abnormality
+
+                - question: 3. The pharmacist will $select$ the correct dosage to the patient.
+                  ans:
+                  - The pharmacist will explain the correct dosage to the patient.
+                  bold_ans:
+                  - The pharmacist will <span style="background:lightgreen;">explain</span> the correct dosage to the patient.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - explain
+                    - explore
+                    - express
+                    - expect
+
+                - question: 4. The staff conducted a fire drill to $select$ everyone for emergencies.
+                  ans:
+                  - The staff conducted a fire drill to prepare everyone for emergencies.
+                  bold_ans:
+                  - The staff conducted a fire drill to <span style="background:lightgreen;">prepare</span> everyone for emergencies. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - propose
+                    - praise
+                    - prepare
+                    - present
+
+                - question: 5. The paramedic was quick to $select$ first aid to the injured man.
+                  ans:
+                  - The paramedic was quick to administer first aid to the injured man.
+                  bold_ans:
+                  - The paramedic was quick to <span style="background:lightgreen;">administer</span> first aid to the injured man.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - advertise
+                    - admit
+                    - advance
+                    - administer
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: hfasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. The child was $select$ with a common viral infection.
+                  ans:
+                  - The child was diagnosed with a common viral infection.
+                  bold_ans:
+                  - The child was <span style="background:lightgreen;">diagnosed</span> with a common viral infection.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - designed
+                    - treated
+                    - diagnosed
+                    - given
+
+                - question: 2. The patient was asked to remain $select$ for 12 hours before surgery.
+                  ans:
+                  - The patient was asked to remain fasting for 12 hours before surgery.
+                  bold_ans:
+                  - The patient was asked to remain <span style="background:lightgreen;">fasting</span> for 12 hours before surgery.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - fast
+                    - follow up
+                    - fasting
+                    - advice
+
+                - question: 3. The hospital plans to $select$ more nurses during the flu season.
+                  ans:
+                  - The hospital plans to recruit more nurses during the flu season.
+                  bold_ans:
+                  - The hospital plans to <span style="background:lightgreen;">recruit</span> more nurses during the flu season. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - get
+                    - recruit
+                    - revise
+                    - try
+
+                - question: 4. The seminar helped us understand the $select$ of palliative care.
+                  ans:
+                  - The seminar helped us understand the importance of palliative care.
+                  bold_ans:
+                  - The seminar helped us understand the <span style="background:lightgreen;">importance</span> of palliative care. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - type
+                    - important
+                    - trial
+                    - importance
+
+                - question: 5. She was advised to $select$ her physical activity after the operation.
+                  ans:
+                  - She was advised to limit her physical activity after the operation.
+                  bold_ans:
+                  - She was advised to <span style="background:lightgreen;">limit</span> her physical activity after the operation.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - not lift
+                    - take care
+                    - limit
+                    - rest
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: hfasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. The blood sample was sent to the lab for further $select$ .
+                  ans:
+                  - The blood sample was sent to the lab for further analysis .
+                  bold_ans:
+                  - The blood sample was sent to the lab for further <span style="background:lightgreen;">analysis</span> .
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - alliance
+                    - report
+                    - analysis
+                    - treatment
+
+                - question: 2. The student nurse forgot to $select$ the patient’s temperature.
+                  ans:
+                  - The student nurse forgot to record the patient’s temperature.
+                  bold_ans:
+                  - The student nurse forgot to <span style="background:lightgreen;">record</span> the patient’s temperature.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - listen
+                    - record
+                    - type
+                    - remember
+
+                - question: 3. The team of doctors worked together to $select$ the surgery.
+                  ans:
+                  - The team of doctors worked together to complete the surgery.
+                  bold_ans:
+                  - The team of doctors worked together to <span style="background:lightgreen;">complete</span> the surgery. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - compete
+                    - analyse
+                    - over
+                    - complete
+
+                - question: 4. The patient complained of severe pain in the $select$ abdomen.
+                  ans:
+                  - The patient complained of severe pain in the lower abdomen.
+                  bold_ans:
+                  - The patient complained of severe pain in the <span style="background:lightgreen;">lower</span> abdomen.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - low
+                    - lower
+                    - below the
+                    - inside
+
+                - question: 5. The nurse asked the family to wait in the $select$ area.
+                  ans:
+                  - The nurse asked the family to wait in the waiting area.
+                  bold_ans:
+                  - The nurse asked the family to wait in the <span style="background:lightgreen;">waiting</span> area. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - inside
+                    - await
+                    - waiting
+                    - room
+    
+
+  -
+    - title: Vocabulary
+      subtitle: 2. Healthcare Concepts - A Day in the Hospital
+      type: q_ans_drop_down
+      uniq_id: hfasrw6
+      score_weightage: 10
+      score_obtained: ''
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks          
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/Hospital_scene.jpg
+              questions:
+                - question: |
+                     Today, as a healthcare student, I had the privilege of shadowing the medical team at a busy hospital. The day started with rounds, where the doctors discussed patients' cases and reviewed their $select$ . It was fascinating to witness the collaboration and the importance of precise medical $select$ . <br> One of the patients I observed had a severe infection caused by a rare $select$ . This case was of particular interest to the team, and they discussed the treatment plan at length. The patient required both $select$ imaging and $select$ to determine the extent of the infection and the likely $select$ . <br> Later in the day, I observed a surgery where the patient was placed under general $select$ . The team of surgeons and nurses worked together with great precision. The importance of sterile technique and safety protocols in the operating room was evident. <br> During the afternoon, I had the opportunity to witness $select$ technicians drawing blood for diagnostic tests. This process, known as $select$, is a fundamental step in the healthcare system, allowing for accurate diagnosis. <br> As I completed my day at the hospital, I couldn't help but reflect on the healthcare system's role and dedication to $select$ and managing various conditions, from individual cases to $select$ control. The application of medical terminology and the collaboration between healthcare professionals are essential aspects of providing quality patient care.
+                  ans:
+                  -  Today, as a healthcare student, I had the privilege of shadowing the medical team at a busy hospital. The day started with rounds, where the doctors discussed patients' cases and reviewed their Electrocardiogram(ECG) . It was fascinating to witness the collaboration and the importance of precise medical Diagnosis . <br> One of the patients I observed had a severe infection caused by a rare Pathogen . This case was of particular interest to the team, and they discussed the treatment plan at length. The patient required both Radiology imaging and Prognosis to determine the extent of the infection and the likely Anesthesia . <br> Later in the day, I observed a surgery where the patient was placed under general Anesthesia . The team of surgeons and nurses worked together with great precision. The importance of sterile technique and safety protocols in the operating room was evident. <br> During the afternoon, I had the opportunity to witness Phlebotomy technicians drawing blood for diagnostic tests. This process, known as Hematology, is a fundamental step in the healthcare system, allowing for accurate diagnosis. <br> As I completed my day at the hospital, I couldn't help but reflect on the healthcare system's role and dedication to Triage and managing various conditions, from individual cases to Epidemic control. The application of medical terminology and the collaboration between healthcare professionals are essential aspects of providing quality patient care.
+                  bold_ans: |
+                     Today, as a healthcare student, I had the privilege of shadowing the medical team at a busy hospital. The day started with rounds, where the doctors discussed patients' cases and reviewed their <span style="background:lightgreen;">Electrocardiogram(ECG)</span> . It was fascinating to witness the collaboration and the importance of precise medical <span style="background:lightgreen;">Diagnosis</span> <br>One of the patients I observed had a severe infection caused by a rare <span style="background:lightgreen;">Pathogen</span> . This case was of particular interest to the team, and they discussed the treatment plan at length. The patient required both <span style="background:lightgreen;">Radiology</span> imaging and <span style="background:lightgreen;">Prognosis</span> to determine the extent of the infection and the likely <span style="background:lightgreen;">Anesthesia</span> .<br>Later in the day, I observed a surgery where the patient was placed under general <span style="background:lightgreen;">Anesthesia</span> . The team of surgeons and nurses worked together with great precision. The importance of sterile technique and safety protocols in the operating room was evident.<br>During the afternoon, I had the opportunity to witness <span style="background:lightgreen;">Phlebotomy</span> technicians drawing blood for diagnostic tests. This process, known as <span style="background:lightgreen;">Hematology</span>, is a fundamental step in the healthcare system, allowing for accurate diagnosis.<br>As I completed my day at the hospital, I couldn't help but reflect on the healthcare system's role and dedication to <span style="background:lightgreen;">Triage</span> and managing various conditions, from individual cases to <span style="background:lightgreen;">Epidemic</span> control. The application of medical terminology and the collaboration between healthcare professionals are essential aspects of providing quality patient care.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - Electrocardiogram(ECG) 
+                  - Pathogen 
+                  - Radiology 
+                  - Prognosis 
+                  - Anesthesia 
+                  - Epidemic 
+                  - Phlebotomy 
+                  - Diagnosis 
+                  - Hematology
+                  - Triage
+                  correct_options:
+                  - Electrocardiogram(ECG)
+                  - Diagnosis
+                  - Pathogen
+                  - Radiology
+                  - Prognosis
+                  - Anesthesia
+                  - Anesthesia
+                  - Phlebotomy
+                  - Hematology
+                  - Triage
+                  - Epidemic
+    - title: Vocabulary
+      subtitle: 2. Healthcare Concepts - A Day in the Emergency Department
+      type: q_ans_drop_down
+      uniq_id: hfasrw6
+      score_weightage: 10
+      score_obtained: ''
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks          
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/A_Day_in_the_Emergency_Department_v2.jpeg
+              questions:
+                - question: |
+                     Today, I observed the fast-paced work in the $select$ department. The day began with the arrival of a patient brought in by $select$ following a road accident. <br> The nurses immediately checked the patient’s $select$ , including heart rate and blood pressure. Based on urgency, the patient was prioritized using $select$ . <br> The attending doctor’s first goal was to $select$ the patient and maintain their $select$ . Supplemental $select$ was administered to support breathing. <br> When the patient went into cardiac arrest, a $select$ was used to restore rhythm. The team initiated $select$ measures with precision. <br> The case involved severe $select$ , and observing the response gave me a deep appreciation for teamwork under pressure.        
+                  ans:
+                  -  Today, I observed the fast-paced work in the Emergency department. The day began with the arrival of a patient brought in by Paramedics following a road accident. <br> The nurses immediately checked the patient’s "Vital Signs" , including heart rate and blood pressure. Based on urgency, the patient was prioritized using Triage . <br> The attending doctor’s first goal was to Stabilize the patient and maintain their Consciousness . Supplemental Oxygen was administered to support breathing. <br> When the patient went into cardiac arrest, a Defibrillator was used to restore rhythm. The team initiated Resuscitation measures with precision. <br> The case involved severe Trauma , and observing the response gave me a deep appreciation for teamwork under pressure.
+                  bold_ans: |
+                     Today, I observed the fast-paced work in the <span style="background:lightgreen;">Emergency</span> department. The day began with the arrival of a patient brought in by <span style="background:lightgreen;">Paramedics</span> following a road accident. <br> The nurses immediately checked the patient’s <span style="background:lightgreen;">Vital Signs</span> , including heart rate and blood pressure. Based on urgency, the patient was prioritized using <span style="background:lightgreen;">Triage</span> . <br> The attending doctor’s first goal was to <span style="background:lightgreen;">Stabilize</span> the patient and maintain their <span style="background:lightgreen;">Consciousness</span> . Supplemental <span style="background:lightgreen;">Oxygen</span> was administered to support breathing. <br> When the patient went into cardiac arrest, a <span style="background:lightgreen;">Defibrillator</span> was used to restore rhythm. The team initiated <span style="background:lightgreen;">Resuscitation</span> measures with precision. <br> The case involved severe <span style="background:lightgreen;">Trauma</span> , and observing the response gave me a deep appreciation for teamwork under pressure.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - Paramedics 
+                  - Vital Signs 
+                  - Emergency 
+                  - Trauma 
+                  - Oxygen 
+                  - Triage  
+                  - Stabilize 
+                  - Consciousness 
+                  - Resuscitation 
+                  - Defibrillator
+                  correct_options:
+                  - Emergency
+                  - Paramedics
+                  - Vital Signs
+                  - Triage
+                  - Stabilize
+                  - Consciousness
+                  - Oxygen
+                  - Defibrillator
+                  - Resuscitation
+                  - Trauma
+    - title: Vocabulary
+      subtitle: 2. Healthcare Concepts - Clinical Lab Rotation 
+      type: q_ans_drop_down
+      uniq_id: hfasrw6
+      score_weightage: 10
+      score_obtained: ''
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks          
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/Clinical_Lab_Rotation_v3.jpeg 
+              questions:
+                - question: |
+                     During my lab rotation, I learned how important it is to handle each $select$ with care. Wearing gloves and a $select$ was mandatory. <br> We prepared blood samples to analyze $select$ levels and count $select$ , which play a role in clotting. <br> Using a $select$ , we separated components of blood to assess overall health. I also observed a $select$ test to check for kidney disorders. <br> In microbiology, samples were placed in $select$ to identify bacterial growth. We examined slides under a $select$ to identify abnormalities. <br> Avoiding $select$ was a key part of the training, especially in sensitive tests. Finally, we discussed how the role of $select$ helps determine disease causes.
+                  ans:
+                  -  During my lab rotation, I learned how important it is to handle each Specimen with care. Wearing gloves and a "Lab Coat" was mandatory. <br> We prepared blood samples to analyze Hematocrit levels and count Platelets , which play a role in clotting. <br> Using a Centrifuge , we separated components of blood to assess overall health. I also observed a Urinalysis test to check for kidney disorders. <br> In microbiology, samples were placed in Culture to identify bacterial growth. We examined slides under a Microscope to identify abnormalities. <br> Avoiding Contamination was a key part of the training, especially in sensitive tests. Finally, we discussed how the role of Pathology helps determine disease causes.
+                  bold_ans: |
+                     During my lab rotation, I learned how important it is to handle each <span style="background:lightgreen;">Specimen</span> with care. Wearing gloves and a <span style="background:lightgreen;">Lab Coat</span> was mandatory. <br> We prepared blood samples to analyze <span style="background:lightgreen;">Hematocrit</span> levels and count <span style="background:lightgreen;">Platelets</span> , which play a role in clotting. <br> Using a <span style="background:lightgreen;">Centrifuge</span> , we separated components of blood to assess overall health. I also observed a <span style="background:lightgreen;">Urinalysis</span> test to check for kidney disorders. <br> In microbiology, samples were placed in <span style="background:lightgreen;">Culture</span> to identify bacterial growth. We examined slides under a <span style="background:lightgreen;">Microscope</span> to identify abnormalities. <br> Avoiding <span style="background:lightgreen;">Contamination</span> was a key part of the training, especially in sensitive tests. Finally, we discussed how the role of <span style="background:lightgreen;">Pathology</span> helps determine disease causes.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - Microscope 
+                  - Centrifuge 
+                  - Lab Coat 
+                  - Platelets 
+                  - Urinalysis 
+                  - Pathology 
+                  - Hematocrit 
+                  - Contamination 
+                  - Culture 
+                  - Specimen
+                  correct_options:
+                  - Specimen
+                  - Lab Coat
+                  - Hematocrit 
+                  - Platelets
+                  - Centrifuge
+                  - Urinalysis
+                  - Culture
+                  - Microscope
+                  - Contamination
+                  - Pathology
+    - title: Vocabulary
+      subtitle: 2. Healthcare Concepts - Nursing Fundamentals 
+      type: q_ans_drop_down
+      uniq_id: hfasrw6
+      score_weightage: 10
+      score_obtained: ''
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks          
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/Nursing_Fundamentals_v4.jpeg
+              questions:
+                - question: |
+                     Today’s nursing class focused on basic patient care. We began by learning about personal $select$ , an essential part of infection control. <br> Maintaining $select$ is vital to prevent complications like $select$ in bedridden patients. Proper repositioning techniques were demonstrated. <br> We practiced updating the $select$ , making accurate notes under $select$ . Administering $select$ required triple-checking doses. <br> Effective $select$ with patients and families was emphasized, along with obtaining informed $select$ . <br> We also learned how $select$ and nutrition play a role in recovery. Our instructor discussed the importance of upholding professional $select$ in all situations.
+                  ans:
+                  -  Today’s nursing class focused on basic patient care. We began by learning about personal Hygiene , an essential part of infection control. <br> Maintaining Mobility is vital to prevent complications like Bedsores in bedridden patients. Proper repositioning techniques were demonstrated. <br> We practiced updating the "Patient Chart" , making accurate notes under Observation . Administering Medication required triple-checking doses. <br> Effective Communication with patients and families was emphasized, along with obtaining informed Consent . <br> We also learned how Hydration and nutrition play a role in recovery. Our instructor discussed the importance of upholding professional Ethics in all situations.
+                  bold_ans: |
+                     Today’s nursing class focused on basic patient care. We began by learning about personal <span style="background:lightgreen;">Hygiene</span> , an essential part of infection control. <br> Maintaining <span style="background:lightgreen;">Mobility</span> is vital to prevent complications like <span style="background:lightgreen;">Bedsores</span> in bedridden patients. Proper repositioning techniques were demonstrated. <br> We practiced updating the <span style="background:lightgreen;">Patient Chart</span> , making accurate notes under <span style="background:lightgreen;">Observation</span> . Administering <span style="background:lightgreen;">Medication</span> required triple-checking doses. <br> Effective <span style="background:lightgreen;">Communication</span> with patients and families was emphasized, along with obtaining informed <span style="background:lightgreen;">Consent</span> . <br> We also learned how <span style="background:lightgreen;">Hydration</span> and nutrition play a role in recovery. Our instructor discussed the importance of upholding professional <span style="background:lightgreen;">Ethics</span> in all situations.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - Mobility 
+                  - Bedsores 
+                  - Ethics 
+                  - Medication  
+                  - Patient Chart 
+                  - Communication  
+                  - Consent 
+                  - Hydration 
+                  - Observation 
+                  - Hygiene
+                  correct_options:
+                  - Hygiene
+                  - Mobility
+                  - Bedsores
+                  - Patient Chart
+                  - Observation
+                  - Medication
+                  - Communication
+                  - Consent
+                  - Hydration
+                  - Ethics
+    - title: Vocabulary
+      subtitle: 2. Healthcare Concepts - A Day in Pediatrics
+      type: q_ans_drop_down
+      uniq_id: hfasrw6
+      score_weightage: 10
+      score_obtained: ''
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks          
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/A_Day_in_Pediatrics_v5.jpeg 
+              questions:
+                - question: |
+                     I spent the day in the $select$ department, observing the unique approach needed for treating children. The $select$ was welcoming and reassuring. <br> We tracked the child’s development using a $select$ and reviewed their $select$ for any delays. One child was brought in with a high $select$ , prompting a careful $select$ . <br> The doctor explained how $select$ symptoms can mimic other conditions. Maintaining clear $select$ with the parent was essential throughout. <br> We reviewed the $select$ to ensure the child was up to date. The doctor stressed the role of early $select$ in lifelong health.
+                  ans:
+                  -  I spent the day in the pediatrics department, observing the unique approach needed for treating children. The pediatrician was welcoming and reassuring. <br> We tracked the child’s development using a "growth chart" and reviewed their "vaccine schedule" for any delays. One child was brought in with a high fever , prompting a careful diagnosis . <br> The doctor explained how teething symptoms can mimic other conditions. Maintaining clear communication with the parent was essential throughout. <br> We reviewed the immunization to ensure the child was up to date. The doctor stressed the role of early nutrition in lifelong health.
+                  bold_ans: |
+                     I spent the day in the <span style="background:lightgreen;">pediatrics</span> department, observing the unique approach needed for treating children. The <span style="background:lightgreen;">pediatrician</span> was welcoming and reassuring. <br> We tracked the child’s development using a <span style="background:lightgreen;">growth chart</span> and reviewed their <span style="background:lightgreen;">vaccine schedule</span> for any delays. One child was brought in with a high <span style="background:lightgreen;">fever</span> , prompting a careful <span style="background:lightgreen;">diagnosis</span> . <br> The doctor explained how <span style="background:lightgreen;">teething</span> symptoms can mimic other conditions. Maintaining clear <span style="background:lightgreen;">communication</span> with the parent was essential throughout. <br> We reviewed the <span style="background:lightgreen;">immunization</span> to ensure the child was up to date. The doctor stressed the role of early <span style="background:lightgreen;">nutrition</span> in lifelong health.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - communication 
+                  - vaccine schedule  
+                  - growth chart 
+                  - pediatrician 
+                  - immunization 
+                  - nutrition 
+                  - pediatrics 
+                  - teething 
+                  - diagnosis 
+                  - fever
+                  correct_options:
+                  - pediatrics
+                  - pediatrician
+                  - growth chart
+                  - vaccine schedule
+                  - fever
+                  - diagnosis
+                  - teething
+                  - communication
+                  - immunization
+                  - nutrition
+
+
+
+write_qus:
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: hfasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine that you have an opportunity to visit an advanced Pharmaceutical research lab. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/Research_lab.jpg 
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about pharmaceutical research, medicines, or lab activities. The questions don’t need to be very technical—anything loosely connected to drugs, safety, or research is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about pharmaceutical research, medicines, or lab activities. The questions don’t need to be very technical—anything loosely connected to drugs, safety, or research is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about pharmaceutical research, medicines, or lab activities. The questions don’t need to be very technical—anything loosely connected to drugs, safety, or research is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: hfasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4.  Imagine that you have an opportunity to visit a Multispecialty Hospital. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/multispeciality_hospitality_v2.jpeg  
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about how a hospital works, patient care, or healthcare facilities. The questions can be broad—anything loosely related to hospitals or medical services is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about how a hospital works, patient care, or healthcare facilities. The questions can be broad—anything loosely related to hospitals or medical services is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about how a hospital works, patient care, or healthcare facilities. The questions can be broad—anything loosely related to hospitals or medical services is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: hfasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine that you have an opportunity to visit a health camp. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/health_camp_v3.jpeg
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about health awareness, community services, or activities at the camp. The questions can be simple—anything loosely connected to health or check-ups at camps is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about health awareness, community services, or activities at the camp. The questions can be simple—anything loosely connected to health or check-ups at camps is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about health awareness, community services, or activities at the camp. The questions can be simple—anything loosely connected to health or check-ups at camps is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: hfasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine that you have an opportunity to visit a Blood Donation Drive. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/Blood_Donation_Drive_v4.jpeg
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about blood donation or its importance. The questions don’t need detail—anything loosely related to donating, safety, or benefits is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about blood donation or its importance. The questions don’t need detail—anything loosely related to donating, safety, or benefits is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about blood donation or its importance. The questions don’t need detail—anything loosely related to donating, safety, or benefits is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: hfasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine that you have an opportunity to attend a Workshop on Infection Control. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/attend_a_Workshop_on_Infection_Control_v5.jpeg  
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about infection control, hygiene, or prevention practices. The questions can be general—anything loosely connected to cleanliness, safety, or controlling infections is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about infection control, hygiene, or prevention practices. The questions can be general—anything loosely connected to cleanliness, safety, or controlling infections is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about infection control, hygiene, or prevention practices. The questions can be general—anything loosely connected to cleanliness, safety, or controlling infections is acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  
+

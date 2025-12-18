@@ -1,0 +1,173 @@
+mod: Module 7
+uniq_id: em7
+read-write-corrected-version:
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Active</b><br>1. Rajesh usually buys the tickets.<br><b>Passive</b>
+              ans:
+                - The tickets are usually bought by Rajesh.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>2. All dogs and cats are loved by Asif.<br><b>Active</b>
+              ans:
+                - Asif loves all dogs and cats.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>3. The electrician is installing the wiring.<br><b>Passive</b>
+              ans:
+                - The wiring is being installed by the electrician.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>4. The team is being supervised by the project manager.<br><b>Active</b>
+              ans:
+                - The project manager is supervising the team.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>5. The maintenance crew inspected the machinery to ensure it was functioning properly.<br><b>Passive</b>
+              ans:
+                - The machinery was inspected by the maintenance crew to ensure it was functioning properly.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Active</b><br>1. Darshan creates a software application for his internship.<br><b>Passive</b>
+              ans:
+                - A software application was created by Darshan for his internship.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>2. The circuit was designed by the engineer.<br><b>Active</b>
+              ans:
+                - The engineer designed the circuit.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>3. A new algorithm was implemented by the team.<br><b>Active</b>
+              ans:
+                - The team implemented a new algorithm.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>4. The construction team poured the concrete foundation.<br><b>Passive</b>
+              ans:
+                - The concrete foundation was poured by the construction team.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>5. The energy requirements were calculated by the team of engineers.<br><b>Active</b>
+              ans:
+                - The team of engineers calculated the energy requirements.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Passive</b><br>1. The engines of airplanes are repaired by the mechanic.<br><b>Active</b>
+              ans:
+                - The mechanic repairs the engines of airplanes.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>2. New materials for industrial use are developed by chemical engineers.<br><b>Active</b>
+              ans:
+                - Chemical engineers develop new materials for industrial use.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>3. Electronic components are assembled in the factory by the technician.<br><b>Active</b>
+              ans:
+                - The technician assembles electronic components in the factory.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>4. The software code was optimized by Priya to reduce processing time.<br><b>Active</b>
+              ans:
+                - Priya optimized the software code to reduce processing time.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>5. Anil, a structural engineer, assesses the safety of buildings.<br><b>Passive</b>
+              ans:
+                - The safety of buildings is assessed by Anil, a structural engineer.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Passive</b><br>1. Instruments are calibrated for accuracy by the technician.<br><b>Active</b>
+              ans:
+                - The technician calibrates the instruments for accuracy.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>2. Sarah inspected the wiring in the control panel.<br><b>Passive</b>
+              ans:
+                - The wiring in the control panel was inspected by Sarah.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>3. Aerospace engineers design aircraft components.<br><b>Passive</b>
+              ans:
+                - Aircraft components are designed by aerospace engineers.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>4. Civil engineers supervise the construction of highways.<br><b>Passive</b>
+              ans:
+                - The construction of highways is supervised by civil engineers.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>5. Data from various sensors was collected by Mahesh for analysis.<br><b>Active</b>
+              ans:
+                - Mahesh collected data from various sensors for analysis. 
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Active</b><br>1. The engineers design new bridges for the city.<br><b>Passive</b>
+              ans:
+                - New bridges for the city are designed by the engineers.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>2. The robotic arm for the automation project was assembled by Emma.<br><b>Active</b>
+              ans:
+                - Emma assembled the robotic arm for the automation project.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>3. The team constructs a new skyscraper downtown.<br><b>Passive</b>
+              ans:
+                - A new skyscraper downtown is constructed by the team.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>4. John poured the concrete foundation for the new building.<br><b>Passive</b>
+              ans:
+                - The concrete foundation for the new building was poured by John.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>5. A risk management plan was developed by the engineering department.<br><b>Active</b>
+              ans:
+                - The engineering department developed a risk management plan. 
+              user_ans: []
+              is_correct: ''

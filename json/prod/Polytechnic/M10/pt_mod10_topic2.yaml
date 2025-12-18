@@ -1,0 +1,329 @@
+mod: Module 10
+uniq_id: ptm10
+topics:
+  - name: Topic 2
+    uniq_id: ptm10t2
+    order: 2
+    title: The communication triangle and the 3 V’s
+    video:
+      url: m10/m10t2/M10T2.mp4
+      uniq_id: ptm10t2in
+      voiceover: |
+
+        • The communication triangle and the Visual, Verbal and Vocal aspects of communication are two important concepts for effective communication.
+
+        •  The communication triangle refers to the three elements that are involved in any communication: the sender, the receiver, and the message. Effective communication occurs when the message is accurately conveyed and understood by the receiver. 
+
+        • The 3 'V's of communication, on the other hand, refer to the three key elements that make up effective communication: visual, vocal, and verbal. These elements include body language, tone of voice, and the actual words used in the communication. 
+
+        • By focusing on these elements, individuals can improve their communication skills and ensure that their messages are received and understood by others.
+
+    sections:
+      - title: Read
+        uniq_id: ptm10t2r1
+        type: text-reading
+        chunks:
+          - instructions_as_text: 
+            content: 
+              - |
+                <b>What is communication?</b>
+              - image_url: m10/m10t2/What_is_communication_.png   
+              - |
+                <br>Communication is a two-way process where one party sends a message that is easily understood by the other. In schools and colleges, effective communication helps students and teachers share information, leading to better learning outcomes.
+                <br><i><b>Definition of Communication</b> – It is the process of influencing others to achieve a specific objective. For example, a lecturer explaining a concept aims to help students understand it (objective), while encouraging them to apply it in solving problems (influence).</i>
+
+          - instructions_as_text: 
+            content:
+              - |
+                <b><u>The Communication Triangle</u></b><br>
+              - image_url: m10/m10t2/The_Communication_Triangle.png                              
+              - |
+                These are the three most important aspects of any communication.
+                <ol><li><b>Audience:</b>
+                        <br>Understand <i>who</i> you're speaking to. Knowing your audience helps you adapt your style for better understanding.
+                        <br><b>Example:</b>
+                        <ul><li>Explaining a concept to your classmates might involve using simple language or examples from class.</li>
+                          <li>Talking to a teacher about the same topic might require more formal language and specific details.</li></ul></li>
+                    <li><b>Message:</b>
+                        <br>Be clear about <i>what</i> you want to say. Ensure your message matches your audience’s understanding.
+                        <br><b>Example:</b>
+                        <ul><li>If you're asking a teacher for an extension on a deadline, explain your situation politely and provide valid reasons.</li>
+                          <li>If you're explaining a project idea to a group, break it into simple steps to make sure everyone understands.</li></ul></li>
+                    <li><b>You (the Speaker):</b>
+                        <br>Your tone, confidence, and clarity influence how your message is received.
+                        <br><b>Example:</b>
+                        <ul><li>During a class presentation, speaking clearly and confidently shows that you’re prepared and credible.</li>
+                          <li>In a group discussion, a respectful tone encourages collaboration and builds trust with your peers.</li></ul></li>
+                </ol>
+                <br>Ask yourself the goal of your communication:
+                <ul><li>To share information: Explaining the steps of a science experiment to your group.</li>
+                    <li>To educate: Teaching your friends how to solve a math problem.</li>
+                    <li>To persuade: Convincing your classmates to vote for your idea in a school project.</li>
+                    <li>To present: Sharing your findings during a history presentation.</li></ul>
+                When you're clear about your purpose, you’ll communicate effectively and leave a positive impression!
+
+          - instructions_as_text: How do we communicate?
+            content:               
+              - |
+                <br>We communicate through the,<br>
+              - image_url: How_do_we_communiucate.png
+
+              - |
+                <br>These aspects fall under what we call as the<br>
+                <b>three V's of communication (Visual, Vocal, and Verbal).</b><br>
+                
+              - image_url: m10/m10t2/three_Vs_of_communication.png
+    
+          - content:      
+              - |
+                <b>The three V's and their impact on communication.</b><br>
+                <b><u>Verbal Communication</u></b><br>
+
+              - image_url: pt10/m10t2/Verbal_Communication.jpg
+
+              - |
+                <br><i>Communication is not just about words, words, words. Words, or the <b>Verbal</b> aspect, are only one part of communication and account for just 7% of its effectiveness.</i><br>
+                <i>Using the right words is important because they help convey your ideas clearly and effectively. The English language has hundreds of thousands of words, so it’s crucial to choose ones that suit your audience and purpose. This builds rapport and makes your communication more impactful.</i><br>
+                <i>Here are two key tips for effective word use:</i>
+                <ul><li><i><b>Use names:</b> A person’s first name is the most persuasive word. Addressing someone by name makes your message more personal and influential.</i></li>
+                    <li><i><b>Say “Thank you”:</b> It’s one of the most powerful phrases to show appreciation and build connections.</i></li></ul>
+                <br>For example,
+                <ol><li><i>"Let’s review the blueprints for the project and discuss design changes."</i>
+                       → Focus on teamwork and planning.</li>
+                  <li><i>"Good morning, everyone. Today we’ll talk about the history of the English language."</i>
+                      → Set a clear and friendly tone for a presentation.</li>
+                  <li><i>"We need to do a stress test on this part before moving to fabrication."</i>
+                      → Use clear, technical language for tasks.</li>
+                  <li><i>"Can you explain how this material conducts heat in more detail?"</i>
+                      → Ask clear, focused questions to gain understanding.</li>
+                </ol>
+                <br>By choosing the right words, you make your communication more meaningful and effective!
+          
+          - content: 
+              - |
+                <b><u>Visual communication</u></b><br>
+              - image_url: pt10/m10t2/Visual_communication.jpg
+   
+              - |
+                <br><i>Body language, or visual communication, is crucial in face-to-face interactions. Your stance, posture, facial expressions, hand gestures, and movements can enhance or weaken your message. If your words and body language conflict, people will trust your body language more. Developing these aspects can significantly improve your communication style.</i><br>
+                <ul><li>A warm, genuine smile at the start of a conversation can make you approachable and gain people's attention. Remember, to receive a smile, you must first give one.</li>
+                  <li>A silent nod paired with eye contact is another powerful tool. For example, nodding slightly while listening shows engagement and agreement, encouraging the speaker. Similarly, when you speak and maintain eye contact, most listeners will instinctively nod, signaling they’re following along.</li>
+                  <li>Eye contact provides feedback. If your listener looks away or seems distracted, like gazing out the window, it’s a sign you need to re-engage them. On the other hand, consistent eye contact, possibly with a few smiles, indicates an effective connection.</li> 
+                  <li>Your body position is key to making a good impression. For instance, an open stance—arms relaxed, chest up, and feet slightly apart—conveys sincerity and trust. In contrast, a closed stance—folded arms, hunched shoulders, or looking down—can signal resistance or discomfort.</li></ul>
+                Here are some examples,
+                <ul><li>Ravi greeted his project mentor with a firm handshake and maintained an upright posture, leaving a strong first impression during their discussion.</li>
+                  <li>In an online seminar, Sneha actively used hand gestures and looked directly into the camera, showing her enthusiasm and engagement.</li>
+                  <li>During a workshop on electrical wiring, Arjun confidently moved around the setup, pointing out circuit connections with clear hand gestures, demonstrating his understanding.</li>
+                  <li>Meena explained the working of a lathe machine in her practical class by combining hand movements and facial expressions, making her explanation easy to follow and impactful.</li>
+                </ul>
+          - content:
+              - |
+                <b><u>Vocal Communication </u></b><br>
+              - image_url: pt10/m10t2/Vocal_Communication.png
+  
+              - |
+                <br><i>The third V - Vocal communication is how you use your voice.</i> Your voice might even represent your personality to some people. Different factors drive the effective use of your voice when communicating. The following are factors that affect your voice.
+                <ul><li><b>Inflection:</b> Changing the tone of your voice, like raising it at the end of a sentence to indicate a question.</li>
+                  <li><b>Volume:</b> The loudness of your voice, controlled by how much air you push over your vocal cords.</li>
+                  <li><b>Clarity:</b> Speaking clearly with proper pronunciation and articulation to ensure your message is understood.</li></ul>
+                <br>You’ve learned key aspects of vocal communication in the pronunciation sections, including rate of speech, pauses, tone, pitch, volume, intonation, and the impact of punctuation. Vocal communication is vital in face-to-face talks, public speaking, phone calls, and recordings, helping people express ideas and connect with others.
+                <br>Here are some examples,
+                <ul><li><i>Rahul paused before answering a question in his viva, showing that he was carefully considering his response.</i></li>
+                  <li><i>During the workshop on machine tools, the instructor raised his voice slightly to ensure all students in the noisy lab could hear him clearly.</i></li>
+                  <li><i>"This design is incredible!" exclaimed Anjali with excitement, her voice rising in pitch to show her enthusiasm.</i></li>
+                  <li><i>During the group discussion, Vivek used a calm and steady tone, making his arguments clear and convincing to the team.</i></li>
+                </ul>
+
+          - instructions_as_text: 
+            content:
+              - |
+                <b>Here are the aspects and importance of each V of communication.</b>             
+              - image_url: Communication_pie_chart.png
+
+
+      - subtitle: Practice 1
+        title: Write
+        uniq_id: ptm10t2p1
+        tech: |
+          Tech instructions - Make it dropdown with 3 options for each sentence. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        score: 0
+        chunks:
+          - instructions_as_text: |
+              Identify which of the Three V's of communication each situation illustrates the most
+            content:
+              - questions:
+                  - question: |
+                      1. Imran explained the complex concept using clear and simple words.
+                    is_correct:
+                    ans:
+                      - Verbal
+                    user_ans: []
+                    options:
+                      - Visual
+                      - Verbal
+                      - Vocal
+
+                  - question: |
+                      2. Harleen used varied pitch and tone to emphasize key points in the speech competition.
+                    is_correct:
+                    ans:
+                      - Vocal
+                    user_ans: []
+                    options:
+                      - Visual
+                      - Verbal
+                      - Vocal
+
+                  - question: |
+                      3. Anila was leaning forward, nodding, and maintaining eye contact while presenting a group project.
+                    is_correct:
+                    ans:
+                      - Visual
+                    user_ans: []
+                    options:
+                      - Visual
+                      - Verbal
+                      - Vocal
+
+                  - question: |
+                      4. Niveditha spoke too softly during the class debate, making it hard to hear.
+                    is_correct:
+                    ans:
+                      - Vocal
+                    user_ans: []
+                    options:
+                      - Visual
+                      - Verbal
+                      - Vocal
+
+                  - question: |
+                      5. Samith slouches and avoids looking at the professor during a question.
+                    is_correct:
+                    ans:
+                      - Visual
+                    user_ans: []
+                    options:
+                      - Visual
+                      - Verbal
+                      - Vocal 
+
+                  - question: |
+                      6. In the class the professor used variations in his presentation as monotone delivery puts the students to sleep.
+                    is_correct:
+                    ans:
+                      - Vocal
+                    user_ans: []
+                    options:
+                      - Visual
+                      - Verbal
+                      - Vocal
+
+      - title: Listen 
+        subtitle: Practice 2
+        uniq_id: ptm10t2lp2
+        type: listen_and_answer_questions
+        capture_q_a: yes
+        score: 0
+        chunks:
+        - instructions_as_text: |
+            Listen to the audio and then we will see how the three V’s helped the development team secure support and funding for their project. Choose the correct ‘V’ after you listen.
+          listen_now: yes
+          audio_url: em10/em10t2/PEM10T2R2.mp3
+          voiceover: |
+            <p> A group of college students prepared to present their final project at a national competition, aiming to secure scholarships and internships.</p>
+            <p>The team leader motivated everyone by saying, <i>"We’ve worked hard—let’s show them why we deserve to win!"</i></p>
+            <p>During the presentation, they used clean and engaging visuals, maintained steady eye contact, and demonstrated confident body language. Their verbal delivery was clear and concise, simplifying technical terms for the audience. They varied their tone, used pauses effectively, and spoke with energy to keep the judges engaged.</p>
+            <p>Ending on a positive note, the leader said, <i>"This is just the beginning—thank you for believing in us."</i></p>
+            Their polished <b>visuals, verbal clarity,</b> and <b>vocal confidence</b> impressed the judges, earning them first place.
+          content:
+          - questions:
+            - question: |
+                 1. During the presentation, the team used clean and engaging visuals, maintained steady eye contact, and demonstrated confident body language.
+              options:
+              - Visual
+              - Verbal
+              - Vocal
+              user_ans: []
+              is_correct: '' 
+              ans:
+              - Visual
+
+            - question: |
+                 2. She says, <i>"We’ve worked hard—let’s show them why we deserve to win!"</i>
+              options:
+              - Visual
+              - Verbal
+              - Vocal
+              user_ans: []
+              is_correct: '' 
+              ans:
+              - Verbal 
+
+            - question: |
+                 3. The team varied their tone, used pauses effectively, and spoke with energy to keep the judges engaged.
+              options:
+              - Visual
+              - Verbal
+              - Vocal
+              user_ans: []
+              is_correct: '' 
+              ans:
+              - Vocal   
+            
+      - title: Speak 
+        subtitle: Practice 3
+        uniq_id: ptm10t2sp3
+        tech: |
+          Tech instructions - Grammar check
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        score: 0
+        chunks:
+          - instructions_as_text: |
+              Write a short paragraph (10–12 sentences) explaining how a speaker used the three V’s of communication—Verbal, Vocal, and Visual—during their speech or presentation. Focus on:
+
+              Verbal: What words did they use? Were they clear, simple, or impactful?
+
+              Vocal: How did they speak? Consider their tone, volume, pace, and pitch.
+
+              Visual: How did their body language support the message? Did they use gestures, facial expressions, or eye contact?
+              
+              You can write first and then speak for 60 seconds/10-12 sentences.
+            content:
+              - questions:
+                  - question: |
+                      
+                    topics:
+                      - A student giving a class presentation on a research topic
+                      - A politician giving a speech to a crowd
+                      - A public speaking competition
+
+                    claude_instruction:
+                      - Check if the response shows the student presenting clearly, using some mix of explanation, tone, and visual support (llike gestures) to share their research. It should feel like a real classroom presentation.
+                      - Evaluate if the user’s response stays focused on a politician addressing a public audience. The response should describe how the speaker used Verbal techniques (strong, persuasive words, clear messaging), Vocal qualities (powerful tone, volume control, emotional appeal), and Visual expressions (hand gestures, eye contact, posture) to connect with the crowd. Check if the response captures the persuasive and motivational nature of political speeches using the three V’s effectively.
+                      - Check if the response shows the participant speaking confidently, with clear points, good voice, and some stage presence. It should feel like a competitive but engaging speech.
+                    write_here: yes
+                    speack_now: yes
+                    grammar_check: yes
+
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    user_selected_topic: ''                    
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 10
+                    record_time_limit_in_mins: 1
+
+
+
+    closing:
+      <p>
+        <b>You have successfully completed Topic 2.<br>
+           All the best for Topic 3!</b></p>                
+

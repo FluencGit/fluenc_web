@@ -1,0 +1,261 @@
+mod: Module 1
+uniq_id: mm1
+multiple_choice_q_a:
+  -
+    - instructions_as_text: Which of the following are Smart tips to fluent English?
+      content:
+        - questions:
+            - question:
+              options:
+                - Learn tips for healthy lifestyle
+                - Be a Confident Speaker
+                - Don't worry about starting trouble
+                - Think positive and attract abundance
+                - Develop your vocabulary
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Be a Confident Speaker
+                - Don't worry about starting trouble
+                - Develop your vocabulary
+              multiple_ans: yes
+    - instructions_as_text: Which of the following are Smart tips to fluent English?
+      content:
+        - questions:
+            - question:
+              options:
+                - Be a Confident Speaker
+                - Offer Reassurance When Appropriate
+                - Don’t worry too much about Making Mistakes
+                - Set Clear Goals
+                - Hear English Everywhere 
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Be a Confident Speaker
+                - Don’t worry too much about Making Mistakes
+                - Hear English Everywhere
+              multiple_ans: yes
+    - instructions_as_text: Which of the following are Smart tips to fluent English?
+      content:
+        - questions:
+            - question:
+              options:
+                - Don’t Speak Very Fast
+                - Be Financially Disciplined
+                - Watch Television, films, and relevant social media
+                - Recognition of Achievements, Increased Performance
+                - Develop your vocabulary
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Don’t Speak Very Fast
+                - Watch Television, films, and relevant social media
+                - Develop your vocabulary 
+              multiple_ans: yes
+    - instructions_as_text: Which of the following are Smart tips to fluent English?
+      content:
+        - questions:
+            - question:
+              options:
+                - Be a Confident Speaker
+                - Prioritize Work-Life Balance
+                - Learn English idioms and phrases 
+                - Don’t follow written English Style / don’t learn by heart
+                - Develop a Strong Online Presence
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Be a Confident Speaker
+                - Learn English idioms and phrases
+                - Don’t follow written English Style / don’t learn by heart
+              multiple_ans: yes
+    - instructions_as_text: Which of the following are Smart tips to fluent English?
+      content:
+        - questions:
+            - question:
+              options:
+                - Speak Spontaneously
+                - Plan for the Future
+                - Converse with Friends and family
+                - Practice a Customer-Centric Approach
+                - Develop your vocabulary
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Speak Spontaneously
+                - Converse with Friends and family
+                - Develop your vocabulary 
+              multiple_ans: yes
+  -
+    - instructions_as_text: Tick on the correct greetings according to the situations.
+      content:
+        - questions:
+            - question: 1. Greeting your interviewer
+              options:
+                - Good morning, thank you for meeting me.
+                - Hello, how have you been?
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Good morning, thank you for meeting me.
+            - question: 2. Meeting a close friend after many years
+              options:
+                - Hi, it's great to see you.
+                - Good evening, how are you feeling today?
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Hi, it's great to see you.
+            - question: 3. Presentation in front of your teachers and classmates
+              options:
+                - Hello, I'm delighted to meet you today.
+                - Hi everyone, thank you for this opportunity.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Hi everyone, thank you for this opportunity.
+    - instructions_as_text: Tick on the correct greetings according to the situations.
+      content:
+        - questions:
+            - question: 1. Greeting your interviewer for a management internship
+              options:
+                - Yo! Thanks for having me!
+                - Good morning, thank you for taking the time to meet with me.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Good morning, thank you for taking the time to meet with me.
+            - question: 2. Meeting a former classmate from a management course after years
+              options:
+                - Hi, it’s been a long time! It’s great to catch up with you after all these years.
+                - Hello, I just want to get this over with.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Hi, it’s been a long time! It’s great to catch up with you after all these years.
+            - question: 3. Presentation in front of your management professors and peers
+              options:
+                - Hello everyone, thank you. I’m excited to share my insights on this topic with all of you.
+                - I’m here, let’s get started.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Hello everyone, thank you. I’m excited to share my insights on this topic with all of you.
+    - instructions_as_text: Tick on the correct greetings according to the situations.
+      content:
+        - questions:
+            - question: 1. Introducing yourself in a management networking event
+              options:
+                - Hello, I’m Neha, and I’m excited to connect with like-minded professionals.
+                - Hello, Can we just get to the questions?
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Hello, I’m Neha, and I’m excited to connect with like-minded professionals.
+            - question: 2. Beginning a team project in a management course
+              options:
+                - Hi everyone, I’m looking forward to working with you on this project.
+                - I hope you’re not expecting too much from me!
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Hi everyone, I’m looking forward to working with you on this project.
+            - question: 3. Thanking a professor after a management presentation
+              options:
+                - Greetings and salutations
+                - Thank you so much for your guidance and support throughout this project.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Thank you so much for your guidance and support throughout this project.
+    - instructions_as_text: Tick on the correct greetings according to the situations.
+      content:
+        - questions:
+            - question: 1. Starting a group discussion in a management seminar
+              options:
+                - Hello everyone, thank you for joining me today. I’m excited to explore some key ideas and strategies together.
+                - Let’s get started without any further ado.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Hello everyone, thank you for joining me today. I’m excited to explore some key ideas and strategies together.
+            - question: 2. Introducing yourself in a management workshop
+              options:
+                - Hi, I’m Simran, and I’m really excited to be a part of this workshop.
+                - Esteemed colleagues, it’s a pleasure to meet you.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Hi, I’m Simran, and I’m really excited to be a part of this workshop.
+            - question: 3. Welcoming a new classmate in a management course
+              options:
+                - Let’s skip the introduction and begin.
+                - Hi, welcome to the class! I’m looking forward to us learning together.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Hi, welcome to the class! I’m looking forward to us learning together.
+    - instructions_as_text: Tick on the correct greetings according to the situations.
+      content:
+        - questions:
+            - question: 1. Greeting your professor for a management course consultation.
+              options:
+                - Good afternoon, thank you for meeting with me. I’m looking forward to discussing my progress in the course.
+                - Hello, I’m really nervous about this session.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Good afternoon, thank you for meeting with me. I’m looking forward to discussing my progress in the course.
+            - question: 2. Meeting a mentor from your management studies after a long time
+              options:
+                - What’s up, dude?
+                - Hi, it’s so nice to see you again! I’ve been looking forward to catching up and hearing your thoughts on my career path.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Hi, it’s so nice to see you again! I’ve been looking forward to catching up and hearing your thoughts on my career path.
+            - question: 3. Starting a group discussion in a management seminar
+              options:
+                - Hello everyone, thank you for joining me today. I’m excited to explore.
+                - Hi, I don’t really care about your thoughts. Let's begin.
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Hello everyone, thank you for joining me today. I’m excited to explore.
+
+
+speak_now:
+  - chunks:
+      - type: listen_now
+        listen_now: yes
+        instructions_as_text: |
+          Listen carefully to this short yet effective self-introduction.
+        voiceover: |
+          I am Lisa, a BBA student with a passion for business and entrepreneurship. Throughout my academic journey, I have developed a strong foundation in the principles of business, marketing, accounting, and economics. I also enjoy reading about business news and innovations and exploring new business opportunities. I am confident that the skills and knowledge I have gained thus far will serve me towards achieving my future goals in the business world.
+        audio_url: mm1/MM1_AR1.mp3
+
+      - type: speak_now
+        score: 0
+        content:
+          - questions:
+              - question: |
+                  Now speak a short and crisp self introduction of your own based on what you have learnt. Note, it should not be longer than 5 sentences. You can use the space provided to write before you speak.
+                claude_instruction: Evaluate if the user's response is a relevant self-introduction. Check for the use of the words appropriately, inclusion of key personal details like background, interests, strengths and relevance to the self-introduction model
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                user_audio_1_url: ''
+                user_audio_2_url: ''
+                user_audio_3_url: ''
+                user_audio_final_url: ''
+                user_audio_final_to_text: []
+                is_correct: ''
+
+                write_here: yes
+                speak_now: yes
+                grammar_check: yes
+                no_of_sentences: 5
+                no_of_retries: 3
+                no_times_recorded: 0
+                record_time_limit_in_mins: 1 

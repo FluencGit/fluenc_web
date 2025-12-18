@@ -1,0 +1,517 @@
+mod: Module 6
+uniq_id: ptm6
+topics:
+  - uniq_id: ptm6t3
+    order: 3  
+    name: Topic 3
+    title: Writing strategies for effective documentation
+    video:
+      uniq_id: ptm6t3in
+      url: m6/m6t3/EM6T3.mp4
+      voiceover: |
+        In today’s professional world, writing skills are just as important as technical knowledge. Whether you're a student, trainee, intern, job seeker, or new joiner, learning to write effective emails, a standout LinkedIn profile, and a clear, concise biodata can set you apart. At work or during interviews, your ability to present your ideas through project reports and technical documentation speaks volumes. From writing progress updates to drafting reports and proposals, your words represent your thinking.
+        For example, imagine that you're a new intern presenting your weekly update. One intern sends a clear, well-structured email highlighting key progress and challenges, while another sends a vague message with spelling errors. Who do you think the manager will trust with more responsibility?
+        This topic will help you master practical writing—from inbox to LinkedIn, from college to the corporate world. Let’s get started on writing that gets you noticed, understood, and remembered.
+
+    sections:
+      - title: Read
+        uniq_id: ptm6t3r1
+        instructions_as_text: Purpose of Professional Documentation - Why Written Communication Matters at Work
+        type: "text-reading"
+        chunks:
+          - content:
+              - text: |
+                  <br>As a future engineer, your role won’t only be about fixing machines or solving technical problems — you’ll also need to explain your ideas clearly to others. In the workplace, your manager, teammates, and even clients depend on your writing to understand what you are doing and how it helps the project.
+                  <br><i>Good writing shows that you are clear in your thinking, responsible in your work, and professional in your approach.</i>
+                  <br><b>Examples of Workplace Documents</b>
+              - image_url: m6/m6t3/email_image_1.jpeg
+                text: |
+                  <br><b>1. Emails</b> - Used to communicate updates, ask questions, or make requests. <b>Structure and Purpose</b>
+                  <br>Emails are used to communicate updates, ask questions, or make requests in a professional setting. A well-structured email makes your message clear and easy to respond to.
+                  <br><b>Basic Structure of a Professional Email:</b>
+                  <ol><li><b>Subject Line:</b>
+                          A short, clear summary of the email’s purpose.
+                          <i>Example:</i> “Update – Machine Drawing Work Completed”</li>
+                    <li><b>Greeting:</b>
+                         Start with a polite salutation, using the recipient’s name if possible.
+                         <i>Example:</i> “Hi Neela,” or “Dear Mr. Sharma,”</li>
+                    <li><b>Opening Line:</b>
+                         Briefly state the reason for writing.
+                         <i>Example:</i> “Just wanted to share a quick update on the Machine Drawing Work.”</li>
+                    <li><b>Body:</b>
+                        Provide the main details clearly and concisely. Use short paragraphs or bullet points if needed.
+                        <i>Example:</i>
+                        <ul><li>Completed Machine Drawing assignment and submitted sketches.</li>
+                          <li>Found minor alignment issue in one diagram, currently correcting it.</li></ul></li>
+                    <li><b>Next Steps or Call to Action:</b>
+                        Tell the reader what will happen next or what you need from them.
+                        <i>Example:</i>
+                        <ul><li>“I’ll send a full report by tomorrow evening.”</li>
+                          <li>“Let me know if you'd like a walkthrough anytime.”</li></ul></li>
+                    <li><b>Closing:</b>
+                        Use a polite sign-off.
+                        <i>Example:</i>“Thanks,” or “Best regards,”</li>
+                    <li><b>Signature:</b>
+                        Your name and any relevant contact information or designation.</li></ol>
+
+                  <br><i>Example:</i>
+                  <br><b>Subject:</b> Quick Update – v
+                  <br><b>Body:</b>
+                  <p>Hi Neela,
+
+                  I just wanted to share a quick update on my Machine Drawing work. I’ve completed the sketches and submitted the assignment for review. Everything looks fine so far.
+                  There’s a small alignment issue in one diagram that I’m correcting right now. I’ll send the final version by tomorrow evening.
+                  Let me know if you’d like me to walk you through the work anytime.
+
+                  Thanks,
+                  Ravi</p>
+                  <br><i>Why It Matters: It shows you are professional and helps your teacher or project guide plan the work better.</i>
+
+          - content:              
+              - image_url: m6/m6t3/Reports_image_2.jpeg
+                text: |
+                  <br>2. <b>Reports</b> - Used to document work done on a project or experiment.
+                  <br><u><i>Example:</i></u>
+                  <br><b>Title:</b> Weekly Progress Report – Electrical Lab Project
+                  <br><b>Summary:</b>
+                  <p>This week, our team completed wiring and initial circuit testing for the mini-project. The circuit is working for basic load conditions. One connection issue in the relay is being checked.
+                  Next steps: Fix the relay issue and complete final testing by 25th May.</p>
+                  <br><i>Why It Matters: Keeps the guide informed, shows where we stand, and helps in getting timely feedback.</i>
+
+          - content:              
+              - image_url: m6/m6t3/Summaries_image_1.jpeg
+                text: |
+                  <br>3. <b>Summaries and Logs</b> - What They Are and Why They Matter
+                  <br><b>Summaries</b>
+                  Used after meetings or discussions to record <b>key points, decisions, and deadlines.</b> They help keep everyone on the same page and ensure that important action items aren’t forgotten.
+                  <br><b>Logs</b>
+                  <br>Used to record <b>day-to-day activities, technical issues, or observations.</b> Logs help track what was done, when, and by whom — making it easier to troubleshoot or refer back later.
+                  These two can be <b>combined</b> into a single record when meetings include both <b>discussion</b> and <b>actionable updates</b> — which is common in project reviews or technical syncs.
+                  <br><u><i>Example:</i></u>
+                  <br><b>Document Title:</b>
+                  Team Sync + Task Log – 28th May (Mechanical)
+                  <br><b>Meeting Summary</b>
+                  <ul><li>Deadline set for completing CAD model designs by 30th May.</li>
+                    <li>The faculty noted missing dimensions in one drawing.</li>
+                    <li>The next review is scheduled on 29th May at 3 PM.</li>
+                    <li>Feedback on assembly drawing to be discussed after corrections.</li></ul>
+                  <br><b>Task Log</b> - (Module: Machine Drawing Assignment)
+                  <ul><li>Completed 3 new sectional views for the drawing sheet.</li>
+                    <li>Erased extra guideline markings to make the sketches neat.</li>
+                    <li>Noticed a small alignment issue in the top view – informed Akash to recheck it.</li>
+                    <li>We’re planning to review and finalize the corrected drawings on 21st May morning.</li></ul>
+                  <br><i>Why this is useful:</i>
+                  <i>It gives a clear snapshot of what work was completed and what needs fixing — saving time and avoiding confusion during reviews.</i>
+
+
+          - content:              
+              - image_url: m6/m6t3/Writing_image_1.jpeg
+                text: |
+                  <br><b>4. Writing Clear Technical Descriptions and Instructions</b>
+                  <p>As future professionals, you’ll often need to explain how to do a task or how something works in a simple way. Whether it’s in labs, assignments, or projects, if your instructions are not clear, it can lead to mistakes, delays, or even safety problems.</p>
+                  <br><u><i>Example</i></u>
+                  <br><b>Explaining a Lab Step</b>
+                  <ul><li><b>Too Technical & Vague:</b>
+                          The motor is connected to the power supply.</li>
+                    <li><b>Clear & Useful:</b>
+                        The DC motor is connected to a 12V power supply. When the switch is turned on, the motor starts rotating clockwise. If the supply is reversed, the motor rotates in the opposite direction.</li>
+                    <li><i>Why this works:</i>
+                        It explains <b>what happens, how often, how it works,</b> and <b>what the outcome is</b> — making it easy for others to understand and act on.</li></ul>
+
+
+          - content:              
+              - image_url: m6/m6t3/LinkedIn_Profile_image_2.jpeg
+                text: |
+                  <br><b>5. LinkedIn Profile Writing</b>
+                  <p>Your LinkedIn profile is your digital introduction to recruiters, teammates, and future employers. It should reflect your skills, experience, and personality in a professional yet approachable way.</p>
+                  <br><i>Why It Matters: A well-written LinkedIn profile helps you:</i>
+                  <ul><li>Make a strong first impression</li>
+                    <li>Showcase your technical and communication skills</li>
+                    <li>Get discovered for internships, jobs, or projects</li></ul>
+                  <br><u><i>Example</i></u>
+                  <br><b>Headline:</b>
+                  Diploma Student in Electrical & Electronics | Passionate about Automation & IoT | Fast Learner | Internship-ready
+                  <br><b>About (Summary Section):</b>
+                  <p>I’m a final-year Polytechnic student in Electrical & Electronics with practical experience in mini-projects on automation and IoT. I enjoy applying concepts to real-world problems and creating simple, effective solutions.
+
+                  I have worked on projects such as motor control using Arduino and basic circuit design. I am eager to take up internship opportunities where I can learn more, apply my skills, and grow — especially in the areas of automation, embedded systems, and testing.</p>
+                  <br><b>LinkedIn – Skills Section <i>(Add these as individual skills)</i></b>
+                  <ul><li>C Programming</li>
+                    <li>Arduino</li>
+                    <li>IoT Basics</li>
+                    <li>Electrical Circuits</li>
+                    <li>Serial Communication</li>
+                    <li>Soldering & Circuit Assembly</li></ul>
+                  <br><b>LinkedIn – Projects Section <i>(Use the “Projects” feature under your profile)</i></b>
+                  <br><b>Automatic Street Light System</b>
+                  <ul><li>Built a circuit that switches street lights on at night and off during the day using LDR sensors.</li>
+                    <li>Helped in reducing unnecessary power usage.</li></ul>
+                  <br>Home Automation using Arduino
+                  <ul><li>Created a simple system to control lights and fans remotely using Arduino and relay modules.</li>
+                    <li>Improved safety and convenience through automation.</li></ul>
+                  Use this template to create your own Linkedin profile with your skills.
+
+
+
+
+      - title: Write
+        subtitle: Practice 1.1
+        tech: "Tech instructions - Grammar check"
+        uniq_id: ptm6t3wp1
+        type: write
+        score: 0
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Written communication helps teams stay organized and avoid confusion. Read the instructions and write appropriate responses to each of the scenarios.
+            content:
+              - questions:
+                  - question: |
+                      <br><b>Write a short email (3–4 lines) to your professor, informing them that a task has been completed.</b>
+                    claude_instruction: Check if the users response is a message that says a task is done and sounds polite and professional, even if brief.
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    no_of_sentences: 3
+
+      - title: Write
+        subtitle: Practice 1.2
+        tech: "Tech instructions - Grammar check"
+        uniq_id: em6t3wp1
+        type: write
+        score: 0
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Written communication helps teams stay organized and avoid confusion. Read the instructions and write appropriate responses to each of the scenarios.
+            content:
+              - questions:
+                  - question: |
+                      <br><b>Write a short 2–3 sentence project update for a weekly progress report.</b> <i>(Tip: Mention what was done, any issues, and what’s next.)</i>
+                    claude_instruction: See if users response mentions what got done, any problems, and what’s next — in a clear, simple way.
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    no_of_sentences: 3
+
+      - title: Write
+        subtitle: Practice 1.3
+        tech: "Tech instructions - Grammar check"
+        uniq_id: em6t3wp1
+        type: write
+        score: 0
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Written communication helps teams stay organized and avoid confusion. Read the instructions and write appropriate responses to each of the scenarios.
+            content:
+              - questions:
+                  - question: |
+                      <b>Write one short entry that combines both your Daily Log and Meeting Summary. Include 2–4 bullet points about what you did during your internship today and any important discussions with your mentor, team, or supervisor.</b>
+                      <br><i>Tip: (Mention the tasks or systems you worked on, any troubleshooting, checks, or learnings, as well as key instructions, feedback, decisions made, or deadlines discussed.)</i>
+                    claude_instruction: Check if the response is about what the user did on a day and includeds things useful for a team or mentor chat.
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    no_of_sentences: 3
+
+      - title: Write
+        subtitle: Practice 1.4
+        tech: "Tech instructions - Grammar check"
+        uniq_id: em6t3wp1
+        type: write
+        score: 0
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Written communication helps teams stay organized and avoid confusion. Read the instructions and write appropriate responses to each of the scenarios.
+            content:
+              - questions:
+                  - question: |
+                      <br><b>Write a short LinkedIn summary (3–4 sentences) that covers:</b>
+                      <ul><li>What you’re studying or your background</li>
+                        <li>Your interests or strengths</li>
+                        <li>Any hands-on experience (projects, internships, skills)</li>
+                        <li>What you’re looking for or working towards</li></ul>
+                    claude_instruction: Check if the user response gives a sense of the user’s background, interests, experience, and goals — LinkedIn-style.
+
+                    write_here: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    no_of_sentences: 3              
+
+
+      - title: Write
+        subtitle: Practice 2
+        tech: This exercise can be done as a multi choice question with 2 options. Correct version pops up after the user submits the answer. Check box or tick box
+        uniq_id: ptm6t3wp2
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        score: 0
+        total_marks: 0
+        percentage: 0      
+        chunks:
+          - instructions_as_text: "Choose the Better Description: Read the two options below and select the clearer and more useful description."
+            content:
+              - questions:
+                  - question: <b>1. Scenario 1:Lathe Machine Operation</b>
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                    - The tool cuts the material as the workpiece rotates. 
+                    options:
+                    - The tool cuts the material as the workpiece rotates. 
+                    - The level takes angular measurements.
+                  - question: <b>2. Scenario 2:Surveying Level</b>
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                    - The level reads staff heights to find ground differences.
+                    options:
+                    - The level reads staff heights to find ground differences.
+                    - The level takes angular measurements.
+                  - question: <b>3. Scenario 3:Circuit Fault</b>
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                    - The fuse blows when the motor is switched on.
+                    options:
+                    - The fuse blows when the motor is switched on.
+                    - The circuit has abnormal current.
+                  - question: <b>4. Scenario 4 :Code Behavior</b>
+                    user_ans: []
+                    is_correct: ''
+                    ans:
+                    - Clicking the button saves data to “records.txt.”
+                    options:
+                    - Clicking the button saves data to “records.txt.”
+                    - The function performs I/O operations.
+            
+            
+      - title: Listen
+        subtitle: Practice 3.1
+        uniq_id: ptm6t3lp3
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: audio_bytes
+        chunks:
+          - instructions_as_text: Listen to the audio. Focus on understanding the purpose, structure, and tone of the communication. After listening, read the summary and action points.
+          - audio_url: em6/em6t3/NEW_EM6T3_R1.mp3
+
+            voiceover: |
+              <i>"You’re about to hear a brief professional communication tip, similar to something you might hear or use in a corporate environment. Listen carefully to the purpose, tone, and the way the message is structured. Don’t worry about remembering everything — just notice how clearly the information flows."
+              <b>Professional Tip: Writing Clear Requests at Work</b>
+              "In corporate communication, clarity and tone are key. A well-written message usually does three things:
+              <ol><li><b>States the purpose early</b> – Whether it’s a request, update, or reminder, it should be clear from the start.</li>
+                <li><b>Gives just enough context</b> – No long stories, just what the reader needs to understand the situation.</li>
+                <li><b>Includes a clear action</b> – What you want the reader to do, and by when.</li></ol>
+              <br>It helps to stay polite, but direct. This balance builds trust and keeps work moving efficiently."</i>
+              
+      - title: Read
+        uniq_id: em6t3r2
+        type: text-reading
+        chunks:
+
+          - instructions_as_text: "Read now:"
+            content: |
+              <b>Sample Summary:</b>
+              <br>"This tip explains how to write professional requests clearly. It highlights the importance of stating the purpose, giving brief context, and making polite but direct requests."
+              <br><b>Sample Action Points:</b>
+              <ol><li>Practice writing a short message using the structure:
+                      <b>Purpose → Context → Clear Request.</b></li>
+                <li>Review a past email or message you wrote.
+                    Ask: <i>Is my main point clear in the first two lines?</i></li>
+                <li>Make a checklist for your messages:
+                    <ul><li>Have I stated the reason?</li>
+                      <li>Have I added necessary context?</li>
+                      <li>Is the action clear and time-bound?</li></ul>
+                </li>
+              </ol>
+              <br><b>Example Message</b>
+              <br>Subject: Request for Lab Readings by Friday
+              <p>Hi Priya,
+               I’m preparing the final lab report and need the updated readings from last week’s experiment.
+               Could you please share the values for voltage and current by Friday noon? Let me know if you need any clarification.
+               Thanks,
+               Ravi</p>
+               <br><b>How It Matches the Tip:</b>
+               <ul><li>Purpose: “Request for Lab Readings by Friday” (stated in subject and first line)</li>
+                 <li>Context: Explains it’s for the final lab report</li>
+                 <li>Clear Action: Asks for specific values (voltage and current) and gives a deadline (by Friday noon)</li>
+                 <li>Tone: Polite yet direct</li></ul>
+
+      - title: listen
+        subtitle: Practice 3.2
+        uniq_id: em6t3lp3a
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: audio_bytes
+        chunks:
+          - instructions_as_text: Listen to the audio. Focus on understanding the purpose, structure, and tone of the communication. After listening, read the summary and action points.
+          - audio_url: em6/em6t3/EM6T3R2.mp3
+
+            voiceover: |
+              <i>"Engineers often need to describe how a system works. Listen to this explanation of a motion-sensor system. Pay attention to how the timing and logic are described."
+              <b>System Explanation:</b>
+              "The motion sensor checks for activity every 5 seconds.
+              If no movement is detected for 10 minutes, it automatically turns off the lights.
+              This helps save power in areas that aren’t being used."</i>
+     
+      - title: Read
+        uniq_id: em6t3r3
+        type: text-reading
+        chunks:
+
+          - instructions_as_text: "Read now:"
+            content: |
+              <b>Summary & Action Points:</b>
+              <br>"Notice the clear sequence: what the system checks, what happens, and why it matters. That’s the key to writing great technical content."
+              <b>Action Points:</b> Try explaining a simple system you know to your team or friends— like a fan, or a mobile app — using this structure: what it does, when it does it, and the outcome."
+              <br><b>Example: Automatic Lubrication System</b>
+              <br><b>Explanation:</b>
+              <p> "The system checks the machine’s moving parts at fixed intervals.
+              If friction increases, it releases a small amount of lubricant automatically.
+              This reduces wear and keeps the machine running smoothly."</p>
+              <br>Structure Breakdown:
+              <ul><li>What it does: Monitors friction and applies lubricant</li>
+                <li>When it does it: At fixed time intervals</li>
+                <li>Outcome: Reduces wear and improves machine life</li></ul>
+
+      - title: Speak
+        subtitle: Practice 4.1
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: em6t3lp4
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: speaking-on-a-topic
+        chunks:
+          - instructions_as_text: Practice explaining technical or work-related information clearly and simply to different audiences. Focus on using easy language, being concise, and helping others understand your message effectively.
+            content: 
+             - questions:          
+                  - question: |
+                      <b>1. You are a junior engineer updating a project manager who doesn’t have a technical background. Your task is to explain a recent electrical system issue and fix it in simple and clear language.</b>
+                      <b>Context:</b>
+                      The workshop lights were flickering because of a loose connection in the main wiring.
+                      The maintenance team tightened the connection and checked the circuit for safety.
+                      Now, the lights are working fine and there will be no disturbance to work.                      
+                      <br><b>Guiding Prompts:</b>
+                      <ul><li>What problem did you observe with the workshop lights?</li>
+                        <li>What was the reason for this problem?</li>
+                        <li>What action was taken to fix the issue?</li>
+                        <li>How will you explain to the manager that the issue is solved and work can continue smoothly?</li></ul>
+                    claude_instruction: You are a junior engineer updating a project manager who doesn’t have a technical background. Your task is to explain a recent electrical system issue and fix it in simple and clear language. Check if the user clearly and simply explains the flickering lights issue, identifies the cause (loose wiring connection), describes how it was fixed, and confirms that the problem is resolved — all in language that is easy for a non-technical project manager to understand.
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: '' 
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1
+                    no_of_retries: 3
+                    no_of_sentences: 5
+                    no_times_recorded: 0
+
+
+      - title: Speak
+        subtitle: Practice 4.2
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: em6t3lp4a
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: speaking-on-a-topic
+        chunks:
+          - instructions_as_text: Practice explaining technical or work-related information clearly and simply to different audiences. Focus on using easy language, being concise, and helping others understand your message effectively.
+            content: 
+             - questions:          
+                  - question: |
+                      <b>2.  Give a short update on your group project progress to your professor.</b>
+                      <b>Context:</b>
+                      Your group has completed the material study and started making the machine design. However, you are waiting for test results from the lab team, which may delay your project.
+                      <br><b>Guiding Prompts:</b>
+                      <ul><li>What has your group finished so far?</li>
+                        <li>What work have you recently started?</li>
+                        <li>What challenge are you facing right now?</li>
+                        <li>How might this affect your project timeline?</li></ul>
+                    claude_instruction: Give a short update on your group project progress to your professor.Context:Your group has completed the material study and started making the machine design. However, you are waiting for test results from the lab team, which may delay your project. Check if the the user provides a general update on the team's progress, mention any current issues or delays, and give some sense of how those might affect the work going forward—even if it's brief or approximate?
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1
+                    no_of_retries: 3
+                    no_of_sentences: 5
+                    no_times_recorded: 0
+
+  
+      - title: Speak
+        subtitle: Practice 4.3
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Grammar check"
+        uniq_id: em6t3lp4b
+        grammar_check: yes
+        capture_q_a: yes
+        listen_now: yes
+        type: speaking-on-a-topic
+        chunks:
+          - instructions_as_text: Practice explaining technical or work-related information clearly and simply to different audiences. Focus on using easy language, being concise, and helping others understand your message effectively.
+            content: 
+             - questions:          
+                  - question: |
+                      <b>3. You are updating your supervisor about your internship work.</b>
+                      <b>Context:</b>
+                      You have completed measuring parts in the workshop. You faced some difficulty using one of the new tools. Next week, you will start working on a small project report.
+                      <br><b>Guiding Prompts:</b>
+                      <ul><li>Say what work you have finished.</li>
+                        <li>Mention the tool difficulty.</li>
+                        <li>Say what you will do next.</li>
+                        <li>Ask politely for advice or help.</li></ul>
+                    claude_instruction: You are updating your supervisor about your internship work.Context:You have completed measuring parts in the workshop. You faced some difficulty using one of the new tools. Next week, you will start working on a small project report.Check if the user shares what they’ve been working on in a straightforward way, mention any challenges they’ve encountered, and express a willingness to seek help or guidance if needed—even in a casual or informal tone?
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    record_time_limit_in_mins: 1
+                    no_of_retries: 3
+                    no_of_sentences: 5
+                    no_times_recorded: 0
+
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 3.</b><br>
+        <b>All the best for pronunciation and vocabulary!</b>
+      </p>
+

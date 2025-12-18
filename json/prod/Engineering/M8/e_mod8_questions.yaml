@@ -1,0 +1,282 @@
+mod: Module 8
+uniq_id: em8
+listen_ans_q_na:
+  - chunks:        
+    - content:
+        - questions:
+            - question: |
+                1. Sameer was a big fan of cricket. He met his favourite cricket player at the stadium after a match. How did he express his admiration?
+              claude_instruction: Sameer was a big fan of cricket. He met his favourite cricket player at the stadium after a match. How did he express his admiration? Check if the user shows he’s excited or happy to meet the player. Any sign of admiration—words, tone, or actions—is fine.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+            - question: |
+                2. Anusha was attending an interview in a Product company. She was given the choice of location and shift timing for the same. How did she express her preference?
+              claude_instruction: Anusha was attending an interview in a Product company. She was given the choice of location and shift timing for the same. How did she express her preference? Check if the user politely shares her location and shift choice. It should sound professional and clear, even if brief.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                3. The project that you are working on has been given an unrealistic deadline. How will you express your dissatisfaction to your team lead?
+              claude_instruction: The project that you are working on has been given an unrealistic deadline. How will you express your dissatisfaction to your team lead? Check if the response brings up the deadline issue clearly and respectfully. A suggestion or willingness to talk about it is a plus.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                4. Thomas was an architect and he was consulted to advise on harvesting rainwater. How did he advise the client?
+              claude_instruction: Thomas was an architect and he was consulted to advise on harvesting rainwater. How did he advise the client? Check if Thomas gives simple, useful advice that fits the topic of rainwater harvesting. It should make sense coming from an architect and help the client.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+  - chunks:        
+    - content:
+        - questions:
+            - question: |
+                1. Riya loved baking. She met a renowned pastry chef at a culinary event. How did she express her excitement?
+              claude_instruction: Riya loved baking. She met a renowned pastry chef at a culinary event. How did she express her excitement? Check if the user shows she’s excited or thrilled to meet the chef. Any sign of enthusiasm—through her words, expressions, or gestures—is acceptable.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+            - question: |
+                2. Nitin is a civil designer. He incorporated public feedback into his designs. How did the community head express her gratitude during the inauguration?
+              claude_instruction: Nitin is a civil designer. He incorporated public feedback into his designs. How did the community head express her gratitude during the inauguration? Check if the community head acknowledges or appreciates Nitin’s efforts. Look for words or gestures that show thankfulness or recognition of his responsiveness to public feedback.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                3. Amit was passionate about wildlife photography. He encountered his favorite wildlife photographer at a national park. How did he share his admiration?
+              claude_instruction: Amit was passionate about wildlife photography. He encountered his favorite wildlife photographer at a national park. How did he share his admiration? Check if the user expresses respect, appreciation, or excitement. Any form of verbal praise, emotional reaction, or effort to connect with the photographer is acceptable.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                4. Abhishek was a transportation engineer. He worked on a new traffic flow plan for a busy intersection with the help of the city planners. How did he convey the benefits of his design to them before starting?
+              claude_instruction: Abhishek was a transportation engineer. He worked on a new traffic flow plan for a busy intersection with the help of the city planners. How did he convey the benefits of his design to them before starting? Check if the user clearly communicates the advantages of te design. Look for explanations, examples, or supporting data that demonstrate how the plan would improve traffic conditions.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+  - chunks:        
+    - content:
+        - questions:
+            - question: |
+                1. Kavita was a renewable energy engineer. She worked on a wind farm project. How did she share her excitement about environmental benefits during her presentation?
+              claude_instruction: Kavita was a renewable energy engineer. She worked on a wind farm project. How did she share her excitement about environmental benefits during her presentation? Check if the user conveys their  passion for the environment. Look for enthusiastic tone, positive language, or use of persuasive examples highlighting the benefits.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+            - question: |
+                2. Neha was a music enthusiast. She met her favorite singer backstage after a concert. How did she convey her joy?
+              claude_instruction: Neha was a music enthusiast. She met her favorite singer backstage after a concert. How did she convey her joy? Check if the user  expresses happiness or excitement on meeting her favorite singer. Any sign through her words, facial expressions, or gestures is valid. 
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                3. Rohan loved technology. He attended a conference and met the CEO of his favorite tech company. How did he express his admiration?
+              claude_instruction: Rohan loved technology. He attended a conference and met the CEO of his favorite tech company. How did he express his admiration? Check if the user shows respect or appreciation. Watch for enthusiastic conversation, compliments, or eagerness to learn from the CEO.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                4. Rakesh was a construction manager. He faced unexpected costs on a project. How did he communicate his disappointment in these financial issues to the client?
+              claude_instruction: Rakesh was a construction manager. He faced unexpected costs on a project. How did he communicate his disappointment in these financial issues to the client? Check if the user conveys concern or disappointment. Look for professional tone, explanation of the issue, and respectful communication.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+  - chunks:        
+    - content:
+        - questions:
+            - question: |
+                1. Deepa was a quality assurance engineer. She found a defect in a product before launch. How did she report her disappointment to her team?
+              claude_instruction: Deepa was a quality assurance engineer. She found a defect in a product before launch. How did she report her disappointment to her team? Check if the user expresses concern or urgency professionally. Look for how they highlights the issue and communicates the need for action.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+            - question: |
+                2. Rohit was a robotic engineer. He showcased his latest robot prototype at an expo. How did he showcase his enthusiasm during the Q&A session with the attendees?
+              claude_instruction: Rohit was a robotic engineer. He showcased his latest robot prototype at an expo. How did he showcase his enthusiasm during the Q&A session with the attendees? Check if the user answers eagerly or passionately. Look for positive energy, confident responses, or an excited tone.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                3. Anjali adored writing poetry. She got the chance to meet her favorite poet at a book signing. How did she express her joyous feelings?
+              claude_instruction: Anjali adored writing poetry. She got the chance to meet her favorite poet at a book signing. How did she express her joyous feelings? Check if the user communicates their delight or inspiration through their words. Compliments, excited tone, or sharing how the poet’s work influenced them are signs of joy.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                4. Arjun was a science enthusiast. He met a Nobel Prize-winning scientist at a seminar. How did he express his respect?
+              claude_instruction: Arjun was a science enthusiast. He met a Nobel Prize-winning scientist at a seminar. How did he express his respect? Check if the user speaks with admiration or reverence. Polite language, attentive listening, or thoughtful comments to show respect.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+  - chunks:        
+    - content:
+        - questions:
+            - question: |
+                1. Vikram was a software developer. He demonstrated his latest app at a tech summit. How did he express his gratitude to the organisers for the feedback he received from the audience?
+              claude_instruction: Vikram was a software developer. He demonstrated his latest app at a tech summit. How did he express his gratitude to the organisers for the feedback he received from the audience? Check if the user acknowledges the organisers and thanks them. Expressions of appreciation or words of gratitude for the feedback are acceptable.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+            - question: |
+                2. Sneha was a civil engineer. She participated in a community meeting about a new bridge project that had collapsed. How did she express her empathy for the local residents' concerns?
+              claude_instruction: Sneha was a civil engineer. She participated in a community meeting about a new bridge project that had collapsed. How did she express her empathy for the local residents' concerns? Check if the user shows understanding or concern. Look for comforting words, respectful listening, or attempts to reassure the community.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                3. Rahul was an electrical engineer. He presented his innovative circuit design to the panel. How did he express his excitement as he articulated his vision?
+              claude_instruction: Rahul was an electrical engineer. He presented his innovative circuit design to the panel. How did he express his excitement as he articulated his vision? Check if the user speaks passionately or with confidence. Watch for strong belief in their design, enthusiastic delivery, or inspiration in tone.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                4. Raj was an astronomy enthusiast. He met a renowned astronomer at a stargazing event. How did he express his admiration?
+              claude_instruction: Raj was an astronomy enthusiast. He met a renowned astronomer at a stargazing event. How did he express his admiration? Check if the user shows appreciation or awe. Any combination of words, expression, or questions reflecting respect is acceptable.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+speaking-on-a-topic:
+  - chunks:       
+    - instructions_as_text: |
+        Listen to the audio where Rashmi expresses his admiration for his role model and mentor, Dr. APJ Abdul Kalam. 
+      listen_now: yes
+      audio_url: em8/EM8_AR1.mp3
+      voiceover: |
+        I just wanted to take a moment to express my deepest admiration for you. Your talent, hard work, and dedication have been a true inspiration to me and so many others.
+
+        I have followed your journey for years now, and I am constantly amazed by the incredible impact you have had on the field of technology and the world at large. Your vision, determination, and unwavering commitment to excellence have set a high standard for all of us to strive towards.
+
+        As a young person aspiring for a career in technology, I am grateful for your example and the impact you have had on the industry. You are a true role model, and I hope to one day emulate your success and dedication to making the world a better place through technology.
+
+        I feel incredibly fortunate to have the opportunity to witness your brilliance and to learn from your example. Please know that you have my deepest respect and admiration, and I look forward to continuing to follow your journey.
+
+        Thank you for being such an incredible role model.
+
+    - instructions_as_text: |
+
+          Now, imagine you are speaking to your own role model. Write and speak a similar message of admiration and respect. You can use the words below to help frame your speech. Aim to speak for about 60 seconds or in 10-12 sentences.
+                
+      content:
+        - questions:
+            - question: 
+              speak_now: yes
+              write_here: yes
+              grammar_check: yes
+              words:
+              - admire
+              - respect 
+              - love
+              - happy 
+              - excited 
+              - hopeful 
+              - surprised 
+              - enthusiastic 
+              - positive
+              - brilliant 
+              - remarkable 
+              - dedicated 
+              - creative 
+              - innovative 
+              - exceptional
+              claude_instruction: Evaluate the user’s response based on whether it stays focused on the topic of admiration for their role model. Check if the entire paragraph is dedicated to the role model and their influence. Ensure that the tone is sincere and respectful, expressing genuine admiration, and that the speech is coherent and follows a clear structure, with a logical flow of ideas from the introduction to the conclusion.
+              ans: []
+              user_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []
+              is_correct: ''
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 10
+              record_time_limit_in_mins: 1

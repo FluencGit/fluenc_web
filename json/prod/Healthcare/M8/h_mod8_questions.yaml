@@ -1,0 +1,284 @@
+mod: Module 8
+uniq_id: hm8
+listen_ans_q_na:
+  - chunks:        
+    - content:
+        - questions:
+            - question: |
+                1. Sameer was a big fan of cricket. He met his favourite cricket player at the stadium after a match. How did he express his admiration?
+              claude_instruction: Sameer was a big fan of cricket. He met his favourite cricket player at the stadium after a match. How did he express his admiration? Check if the user shows he’s excited or happy to meet the player. Any sign of admiration—words, tone, or actions—is fine.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+            - question: |
+                2. Anusha was attending an interview as a lab technician. She was given the choice of location and timing for the same. How did she express her preference?
+              claude_instruction: Anusha was attending an interview as a lab technician. She was given the choice of location and timing for the same. How did she express her preference? Check if the user politely shares her location and shift choice. It should sound professional and clear, even if brief.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                3. The experiment that you are working on has been given an unrealistic deadline. How will you express your dissatisfaction to your team lead?
+              claude_instruction: The experiment that you are working on has been given an unrealistic deadline. How will you express your dissatisfaction to your team lead? Check if the response brings up the deadline issue clearly and respectfully. A suggestion or willingness to talk about it is a plus.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                4. Suresh was a dentist and he was consulted to advise on the proper brushing and flossing techniques for maintaining good oral health. How did he advise the client?
+              claude_instruction: Suresh was a dentist and he was consulted to advise on the proper brushing and flossing techniques for maintaining good oral health. How did he advise the client? Check if the user gives clear, useful tips on brushing and flossing. The advice should be easy to follow and show he knows about oral health, even if it’s simple.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+  - chunks:        
+    - content:
+        - questions:
+            - question: |
+                1. Riya is a healthcare practitioner. She was a part of a health camp during monsoon season. How did she express her enthusiasm in being asked to share preventive health tips?
+              claude_instruction: Riya is a healthcare practitioner. She was a part of a health camp during monsoon season. How did she express her enthusiasm in being asked to share preventive health tips? Check if the user verbally expresses eagerness or positivity. Enthusiastic tone, encouraging language, or appreciation for the opportunity to share are signs of enthusiasm.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+            - question: |
+                2. Tarun is a urologist. He was consulted about prostate health. How did he express his insistence on the importance of regular screenings to his patients?
+              claude_instruction: Tarun is a urologist. He was consulted about prostate health. How did he express his insistence on the importance of regular screenings to his patients? Check if the user uses firm, clear, and persuasive language to stress the need for regular screenings. Repeated emphasis or factual reasoning shows insistence.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                3. Ishita loved dancing. She met a famous choreographer at a dance workshop. How did she convey her excitement?
+              claude_instruction: Ishita loved dancing. She met a famous choreographer at a dance workshop. How did she convey her excitement? Check if the user expresses their joy through excited words, praise, or by sharing how the choreographer has influenced their dancing.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                4. Ajit is an orthopedic therapist. He met a young athlete seeking advice after an injury. How did he inspire confidence in the recovery process and treatment plan?
+              claude_instruction: Ajit is an orthopedic therapist. He met a young athlete seeking advice after an injury. How did he inspire confidence in the recovery process and treatment plan? Check if the user uses reassuring, clear, and optimistic language. Positive explanations or encouraging words about recovery to show confidence-building.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+  - chunks:        
+    - content:
+        - questions:
+            - question: |
+                1. Deepali is a dentist. She was asked to explain the importance of regular dental check-ups. How did she express her encouragement to her patients?
+              claude_instruction: Deepali is a dentist. She was asked to explain the importance of regular dental check-ups. How did she express her encouragement to her patients? Check if the user uses positive and motivating language. Verbal reassurance, benefits of regular visits, and gentle urging are signs of encouragement.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+            - question: |
+                2. Divya loved fashion. She met her favorite designer at a fashion show. How did she express her admiration?
+              claude_instruction: Divya loved fashion. She met her favorite designer at a fashion show. How did she express her admiration? Check if the user verbally conveys their appreciation. Compliments, expressions of inspiration, or sharing how the designer influenced her are signs of admiration.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                3. Aditi is a yoga instructor. She was given an opportunity to conduct a workshop on stress relief techniques. How did she express her enthusiasm?
+              claude_instruction: Aditi is a yoga instructor. She was given an opportunity to conduct a workshop on stress relief techniques. How did she express her enthusiasm? Check if the user shows excitement through their words. Gratefulness for the opportunity, energetic tone, or eager explanations signal enthusiasm.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                4. Sameer is an Optometric assistant. He met a patient concerned about vision changes. How did he express his reassurance while he explained the treatment options?
+              claude_instruction: Sameer is an Optometric assistant. He met a patient concerned about vision changes. How did he express his reassurance while he explained the treatment options? Check if the user uses calm, confident, and clear language to reassure the patient. Supportive explanations and empathetic responses are signs of reassurance.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+  - chunks:        
+    - content:
+        - questions:
+            - question: |
+                1. Nehal is a public health official. She attended a community meeting on vaccination. How did she express the importance of immunization?
+              claude_instruction: Nehal is a public health official. She attended a community meeting on vaccination. How did she express the importance of immunization? Check if the user uses clear, confident, and informative language. Strong emphasis on health benefits, community protection, or disease prevention are signs she conveyed the importance effectively.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+            - question: |
+                2. Ajay is a pharmacist. He was asked a question about a new medication. How did he express his concern about the side effects to  his customers about it?
+              claude_instruction: Ajay is a pharmacist. He was asked a question about a new medication. How did he express his concern about the side effects to  his customers about it? Check if the user clearly communicates their concern using cautious or responsible language. Warnings, explanations of risks, or advice for monitoring symptoms indicate concern.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                3. Sunita is a midwife. She was consulted about natural childbirth options. How did she express the multitude of benefits to her clients?
+              claude_instruction: Sunita is a midwife. She was consulted about natural childbirth options. How did she express the multitude of benefits to her clients? Check if the user uses positive, reassuring, and informative language. Listing specific benefits and encouraging discussion reflect her intent to inform and support.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                4. Nisha is a foodie. She met a celebrity chef at a food festival. How did she convey her admiration?
+              claude_instruction: Nisha is a foodie. She met a celebrity chef at a food festival. How did she convey her admiration? Check if the user expresses appreciation. Praise for the chef’s work, sharing how their dishes impacted them, or an excited expression to show admiration.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+  - chunks:        
+    - content:
+        - questions:
+            - question: |
+                1. Priya is a nursing student. She met her favorite health advocate at a health camp. How did she express her admiration?
+              claude_instruction: Priya is a nursing student. She met her favorite health advocate at a health camp. How did she express her admiration? Check if the user expresses their admiration verbally—through praise, kind words, or by sharing how the health advocate has influenced her views on healthcare.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+            - question: |
+                2. Rahul was preparing for a medical entrance exam. He was given the option of multiple preparation centers. How did he express his preference for the one he liked?
+              claude_instruction: Rahul was preparing for a medical entrance exam. He was given the option of multiple preparation centers. How did he express his preference for the one he liked? Check if the user clearly states their preference using positive, reasoned language. Mention of specific features he appreciated or comparisons with other options is a sign of genuine preference.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                3. Anita is a dietician consulted for weight management. How did she express her delight on her new client's healthy eating habits?
+              claude_instruction: Anita is a dietician consulted for weight management. How did she express her delight on her new client's healthy eating habits? Check if the user uses appreciative, encouraging, or positive language to express their happiness on her new client's healthy eating habits.Compliments or verbal reinforcement are signs of delight.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+            - question: |
+                4. Ravi is a fitness enthusiast. He met his favorite fitness trainer at a gym convention. How did he express his excitement?
+              claude_instruction: Ravi is a fitness enthusiast. He met his favorite fitness trainer at a gym convention. How did he express his excitement? Check if the user expresses thier excitement through enthusiastic words, admiration, or by sharing how the trainer has inspired him.
+              ans: []
+              grammar_check: yes
+              user_ans: []
+              is_correct: ""
+              no_of_sentences: 1
+              grammar_checked_ans: []
+
+
+speaking-on-a-topic:
+  - chunks:       
+    - instructions_as_text: |
+        Listen to the audio byte where Rashmi expresses her admiration to her role model and mentor. 
+      listen_now: yes
+      audio_url: hm8/HM8_AR1.mp3
+      voiceover: |
+        Hi, I wanted to take a moment to express my admiration for you as my role model and mentor in the field of medicine.
+
+        Your dedication to your patients and your expertise in the way you handle and guide them towards better health inspires me every day.
+
+        I have followed your journey for years now, and I am constantly amazed by the incredible impact you have had on the field of medicine and youngsters like us. Your vision, determination, and unwavering commitment towards a healthy community,  have set a high standard for all of us to strive towards.
+        As a young person aspiring for a career in physiotherapy, I am grateful for your example and the impact you have had on society. You are a true role model, and I hope to one day emulate your perseverance and dedication to making the world a better place through my service.
+
+        I feel incredibly fortunate to have the opportunity to witness your brilliance and to learn from your example. Please know that you have my deepest respect and admiration, and I look forward to continuing to follow your journey.
+
+        I hope to follow in your footsteps and make a positive impact on the lives of my patients, just like you do.
+        Thank you for everything you do and for being such an incredible mentor to me.
+
+    - instructions_as_text: |
+
+          Now, imagine you are speaking to your own role model. Write and speak a similar message of admiration and respect. You can use the words below to help frame your speech. Aim to speak for about 60 seconds or in 10-12 sentences.
+                
+      content:
+        - questions:
+            - question: 
+              speak_now: yes
+              write_here: yes
+              grammar_check: yes
+              words:
+              - admire
+              - respect 
+              - love
+              - happy 
+              - excited 
+              - hopeful 
+              - surprised 
+              - enthusiastic 
+              - positive
+              - brilliant 
+              - remarkable 
+              - dedicated 
+              - creative 
+              - innovative 
+              - exceptional
+              claude_instruction: Evaluate the user’s response based on whether it stays focused on the topic of admiration for their role model. Check if the entire paragraph is dedicated to the role model and their influence. Ensure that the tone is sincere and respectful, expressing genuine admiration, and that the speech is coherent and follows a clear structure, with a logical flow of ideas from the introduction to the conclusion.
+              ans: []
+              user_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []
+              is_correct: ''
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 10
+              record_time_limit_in_mins: 1

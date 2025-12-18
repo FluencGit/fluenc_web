@@ -1,0 +1,175 @@
+mod: Module 5
+uniq_id: ptm5
+topics:
+  - name: Pronunciation & Vocabulary
+    title: Pronunciation and Vocabulary
+    uniq_id: ptm5pv
+    order: 4
+    sections:
+      - title: Pronunciation tip
+        uniq_id: ptm5pvr1
+        instructions_as_text: Pitch and Volume of a speech
+        type: text-reading
+        chunks:
+          - content: |
+              <br><b>Understanding Pitch and Volume in Speech</b>             
+              <br><b>Pitch:</b> Refers to how high or low your voice sounds. It depends on the speed of your vocal cord vibrations.
+              <br><b>Volume:</b> Refers to how loud or soft you speak. It’s influenced by the size of the sound waves.
+              <br><b>Key Differences:</b>
+              <br>Pitch highlights words and conveys emotions through variations in tone.
+              <br>Volume adjusts the loudness to match the situation, tone, or emotion.
+              <br><b>Practical Use:</b>
+              <br>Loud sounds (large sound waves) emphasize strong emotions.
+              <br>Soft sounds (small sound waves) suggest calmness or subtlety.
+              <br>By varying pitch and volume, you can make your speech engaging, expressive, and impactful.
+
+                
+      - title: Pronunciation tip
+        uniq_id: ptm5pvr2
+        type: audio_bytes
+        chunks:
+
+          - instructions_as_text: Lets see some example for pitch and volume of a sentence and the outcome of it
+            audio_url: em5/em5pv/EM5_PVR1.mp3
+            listen_now: yes
+            voiceover: |
+              <ul>
+               <li>High pitch - "Saritha spoke in a high voice to show how excited she was about her upcoming trip to Paris."</li>
+               <li>Low Pitch - "Salman lowered his voice to sound more powerful and in control while he was giving his presentation."</li>
+               <li>Low Volume - "Prema spoke very quietly so that only her friend could hear her secret."</li>
+               <li>High Volume - "When he saw the fire spreading, he yelled at the top of his lungs so that everyone could hear and evacuate the building immediately."</li>
+               <li>Increased volume - "She talked in a flat voice but got louder to make sure everyone understood the urgency of the situation."</li></ul>
+
+      - title: Vocabulary Tip
+        uniq_id: ptm5pvr3
+        instructions_as_text: Context Cues
+
+        type: text-reading
+        capture_q_a: yes
+        chunks:
+          - content: |
+              <br>Context clues are hints in a sentence, paragraph, or passage that help readers figure out the meaning of unfamiliar words.
+
+              <br>They can appear in different ways:
+               <ol>
+                <li><b>Definition</b> - Sometimes, a word is explained right in the sentence.<br>
+                       Example: "The word ‘durable’ means ‘able to last a long time.’"<br></li>
+
+                <li><b>Example</b> - Sometimes, examples in the sentence show what the word means.<br>
+                       Example: "Industrial machines like drills, lathes, and welders are <b>mechanical</b> tools." Here, <b>mechanical</b> refers to tools used in engineering and manufacturing.<br></li>
+
+                <li><b>Synonym</b> - A similar word in the sentence can give a clue.<br>
+                      Example: "The <b>rigid</b> frame of the car made it very stable on the road." The word “rigid” means the same as “stiff” or “firm.”<br></li>
+
+                <li><b>Antonym</b> - Sometimes, the opposite of the word helps explain its meaning.<br>
+                      Example: "When the pressure drops, the pipes expand; when it increases, they <b>contract.</b>" Here, <b>contract</b> " means the opposite of “expand.”<br></li>
+               </ol>
+
+
+      - title: Vocabulary Tip
+        uniq_id: ptm5pvr4
+
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        chunks:
+
+          - instructions_as_text: Choose the synonym of the underlined words
+            content:
+              - questions:
+
+                  - question: |
+                      1. The factory was noisy and <u>crowded.</u>
+                      What does ‘crowded’ mean?
+                    options:
+                      - Empty
+                      - Busy
+                      - Quiet
+                    ans:
+                      - Busy
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                      2. She was very <u>studious</u> and always finished her homework on time.
+                      What does ‘studious’ mean?
+                    options:
+                      - Lazy
+                      - Careful
+                      - Hardworking
+                    ans:
+                      - Hardworking
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                      3. The <u>alloy</u> was mixed with several metals to increase its strength.
+                      What does ‘alloy’ mean?
+                    options:
+
+                      - A single metal
+                      - A mixture of metals
+                      - A type of tool
+                    ans:
+                      - A mixture of metals
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                      4. The teacher was upset as the student was <u>tardy</u> to class every day.
+                      What does ‘tardy’ mean?
+                    options:
+                      - Early
+                      - Late
+                      - On time
+                    ans:
+                      - Late
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                      5. The machine was <u>efficient</u> and completed the task in less time.
+                      What does ‘efficient’ mean?
+                    options:
+
+                      - Slow
+                      - Effective
+                      - Expensive
+
+                    ans:
+                      - Effective
+                    user_ans: []
+                    is_correct: ''
+
+      - instructions_as_text: |
+          Look at these words below. Let's first learn the meaning and then pronounce them correctly.
+        tech: "Tech - Highlight the background of each particular row for 5 seconds when a specific word is being spoken."
+
+        uniq_id: ptm5pvd
+
+        listen_now: yes
+        type: dictionary
+        title: Listen
+
+        chunks:
+          - content:
+              - cards:
+                  - word: Robust
+                    meaning: System or an object that is sturdy, reliable, and able to withstand difficult conditions.
+                    pronun:
+                      audio_url: m5/m5pv/E_M5_PV_Word1.mp3
+                      text: <b>Ro</b>bust
+                    ex: Thomas built a robust project that worked flawlessly during the presentation.
+
+                  - word: Function
+                    meaning: The purpose or role that something has or is intended to have. It means to work or operate in a particular way.
+                    pronun:
+                      audio_url: m5/m5pv/E_M5_PV_Word2.mp3
+                      text: <b>Func</b>tion
+                    ex: The function of the teacher is to guide students through their learning journey.
+
+                  - word: Maintenance
+                    meaning: It refers to the process of preserving, protecting, and keeping something in good condition.
+                    pronun:
+                      audio_url: m5/m5pv/E_M5_PV_Word3.mp3
+                      text: Main<b>te</b>nance
+                    ex: The machine requires regular maintenance.

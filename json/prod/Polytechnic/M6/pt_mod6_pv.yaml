@@ -1,0 +1,222 @@
+mod: Module 6
+uniq_id: ptm6
+topics:
+  - title: Pronunciation and Vocabulary
+    name: Pronunciation & Vocabulary
+    uniq_id: ptm6pv
+    order: 4    
+    sections:
+      - title: Pronunciation tip
+        uniq_id: ptm6pvr1
+        type: "text-reading"
+        chunks:
+          - instructions_as_text: Intonation/Word stress
+            content: 
+              - |
+                Understanding word stress helps us speak clearly.<br>
+                Let’s look at this sentence:
+                <i>Meet me at 9pm on the corner of 5th and 6th Streets on Saturday.</i>
+                <br>Which words would you stress?
+                <br>Here’s a tip:
+                <ul>
+                   <li><b>Content words</b> (like verbs, nouns, adjectives, and adverbs) are important because they carry the main meaning. We stress these.</li>
+                   <li><b>Function words</b> (like pronouns, articles, and prepositions) are less important for meaning. We don’t stress these.</li></ul>
+                <br>Now try reading the sentence again, focusing on the important words!
+
+      - title: Pronunciation tip
+        uniq_id: ptm6pvr2
+        type: "text-reading"
+        chunks:
+          - instructions_as_text: Shifting stress
+            audio_url: em6/em6pv/EM6_PVR1.mp3
+            content:
+              - |
+                <br>Sometimes changing the stress can change the meaning of a sentence.<br>
+                For example,<br>
+                <i>I didn't say he stole the money.</i>
+                <br>What word did you stress in this sentence?<br>
+                Now, let's observe how the stressed word changes the meaning for the same sentence.
+
+        
+              - table:
+                  -
+                    - <b>Sentence with stressed word</b>
+                    - <b>Meaning indicated</b>
+                  -
+                    - <b>I</b> didn't say he stole the money.
+                    - Someone else said that he stole the money, not me.
+                  -
+                    - I <b>didn't</b> say he stole the money
+                    - That's not true at all; someone has accused me of saying it.
+                  -
+                    - I didn't <b>say</b> he stole the money.
+                    - I only suggested the possibility.
+                  -
+                    - I didn't say <b>he</b> stole the money.
+                    - I think someone else took the money.
+                  -
+                    - I didn't say he <b>stole</b> the money.
+                    - Maybe he just borrowed it.
+                  -
+                    - I didn't say he stole <b>the</b> money.
+                    - He may have stolen some other money.
+                  -
+                    - I didn't say he stole the <b>money.</b>
+                    - He may have stolen something else but not the money.
+
+              - |
+                <p><b>This is called shifting stress or Intonation.</b></p>
+
+      - title: Vocabulary Tip
+        uniq_id: ptm6pvr3
+        type: text-reading
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Collocations
+            content: 
+              -
+                <p>Collocations are words that naturally go together in English, making your speech sound more fluent.</p>
+
+                <p>For example, we say <b>"strong coffee"</b> (not "powerful coffee") because "strong" is the usual word to describe coffee's taste.</p>
+
+                <p>Learning collocations helps you improve vocabulary and sound more natural!</p>
+
+                Here are few examples,
+                 <ul>
+                  <li>Big decision</li>
+                  <li>Fast food</li>
+                  <li>Great fun</li>
+                  <li>Make a mistake</li>
+                  <li>Take a break</li>
+                  <li>Heavy rain</li>
+                  <li>Pay attention</li>
+                  <li>Do homework</li>
+                  <li>Break the rules</li>
+                  <li>Catch a cold</li>
+                  <li>Save time</li></ul>
+             
+                <p>In each of these cases, the words are commonly used together to convey a specific meaning or idea.</p>
+      - title: Vocabulary Tip
+        uniq_id: ptm6pvr4
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        chunks:
+          - tech: |
+              Tech - correct answers are in green They will be able to click on the answer. Correct in green wrong in red
+            instructions_as_text: |
+              Complete the following collocations by choosing the right words.
+            score: 0
+            content:
+              - questions:
+                  - question: 1. Make 
+                    ans:
+                      - over
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    grammar_check: yes
+                    options:
+
+                      - assurance
+                      - chat
+                      - metrics
+                      - design
+                      - over
+
+                  - question: 2. Quick
+                    ans:
+                      - chat
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    grammar_check: yes
+                    options:
+
+                      - assurance
+                      - chat
+                      - metrics
+                      - design
+                      - over
+
+                  - question: 3. Quality
+                    ans:
+                      - assurance
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    grammar_check: yes
+                    options:
+
+                      - assurance
+                      - chat
+                      - metrics
+                      - design
+                      - over
+
+                  - question: 4. Performance
+                    ans:
+                      - metrics
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    grammar_check: yes
+                    options:
+
+                      - assurance
+                      - chat
+                      - metrics
+                      - design
+                      - over
+
+                  - question: 5. Product
+                    ans:
+                      - design
+                    user_ans: []
+                    is_correct: ''
+                    grammar_checked_ans: []
+                    grammar_check: yes
+                    options:
+
+                      - assurance
+                      - chat
+                      - metrics
+                      - design
+                      - over
+
+
+      - instructions_as_text: |
+          Look at these words below. Let's first learn the meaning and then pronounce them correctly.
+        uniq_id: ptm6pvd
+        tech: |
+          Tech - Highlight the background of each particular row for 5 seconds when a specific word is being spoken.
+        type: dictionary
+        title: Listen
+
+        audio_url:
+        listen_now: yes
+        chunks:
+          - content:
+              - cards:
+
+                  - word: Concern
+                    meaning: Refers to a feeling of worry or unease about something or someone.
+                    pronun: 
+                      audio_url: m6/m6pv/E_M6_PV_Word_1.mp3
+                      text: Con<b>cern</b>
+                    ex: Leela’s main concern is ensuring the team meets the deadline.
+                
+                  - word: Standards
+                    meaning: It refers to a set of guidelines or criteria used to measure or evaluate the quality, performance, or safety of a product, service, or system.
+                    pronun:
+                      audio_url: m6/m6pv/E_M6_PV_Word_3.mp3
+                      text: <b>Stan</b>dards
+                    ex: Kian worked hard to meet the university's standards for the project.
+                
+                  - word: Mathe<b>mat</b>ics
+                    meaning: A branch of knowledge that deals with numbers, quantities, and shapes, and their relationships, operations, and properties
+                    pronun: 
+                      audio_url: m6/m6pv/E_M6_PV_Word_2.mp3
+                      text: Mathe<b>mat</b>ics
+                    ex: Sohail loves solving problems in mathematics.
+
+        

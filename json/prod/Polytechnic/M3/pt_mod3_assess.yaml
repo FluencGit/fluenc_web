@@ -1,0 +1,122 @@
+mod: Module 3
+uniq_id: ptm3
+assess:
+  uniq_id: ptm3as
+  title: Assessment
+  pass_weightage: 40
+  sections:
+  - uniq_id: ptm3asrw1
+    type: fill_in_blanks_ans
+    capture_q_a: yes
+    score_weightage: 60
+    score_obtained: ''
+    title: Read and Write
+    tech: the users have to type in the correct forms of the words given. Correct answers can then be shown in green highlight and wrong in red highlight.
+    instructions_as_text: |
+      Complete the exercise with correct forms of the given nouns. It could be using the right number or gender. You can use each noun only once.
+      
+      father, women, husband, loaf, tooth, discovery, fish, packs
+
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. Innovative $blank$ are developed continuously in the tech industry.
+                options: []
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Innovative discoveries are developed continuously in the tech industry.
+                bold_ans:
+                - Innovative <span style="background:lightgreen;">discoveries</span> are developed continuously in the tech industry.  
+              - question: |
+                  2. The baker quickly made several more $blank$ for the crowd was growing.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The baker quickly made several more loaves for the crowd was growing.
+                bold_ans:
+                - The baker quickly made several more <span style="background:lightgreen;">loaves</span> for the crowd was growing. 
+              - question: 3. He remembered when he lost his baby $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                - He remembered when he lost his baby teeth .
+                bold_ans:
+                - He remembered when he lost his baby <span style="background:lightgreen;">teeth</span> .  
+              - question: |
+                  4. There were many $blank$ in the aquarium.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - There were many fish in the aquarium.
+                bold_ans:
+                - There were many <span style="background:lightgreen;">fish</span> in the aquarium.  
+              - question: 5. Studies suggest that $blank$ typically respond to stress differently than women.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Studies suggest that men typically respond to stress differently than women.
+                bold_ans:
+                - Studies suggest that <span style="background:lightgreen;">men</span> typically respond to stress differently than women. 
+              - question: |
+                  6. A $blank$ of wolves was spotted near the forest.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - A pack of wolves was spotted near the forest.
+                bold_ans:
+                - A <span style="background:lightgreen;">pack</span> of wolves was spotted near the forest.  
+              - question: 7. His $blank$ works as a doctor in the city hospital.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - His wife works as a doctor in the city hospital.
+                bold_ans:
+                - His <span style="background:lightgreen;">wife</span> works as a doctor in the city hospital.
+              - question: 8. She is a very kind and caring $blank$ to her children.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - She is a very kind and caring mother to her children.
+                bold_ans:
+                - She is a very kind and caring <span style="background:lightgreen;">mother</span> to her children. 
+  - uniq_id: ptm3asls1
+    title: Listen and Speak
+    type: form_story
+    capture_audio: yes
+    score_weightage: 40
+    capture_q_a: yes
+    chunks:
+    - instructions_as_text_and_voiceover: |
+        Listen to this audio byte about a group of friends. Create your own story about them in about 10-12 sentences after you listen. You can write the story in the box below before you speak it out.
+      audio_url: em3/EM3_AR21.mp3 
+      listen_now: yes
+      voiceover: |
+        <p><b>Ila</b> is a creative and artistic person. She loves to draw, paint, and create crafts. She is very outgoing and is always up for trying new things, meeting others and exploring new places.</p>
+        <p><b>Mike</b> is a very deep person. He loves to solve puzzles and listen to podcasts. He is introverted and quiet, but he is always willing to help his friends.</p>
+        <p><b>Sara</b> is a very athletic person. She loves sports and outdoor activities. She is very independent and likes to be alone at times.</p>
+        <p><b>Dev</b> is very academic. He loves to read and learn about new things. He enjoys having deep conversations with his friends, especially Mike.</p>
+        <p>Despite their differences, these four friends have a strong bond and respect for each other's unique qualities. They often challenge each other to try new things and learn from each other's perspectives. <br>
+        <i>Now use these four characters and tell us an interesting story about them in about ten sentences.</i></p>
+
+    - score: 0
+      content:
+        - questions:
+            - question:
+              claude_instruction: Ila is a creative and artistic person. She loves to draw, paint, and create crafts. She is very outgoing and is always up for trying new things, meeting others and exploring new places.Mike is a very deep person. He loves to solve puzzles and listen to podcasts. He is introverted and quiet, but he is always willing to help his friends.Sara is a very athletic person. She loves sports and outdoor activities. She is very independent and likes to be alone at times.Dev is very academic. He loves to read and learn about new things. He enjoys having deep conversations with his friends, especially Mike.Despite their differences, these four friends have a strong bond and respect for each other's unique qualities. They often challenge each other to try new things and learn from each other's perspectives.Now use these four characters and tell us an interesting story about them in about ten sentences. Evaluate if the story includes Ila, Mike, Sara, and Dev, and whether it reflects their personalities and friendship in any meaningful way, even loosely or creatively.
+              user_ans: []
+              ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []
+              write_here: yes
+              speak_now: yes
+              no_of_sentences: 10
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              record_time_limit_in_mins: 1
