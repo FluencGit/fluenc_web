@@ -1,0 +1,251 @@
+mod: Module 5
+uniq_id: mm5
+fill_in_blanks_match_ans:
+  - chunks:
+    - content:
+        - questions:
+
+            - question: 1. I (learn) $blank$ English for seven years now.
+              ans:
+              - I "have been learning" English for seven years now.
+              bold_ans:
+              - I <span style="background:lightgreen;">have been learning</span> English for seven years now.  
+              user_ans: []
+              is_correct: ''
+
+            - question: 2. But last year I (not / work) $blank$ hard enough for English, that's why my marks (be/ not) $blank$ really that good then.
+              ans:
+              - But last year I "did not work" hard enough for English, that's why my marks "were not" really that good then.
+              bold_ans:
+              - But last year I <span style="background:lightgreen;">did not work</span> hard enough for English, that's why my marks <span style="background:lightgreen;">were not</span> really that good then.
+              user_ans: []
+              is_correct: ''
+
+            - question: 3. As I (want / pass) $blank$ my English exam successfully next year, I (study) $blank$ harder this term.
+              ans:
+              - As I "want to pass" my English exam successfully next year, I "am studying" harder this term.
+              bold_ans:
+              - As I <span style="background:lightgreen;">want to pass</span> my English exam successfully next year, I <span style="background:lightgreen;">am studying</span> harder this term.
+              user_ans: []
+              is_correct: ''
+
+            - question: 4. During my last summer holidays, my parents (send) $blank$ me on a language course to London.
+              ans:
+              - During my last summer holidays, my parents sent me on a language course to London.
+              bold_ans:
+              - During my last summer holidays, my parents <span style="background:lightgreen;">sent</span> me on a language course to London.
+              user_ans: []
+              is_correct: ''
+
+            - question: 5. It (be) $blank$ great and I (think) $blank$ I (learn) $blank$ a lot.
+              ans:
+              - It was great and I think I learnt a lot.
+              bold_ans:
+              - It <span style="background:lightgreen;">was</span> great and I <span style="background:lightgreen;">think</span> I <span style="background:lightgreen;">learnt</span> a lot.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - content:
+        - questions:
+
+            - question: 1. I (analyze) $blank$ various business models in my recent assignment.
+              ans:
+              - I analyzed various business models in my recent assignment.
+              bold_ans:
+              - I <span style="background:lightgreen;">analyzed</span> various business models in my recent assignment.
+              user_ans: []
+              is_correct: ''
+
+            - question: 2. Last semester, she (present) $blank$ her research on leadership styles.
+              ans:
+              - Last semester, she presented her research on leadership styles.
+              bold_ans:
+              - Last semester, she <span style="background:lightgreen;">presented</span> her research on leadership styles.
+              user_ans: []
+              is_correct: ''
+
+            - question: 3. They (not/attend) $blank$ the management workshop because of conflicting schedules.
+              ans:
+              - They "did not attend" the management workshop because of conflicting schedules.
+              bold_ans:
+              - They <span style="background:lightgreen;">did not attend</span> the management workshop because of conflicting schedules.
+              user_ans: []
+              is_correct: ''
+
+            - question: 4. Our professor (assign) $blank$ a group project on market segmentation.
+              ans:
+              - Our professor assigned a group project on market segmentation.
+              bold_ans:
+              - Our professor <span style="background:lightgreen;">assigned</span> a group project on market segmentation.
+              user_ans: []
+              is_correct: ''
+
+            - question: 5. During the internship, he (oversee) $blank$ the daily operations of the team.
+              ans:
+              - During the internship, he oversaw the daily operations of the team.
+              bold_ans:
+              - During the internship, he <span style="background:lightgreen;">oversaw</span> the daily operations of the team.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - content:
+        - questions:
+
+            - question: 1. We (discuss) $blank$ financial forecasting in yesterday’s lecture.
+              ans:
+              - We discussed financial forecasting in yesterday’s lecture.
+              bold_ans:
+              - We <span style="background:lightgreen;">discussed</span> financial forecasting in yesterday’s lecture. 
+              user_ans: []
+              is_correct: ''
+
+            - question: 2. She (evaluate) $blank$ different marketing strategies for her case study.
+              ans:
+              - She evaluated different marketing strategies for her case study.
+              bold_ans:
+              - She <span style="background:lightgreen;">evaluated</span> different marketing strategies for her case study.
+              user_ans: []
+              is_correct: ''
+
+            - question: 3. I (not/anticipate) $blank$ the challenges in managing remote teams.
+              ans:
+              - I "did not anticipate" the challenges in managing remote teams.
+              bold_ans:
+              - I <span style="background:lightgreen;">did not anticipate</span> the challenges in managing remote teams.
+              user_ans: []
+              is_correct: ''
+
+            - question: 4. They (develop) $blank$ a new strategy to improve customer engagement.
+              ans:
+              - They developed a new strategy to improve customer engagement.
+              bold_ans:
+              - They <span style="background:lightgreen;">developed</span> a new strategy to improve customer engagement.
+              user_ans: []
+              is_correct: ''
+
+            - question: 5. He (prepare) $blank$ a presentation on competitive advantage for tomorrow.
+              ans:
+              - He "is preparing" a presentation on competitive advantage for tomorrow.
+              bold_ans:
+              - He <span style="background:lightgreen;">is preparing</span> a presentation on competitive advantage for tomorrow.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - content:
+        - questions:
+
+            - question: 1. I (research) $blank$ the impact of digital transformation on supply chain management.
+              ans:
+              - I "am researching" the impact of digital transformation on supply chain management.
+              bold_ans:
+              - I <span style="background:lightgreen;">am researching</span> the impact of digital transformation on supply chain management.
+              user_ans: []
+              is_correct: ''
+
+            - question: 2. The team (implement) $blank$ a new feedback system last quarter.
+              ans:
+              - The team implemented a new feedback system last quarter.
+              bold_ans:
+              - The team <span style="background:lightgreen;">implemented</span> a new feedback system last quarter.
+              user_ans: []
+              is_correct: ''
+
+            - question: 3. We (identify) $blank$ key performance indicators for measuring success.
+              ans:
+              - We identified key performance indicators for measuring success.
+              bold_ans:
+              - We <span style="background:lightgreen;">identified</span> key performance indicators for measuring success.
+              user_ans: []
+              is_correct: ''
+
+            - question: 4. She (explore) $blank$ cross-cultural communication issues in international business.
+              ans:
+              - She explored cross-cultural communication issues in international business.
+              bold_ans:
+              - She <span style="background:lightgreen;">explored</span> cross-cultural communication issues in international business.
+              user_ans: []
+              is_correct: ''
+
+            - question: 5. I (not/expect) $blank$ the project to require so much data analysis.
+              ans:
+              - I "did not expect" the project to require so much data analysis.
+              bold_ans:
+              - I <span style="background:lightgreen;">did not expect</span> the project to require so much data analysis.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - content:
+        - questions:
+
+            - question: 1. They (present) $blank$ their findings on consumer behavior last week.
+              ans:
+              - They presented their findings on consumer behavior last week.
+              bold_ans:
+              - They <span style="background:lightgreen;">presented</span> their findings on consumer behavior last week.
+              user_ans: []
+              is_correct: ''
+
+            - question: 2. He (collaborate) $blank$ with different departments to streamline processes.
+              ans:
+              - He collaborated with different departments to streamline processes.
+              bold_ans:
+              - He <span style="background:lightgreen;">collaborated</span> with different departments to streamline processes.
+              user_ans: []
+              is_correct: ''
+
+            - question: 3. We (conduct) $blank$ a SWOT analysis for a local business as part of our project.
+              ans:
+              - We conducted a SWOT analysis for a local business as part of our project.
+              bold_ans:
+              - We <span style="background:lightgreen;">conducted</span> a SWOT analysis for a local business as part of our project.
+              user_ans: []
+              is_correct: ''
+
+            - question: 4. The management team (assess) $blank$ the risks involved in expanding overseas.
+              ans:
+              - The management team assessed the risks involved in expanding overseas.
+              bold_ans:
+              - The management team <span style="background:lightgreen;">assessed</span> the risks involved in expanding overseas.
+              user_ans: []
+              is_correct: ''
+
+            - question: 5. I (recommend) $blank$ potential solutions to improve employee satisfaction.
+              ans:
+              - I recommended potential solutions to improve employee satisfaction.
+              bold_ans:
+              - I <span style="background:lightgreen;">recommended</span> potential solutions to improve employee satisfaction.
+              user_ans: []
+              is_correct: ''
+
+
+form_story:
+  - chunks:
+    - listen_now: yes
+      instructions_as_text: Listen to this audio byte about your daily routine.
+      audio_url: mm5/MM5_AR1.mp3
+      voiceover: |
+        <br>As a student your daily routine typically involves a combination of activities related to college, extracurriculars, socializing, and personal time. Your typical day might include waking up early, getting dressed, having breakfast, and commuting to college. Once at college, you attend classes, take notes, complete assignments, and participate in class discussions.<br>
+        After college, you might participate in extracurricular activities such as sports, music, or clubs. Alternatively, you may have to work on homework, study for exams, or attend tuitions. In the evening, you may spend time with friends, family, or engage in hobbies or interests.<br>
+        This routine varies depending on your individual circumstances. Overall, your daily routine is focused on balancing academic, social, and personal responsibilities.
+    - content:
+      - instructions_as_text: |
+          Now that you've listened, talk about your week in 10–12 sentences. Use the past tense for events that happened yesterday or earlier, the present tense for today, and the future tense for your plans for tomorrow or later. You can first write about your week if you’d like, and then speak it out
+
+        questions:
+          - question: 
+            claude_instruction: Check if the user's response gives a clear and logical account of their week by appropriately using verb tenses to reflect time. The response should include past events (using the past tense) for things that happened earlier in the week, present activities (using the present tense) for what is happening today, and future plans (using the future tense) for what they intend to do tomorrow or later. Evaluate whether the user stays on topic, covers all three time frames (past, present, and future), and uses language that accurately reflects the timing of each event.
+            write_here: yes
+            speak_now: yes
+            grammar_check: yes
+            ans: []
+            user_ans: []
+            user_audio_1_url: ''
+            user_audio_2_url: ''
+            user_audio_3_url: ''
+            user_audio_final_url: ''
+            user_audio_final_to_text: []
+            grammar_checked_ans: []
+            no_of_sentences: 10
+            no_of_retries: 3
+            no_times_recorded: 0
+            record_time_limit_in_mins: 1

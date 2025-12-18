@@ -1,0 +1,173 @@
+mod: Module 7
+uniq_id: mm7
+read-write-corrected-version:
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Active</b><br>1. Rajesh usually buys the tickets.<br><b>Passive</b>
+              ans:
+                - The tickets are usually bought by Rajesh.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>2. All dogs and cats are loved by Asif.<br><b>Active</b>
+              ans:
+                - Asif loves all dogs and cats.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>3. My manager approved the new project proposal.<br><b>Passive</b>
+              ans:
+                - The new project proposal was approved by my manager.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>4. The new hires were trained on company policies by the supervisor.<br><b>Active</b>
+              ans:
+                - The supervisor trained the new hires on company policies.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>5. Our department head reviewed and approved the budget.<br><b>Passive</b>
+              ans:
+                - The budget was reviewed and approved by our department head.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Active</b><br>1. Rajesh usually buys the furniture for the showroom.<br><b>Passive</b>
+              ans:
+                - The furniture for the showroom is usually bought by Rajesh.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>2. The budget was reviewed and approved by our department head.<br><b>Active</b>
+              ans:
+                - Our department head reviewed and approved the budget.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>3. My manager approved the new team.<br><b>Passive</b>
+              ans:
+                - The new team was approved by my manager.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>4. The supervisor trained the new hires on company policies.<br><b>Passive</b> 
+              ans:
+                - The new hires were trained on company policies by the supervisor.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>5. Sarah presented the financial report to the board of directors.<br><b>Passive</b>
+              ans:
+                - The financial report was presented to the board of directors by Sarah.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Passive</b><br>1. The new customer service training program was initiated by Nihal.<br><b>Active</b>
+              ans:
+                - Nihal initiated the new customer service training program. 
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>2. My manager approved the new team proposal.<br><b>Passive</b>
+              ans:
+                - The new team proposal was approved by my manager.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>3. The employees were updated on the company's new policies by the supervisor.<br><b>Active</b>
+              ans:
+                - The supervisor updated the employees on the company's new policies.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>4. Our department head reviewed and approved the design.<br><b>Passive</b> 
+              ans:
+                - The design was reviewed and approved by our department head.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>5. The team's efforts during the product launch were coordinated by Rachel.<br><b>Active</b>
+              ans:
+                - Rachel coordinated the team's efforts during the product launch.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Passive</b><br>1. The market trends were analyzed by Danush for the sales plan.<br><b>Active</b>
+              ans:
+                - Danush analyzed the market trends for the sales plan.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>2. The new hires were trained on company policies by the HR.<br><b>Active</b>
+              ans:
+                - The HR trained the new hires on company policies.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>3. Our department head reviewed and approved the Holidays.<br><b>Passive</b>
+              ans:
+                - The holidays were reviewed and approved by our department head.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>4. Feedback on the project's progress was provided to the team by Minal.<br><b>Active</b> 
+              ans:
+                - Minal provided feedback to the team on the project's progress.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>5. The budget for the marketing department was managed by Bilal.<br><b>Active</b>
+              ans:
+                - Bilal managed the budget for the marketing department.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Passive</b><br>1. The workflow was streamlined to improve efficiency by Jatin.<br><b>Active</b>
+              ans:
+                - Jatin streamlined the workflow to improve efficiency. 
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>2. The new hires were trained on company policies by the management.<br><b>Active</b>
+              ans:
+                - The management trained the new hires on company policies.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>3. Our company CEO reviewed and approved the budget.<br><b>Passive</b>
+              ans:
+                - The budget was reviewed and approved by our Company CEO.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>4. The production process was monitored by the operations manager, Kapila.<br><b>Active</b> 
+              ans:
+                - The operations manager, Kapila, monitored the production process.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>5. The team was led by Jabbar in the development of the new product.<br><b>Active</b>
+              ans:
+                - Jabbar led the team in the development of the new product. 
+              user_ans: []
+              is_correct: ''

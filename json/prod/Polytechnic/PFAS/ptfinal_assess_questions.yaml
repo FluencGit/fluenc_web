@@ -1,0 +1,1474 @@
+title: Final Assessment  
+uniq_id: ptfas
+q_ans_drop_down:
+  -
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                 As polytechnic students, we was always excited about our upcoming projects and assignments. Last semester, we have learn many important concepts in our classes, and they will help us in our future careers. I remember the first time I will attend a workshop on motor mechanics, and I feel so nervous. It was an incredible experience, and I discover so much during that event.
+
+                 This semester, we will be going to work on a challenging project that requires a lot of research and analysis. We had been designing a new tool that will help improve the efficiency of vehicle servicing.
+
+                 I hope that we was able to successfully completed this project, and it will be a great addition to our portfolios.
+
+                questions:
+                  - question: |
+                      As polytechnic students, we $select$ always excited about our upcoming projects and assignments. Last semester, we $select$ many important concepts in our classes, and they will help us in our future careers. I remember the first time I $select$ a workshop on motor mechanics, and I $select$ so nervous. It was an incredible experience, and I $select$ so much during that event. <br> This semester, we $select$ to work on a challenging project that requires a lot of research and analysis. We $select$ a new tool that will help  improve the efficiency of vehicle servicing. <br> I hope that $select$ to successfully $select$ this project, and it will be a great addition to our portfolios.
+                    tech: corrected version
+                    ans: 
+                    -  As polytechnic students, we are always excited about our upcoming projects and assignments. Last semester, we learnt many important concepts in our classes, and they will help us in our future careers. I remember the first time I attended a workshop on motor mechanics, and I felt so nervous. It was an incredible experience, and I discovered so much during that event. <br> This semester, we "are going" to work on a challenging project that requires a lot of research and analysis. We "have been designing" a new tool that will help  improve the efficiency of vehicle servicing. <br> I hope that "we will be able" to successfully complete this project, and it will be a great addition to our portfolios. 
+                    bold_ans: |
+                      As polytechnic students, we <span style="background:lightgreen;">are</span> always excited about our upcoming projects and assignments. Last semester, we <span style="background:lightgreen;">learnt</span> many important concepts in our classes, and they will help us in our future careers. I remember the first time I <span style="background:lightgreen;">attended</span> a workshop on motor mechanics, and I <span style="background:lightgreen;">felt</span> so nervous. It was an incredible experience, and I <span style="background:lightgreen;">discovered</span> so much during that event. <br> This semester, we <span style="background:lightgreen;">are going</span> to work on a challenging project that requires a lot of research and analysis. We <span style="background:lightgreen;">have been designing</span> a new tool that will help improve the efficiency of vehicle servicing. <br> I hope that <span style="background:lightgreen;">we will be able</span> to successfully <span style="background:lightgreen;">complete</span> this project, and it will be a great addition to our portfolios.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - are
+                    - discovered                  
+                    - learnt
+                    - are going
+                    - attended
+                    - felt
+                    - have been designing
+                    - we will be able
+                    - complete
+                    correct_options:
+                    - are
+                    - learnt
+                    - attended
+                    - felt
+                    - discovered
+                    - are going
+                    - have been designing
+                    - we will be able
+                    - complete
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  As a Technical studies student, I was constantly exploring new technologies and innovative ideas. Last month, we participates in a national-level hackathon where we have to design a smart city model. It is the first time we work as a team under pressure, and it teach us the value of collaboration and time management.
+                  
+                  This semester, our focus was on renewable energy systems, and we are planned to build a small-scale solar-powered water purifier. We researches materials and design strategies to make it efficient and eco-friendly.
+                  
+                  We hopes this project was not only help us learn but also bring value to real-world problems.
+
+                questions:
+                  - question: |
+                      As a Technical studies student, I $select$ constantly exploring new technologies and innovative ideas. Last month, we $select$ in a national-level hackathon where we had to design a smart city model. It was the first time we $select$ as a team under pressure, and it $select$ us the value of collaboration and time management. <br> This semester, our focus is on renewable energy systems, and we $select$ to build a small-scale solar-powered water purifier. We are $select$ materials and design strategies to make it efficient and eco-friendly. <br> We $select$ this project $select$ not only help us learn but also bring value to real-world problems.
+                    tech: corrected version
+                    ans: 
+                    -  As a Technical studies student, I am constantly exploring new technologies and innovative ideas. Last month, we participated in a national-level hackathon where we had to design a smart city model. It was the first time we worked as a team under pressure, and it taught us the value of collaboration and time management. <br> This semester, our focus is on renewable energy systems, and we "are planning" to build a small-scale solar-powered water purifier. We are researching materials and design strategies to make it efficient and eco-friendly. <br> We hope this project will not only help us learn but also bring value to real-world problems.
+                    bold_ans: |
+                      As a Technical studies student, I <span style="background:lightgreen;">am</span> constantly exploring new technologies and innovative ideas. Last month, we <span style="background:lightgreen;">participated</span> in a national-level hackathon where we had to design a smart city model. It was the first time we <span style="background:lightgreen;">worked</span> as a team under pressure, and it <span style="background:lightgreen;">taught</span> us the value of collaboration and time management. <br> This semester, our focus is on renewable energy systems, and we <span style="background:lightgreen;">are planning</span> to build a small-scale solar-powered water purifier. We are <span style="background:lightgreen;">researching</span> materials and design strategies to make it efficient and eco-friendly. <br> We <span style="background:lightgreen;">hope</span> this project <span style="background:lightgreen;">will</span> not only help us learn but also bring value to real-world problems.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - are planning
+                    - taught                  
+                    - participated
+                    - am
+                    - will
+                    - researching
+                    - hope
+                    - worked
+                    correct_options:
+                    - am
+                    - participated
+                    - worked
+                    - taught
+                    - are planning
+                    - researching
+                    - hope
+                    - will
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  Being part of the electronics branch, we often engaged in circuit design and testing. One of my most memorable experiences is when we create a mini radar system in our embedded systems lab. At first, I have no clue how to begin, but with the help of my teammates and faculty, we makes it work.
+
+                  Now, we geared up for a new project where we’ll designed an automated home security system using IoT sensors. It’s a big step forward, and we was currently in the prototyping phase. I’m excited to see how far we can push our ideas and technical skills.
+
+                questions:
+                  - question: |
+                      Being part of the electronics branch, we often $select$ in circuit design and testing. One of my most memorable experiences $select$ when we $select$ a mini radar system in our embedded systems lab. At first, I $select$ no clue how to begin, but with the help of my teammates and faculty, we $select$ it work. <br> Now, we $select$ for a new project where we’ll $select$ an automated home security system using IoT sensors. It’s a big step forward, and we $select$ currently in the prototyping phase. I’m excited to see how far we can push our ideas and technical skills.
+                    tech: corrected version
+                    ans: 
+                    -  Being part of the electronics branch, we often engage in circuit design and testing. One of my most memorable experiences was when we created a mini radar system in our embedded systems lab. At first, I had no clue how to begin, but with the help of my teammates and faculty, we made it work. <br> Now, we "are gearing" for a new project where we’ll design an automated home security system using IoT sensors. It’s a big step forward, and we are currently in the prototyping phase. I’m excited to see how far we can push our ideas and technical skills.
+                    bold_ans: |
+                      Being part of the electronics branch, we often <span style="background:lightgreen;">engage</span> in circuit design and testing. One of my most memorable experiences <span style="background:lightgreen;">was</span> when we <span style="background:lightgreen;">created</span> a mini radar system in our embedded systems lab. At first, I <span style="background:lightgreen;">had</span> no clue how to begin, but with the help of my teammates and faculty, we <span style="background:lightgreen;">made</span> it work. <br> Now, we<span style="background:lightgreen;">are gearing</span> for a new project where we’ll <span style="background:lightgreen;">design</span> an automated home security system using IoT sensors. It’s a big step forward, and we <span style="background:lightgreen;">are</span> currently in the prototyping phase. I’m excited to see how far we can push our ideas and technical skills.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - are
+                    - are gearing                  
+                    - had
+                    - created
+                    - made
+                    - engage
+                    - was
+                    - design
+                    correct_options:
+                    - engage
+                    - was
+                    - created
+                    - had
+                    - made
+                    - are gearing
+                    - design
+                    - are
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  Engineering diploma life was full of both pressure and passion. I still recall the time when we builded a small bridge model in our structure engineering class. It was simple but gives us so much confidence. That hands-on experience make the theory come alive.
+                  
+                  This term, we were assign a group project to design a sustainable building plan that meet green certification standards. It involved CAD modeling, structural analysing, and even budgetings. We learns to combine creativity with practicality, which is vital for our careers.
+                
+                questions:
+                  - question: |
+                      Engineering diploma life was full of both pressure and passion. I still recall the time when we $select$ a small bridge model in our $select$ engineering class. It was simple but $select$ us so much confidence. That hands-on experience $select$ the theory come alive. <br> This term, we were $select$ a group project to design a sustainable building plan that $select$ green certification standards. It involved CAD modeling, structural $select$ , and even $select$ . We $select$ to combine creativity with practicality, which is vital for our careers.             
+                    tech: corrected version
+                    ans: 
+                    -  Engineering diploma life was full of both pressure and passion. I still recall the time when we built a small bridge model in our structural engineering class. It was simple but gave us so much confidence. That hands-on experience made the theory come alive. <br> This term, we were assigned a group project to design a sustainable building plan that met green certification standards. It involved CAD modeling, structural analysis , and even budgeting . We learned to combine creativity with practicality, which is vital for our careers.
+                    bold_ans: |
+                      Engineering diploma life was full of both pressure and passion. I still recall the time when we <span style="background:lightgreen;">built</span> a small bridge model in our <span style="background:lightgreen;">structural</span> engineering class. It was simple but <span style="background:lightgreen;">gave</span> us so much confidence. That hands-on experience <span style="background:lightgreen;">made</span> the theory come alive. <br> This term, we were <span style="background:lightgreen;">assigned</span> a group project to design a sustainable building plan that <span style="background:lightgreen;">met</span> green certification standards. It involved CAD modeling, structural <span style="background:lightgreen;">analysis</span> , and even <span style="background:lightgreen;">budgeting</span> . We <span style="background:lightgreen;">learned</span> to combine creativity with practicality, which is vital for our careers.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - Structural 
+                    - built 
+                    - made 
+                    - assigned 
+                    - learned 
+                    - analysis 
+                    - met 
+                    - budgeting 
+                    - gave
+                    correct_options:
+                    - built
+                    - structural
+                    - gave
+                    - made
+                    - assigned
+                    - met
+                    - analysis
+                    - budgeting
+                    - learned
+    - chunks:
+          - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+            content:
+              - question_passage: |
+                  As diploma students, we were always surrounded by projects and practicals. One of my favourite memories were when we builded a working model as part of our final year module. Watching it function properly gives us a great sense of achievement.
+
+                  This semester, we work on a project that predict energy savings in small buildings. It were complex and data-heavy, but we was enjoying the challenge. We aims to present our result in an upcoming symposium.
+                
+                questions:
+                  - question: |
+                      As diploma students, we were always surrounded by projects and practicals. One of my favourite memories $select$ when we $select$ a working model as part of our final year module. Watching it function properly gave us a great sense of achievement. <br> This semester, we $select$ on a project that $select$ energy savings in small buildings. It $select$ complex and data-heavy, but we $select$ the challenge. We $select$ to present our $select$ in an upcoming symposium.
+                    tech: corrected version
+                    ans: 
+                    -  As diploma students, we were always surrounded by projects and practicals. One of my favourite memories was when we built a working model as part of our final year module. Watching it function properly gave us a great sense of achievement. <br> This semester, we worked on a project that predicted energy savings in small buildings. It was complex and data-heavy, but we "were enjoying" the challenge. We aimed to present our results in an upcoming symposium.
+                    bold_ans: |
+                      As diploma students, we were always surrounded by projects and practicals. One of my favourite memories <span style="background:lightgreen;">was</span> when we <span style="background:lightgreen;">built</span> a working model as part of our final year module. Watching it function properly gave us a great sense of achievement. <br> This semester, we <span style="background:lightgreen;">worked</span> on a project that <span style="background:lightgreen;">predicted</span> energy savings in small buildings. It <span style="background:lightgreen;">was</span> complex and data-heavy, but we <span style="background:lightgreen;">were enjoying</span> the challenge. We <span style="background:lightgreen;">aimed</span> to present our <span style="background:lightgreen;">results</span> in an upcoming symposium.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                    - were enjoying 
+                    - was 
+                    - aimed 
+                    - was 
+                    - built 
+                    - worked 
+                    - results 
+                    - predicted
+                    correct_options:
+                    - was
+                    - built
+                    - worked
+                    - predicted
+                    - was
+                    - were enjoying
+                    - aimed
+                    - results
+
+  -
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. She needs to decide $select$ to invite to the seminar.               
+                  ans:
+                  - She needs to decide whom to invite to the seminar.
+                  bold_ans:
+                  - She needs to decide <span style="background:lightgreen;">whom</span> to invite to the seminar.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - who
+                  - whom
+                  - whose 
+                               
+                - question: 2. The report is due $select$ Friday afternoon.              
+                  ans:
+                  - The report is due on Friday afternoon.
+                  bold_ans:
+                  - The report is due <span style="background:lightgreen;">on</span> Friday afternoon.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - by
+                  - "on"
+                  - at  
+
+                - question: 3. Ritwick is one of those employees who $select$ their work seriously.                 
+                  ans:
+                  - Ritwick is one of those employees who takes their work seriously.
+                  bold_ans:
+                  - Ritwick is one of those employees who <span style="background:lightgreen;">takes</span> their work seriously.   
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - takes
+                  - take
+                  - taken
+                
+                - question: 4. We couldn't believe that the results were so $select$ .             
+                  ans:
+                  - We couldn't believe that the results were so accurate .
+                  bold_ans:
+                  - We couldn't believe that the results were so <span style="background:lightgreen;">accurate</span> .
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - accurate
+                  - accurately
+                  - accuracy
+
+                - question: 5. The team $select$ preparing for the final presentation yesterday.               
+                  ans:
+                  - The team was preparing for the final presentation yesterday.
+                  bold_ans:
+                  - The team <span style="background:lightgreen;">was</span> preparing for the final presentation yesterday.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - was
+                  - are
+                  - were  
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. The team $select$ the final report tomorrow.               
+                  ans:
+                  - The team "will submit" the final report tomorrow.
+                  bold_ans:
+                  - The team <span style="background:lightgreen;">will submit</span> the final report tomorrow.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - submitted
+                  - will submit 
+                  - is submitting
+                               
+                - question: 2. She $select$ her presentation in the lab.                
+                  ans:
+                  - She "is preparing" her presentation in the lab.
+                  bold_ans:
+                  - She <span style="background:lightgreen;">is preparing</span> her presentation in the lab.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - prepares
+                  - is preparing
+                  - has prepared
+
+                - question: 3. We $select$ an interesting seminar on AI yesterday.                 
+                  ans:
+                  - We attended an interesting seminar on AI yesterday.
+                  bold_ans:
+                  - We <span style="background:lightgreen;">attended</span> an interesting seminar on AI yesterday.   
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - attend
+                  - will attend
+                  - attended  
+                
+                - question: 4. They $select$ the new server next week.            
+                  ans:
+                  - They "will install" the new server next week. 
+                  bold_ans:
+                  - They <span style="background:lightgreen;">will install</span> the new server next week.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - installed
+                  - will install
+                  - are installing
+
+                - question: 5. He $select$ only a few emails left to respond to.                
+                  ans:
+                  - He has only a few emails left to respond to.
+                  bold_ans:
+                  - He <span style="background:lightgreen;">has</span> only a few emails left to respond to.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - has
+                  - have
+                  - had 
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. The students $select$ for their final exams today.               
+                  ans:
+                  - The students "are revising" for their final exams today.
+                  bold_ans:
+                  - The students <span style="background:lightgreen;">are revising</span> for their final exams today.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - revised
+                  - are revising
+                  - had revised
+                               
+                - question: 2. I $select$ a great time during the industrial visit.                
+                  ans:
+                  - I had a great time during the industrial visit.
+                  bold_ans:
+                  - I <span style="background:lightgreen;">had</span> a great time during the industrial visit.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - have
+                  - am having
+                  - had
+
+                - question: 3. The project review $select$ in ten minutes.                 
+                  ans:
+                  - The project review "will start" in ten minutes.
+                  bold_ans:
+                  - The project review <span style="background:lightgreen;">will start</span> in ten minutes.   
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - starts
+                  - will start
+                  - starte  
+                
+                - question: 4. Rina $select$ an online course on machine learning.            
+                  ans:
+                  - Rina "is attending" an online course on machine learning. 
+                  bold_ans:
+                  - Rina <span style="background:lightgreen;">is attending</span> an online course on machine learning.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - is attending
+                  - attends
+                  - attended
+
+                - question: 5. I $select$ the robotics lab last evening.                
+                  ans:
+                  - I visited the robotics lab last evening.
+                  bold_ans:
+                  - I <span style="background:lightgreen;">visited</span> the robotics lab last evening.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - visit
+                  - visited
+                  - will visit
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. The professor $select$ the assignment details soon.               
+                  ans:
+                  - The professor "will share" the assignment details soon.
+                  bold_ans:
+                  - The professor <span style="background:lightgreen;">will share</span> the assignment details soon.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - shared
+                  - will share
+                  - shares
+                               
+                - question: 2. The team $select$ on a new automation model.                
+                  ans:
+                  - The team "is working" on a new automation model.
+                  bold_ans:
+                  - The team <span style="background:lightgreen;">is working</span> on a new automation model.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - worked
+                  - is working
+                  - was working
+
+                - question: 3. I $select$ a few notes during the lecture.                
+                  ans:
+                  - I wrote a few notes during the lecture.
+                  bold_ans:
+                  - I <span style="background:lightgreen;">wrote</span> a few notes during the lecture.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - write
+                  - wrote
+                  - writing 
+                
+                - question: 4. The technician $select$ the printer this afternoon.            
+                  ans:
+                  - The technician "will repair" the printer this afternoon.
+                  bold_ans:
+                  - The technician <span style="background:lightgreen;">will repair</span> the printer this afternoon.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - will repair
+                  - repaired
+                  - repairs
+
+                - question: 5. They $select$ the prototype in the workshop.               
+                  ans:
+                  - They "are assembling" the prototype in the workshop.
+                  bold_ans:
+                  - They <span style="background:lightgreen;">are assembling</span> the prototype in the workshop.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - assemble
+                  - assembled
+                  - are assembling
+    - chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. We $select$ a productive group discussion yesterday.               
+                  ans:
+                  - We had a productive group discussion yesterday.
+                  bold_ans:
+                  - We <span style="background:lightgreen;">had</span> a productive group discussion yesterday.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - have
+                  - are having
+                  - had
+                               
+                - question: 2. The results $select$ by the end of the day.                
+                  ans:
+                  - The results "will be announced" by the end of the day.
+                  bold_ans:
+                  - The results <span style="background:lightgreen;">will be announced</span> by the end of the day.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - will be announced
+                  - will announced
+                  - is announcing
+
+                - question: 3. I $select$ only one more chapter to revise.                
+                  ans:
+                  - I have only one more chapter to revise.
+                  bold_ans:
+                  - I <span style="background:lightgreen;">have</span> only one more chapter to revise. 
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - have
+                  - had
+                  - having
+                
+                - question: 4. He $select$ the circuit diagrams right now.            
+                  ans:
+                  - He "is reviewing" the circuit diagrams right now.
+                  bold_ans:
+                  - He <span style="background:lightgreen;">is reviewing</span> the circuit diagrams right now.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - reviews
+                  - review
+                  - is reviewing
+
+                - question: 5. The coding competition $select$ shortly.               
+                  ans:
+                  - The coding competition "will begin" shortly.
+                  bold_ans:
+                  - The coding competition <span style="background:lightgreen;">will begin</span> shortly.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - will begins
+                  - will beginning
+                  - will begin
+                    
+  -
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ the project submission was scheduled $select$ yesterday, it took longer than expected to complete. $select$, we managed $select$ finish the final details and successfully presented it to our instructor. We are almost done, but we need another hour to prepare the documentation. We appreciate everyone's support $select$ we work through the final touches. $select$ the delay, we finalized and presented it successfully. Nevertheless, the documentation needs one more hour. $select$ it was delayed, we worked quickly, $select$ needed more time. $select$ of the delays, we finished the tasks $select$ still needed more time for the final touches.
+                ans: 
+                - Although the project submission was scheduled for yesterday, it took longer than expected to complete. However, we managed to finish the final details and successfully presented it to our instructor. We are almost done, but we need another hour to prepare the documentation. We appreciate everyone's support while we work through the final touches. Despite the delay, we finalized and presented it successfully. Nevertheless, the documentation needs one more hour. Since it was delayed, we worked quickly, yet needed more time. Because of the delays, we finished the tasks but still needed more time for the final touches.
+                bold_ans: 
+                - <span style="background:lightgreen;">Although</span> the project submission was scheduled <span style="background:lightgreen;">for</span> yesterday, it took longer than expected to complete. <span style="background:lightgreen;">However</span>, we managed <span style="background:lightgreen;">to</span> finish the final details and successfully presented it to our instructor. We are almost done, but we need another hour to prepare the documentation. We appreciate everyone's support <span style="background:lightgreen;">while</span> we work through the final touches. <span style="background:lightgreen;">Despite</span> the delay, we finalized and presented it successfully. Nevertheless, the documentation needs one more hour. <span style="background:lightgreen;">Since</span> it was delayed, we worked quickly, <span style="background:lightgreen;">yet</span> needed more time. <span style="background:lightgreen;">Because</span> of the delays, we finished the tasks <span style="background:lightgreen;">but</span> still needed more time for the final touches.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - However
+                - Although
+                - while
+                - to 
+                - for
+                - but
+                - Because
+                - Since 
+                - Despite
+                - yet
+                correct_options:
+                - Although
+                - for
+                - However
+                - to
+                - while
+                - Despite
+                - Since
+                - yet
+                - Because
+                - but
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ the prototype was supposed to be ready $select$ yesterday, a few components arrived late. $select$ , the assembly process had to be delayed $select$ the afternoon. $select$ the setback, our team worked efficiently and completed most of the setup. $select$ a short break, we resumed work $select$ made good progress. We still have to run a few tests $select$ the final presentation, $select$ we're confident everything will be ready on time $select$ the team's dedication.
+                ans: 
+                - "\"Even though\" the prototype was supposed to be ready by yesterday, a few components arrived late. \"As a result\", the assembly process had to be delayed until the afternoon. Despite the setback, our team worked efficiently and completed most of the setup. After a short break, we resumed work and made good progress. We still have to run a few tests before the final presentation, but we're confident everything will be ready on time \"because of\" the team's dedication."
+                bold_ans: 
+                - <span style="background:lightgreen;">Even though</span> the prototype was supposed to be ready <span style="background:lightgreen;">by</span> yesterday, a few components arrived late. <span style="background:lightgreen;">As a result</span> , the assembly process had to be delayed <span style="background:lightgreen;">until</span> the afternoon. <span style="background:lightgreen;">Despite</span> the setback, our team worked efficiently and completed most of the setup. <span style="background:lightgreen;">After</span> a short break, we resumed work <span style="background:lightgreen;">and</span> made good progress. We still have to run a few tests <span style="background:lightgreen;">before</span> the final presentation, <span style="background:lightgreen;">but</span> we're confident everything will be ready on time <span style="background:lightgreen;">because of</span> the team's dedication.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - As a result
+                - until
+                - Even though
+                - Despite
+                - and 
+                - before
+                - but
+                - by
+                - because of
+                - After
+                correct_options:
+                - Even though 
+                - by
+                - As a result
+                - until
+                - Despite
+                - After
+                - and
+                - before
+                - but
+                - because of
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ the deadline was approaching, we worked late $select$ the night to finish the project. We added new features $select$ the needed modifications. $select$ the process was tiring, the results were worth it. The final version is now ready $select$ presentation, $select$ the documentation is yet to be completed. We will compile everything $select$ we receive feedback $select$ the faculty.
+                ans: 
+                - Because the deadline was approaching, we worked late into the night to finish the project. We added new features "along with" the needed modifications. "Even though" the process was tiring, the results were worth it. The final version is now ready for presentation, while the documentation is yet to be completed. We will compile everything after we receive feedback from the faculty.
+                bold_ans: 
+                - <span style="background:lightgreen;">Because</span> the deadline was approaching, we worked late <span style="background:lightgreen;">into</span> the night to finish the project. We added new features <span style="background:lightgreen;">along with</span> the needed modifications. <span style="background:lightgreen;">Even though</span> the process was tiring, the results were worth it. The final version is now ready <span style="background:lightgreen;">for</span> presentation, <span style="background:lightgreen;">while</span> the documentation is yet to be completed. We will compile everything <span style="background:lightgreen;">after</span> we receive feedback <span style="background:lightgreen;">from</span> the faculty.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - Even though
+                - along with
+                - after
+                - into
+                - from
+                - while
+                - Because
+                - for 
+                correct_options:
+                - Because
+                - into
+                - along with
+                - Even though
+                - for
+                - while
+                - after
+                - from 
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ the final year project was scheduled $select$ the semester break, it faced delays $select$ limited lab access. $select$ the issue involved important equipment, the team stayed back in college $select$ late evening. $select$ they kept trying, the prototype slowly improved. $select$ the difficulties, the project presentation was successful. The report should be completed $select$ the next few days.
+                ans: 
+                - "\"Even if\" the final year project was scheduled during the semester break, it faced delays \"due to\" limited lab access. Since the issue involved important equipment, the team stayed back in college throughout late evening. \"As long as\" they kept trying, the prototype slowly improved. \"In spite of\" the difficulties, the project presentation was successful. The report should be completed within the next few days."
+                bold_ans: 
+                - <span style="background:lightgreen;">Even if</span> the final year project was scheduled <span style="background:lightgreen;">during</span> the semester break, it faced delays <span style="background:lightgreen;">due to</span> limited lab access. <span style="background:lightgreen;">Since</span> the issue involved important equipment, the team stayed back in college <span style="background:lightgreen;">throughout</span> late evening. <span style="background:lightgreen;">As long as</span> they kept trying, the prototype slowly improved. <span style="background:lightgreen;">In spite of</span> the difficulties, the project presentation was successful. The report should be completed <span style="background:lightgreen;">within</span> the next few days.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - Since
+                - due to
+                - In spite of
+                - during
+                - within 
+                - As long as
+                - Even if
+                - throughout
+                correct_options:
+                - Even if
+                - during
+                - due to
+                - Since
+                - throughout
+                - As long as
+                - In spite of
+                - within 
+    - chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ we got the teacher’s feedback on our prototype, we had to modify the circuit design. $select$ it felt disappointing $select$ first, the suggestions actually made our model more reliable. $select$ the final review is finished, we’re keeping the lab setup ready. $select$ this stage, we’re running multiple trials, $select$ we’ve noted down every observation $select$ better evaluation, $select$ the next batch can continue from here.
+                ans: 
+                -  After we got the teacher’s feedback on our prototype, we had to modify the circuit design. Although it felt disappointing at first, the suggestions actually made our model more reliable. Until the final review is finished, we’re keeping the lab setup ready. During this stage, we’re running multiple trials, and we’ve noted down every observation for better evaluation, so the next batch can continue from here.
+                bold_ans: 
+                - <span style="background:lightgreen;">After</span> we got the teacher’s feedback on our prototype, we had to modify the circuit design. <span style="background:lightgreen;">Although</span> it felt disappointing <span style="background:lightgreen;">at</span> first, the suggestions actually made our model more reliable. <span style="background:lightgreen;"> Until</span> the final review is finished, we’re keeping the lab setup ready. <span style="background:lightgreen;">During</span> this stage, we’re running multiple trials, <span style="background:lightgreen;">and</span> we’ve noted down every observation <span style="background:lightgreen;">for</span> better evaluation, <span style="background:lightgreen;">so</span> the next batch can continue from here.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - Until
+                - at
+                - for
+                - Although 
+                - so 
+                - and
+                - After
+                - During
+                correct_options:
+                - After
+                - Although
+                - at
+                - Until
+                - During
+                - and
+                - for
+                - so 
+
+
+  -
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: ptfasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. The student will $select$ the design to meet the project's requirements.
+                  ans:
+                  - The student will adapt the design to meet the project's requirements.
+                  bold_ans:
+                  - The student will <span style="background:lightgreen;">adapt</span> the design to meet the project's requirements.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - adapt
+                    - adept
+                    - adopt
+                    - access
+
+                - question: 2. The professor will $select$ the new research assistant to the team.
+                  ans:
+                  - The professor will accept the new research assistant to the team.
+                  bold_ans:
+                  - The professor will <span style="background:lightgreen;">accept</span> the new research assistant to the team. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - accept
+                    - except
+                    - affect
+                    - effect
+
+                - question: 3. The heavy online traffic resulted in $select$ damage to the database.
+                  ans:
+                  - The heavy online traffic resulted in extensive damage to the database.
+                  bold_ans:
+                  - The heavy online traffic resulted in <span style="background:lightgreen;">extensive</span> damage to the database.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - extend
+                    - progressive
+                    - extensive
+                    - extension
+
+                - question: 4. The group leader will $select$ the new team members to their roles.
+                  ans:
+                  - The group leader will assign the new team members to their roles.
+                  bold_ans:
+                  - The group leader will <span style="background:lightgreen;">assign</span> the new team members to their roles.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - assign
+                    - align
+                    - allocate
+                    - appoint
+
+                - question: 5. The committee decided to $select$ the task of organizing the event to the student council.
+                  ans:
+                  - The committee decided to entrust the task of organizing the event to the student council.
+                  bold_ans:
+                  - The committee decided to <span style="background:lightgreen;">entrust</span> the task of organizing the event to the student council. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - charge
+                    - entrust
+                    - invest
+                    - confer
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: ptfasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. The software team will $select$ the final version before launch.
+                  ans:
+                  - The software team will Test the final version before launch.
+                  bold_ans:
+                  - The software team will <span style="background:lightgreen;">Test</span> the final version before launch.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - taste 
+                    - Test
+                    - Trust
+                    - toast
+
+                - question: 2. The students were impressed by the professor’s $select$ explanation.
+                  ans:
+                  - The students were impressed by the professor’s Clear explanation.
+                  bold_ans:
+                  - The students were impressed by the professor’s <span style="background:lightgreen;">Clear</span> explanation. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - clearly 
+                    - clarity 
+                    - Clear
+                    - clean
+
+                - question: 3. You should always $select$ your password to keep your account safe.
+                  ans:
+                  - You should always Protect your password to keep your account safe.
+                  bold_ans:
+                  - You should always <span style="background:lightgreen;">Protect</span> your password to keep your account safe.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - Provide
+                    - Promote
+                    - Produce
+                    - Protect
+
+                - question: 4. The technician was asked to $select$ the machine before the shift started.
+                  ans:
+                  - The technician was asked to Inspect the machine before the shift started.
+                  bold_ans:
+                  - The technician was asked to <span style="background:lightgreen;">Inspect</span> the machine before the shift started.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - Infect
+                    - Inject
+                    - Inspect
+                    - invent
+
+                - question: 5. The sudden drop in sales had a negative $select$ on the company’s revenue.
+                  ans:
+                  - The sudden drop in sales had a negative Effect on the company’s revenue.
+                  bold_ans:
+                  - The sudden drop in sales had a negative <span style="background:lightgreen;">Effect</span> on the company’s revenue.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - Effect
+                    - Affect
+                    - effort 
+                    - efforted
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: ptfasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. We must $select$ all instructions carefully before starting the experiment.
+                  ans:
+                  - We must follow all instructions carefully before starting the experiment.
+                  bold_ans:
+                  - We must <span style="background:lightgreen;">follow</span> all instructions carefully before starting the experiment.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - check
+                    - follow
+                    - obey
+                    - review
+
+                - question: 2. The new project was delayed due to a lack of $select$ .
+                  ans:
+                  - The new project was delayed due to a lack of resources .
+                  bold_ans:
+                  - The new project was delayed due to a lack of <span style="background:lightgreen;">resources</span> .  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - support
+                    - funding
+                    - resources
+                    - equipment
+
+                - question: 3. They were asked to $select$ their phones during the test.
+                  ans:
+                  - They were asked to "switch off" their phones during the test.
+                  bold_ans:
+                  - They were asked to <span style="background:lightgreen;">switch off</span> their phones during the test.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - silence
+                    - disable
+                    - switch off
+                    - lock
+
+                - question: 4. After the event, the students helped to $select$ the chairs.
+                  ans:
+                  - After the event, the students helped to arrange the chairs.
+                  bold_ans:
+                  - After the event, the students helped to <span style="background:lightgreen;">arrange</span> the chairs. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - set
+                    - sort
+                    - arrange
+                    - organize
+
+                - question: 5. The guest lecture was canceled because of the speaker's $select$ .
+                  ans:
+                  - The guest lecture was canceled because of the speaker's absence .
+                  bold_ans:
+                  - The guest lecture was canceled because of the speaker's <span style="background:lightgreen;">absence</span> .
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - delay
+                    - absence
+                    - cancellation
+                    - withdrawal
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: ptfasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. She needs to $select$ more time to complete her research.
+                  ans:
+                  - She needs to spare more time to complete her research.
+                  bold_ans:
+                  - She needs to <span style="background:lightgreen;">spare</span> more time to complete her research.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - spend
+                    - save
+                    - spare
+                    - spread
+
+                - question: 2. The engineers had to $select$ the blueprint due to an error.
+                  ans:
+                  - The engineers had to revise the blueprint due to an error.
+                  bold_ans:
+                  - The engineers had to <span style="background:lightgreen;">revise</span> the blueprint due to an error.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - restore
+                    - retain
+                    - reduce
+                    - revise
+
+                - question: 3. The manager will $select$ the project proposal tomorrow.
+                  ans:
+                  - The manager will review the project proposal tomorrow.
+                  bold_ans:
+                  - The manager will <span style="background:lightgreen;">review</span> the project proposal tomorrow. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - reject
+                    - remind
+                    - review
+                    - revise
+
+                - question: 4. He used several sources to $select$ his report.
+                  ans:
+                  - He used several sources to support his report.
+                  bold_ans:
+                  - He used several sources to <span style="background:lightgreen;">support</span> his report.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - support
+                    - suspect
+                    - supply
+                    - separate
+
+                - question: 5. The online seminar was delayed due to technical $select$ .
+                  ans:
+                  - The online seminar was delayed due to technical Issues .
+                  bold_ans:
+                  - The online seminar was delayed due to technical <span style="background:lightgreen;">Issues</span> .  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - Inputs
+                    - Instances
+                    - Issues
+                    - ideas
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: ptfasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. We were amazed by the $select$ of the robot's movements.
+                  ans:
+                  - We were amazed by the precision of the robot's movements.
+                  bold_ans:
+                  - We were amazed by the <span style="background:lightgreen;">precision</span> of the robot's movements.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - prediction
+                    - perception
+                    - precision 
+                    - permission
+
+                - question: 2. Students must $select$ their attendance before 9 AM.
+                  ans:
+                  - Students must mark their attendance before 9 AM.
+                  bold_ans:
+                  - Students must <span style="background:lightgreen;">mark</span> their attendance before 9 AM.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - match
+                    - mark 
+                    - mention
+                    - give
+
+                - question: 3. The principal will $select$ the best-performing students.
+                  ans:
+                  - The principal will honour the best-performing students.
+                  bold_ans:
+                  - The principal will <span style="background:lightgreen;">honour</span> the best-performing students. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - hail
+                    - honour
+                    - handover
+                    - handle
+
+                - question: 4. It's important to $select$ your data before formatting the device.
+                  ans:
+                  - It's important to backup your data before formatting the device.
+                  bold_ans:
+                  - It's important to <span style="background:lightgreen;">backup</span> your data before formatting the device. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - backup
+                    - build
+                    - bring
+                    - backtrack
+
+                - question: 5. During the interview, she was asked to $select$ her strengths.
+                  ans:
+                  - During the interview, she was asked to highlight her strengths.
+                  bold_ans:
+                  - During the interview, she was asked to <span style="background:lightgreen;">highlight</span> her strengths. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - heighten
+                    - illustrate
+                    - highlight
+                    - expose
+    
+
+  -
+    - title: Vocabulary
+      subtitle: 2. Polytechnic Concepts - Workshop Training
+      type: q_ans_drop_down
+      uniq_id: efasrw6
+      score_weightage: 10
+      score_obtained: ''
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks          
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/PT_workshop_training.jpeg
+              questions:
+                - question: |
+                     In the workshop, students are encouraged to work on $select$ tasks and handle different $select$ . They often form groups for better $select$ and complete small $select$ . Trainers provide $select$ and regular $select$ to help them $select$ their technical $select$ . This setup allows them to $select$ real-life problems and $select$ their learning.
+                  ans:
+                  -  In the workshop, students are encouraged to work on practical tasks and handle different tools . They often form groups for better teamwork and complete small projects . Trainers provide guidance and regular feedback to help them improve their technical skills . This setup allows them to solve real-life problems and practice their learning.
+                  bold_ans: |
+                     In the workshop, students are encouraged to work on <span style="background:lightgreen;">practical</span> tasks and handle different <span style="background:lightgreen;">tools</span> . They often form groups for better <span style="background:lightgreen;">teamwork</span> and complete small <span style="background:lightgreen;">projects</span> . Trainers provide <span style="background:lightgreen;">guidance</span> and regular <span style="background:lightgreen;">feedback</span> to help them <span style="background:lightgreen;">improve</span> their technical <span style="background:lightgreen;">skills</span> . This setup allows them to <span style="background:lightgreen;">solve</span> real-life problems and <span style="background:lightgreen;">practice</span> their learning.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - improve
+                  - skills
+                  - solve
+                  - practice
+                  - tools
+                  - teamwork
+                  - projects
+                  - guidance
+                  - practical
+                  - feedback
+                  correct_options:
+                  - practical
+                  - tools
+                  - teamwork 
+                  - projects
+                  - guidance 
+                  - feedback
+                  - improve 
+                  - skills
+                  - solve
+                  - practice
+    - title: Vocabulary
+      subtitle: 2. Polytechnic Concepts - Computer Lab Work
+      type: q_ans_drop_down
+      uniq_id: efasrw6
+      score_weightage: 10
+      score_obtained: ''
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks          
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/PT_Computer_Lab_Work.jpeg
+              questions:
+                - question: |
+                     In the computer lab, students complete $select$ that involve $select$ and using different $select$ . They usually work in a $select$ to share their $select$ and finish $select$ together. Teachers provide $select$ to correct $select$ and help students $select$ problems in a $select$ way.
+                  ans:
+                  -  In the computer lab, students complete assignments that involve coding and using different software . They usually work in a group to share their ideas and finish tasks together. Teachers provide support to correct errors and help students solve problems in a logical way.
+                  bold_ans: |
+                     In the computer lab, students complete <span style="background:lightgreen;">assignments</span> that involve <span style="background:lightgreen;">coding</span> and using different <span style="background:lightgreen;">software</span> . They usually work in a <span style="background:lightgreen;">group</span> to share their <span style="background:lightgreen;">ideas</span> and finish <span style="background:lightgreen;">tasks</span> together. Teachers provide <span style="background:lightgreen;">support</span> to correct <span style="background:lightgreen;">errors</span> and help students <span style="background:lightgreen;">solve</span> problems in a <span style="background:lightgreen;">logical</span> way.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - group 
+                  - coding 
+                  - tasks 
+                  - software 
+                  - ideas 
+                  - support 
+                  - solve 
+                  - assignments 
+                  - logical 
+                  - errors
+
+                  correct_options:
+                  - assignments
+                  - coding
+                  - software
+                  - group
+                  - ideas
+                  - tasks
+                  - support
+                  - errors
+                  - solve
+                  - logical
+    - title: Vocabulary
+      subtitle: 2. Polytechnic Concepts - Site Visit
+      type: q_ans_drop_down
+      uniq_id: efasrw6
+      score_weightage: 10
+      score_obtained: ''
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks          
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/PT_Site_Visit.jpeg
+              questions:
+                - question: |
+                     During the site visit, students $select$ real projects and try to $select$ how engineers prepare $select$ . They take $select$ and study small $select$ to better grasp the $select$ aspects. Teachers give $select$ to help them $select$ class knowledge in $select$ tasks and improve their $select$ .
+                  ans:
+                  -  During the site visit, students observe real projects and try to understand how engineers prepare plans . They take measurements and study small models to better grasp the practical aspects. Teachers give guidance to help them apply class knowledge in teamwork tasks and improve their questions .
+                  bold_ans: |
+                     During the site visit, students <span style="background:lightgreen;">observe</span> real projects and try to <span style="background:lightgreen;">understand</span> how engineers prepare <span style="background:lightgreen;">plans</span> . They take <span style="background:lightgreen;">measurements</span> and study small <span style="background:lightgreen;">models</span> to better grasp the <span style="background:lightgreen;">practical</span> aspects. Teachers give <span style="background:lightgreen;">guidance</span> to help them <span style="background:lightgreen;">apply</span> class knowledge in <span style="background:lightgreen;">teamwork</span> tasks and improve their <span style="background:lightgreen;">questions</span> .
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - teamwork 
+                  - understand 
+                  - observe 
+                  - apply 
+                  - measurements 
+                  - questions 
+                  - models 
+                  - practical 
+                  - plans 
+                  - guidance
+
+                  correct_options:
+                  - observe
+                  - understand
+                  - plans
+                  - measurements
+                  - models
+                  - practical
+                  - guidance
+                  - apply
+                  - teamwork
+                  - questions
+    - title: Vocabulary
+      subtitle: 2. Polytechnic Concepts - Automobile Workshop 
+      type: q_ans_drop_down
+      uniq_id: efasrw6
+      score_weightage: 10
+      score_obtained: ''
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks          
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/PT_Automobile_Workshop.jpeg
+              questions:
+                - question: |
+                     In the automobile lab, students work on $select$ and different $select$ . They learn to use $select$ carefully and follow $select$ rules. The focus is on $select$ learning, where they try to $select$ and $select$ small faults. Teachers give $select$ and conduct $select$ to check their $select$ .
+                  ans:
+                  -  In the automobile lab, students work on engines and different machines . They learn to use tools carefully and follow safety rules. The focus is on hands-on learning, where they try to solve and repair small faults. Teachers give guidance and conduct tests to check their practice .
+                  bold_ans: |
+                     In the automobile lab, students work on <span style="background:lightgreen;">engines</span> and different <span style="background:lightgreen;">machines</span> . They learn to use <span style="background:lightgreen;">tools</span> carefully and follow <span style="background:lightgreen;">safety</span> rules. The focus is on <span style="background:lightgreen;">hands-on</span> learning, where they try to <span style="background:lightgreen;">solve</span> and <span style="background:lightgreen;">repair</span> small faults. Teachers give <span style="background:lightgreen;">guidance</span> and conduct <span style="background:lightgreen;">tests</span> to check their <span style="background:lightgreen;">practice</span> .
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - practice
+                  - solve
+                  - hands-on
+                  - machines
+                  - engines
+                  - repair
+                  - guidance
+                  - tools
+                  - safety
+                  - tests
+                  correct_options:
+                  - engines
+                  - machines
+                  - tools
+                  - safety
+                  - hands-on
+                  - solve
+                  - repair
+                  - guidance
+                  - tests
+                  - practice
+
+    - title: Vocabulary
+      subtitle: 2. Polytechnic Concepts - Project Work
+      type: q_ans_drop_down
+      uniq_id: efasrw6
+      score_weightage: 10
+      score_obtained: ''
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks          
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/PT_Project_Work.jpeg 
+              questions:
+                - question: |
+                     During project work, students choose suitable $select$ and prepare a proper $select$ . They work in a $select$ to $select$ their $select$ and make useful $select$ . Teachers provide $select$ and encourage $select$ during the process. Finally, students $select$ their $select$ for evaluation.
+                  ans:
+                  -  During project work, students choose suitable projects and prepare a proper plan . They work in a team to share their ideas and make useful notes . Teachers provide guidance and encourage creativity during the process. Finally, students present their results for evaluation.
+                  bold_ans: |
+                     During project work, students choose suitable <span style="background:lightgreen;">projects</span> and prepare a proper <span style="background:lightgreen;">plan</span> . They work in a <span style="background:lightgreen;">team</span> to <span style="background:lightgreen;">share</span> their <span style="background:lightgreen;">ideas</span> and make useful <span style="background:lightgreen;">notes</span> . Teachers provide <span style="background:lightgreen;">guidance</span> and encourage <span style="background:lightgreen;">creativity</span> during the process. Finally, students <span style="background:lightgreen;">present</span> their <span style="background:lightgreen;">results</span> for evaluation.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - notes 
+                  - ideas
+                  - creativity 
+                  - plan 
+                  - share 
+                  - projects 
+                  - team 
+                  - results 
+                  - guidance 
+                  - present
+                  correct_options:
+                  - projects
+                  - plan
+                  - team
+                  - share
+                  - ideas
+                  - notes
+                  - guidance
+                  - creativity
+                  - present
+                  - results
+
+
+
+write_qus:
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: ptfasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine that you have an opportunity to visit a professional development center. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/Professional_development_center.png
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives real question (not statement) that show interest in the Professional Development Center or related topics. The question should be at least loosely connected to the center—like its training programs, resources, career support, technology, or research. As long as all three are actual questions and linked to the Professional Development Center in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives real question (not statement) that show interest in the Professional Development Center or related topics. The question should be at least loosely connected to the center—like its training programs, resources, career support, technology, or research. As long as all three are actual questions and linked to the Professional Development Center in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives real question (not statement) that show interest in the Professional Development Center or related topics. The question should be at least loosely connected to the center—like its training programs, resources, career support, technology, or research. As long as all three are actual questions and linked to the Professional Development Center in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: ptfasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine that you have an opportunity to visit a local startup. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/local_startup.jpeg  
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show curiosity about how a startup operates. Each question should be at least loosely connected to startup life—like its challenges, innovation, funding, work culture, or growth. As long as all three are questions and linked to startups in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show curiosity about how a startup operates. Each question should be at least loosely connected to startup life—like its challenges, innovation, funding, work culture, or growth. As long as all three are questions and linked to startups in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show curiosity about how a startup operates. Each question should be at least loosely connected to startup life—like its challenges, innovation, funding, work culture, or growth. As long as all three are questions and linked to startups in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: ptfasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine you have an opportunity to visit the company/industry where your seniors are doing internships. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/PT_V3_Image.jpeg
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show interest in the company or industry where seniors are doing internships. Each question should be at least loosely connected to industry work—like tools used, processes followed, skills required, or career opportunities. As long as all three are questions and clearly to internship or industry exposure in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show interest in the company or industry where seniors are doing internships. Each question should be at least loosely connected to industry work—like tools used, processes followed, skills required, or career opportunities. As long as all three are questions and clearly to internship or industry exposure in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show interest in the company or industry where seniors are doing internships. Each question should be at least loosely connected to industry work—like tools used, processes followed, skills required, or career opportunities. As long as all three are questions and clearly to internship or industry exposure in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: ptfasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine you have an opportunity to visit the company/industry where your seniors are doing internships. What are the top three questions you would ask during the tour?
+    chunks:        
+      - content:
+          - image_url: None/PT_V4_Automobile_Manufacturing_Plant.jpeg
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show interest in the company or industry where seniors are doing internships. Each question should be at least loosely connected to industry work—like tools used, processes followed, skills required, or career opportunities. As long as all three are questions and linked to internship or industry exposure in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show interest in the company or industry where seniors are doing internships. Each question should be at least loosely connected to industry work—like tools used, processes followed, skills required, or career opportunities. As long as all three are questions and linked to internship or industry exposure in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show interest in the company or industry where seniors are doing internships. Each question should be at least loosely connected to industry work—like tools used, processes followed, skills required, or career opportunities. As long as all three are questions and linked to internship or industry exposure in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  - title: Read and Write      
+    type: write_qus
+    uniq_id: ptfasrw4
+    score_weightage: 3
+    score_obtained: ''
+    capture_q_a: yes
+    instructions_as_text: 4. Imagine you have an opportunity to visit your college’s innovation/incubation cell where student projects are developed. What are the top three questions you would ask during the interaction?
+    chunks:        
+      - content:
+          - image_url: None/PT_V5_colleges_innovation_incubation_cell.jpeg
+            questions:                
+              - question: |
+                  <b>1.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show curiosity about student projects and innovation. Each question should be at least loosely connected to the incubation process—like project support, funding, mentoring, or technology used. As long as all three are questions and linked to innovation or incubation in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>2.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show curiosity about student projects and innovation. Each question should be at least loosely connected to the incubation process—like project support, funding, mentoring, or technology used. As long as all three are questions and linked to innovation or incubation in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+
+              - question: |
+                  <b>3.</b> 
+                claude_instruction: Check if the user gives three real questions (not statements) that show curiosity about student projects and innovation. Each question should be at least loosely connected to the incubation process—like project support, funding, mentoring, or technology used. As long as all three are questions and linked to innovation or incubation in some way, they’re acceptable.
+                ans: []
+                grammar_check: yes
+                user_ans: []
+                is_correct: "" 
+                no_of_sentences: 1                 
+                grammar_checked_ans: []
+  
+

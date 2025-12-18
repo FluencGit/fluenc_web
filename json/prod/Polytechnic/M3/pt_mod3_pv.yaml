@@ -1,0 +1,208 @@
+mod: Module 3
+uniq_id: ptm3
+topics:
+- uniq_id: ptm3pv
+  order: 4
+  title: Pronunciation and Vocabulary
+  name: Pronunciation & Vocabulary
+  sections:
+  - uniq_id: ptm3pvr1
+    type: text-reading
+    title: Pronunciation tip
+    chunks:
+    - instructions_as_text: Tone and expression of words
+      content: |
+        <p>
+        Tone - It's not what you say but how you say it.<br>
+        For a linguist,  TONE is the quality of sound.<br>
+        But in general terms Tone, is an attitude toward a subject or an audience.<br>
+        Tone is generally conveyed through the choice of words, intonation or the viewpoint of the speaker on a particular subject.<br>
+        Your tone can convey Anger, Impatience, Dominance, Enthusiasm and many more emotions.
+        <br>
+        A tone is an attitude that is immediately apparent. In writing it is only through your words and style that you can convey the right tone. For example words like happy, laughter,
+        Tones can be...Light hearted, Ironic, Serious, Flippant, Threatening, Pessimistic and more…</p>
+
+    - audio_url: em3/em3pv/EM3_PVR1.mp3
+      listen_now: yes
+      voiceover: |
+        <p>Let's see how the same word 'hello' is pronounced in different tones depending on the situation.
+
+        <ul><li>Hello-[stereotype as in a telephonic greeting]</li>
+                <li>Hello- [Is anyone there?]</li>
+                <li>Hello- [I've found it]</li>
+                <li>Hello- [here we go again]</li>
+                <li>Hello- [Surprised to meet someone]</li>
+                <li>Hello- [greeting a friend]</li></ul></p>
+
+
+  - uniq_id: ptm3pvr2
+    title: Vocabulary Tip
+    type: text-reading
+    chunks:
+    - instructions_as_text: What is a root word?
+      content:
+
+        - |
+          <p>A root word is the basic word that other words are built from. It is a word on its own, and affixes (prefixes and suffixes) can be added to it to create new words.<br>
+          <b>Refer examples given below:</b></p>
+        - table:
+            -
+              - |
+                <b>Auto</b>
+                Automatic
+                Automobile
+              - |
+
+                Deepa owns an automatic car.
+                Sam is an automobile engineer.
+            -
+              - |
+                <b>Act</b>
+                Action
+                React
+              - |
+
+                Rahul decided that the project situation demanded immediate action.
+                Shruthi doesn't react to negative comments.
+            -
+              - |
+                <b>Tele</b>
+                Telephone
+                Telegram
+              - |
+
+                She gave me her telephone number.
+                Back in the day, people used to send telegrams to deliver urgent messages.
+            -
+              - |
+                <b>Mech</b>
+                Kindness
+                Kindly
+              - |
+
+                His kindness towards others is appreciated by all.
+                The teacher kindly offered to help the students after class.
+
+    - instructions_as_text: What is a word tree?
+      tech: |
+        Tech - Create a word tree UI, refer the image given below
+      content:
+        - image_url: m3/m3pv/Word_tree_PV_Module3.png
+
+          text: |
+            <p>A Word Tree is a handy graphic organiser designed to generate words that include a Latin root. Prefixes, roots and suffixes can be combined in multiple ways to create new words.
+            <br>Example: Auto
+            <ul><li><b>Automatic</b> - The door opens <b>automatically</b> when you approach.</li>
+            <li><b>Autograph</b> - The actor signed his <b>autograph</b> for a fan.</li>
+            <li><b>Automobile</b> - The <b>automobile</b> broke down on the way to the office.</li>
+            <li><b>Autonomous</b> - The <b>autonomous</b> robot cleaned the floor on its own.</li></ul></p>
+
+    - instructions_as_text: How do we use root words to improve our vocabulary?
+      content: |
+        <p>Root words are the basic parts of a word that help you understand its meaning. By learning just one root word, you can understand many words that are based on it. For example, learning 20 or 30 root words can help you learn hundreds of new words in English.</p>
+
+  - uniq_id: ptm3pvp1
+    title: Vocabulary Tip
+    instructions_as_text: |
+      Create three more new words using the roots given below. Two words have been provided for your reference.
+    type: form_words_from_root
+    chunks:
+      - content:
+          - questions:
+              - question:
+                claude_instruction: Is it a real English word?
+                card:
+                  Word_1: Helpless
+                  Word_2: Helpfulness
+                  Word_3: $input$
+                  Word_4: $input$
+                  Word_5: $input$
+                  Root_word: Help
+                  
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                grammar_check: yes
+
+
+              - question:
+                claude_instruction: Is it a real English word?
+                card:                  
+                  Word_1: Playtime
+                  Word_2: Replay
+                  Word_3: $input$
+                  Word_4: $input$
+                  Word_5: $input$
+                  Root_word: Play
+
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                grammar_check: yes
+
+              - question:
+                claude_instruction: Is it a real English word?
+                card:                  
+                  Word_1: Binary
+                  Word_2: Bilingual
+                  Word_3: $input$
+                  Word_4: $input$
+                  Word_5: $input$
+                  Root_word: Bi
+
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                grammar_check: yes
+
+              - question:
+                claude_instruction: Is it a real English word?
+                card:                  
+                  Word_1: Collaborate
+                  Word_2: Coexist
+                  Word_3: $input$
+                  Word_4: $input$
+                  Word_5: $input$
+                  Root_word: Co
+
+                ans: []
+                user_ans: []
+                grammar_checked_ans: []
+                grammar_check: yes
+        no_of_retries: 3
+        no_times_recorded: 0
+
+
+  - uniq_id: ptm3pvd
+    instructions_as_text: |
+      Look at these words below. Let's first learn the meaning and then pronounce them correctly.
+    tech: |
+      Highlight the background of each particular row for 5 seconds when a specific word is being spoken.
+    type: dictionary
+    title: Listen
+    chunks:
+      - content:
+          - cards:
+              - word: Circuit
+                meaning: Path for electric current to flow through a system or device.
+                pronun:
+                  audio_url: m3/m3pv/E_M3_PV_Word_2.mp3
+                  text: |
+                    <b>Cir</b>cuit
+                ex: A circuit like this shows how electrical components work together.
+
+              - word: Equation
+                meaning: A mathematical statement that shows the equality of two expressions.
+                pronun:
+                  audio_url: m3/m3pv/E_M3_PV_Word_3.mp3
+                  text: |
+                    E<b>qua</b>tion
+                ex: This equation helps calculate the current in a circuit.
+
+              - word: Flippant
+                meaning: Not showing a serious or respectful attitude.
+                pronun:
+                  audio_url: m3/m3pv/E_M3_PV_Word_1.mp3
+                  text: |
+                    <b>Flip</b>pant
+                ex: Neha’s flippant attitude made it hard to have a serious discussion.

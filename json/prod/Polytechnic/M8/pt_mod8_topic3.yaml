@@ -1,0 +1,450 @@
+mod: Module 8
+uniq_id: ptm8
+topics:
+  - name: Topic 3
+    title: Expressing - Requests, Suggestions, Advice and Opinions
+    uniq_id: ptm8t3
+    order: 3    
+    video:
+      url: m8/m8t3/M8T3.mp4
+      uniq_id: ptm8t3in
+      voiceover: |
+        We usually ask for advice or opinion or suggestion, or make requests, to people around us at least once a day. It can provide us with valuable insights that we may not have considered before. By seeking input from others, we can expand our thinking and make more informed decisions. We also feel supported and validated, especially if we're facing a difficult or complex situation. It can be reassuring to know that others are willing to listen and offer their thoughts and guidance. Furthermore, seeking advice or opinion from others can also help us build stronger relationships and foster a sense of community. 
+
+        On the other hand, there are a lot of times we don't agree with others opinions or suggestions and we don't reply just to not sound rude. But if you learn how to reject an advice or opinion politely, it makes it easy for you and it also gives the other person an idea of how exactly you feel.
+
+        Especially while communicating in a work environment, it's important to use polite language to make requests or suggestions.
+
+        Learning to make requests and give advice/suggestions/opinion politely helps in effective communication.
+
+        • It builds trust between you and the person you are communicating with.
+        • Effective requests and advice can save time and increase efficiency. 
+        • Leads to a more positive working environment and builds stronger relationships.
+        • Helps others understand the problem and work with you to find a solution.
+        • Better decision-making.
+
+    sections:
+      - title: Read
+        type: text-reading
+        uniq_id: ptm8t3r1
+        instructions_as_text: Now that we are learning about expressions, let us explore a few of them.
+        chunks:
+          - content: 
+              - image_url: pt8/m8t3/Requests.jpeg
+                text: |
+                  <br><b><u>Requests</u></b><br>
+                  A request is when you ask someone to do something, expecting they can help. It’s important to be polite, especially in professional or formal settings. Adding "please" makes the request kinder and more likely to be accepted.
+                  <br><b>Examples,</b>
+                   <ul>
+                    <li>Please explain this topic again.</li>
+                    <li>Can you help me finish this project?</li>
+                    <li>Would it be possible for you to lend me your notes?</li></ul>
+          - content: 
+              - image_url: pt8/m8t3/Advice.jpeg
+                text: |
+                  <br><b><u>Advice</u></b><br>
+                  Advice is when someone gives you guidance or suggestions to help you make a decision or take action. It’s usually based on their knowledge or experience. When giving advice, use simple and clear words so it’s easy to understand.
+                  <br><b>Examples,</b>
+                   <ul>
+                    <li>Take care of your studies and health.</li>
+                    <li>Focus on building practical skills.</li></ul>
+                  <br><b>Common phrases for giving advice:</b>
+                   <ul><li>"Ought to" and "should":
+                     <ul>
+                       <li>You ought to practice for the technical exam.</li>
+                       <li>You should submit your assignment on time.</li></ul>
+                   </li></ul>
+                  <b>Stronger advice with "you better:</b>
+                   <ul>
+                    <li>You better prepare well for the viva.</li>
+                    <li>You better be punctual for the workshop.</li></ul>
+                  <br><i>Always be polite and supportive when giving advice, and avoid sounding harsh or critical.</i>
+                  <br><b>Asking for advice</b>
+                   <ul>
+                    <li>Can you give me advice on improving my presentation skills?</li>
+                    <li>I’d like your advice on designing this project.</li></ul>
+                  <b>Accepting the advice</b>
+                   <ul>
+                    <li>Thanks for your suggestion, I’ll definitely try it.</li>
+                    <li>I’m grateful for your advice, I agree that practice is important.</li></ul>
+                  <b>Rejecting the advice</b>
+                    <ul>
+                     <li>I appreciate your input, but I can’t work on this right now.</li>
+                     <li>Thanks for your advice, but I think I need a break.</li></ul>
+
+          - content: 
+              - image_url: pt8/m8t3/Suggestion.jpeg 
+                text: |
+                  <br><b><u>Suggestion</u></b><br>
+                  A suggestion is when you share an idea or option for someone to think about. It’s less direct than advice and gives more room for the person to decide.
+                  <br><b>Common words for suggestions:</b> <i>suggest</i> and <i>recommend.</i>
+                  <br><b>Examples:</b>
+                   <ul>
+                    <li>I suggest you review last year's question papers.</li>
+                    <li>I recommend taking the workshop on robotics.</li></ul>
+
+          - content: 
+              - text: |
+                  <br><b><u>Opinions</u></b><br>
+                  An opinion is what someone thinks or feels about something, based on their own experiences or beliefs. Opinions are personal and can be different for each person.
+                  <br><b>Examples,</b>
+                   <ul>
+                    <li>In my opinion, practical learning is more effective than just theory.</li>
+                    <li>Personally, I feel that group projects help improve teamwork skills.</li></ul>
+                  <p>It’s important to respect other people’s opinions, even if you don’t agree with them.</p>
+                  <b>Accepting the opinion</b>
+                   <ul>
+                    <li>That’s an interesting thought. I hadn’t seen it that way before.</li>
+                    <li>Your opinion gave me something to think about. Thanks for sharing.</li></ul>
+                  <b>Rejecting the opinion</b>
+                   <ul>
+                    <li>I see your point, but I don’t think I can agree with it.</li>
+                    <li>I appreciate your view, but I have to disagree respectfully.</li></ul>
+
+      - title: Write
+        subtitle: Practice 1
+        uniq_id: ptm8t3p1
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        tech: |
+          Tech - When a user selects the correct answer, it should be highlighted in green. If the user selects the wrong answer, highlight in red and display the correct answer in green immediately.
+        instructions_as_text: Identify the correct expressions in these sentences.
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                      1. I think hands-on practice is the best way to learn new skills.
+                    ans:
+                      - Opinion
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                      - Request
+                      - Advice
+                      - Suggestion
+                      - Opinion
+
+                  - question: |
+                      2. I suggest joining the study group.
+                    ans:
+                      - Suggestion
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                      - Request
+                      - Advice
+                      - Suggestion
+                      - Opinion
+
+                  - question: |
+                      3. Could you help me with this assignment?
+                    ans:
+                      - Request
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                      - Request
+                      - Advice
+                      - Suggestion
+                      - Opinion
+
+                  - question: |
+                      4. You should focus on time management for better results.
+                    ans:
+                      - Advice
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                      - Request
+                      - Advice
+                      - Suggestion
+                      - Opinion
+
+                  - question: |
+                      5. I believe this project needs more preparation.
+                    ans:
+                      - Opinion
+                    user_ans: []
+                    is_correct: ""
+                    options:
+                      - Request
+                      - Advice
+                      - Suggestion
+                      - Opinion
+
+      - title: Write
+        subtitle: Practice 2
+        uniq_id: ptm8t3wp2
+        tech: "Tech – Grammar check in backend."        
+        type: assoc-words-ansone
+        capture_q_a: yes        
+        grammar_check: yes
+        score: 0
+        chunks:
+          - instructions_as_text: Frame sentences of your choice corresponding to the expressions.           
+            content:
+              - questions:
+                  - question:
+                    card:
+       
+                      Expression: Request
+                      Recommended phrases and words to use: Please, do you mind, let me                      
+                      Write the sentences here: $blank$
+                    claude_instruction: Check if the sentence is politely asking someone to do something. Look for words like please, could you, do you mind, let me, or would you mind. If it sounds like a demand or just a statement, it’s not a request.
+                    ans: []
+                    user_ans: []
+                    grammar_checked_ans: []
+                    no_of_sentences: 1
+                    grammar_check: yes
+
+                  - question:
+                    card:
+       
+                      Expression: Advice
+                      Recommended phrases and words to use: Should, you ought to, you better                      
+                      Write the sentences here: $blank$
+                    claude_instruction: See if the sentence is giving help or guidance. It should tell someone what they should do, using words like you should, I advise, or it’s better to, you ought to, you better. f it doesn’t help someone decide or solve a problem, it’s not advice.
+                    ans: []
+                    user_ans: []
+                    grammar_checked_ans: []
+                    no_of_sentences: 1
+                    grammar_check: yes
+                                        
+                  - question:
+                    card:
+       
+                      Expression: Suggestion
+                      Recommended phrases and words to use: Recommend, might try, could try                      
+                      Write the sentences here: $blank$
+                    claude_instruction: check if the sentence is giving an idea or option to think about. It should sound soft, using words like how about, maybe you could, Recommend, might try, could try or why don’t you. If it sounds like strong advice or a command, it’s not a suggestion.
+                    ans: []
+                    user_ans: []
+                    grammar_checked_ans: []
+                    no_of_sentences: 1
+                    grammar_check: yes
+
+                  - question:
+                    card:
+       
+                      Expression: Opinion
+                      Recommended phrases and words to use: Feel, think, believe, according to me                    
+                      Write the sentences here: $blank$
+                    claude_instruction: See if the sentence shows what someone thinks or feels. It should have phrases like I think, I feel, or in my opinion, I believe, according to me. If it tells someone what to do or asks for something, it’s not an opinion.
+                    ans: []
+                    user_ans: []
+                    grammar_checked_ans: []
+                    no_of_sentences: 1
+                    grammar_check: yes                                                                                                        
+                      
+      - title: Listen
+        subtitle: Practice 3
+        uniq_id: ptm8t3lp3
+        type: audio_bytes
+        instructions_as_text: |
+          Listen to these following conversations expressing request, advice, suggestion and opinion.       
+        listen_now: yes
+        chunks:
+          - audio_url: em8/em8t3/EM8_T3_R2.mp3
+            voiceover: |
+              <b>Request</b>
+              <span><b>Kabir:</b> Hi Shyam, can you please let me know if we have to conduct any geotechnical investigations to determine the soil properties?</span>
+              <span><b>Shyam:</b> Yes Kabir. We need to do boring and testing to evaluate the soil characteristics.</span>
+
+              <b>Advice</b>
+              <span><b>Sunil:</b> Hi Peter, can you please provide me with your advice on choosing between two job offers that I have got?</span>
+              <span><b>Peter :</b> Hi sure, It's important to remember that this is ultimately your decision. You need to weigh the pros and cons and decide what's best for you.</span>
+
+              <b>Suggestion</b>
+              <span><b>Sara:</b> Hey Amal, I've been trying to debug this issue in my code for the past one hour. Can you please help me with your suggestion?</span>
+              <span><b>Amal:</b> Sure Sara. I would suggest you check the values of the variables at that point in your code.</span>
+
+              <b>Opinion</b>
+              <span><b>Daisy :</b> Hi Reena, do you like watching horror movies?</span>
+              <span><b>Reena :</b> I personally don't like horror movies because they give me nightmares.</span>
+
+      - title: Speak
+        subtitle: Practice 4.1
+        uniq_id: ptm8t3sp4
+        tech: "Tech – Grammar check."
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        instructions_as_text: |
+         It’s time to speak!
+         For each situation, express your request, advice, suggestion, or opinion in 3 to 5 sentences.
+         You can choose to write first to organize your thoughts, or speak directly if you feel ready.
+         Focus on speaking clearly and using the right expressions for each type of message.
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                      1. Imagine you’re working on a class project. How would you ask your teacher to check your work and give feedback? Use simple and respectful language.
+                    claude_instruction: Imagine you’re working on a class project. How would you ask your teacher to check your work and give feedback? Use simple and respectful language. Check if the response uses simple and respectful language to request feedback from the teacher. It should sound polite and appropriate.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 3
+                    record_time_limit_in_mins: 1
+              
+      - title: Speak
+        subtitle: Practice 4.2
+        uniq_id: ptm8t3sp4a
+        tech: "Tech – Grammar check."
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        instructions_as_text: |
+          It’s time to speak!
+          For each situation, express your request, advice, suggestion, or opinion in 3 to 5 sentences.
+          You can choose to write first to organize your thoughts, or speak directly if you feel ready.
+          Focus on speaking clearly and using the right expressions for each type of message.
+        score: 0
+        chunks:
+          - content:
+              - questions:              
+                  - question: |
+                      2. Your cousin has just completed his board exams and is asking for your suggestion in choosing a short-term course. What would you tell him?
+                    claude_instruction: Your cousin has just completed his board exams and is asking for your suggestion in choosing a short-term course. What would you tell him? Write 3 to 5 thoughtful and encouraging sentences giving your cousin some useful advice. Consider their interests, strengths, or future opportunities. You may write before you speak. Check if the response offers thoughtful, encouraging advice in a few sentences. It should mention interests, strengths, or opportunities in a supportive way.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 3
+                    record_time_limit_in_mins: 1
+      
+      - title: Speak
+        subtitle: Practice 4.3
+        uniq_id: ptm8t3sp4b
+        tech: "Tech – Grammar check."
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        instructions_as_text: |
+          It’s time to speak!
+          For each situation, express your request, advice, suggestion, or opinion in 3 to 5 sentences.
+          You can choose to write first to organize your thoughts, or speak directly if you feel ready.
+          Focus on speaking clearly and using the right expressions for each type of message.
+        score: 0
+        chunks:
+          - content:
+              - questions:              
+                  - question: |
+                      3. What do you think about new technologies like Artificial Intelligence? Share your thoughts—what you like and how it might help in the future.
+                    claude_instruction: What do you think about new technologies like Artificial Intelligence? Share your thoughts—what you like and how it might help in the future. Evaluate if the user’s response clearly shares a personal view on emerging technologies like artificial intelligence. It may include excitement, concerns, or insights about the impact of AI. The tone can be curious, reflective, or analytical, as long as the user’s opinion is expressed with basic reasoning or examples.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 3
+                    record_time_limit_in_mins: 1
+      
+      - title: Speak
+        subtitle: Practice 4.4
+        uniq_id: ptm8t3sp4c
+        tech: "Tech – Grammar check."
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        instructions_as_text: |
+          It’s time to speak!
+          For each situation, express your request, advice, suggestion, or opinion in 3 to 5 sentences.
+          You can choose to write first to organize your thoughts, or speak directly if you feel ready.
+          Focus on speaking clearly and using the right expressions for each type of message.
+        score: 0
+        chunks:
+          - content:
+              - questions:              
+                  - question: |
+                      4. What is the most useful advice that you have heard from your friend?
+                    claude_instruction: What is the most useful  advice that you have heard from your friend? Check if the user shares a meaningful piece of advice received from a friend and explains why it was helpful. The response may be personal, reflective, or practical—but it should stay focused on the value of the advice and its impact on the user.
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 3
+                    record_time_limit_in_mins: 1
+      
+      - title: Speak
+        subtitle: Practice 4.5
+        uniq_id: ptm8t3sp4d
+        tech: "Tech – Grammar check."
+        type: speaking-on-a-topic
+        capture_q_a: yes
+        capture_audio: yes
+        instructions_as_text: |
+          It’s time to speak!
+          For each situation, express your request, advice, suggestion, or opinion in 3 to 5 sentences.
+          You can choose to write first to organize your thoughts, or speak directly if you feel ready.
+          Focus on speaking clearly and using the right expressions for each type of message.
+        score: 0
+        chunks:
+          - content:
+              - questions:            
+                  - question: |
+                      5. How would you ask for advice from your senior to perform best in an interview? Ask clearly and respectfully. Tell them what kind of help you need.
+                    claude_instruction: How would you ask for advice from your senior to perform best in an interview?Ask clearly and respectfully. Tell them what kind of help you need. Evaluate whether the user respectfully asks a senior for guidance on doing well in an interview. The tone should be courteous and purposeful, with a clear mention of the interview and what kind of advice is being sought (e.g., preparation tips, confidence building, or question handling).
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 3
+                    record_time_limit_in_mins: 1
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 3.</b><br>
+        <b>All the best for pronunciation and vocabulary!</b>
+      </p>                

@@ -1,0 +1,448 @@
+mod: Module 4
+uniq_id: mm4
+topics:
+  - name: Topic 3
+    title: The Articles
+    uniq_id: mm4t3
+    order: 3    
+    video:
+      uniq_id: mm4t3in
+      url: m4/m4t3/M4T3.mp4
+      voiceover: |
+        Did you know that the word "the" is the most frequently used  one in the English language?
+        Even this sentence has used the word more than once.
+        A, An and The - are the three articles that are used before a noun to indicate whether the noun refers to a specific or unspecific item or items. They are also adjectives as we have understood in the previous topic.
+        When speaking or writing in English, using the correct article can make you sound more fluent and natural.
+        Articles are important in English because they can help to clarify the meaning of a sentence and make it easier to understand.
+
+        'The' is called the definite article because it usually precedes a specific or previously mentioned noun.
+        'A' and 'An' are called indefinite articles because they are used to refer to something in a less specific manner.
+        Observe this example,
+        I saw a girl walk by the store. The girl returned to ask for an orange.
+        Let's explore each of them.
+
+    sections:
+      - title: Read
+        uniq_id: mm4t3r1
+        instructions_as_text: |
+          The - The Definite Article
+        type: "text-reading"
+        chunks:
+          - content: 
+            - image_url: m4/m4t3/The_sun.jpg
+            - |
+              <br><b>Let us learn when and how to use it.</b>
+              <ul>
+               <li><b>The</b> is used with specific nouns.</li>
+               <li><b>The</b> is required when the noun it refers to represents something that is one of a kind.</li>
+               <li><b>The</b> is required when the noun it refers to represents something named earlier in the text.</li>
+               <li><b>The</b> is used with the, first and subsequent reference.</li>
+               <li><b>The</b> is used when we first refer to something in written text, we often use indefinite articles to modify it.</li></ul>
+
+          - content: 
+            - |
+              <br><b>The four sources of Definiteness</b><br>
+              There are five principal ways in which a reader or listener can know especially what a noun is referring to.<br>
+              <b><ol><li>The noun has been previously mentioned.</b><br>
+                    "I'd like a glass of orange juice, please," John said,<br>
+                    "I have put <b>the</b> glass of juice on the counter already," Sheila replied</li><br>
+                  <b><li>A superlative that makes the noun's identity specific.</b><br>
+                    Reva is <b>the</b> tallest girl in the class.</li>
+                  <b><li>The noun describes a unique person, place, or thing.</b><br>
+                    <b>The</b> Sun sets at dusk.<br>
+                    <b>The</b> President arrives tomorrow.</li>
+                  <b><li>The context or definite article with certain kinds of proper nouns.</b></li></ol>                  
+              <ul><li>Geographical places: The Alps, The Ganges</li>
+                  <li>Pluralized names - family, teams: The Jones, The Royal challengers</li>
+                  <li>Public institutions, groups - The TATA institute, The JPS group of companies</li>
+                  <li>Newspapers - The Hindu, The Times</li></ul>
+                  
+
+          - content: 
+            - |
+              <br><b>We sometimes use 'the' even if it is not needed. Let's understand where not to use it.</b>
+              <ul>
+                <li>Do not put 'the' before the names of meals if they refer to the meals in a generally, as a part of the daily routine.<br>
+                  I have <b>lunch</b> at 2 in the afternoon</li>
+
+                <li>Do not put 'the' before plural nouns when they are used to a general or a universal sense.<br>
+                <b>Houses</b> are expensive in that neighbourhood</li></ul>
+
+          - content: 
+            - |
+              <ul>
+                <li>Do not put 'the' before the names of games.<br>
+                Sheela plays <b>football</b>.</li>
+
+                <li>Do not use 'the' before the names of the countries unless the name suggests that the country is made up of smaller units or constituent parts.<br>
+                Aparna has visited <b>Germany</b> many times.</li>
+
+                <li>Put 'the' before the names of mountain ranges, or ranges of hill, but not before the names of single mountains, countries, states, cities, towns, continents or single lakes.<br>
+                <b>Mount Everest</b> is in Nepal. But <b>the Himalayas</b> are across many countries.</li>
+
+                <li>Don't use before proper nouns, uncountable nouns and abstract nouns.<br>
+                <b>Priya</b> drinks <b>milk</b> each day as she thinks that it adds <b>brilliance</b> to her complexion.</li></ul>
+              
+      - instructions_as_text: |
+          'A' or 'An' - Indefinite Articles
+        uniq_id: mm4t3r2
+        title: Read
+        type: text-reading
+        chunks:
+          - content: 
+            - image_url: m4/m4t3/a-book.jpg
+            - image_url: m4/m4t3/An.png
+            - |
+              <ul><li>The article <b>a</b> is used before consonant sounds;</li>
+                  <li>Similarly, <b>an</b> is used before vowel sounds.<br>
+                  <b>Example:</b><br>
+                  I saw <b>an</b> elephant and <b>a</b> lion at the zoo.</li>
+
+              In spoken English, words beginning with a consonant sometimes have a vowel sound. Sometimes a word beginning with a vowel has a consonant sound. This rule is very important when you use abbreviations and acronyms.
+              <br><b>Example:</b><br>
+                My sister has an <b>M.A.</b> in Economics. Yesterday, she sent me <b>an SMS</b> from new mobile phone.<br>
+                The rules are the same. "M.A." is pronounced EM+AY", so it's a vowel sound. "SMS" is pronounced "es-em-es", so it's also a vowel sound.
+      
+      - title: Read
+        uniq_id: mm4t3r3        
+        type: "text-reading"
+        chunks:
+          - content: 
+            - listen_now: yes
+              audio_url: mm4/mm4t3/MM4_T3_R2_2.mp3
+              table:
+              -
+                - <b>Consonant Sounds</b>
+                - <b>Vowel Sounds</b>
+
+              -
+                - A heroic couple (h sound)
+                - An honest man (o sound)
+              -
+                - A one rupee note (w sound) 
+                - An only child (o sound)
+              -
+                - A universal problem (y sound)
+                - An unusual insect (u sound)
+              -
+                - A papaya (p sound)
+                - An interesting film (i sound)
+              -
+                - A big button (b sound)
+                - An eggy flavour(e sound)
+              -
+                - A weird smell (w sound)
+                - An M.com graduate(e sound)
+      - title: Read
+        uniq_id: mm4t3r4        
+        type: "text-reading"
+        chunks:
+          - content: 
+            - |
+              <br><b>Let us learn when and how to use indefinite articles.</b>
+              <ul>
+                <li>Before a singular countable noun when it is mentioned for the first time and represents no particular thing<br>
+                  <i>A book is open on the bed.</i></li>
+                <li>Before a singular countable noun which is used as an example of a class of things<br>
+                  <i>A dog is a popular pet.</i><br>
+                  <i>An apple a day keeps the doctor away.</i></li>
+                <li>In certain expressions of quantity<br>
+                  <i>A kilo of rice is available now.</i></li>
+                <li>With certain numbers<br>
+                  <i>A tenth of the property belongs to Nita.</i></li>
+                <li>Before half when half follows a whole number<br>
+                  <i>I would like to order a half dozen donuts.</i></li>
+                <li>In expressions of price, speed and ratio.<br>
+                  <i>She bought a dress forRs.5000.</i><br>
+                  <i>He was driving at a speed of 80 kilometres per hour.</i><br>
+                  <i>The ratio of boys to girls in the class was 2 to 1</i></li></ul>
+
+      - instructions_as_text: Zero articles
+        uniq_id: mm4t3r5
+        type: text-reading
+        title: Read
+        chunks:
+          - content: 
+            - |
+              <br><b>Several kinds of nouns never use articles. </b>
+              <ul>
+               <li>We do not use articles with the names of languages.<br>
+                  <i>He was learning Chinese.</i></li>
+               <li>The names of sports.<br>
+                  <i>She plays badminton and basketball.</i></li>
+               <li>Academic subjects<br>
+                  <i>Her B.com major is accounts.</i></li>
+               <li>With institutions<br>
+                  <i>He’s in church/college/jail/class.</i></li>
+               <li>With meals<br>
+                  <i>Breakfast was delicious.</i></li>
+               <li>With diseases<br>
+                  <i>Appendicitis nearly killed him.</i></li>
+               <li>With time of day<br>
+                  <i>We travelled mostly by night.</i></li></ul>
+
+      - title: Write
+        subtitle: Practice 1
+        uniq_id: mm4t3p1
+        tech: |
+          Tech instructions – Let users be able to type in 'a, an'. After submission, mistakes to be highlighted in red and correct versions shown with articles highlighted."
+        instructions_as_text: |
+          Choose “a” or “an” to complete these sentences.
+        compare_sentence: yes
+        type: q_ans_drop_down
+        score: 0
+        chunks:
+          - content:
+              - questions:
+                  - question: 1. There is $select$ new English book on the desk.
+                    options:
+                      - a
+                      - an 
+                    ans:
+                      - There is a new English book on the desk.
+                    bold_ans:
+                      - There is <span style="background:lightgreen;">a</span> new English book on the desk.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 2. The marketing team created $select$ advertising campaign to promote the new product.
+                    options:
+                      - a
+                      - an 
+                    ans: 
+                      - The marketing team created an advertising campaign to promote the new product.
+                    bold_ans:
+                      - The marketing team created <span style="background:lightgreen;">an</span> advertising campaign to promote the new product.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 3. Smitha came to the class after $select$ hour.
+                    options:
+                      - a
+                      - an           
+                    ans:
+                      - Smitha came to the class after an hour.
+                    bold_ans:
+                      - Smitha came to the class after <span style="background:lightgreen;">an</span> hour.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 4. The company hired $select$ experienced operations manager.
+                    options:
+                      - a
+                      - an
+                    ans:
+                      - The company hired an experienced operations manager.
+                    bold_ans:
+                      - The company hired <span style="background:lightgreen;">an</span> experienced operations manager.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 5. The HR department has organised $select$ employee engagement program.
+                    options:
+                      - a
+                      - an
+                    ans:
+                      - The HR department has organised an employee engagement program.
+                    bold_ans:
+                      - The HR department has organised <span style="background:lightgreen;">an</span> employee engagement program.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 6. The team conducted $select$ thorough analysis of the market trends.
+                    options:
+                      - a
+                      - an
+                    ans:
+                      - The team conducted a thorough analysis of the market trends.
+                    bold_ans:
+                      - The team conducted <span style="background:lightgreen;">a</span> thorough analysis of the market trends.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 7. Peter is working on $select$ patent for his sustainable invention.
+                    options:
+                      - a
+                      - an
+                    ans:
+                      - Peter is working on a patent for his sustainable invention.
+                    bold_ans:
+                      - Peter is working on <span style="background:lightgreen;">a</span> patent for his sustainable invention.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 8. $select$ bird is flying above the house.
+                    options:
+                      - a
+                      - an 
+                    ans:
+                      - a bird is flying above the house.
+                    bold_ans:
+                      - <span style="background:lightgreen;">a</span> bird is flying above the house.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 9. Harleen presented her research findings at $select$ international business conference.
+                    options:
+                      - a
+                      - an     
+                    ans:
+                      - Harleen presented her research findings at an international business conference.
+                    bold_ans:
+                      - Harleen presented her research findings at <span style="background:lightgreen;">an</span> international business conference.
+                    user_ans: []
+                    is_correct: ''
+                  - question: 10. Elizabeth has got $select$ amazing idea.
+                    options:
+                      - a
+                      - an  
+                    ans:
+                      - Elizabeth has got an amazing idea.
+                    bold_ans:
+                      - Elizabeth has got <span style="background:lightgreen;">an</span> amazing idea.
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Write
+        subtitle: Practice 2
+        tech: |
+          Tech - Let users be able to type in 'a', 'an' and 'the' in the blanks. After submission, mistakes to be highlighted in red and correct versions shown with articles highlighted.
+        instructions_as_text: |
+          Choose either ‘the’  ‘a’ or ‘an’  to complete the sentences in the following conversation. If an article is not needed you can leave the space empty.
+        type: multiple_fill_in_blanks
+        uniq_id: mm4t3wp2
+        capture_q_a: yes
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                        A:Did you have $blank$ nice holiday?<br>B:Yes, it was $blank$ best holiday.
+                    ans: 
+                      - A:Did you have a nice holiday?
+                      - B:Yes, it was the best holiday.
+                    bold_ans: |
+                      A:Did you have <span style="background:lightgreen;">a</span> nice holiday?<br>B:Yes, it was <span style="background:lightgreen;">the</span> best holiday.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                        A:Have you finished $blank$ bank reconciliation yet?<br>B:Not yet, I'm still waiting for missing bank statements from last month.
+                    ans: 
+                      - A:Have you finished the bank reconciliation yet?
+                      - B:Not yet, I'm still waiting for missing bank statements from last month.
+                    bold_ans: |
+                      A:Have you finished <span style="background:lightgreen;">the</span> bank reconciliation yet?<br>B:Not yet, I'm still waiting for missing bank statements from last month.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                        A:I'm working on $blank$ email marketing campaign.<br>B:Great! Make sure $blank$ messaging is aligned with our overall brand strategy.
+                    ans: 
+                      - A:I'm working on an email marketing campaign.
+                      - B:Great! Make sure the messaging is aligned with our overall brand strategy.
+                    bold_ans: |
+                      A:I'm working on <span style="background:lightgreen;">an</span> email marketing campaign.<br>B:Great! Make sure <span style="background:lightgreen;">the</span> messaging is aligned with our overall brand strategy.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                        A:Good morning! I hope everyone's settling into $blank$ new month smoothly.<br>B:Yes, it's going well so far. We've had $blank$ few new hires joining the team.
+                    ans: 
+                      - A:Good morning! I hope everyone's settling into the new month smoothly.
+                      - B:Yes, it's going well so far. We've had a few new hires joining the team.
+                    bold_ans: |
+                      A:Good morning! I hope everyone's settling into <span style="background:lightgreen;">the</span> new month smoothly<br>B:Yes, it's going well so far. We've had <span style="background:lightgreen;">a</span> few new hires joining the team.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                        A:Do you often listen to $blank$ radio?<br>B:No. In fact I haven't got $blank$ radio.
+                    ans: 
+                      - A:Do you often listen to the radio?
+                      - B:No. In fact I haven't got a radio.
+                    bold_ans: |
+                      A:Do you often listen to <span style="background:lightgreen;">the</span> radio?<br>B:No. In fact I haven't got <span style="background:lightgreen;">a</span> radio.
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Listen
+        subtitle: Practice 3
+        tech: |
+          Tech instructions – users will listen and then write the correct version. Mistakes to be highlighted in red using grammar check."
+
+        uniq_id: mm4t3lp3
+        type: listen-write-correct-version
+
+        chunks:
+          - instructions_as_text: |
+              Story retelling: Listen to this short story. Some articles are missing. Rewrite the story by adding the correct articles in the blanks below. This will help you understand using articles in the right context.
+
+            listen_now: yes
+            audio_url: mm4/mm4t3/MM4_T3_R3.mp3
+            voiceover: |
+               One day, BCom student named Sarah was preparing for her final exams at the university. On day of exam, she realised that she had forgotten her calculator, which was essential tool for solving numerical problems in accounting paper. Panic stricken, Sarah quickly checked her bag and searched her pockets, but calculator was nowhere to be found. Feeling stressed, Sarah decided to approach her professor and explain situation. She explained that she had forgotten her calculator and asked if she could borrow one for duration of exam. Her professor understood situation and allowed her to borrow calculator from department. She managed to complete exam on time and felt grateful for understanding and supportive approach of her professor.
+
+            content:
+              - questions:
+                  - instructions_as_text: |
+                      Fill in the blanks with the appropriate articles (a, an ,the)  to see the corrected version here.
+                    question: |
+                      One day, $blank$ BCom student named Sarah was preparing for her final exams at the university. On $blank$ day of $blank$ exam, she realised that she had forgotten her calculator, which was $blank$ essential tool for solving numerical problems in accounting paper. Panicked, Sarah quickly checked her bag and searched her pockets, but $blank$ calculator was nowhere to be found. Feeling stressed, Sarah decided to approach her professor and explain $blank$ situation. She explained that she had forgotten her calculator and asked if she could borrow one for $blank$ duration of $blank$ exam. Her professor understood $blank$ situation and allowed her to borrow $blank$ calculator from $blank$ department. She managed to complete $blank$ exam on time and felt grateful for $blank$ understanding and supportive approach of her professor.
+                    ans: 
+                       One day, a BCom student named Sarah was preparing for her final exams at the university. On the day of the exam, she realised that she had forgotten her calculator, which was an essential tool for solving numerical problems in accounting paper. Panicked, Sarah quickly checked her bag and searched her pockets, but the calculator was nowhere to be found. Feeling stressed, Sarah decided to approach her professor and explain the situation. She explained that she had forgotten her calculator and asked if she could borrow one for the duration of the exam. Her professor understood the situation and allowed her to borrow a calculator from the department. She managed to complete the exam on time and felt grateful for the understanding and supportive approach of her professor.
+                    bold_ans: 
+                       One day, <span style="background:lightgreen;">a</span> BCom student named Sarah was preparing for her final exams at the university. On <span style="background:lightgreen;">the</span> day of <span style="background:lightgreen;">the</span> exam, she realised that she had forgotten her calculator, which was <span style="background:lightgreen;">an</span> essential tool for solving numerical problems in accounting paper. Panicked, Sarah quickly checked her bag and searched her pockets, but <span style="background:lightgreen;">the</span> calculator was nowhere to be found. Feeling stressed, Sarah decided to approach her professor and explain <span style="background:lightgreen;">the</span> situation. She explained that she had forgotten her calculator and asked if she could borrow one for <span style="background:lightgreen;">the</span> duration of <span style="background:lightgreen;">the</span> exam. Her professor understood <span style="background:lightgreen;">the</span> situation and allowed her to borrow <span style="background:lightgreen;">a</span> calculator from <span style="background:lightgreen;">the</span> department. She managed to complete <span style="background:lightgreen;">the</span> exam on time and felt grateful for <span style="background:lightgreen;">the</span> understanding and supportive approach of her professor.   
+
+      - title: Speak
+        subtitle: Practice 4
+        uniq_id: mm4t3sp4
+        tech: |
+          Tech instructions – Grammar check
+        instructions_as_text: |
+          Below is a picture featuring various objects and people. You will also find a list of words with articles attached. Using these words, describe the picture in 10-12 sentences, ensuring you incorporate the items and people clearly. First, write your description, and then practice speaking it out loud for better fluency and clarity.
+
+        type: picture-narration
+        capture_q_a: yes
+        capture_audio: yes
+        no_of_sentences: 10
+        chunks:
+
+          - content:
+              - questions:
+                   
+                  - image_url: m4/m4t3/M_M4T3_Practice_4.png  
+                    words_desc: Articles
+                    words:
+                      - A woman
+                      - The boss
+                      - The men
+                      - An employee
+                      - The screen  
+                      - The lights
+                      - A clock
+                      - A plant
+                      - The chairs
+                      - A wall hanging
+                      - The shapes
+                      - The images
+                      - A light
+                      - A graph
+                      - A marker
+                      - The leaves
+                      - A pot
+                      - The presenter
+                    claude_instruction: Check if the description gives a clear sense of a training or learning session — with elements like a presenter, screen with charts/text, audience, and room details (e.g., clock, wall art, lighting, plant). It should feel relevant and coherent, even if loosely described.
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: '' 
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 10
+                    record_time_limit_in_mins: 1
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 3.</b><br>
+        <b>All the best for pronunciation and vocabulary!</b>
+      </p>

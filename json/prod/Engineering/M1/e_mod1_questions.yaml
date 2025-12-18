@@ -1,0 +1,272 @@
+mod: Module 1
+uniq_id: em1
+radiobox_checkbox_q_a:
+  -
+    - instructions_as_text: Which of the following are Smart tips to fluent English?
+      content:
+        - questions:
+            - question:
+              options:
+                - Learn tips for healthy lifestyle
+                - Be a Confident Speaker
+                - Don't worry about starting trouble
+                - Think positive and attract abundance
+                - Develop your vocabulary
+              user_ans: []
+              is_correct: ""
+              ans:
+                - Be a Confident Speaker
+                - Don't worry about starting trouble
+                - Develop your vocabulary
+              multiple_ans: yes
+
+    - instructions_as_text: Which of the following are Smart tips to fluent English?
+      content:
+        - questions:
+            - question:
+              options:
+                - Study hard, get smarter
+                - Don’t worry too much about making mistakes
+                - Develop your vocabulary 
+                - Appreciate small wins and how far you've come.
+                - Don’t speak very fast
+              user_ans: []
+              is_correct: ""
+              ans:
+                - Don’t speak very fast
+                - Don’t worry too much about making mistakes 
+                - Develop your vocabulary
+              multiple_ans: yes
+
+    - instructions_as_text: Which of the following are Smart tips to fluent English?
+      content:
+        - questions:
+            - question:
+              options:
+                - Practice a skill, get better
+                - Hear English Everywhere 
+                - Don’t worry about starting trouble 
+                - Smile and make friends
+                - Don’t follow written English Style / don’t learn by heart
+              user_ans: []
+              is_correct: ""
+              ans:
+                - Hear English Everywhere 
+                - Don’t worry about starting trouble 
+                - Don’t follow written English Style / don’t learn by heart
+              multiple_ans: yes
+    
+    - instructions_as_text: Which of the following are Smart tips to fluent English?
+      content:
+        - questions:
+            - question:
+              options:
+                - Dream big, achieve goals
+                - Speak Spontaneously
+                - Hear English everywhere
+                - Read books, become wise
+                - Develop your vocabulary 
+              user_ans: []
+              is_correct: ""
+              ans:
+                - Speak Spontaneously
+                - Hear English everywhere
+                - Develop your vocabulary
+              multiple_ans: yes
+    
+    - instructions_as_text: Which of the following are Smart tips to fluent English?
+      content:
+        - questions:
+            - question:
+              options:
+                - Listen to others, gain knowledge
+                - Hear English Everywhere 
+                - Don’t worry about starting trouble 
+                - Practice kindness, create a better world
+                - Watch Television, films, and relevant social media 
+              user_ans: []
+              is_correct: ""
+              ans:
+                - Hear English Everywhere
+                - Don’t worry about starting trouble 
+                - Watch Television, films, and relevant social media
+              multiple_ans: yes
+
+  -
+    - instructions_as_text: Tick on the correct greetings according to the situations.
+      content:
+        - questions:
+          - question: 1. Greeting your interviewer
+            options:
+              - Good morning, thank you for meeting me.
+              - Hello, how have you been?
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Good morning, thank you for meeting me.
+          - question: 2. Meeting a close friend after many years
+            options:
+              - Hi, it's great to see you.
+              - Good evening, how are you feeling today?
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Hi, it's great to see you.
+          - question: 3. Presentation in front of your teachers and classmates
+            options:
+              - Hello, I'm delighted to meet you today.
+              - Hi everyone, thank you for this opportunity.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Hi everyone, thank you for this opportunity.
+    
+    - instructions_as_text: Tick on the correct greetings according to the situations.
+      content:
+        - questions:
+          - question: 1. Greeting your professor when you have taken time to get a doubt cleared.
+            options:
+              - Good afternoon Sir, thank you for taking the time to meet with me.
+              - Hi, it’s great to see you today.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Good afternoon Sir, thank you for taking the time to meet with me.
+          - question: 2. Starting a group discussion
+            options:
+              - Hello everyone, I’m looking forward to our conversation today.
+              - Good morning, What can I assist you with today?
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Hello everyone, I’m looking forward to our conversation today.
+          - question: 3. Meeting a colleague for the first time
+            options:
+              - Hi, it’s a pleasure to finally meet you.
+              - Hi Geet, thank you for this opportunity.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Hi, it’s a pleasure to finally meet you.
+    
+    - instructions_as_text: Choose the most appropriate phrases for formal email openings.
+      content:
+        - questions:
+          - question: 1. Beginning a formal meeting
+            options:
+              - Good morning, I appreciate everyone being here today.
+              - Good evening, How can I assist you today?
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Good morning, I appreciate everyone being here today.
+          - question: 2. Addressing a mentor after a long time
+            options:
+              - Good to see you, I’ve been thinking about your advice and it’s been really helpful.
+              - Hi there, how have you been?
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Good to see you, I’ve been thinking about your advice and it’s been really helpful.
+          - question: 3. Starting a team project discussion
+            options:
+              - Hey team, I’m excited to get started on this project with all of you.
+              - I’ve been reflecting on our last conversation, and I can’t thank you enough for your insights!
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Hey team, I’m excited to get started on this project with all of you.
+
+    - instructions_as_text: Tick appropriate responses for social scenarios.
+      content:
+        - questions:
+          - question: 1. You're greeting a panel of interviewers for a virtual meeting
+            options:
+              - Greetings! How can I be of service to you right now?
+              - Good afternoon, everyone. Thank you for the opportunity to meet today.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Good afternoon, everyone. Thank you for the opportunity to meet today.
+          - question: 2. Meeting a close friend after many years
+            options:
+              - Hi, it's so great to see you.
+              - Good day, I hope this message finds you well.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Hi, it's so great to see you.
+          - question: 3. Presentation in front of clients.
+            options:
+              - Hi there, I'm delighted to have the opportunity to chat with you.
+              - Hi everyone, thank you for this opportunity.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Hi everyone, thank you for this opportunity.
+
+    - instructions_as_text: Tick appropriate responses for social scenarios.
+      content:
+        - questions:
+          - question: 1. Welcoming guests to an event
+            options:
+              - Good morning, thank you for meeting me.
+              - Good evening, I’m thrilled to have you all here tonight.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Good evening, I’m thrilled to have you all here tonight.
+          - question: 2. Networking at a professional event
+            options:
+              - Hi, it’s great to see you.
+              - Hello, it’s great to meet you. I’ve heard a lot about your work.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Hello, it’s great to meet you. I’ve heard a lot about your work.
+          - question: 3. Beginning a presentation at a conference
+            options:
+              - Good afternoon, thank you all for being here today. I’m excited to share my insights.
+              - Hi everyone, thank you for this opportunity.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Good afternoon, thank you all for being here today. I’m excited to share my insights.
+
+
+speak_now:
+  - chunks:
+    - type: listen_now
+      listen_now: yes
+      instructions_as_text: |
+        Listen carefully to this short yet effective self-introduction.
+
+      voiceover: |
+        I am Lisa, currently pursuing my bachelor's degree in computer science. I am constantly striving to learn more about emerging technologies such as AI, robotics, and renewable energy. I love reading books and spending time with nature. I am a firm believer in the power of teamwork and enjoy working with people from diverse backgrounds and perspectives.
+      audio_url: em1/EM1_AR1.mp3
+
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+          - question: |
+              Now speak a short and crisp self introduction of your own based on what you have learnt. Note, it should not be longer than 5 sentences. You can use the space provided to write before you speak.
+            claude_instruction: Evaluate if the user's response is a relevant self-introduction. Check for the use of the words appropriately, inclusion of key personal details like background, interests, strengths and relevance to the self-introduction model
+            ans: []
+            user_ans: []
+            grammar_checked_ans: []
+            user_audio_1_url: ""
+            user_audio_2_url: ""
+            user_audio_3_url: ""
+            user_audio_final_url: ""
+            user_audio_final_to_text: []
+            is_correct: ""
+
+            write_here: yes
+            speak_now: yes
+            grammar_check: yes
+            no_of_sentences: 5
+            no_of_retries: 3
+            no_times_recorded: 0
+            record_time_limit_in_mins: 1
+ 

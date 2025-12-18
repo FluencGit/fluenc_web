@@ -1,0 +1,442 @@
+mod: Module 2
+uniq_id: em2
+rearrange-sentence:
+  - chunks:
+    - content:
+      - questions:
+        - question: 1. our / Every / college / year / shows / results. / the best
+          user_ans: []
+          is_correct: ''
+          ans:
+            - Every year our college shows the best results.
+        - question: 2. things / spare time. / We do / in our / lots of
+          user_ans: []
+          is_correct: ''
+          ans:
+            - We do lots of things in our spare time.
+        - question: 3. inaugurated / Who / fest? / college / the
+          user_ans: []
+          is_correct: ''
+          ans:
+            - Who inaugurated the college fest?
+        - question: 4. yesterday. / results / exam / The / announced / were
+          user_ans: []
+          is_correct: ''
+          ans:
+            - The exam results were announced yesterday.
+        - question: 5. class / The / competition. / the / won / quiz
+          user_ans: []
+          is_correct: ''
+          ans:
+            - The class won the quiz competition.
+        - question: 6. lecture. / The / notes / attentively / took / class / the / in
+          user_ans: []
+          is_correct: ''
+          ans:
+            - The class took notes attentively in the lecture.
+        - question: 7. teacher / The / questions. / their / answered / patiently
+          user_ans: []
+          is_correct: ''
+          ans:
+            - The teacher patiently answered their questions.
+        - question: 8. bugs / software / The / fixed. / immediately / were
+          user_ans: []
+          is_correct: ''
+          ans:
+            - The software bugs were immediately fixed.
+  - chunks:
+    - content:
+        - questions:
+            - question: 1. is / disliked / everyone. / by / Nobody
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Nobody is disliked by everyone.
+            - question: 2. measurements / taken / Precise / must / be / engineers. / by
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Precise measurements must be taken by engineers.
+            - question: 3. blueprint. / draw / Architects / the / initial / usually
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Architects usually draw the initial blueprint.
+            - question: 4. the / experiment / conducted / The / students / laboratory. / in / the
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The students conducted the experiment in the laboratory.
+            - question: 5. tested / sample / lab. / The / in / materials / be / must / the
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The materials sample must be tested in the lab.
+            - question: 6. friends / Their / discussing / were / project. / new / a
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Their friends were discussing a new project.
+            - question: 7. competition. / The / in / medal / a / won / team / the
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The team won a medal in the competition.
+            - question: 8. lecture. / The / notes / attentively / took / class / the / in
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The class took notes attentively in the lecture.
+  - chunks:
+    - content:
+        - questions:
+            - question: 1. library. / the / books / borrowed / She / from
+              user_ans: []
+              is_correct: ''
+              ans:
+                - She borrowed books from the library.
+            - question: 2. updated / system / a new / The / version. / to / was
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The system was updated to a new version.
+            - question: 3. applications. / software / develop / Programmers / various
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Programmers develop various software applications.
+            - question: 4. errors. / no / run / must / program / The / with
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The program must run with no errors.
+            - question: 5. compiled / code / The / programs. / into / was / executable
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The code was compiled into executable programs.
+            - question: 6. exams. / their / Students / for / prepared / hard
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Students prepared hard for their exams.
+            - question: 7. yesterday. / homework / his / finished / He / late
+              user_ans: []
+              is_correct: ''
+              ans:
+                - He finished his homework late yesterday.
+            - question: 8. code / errors. / The / debugger / finds / quickly / the
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The debugger quickly finds the code errors.
+  - chunks:
+    - content:
+        - questions:
+            - question: 1. applications. / software / develop / Programmers / various
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Programmers develop various software applications.
+            - question: 2. the / data / database. / stored / securely / The / in / is
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The data is stored securely in the database.
+            - question: 3. interface. / user-friendly / design / a / Developers / must
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Developers must design a user-friendly interface.
+            - question: 4. scholarship / a / college. / the / from / received / He
+              user_ans: []
+              is_correct: ''
+              ans:
+                - He received a scholarship from the college.
+            - question: 5. students / The / trip. / educational / an / on / went
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The students went on an educational trip.
+            - question: 6. yesterday. / results / exam / The / announced / were
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The exam results were announced yesterday.
+            - question: 7. project / The / delayed / weather. / by / was / severe
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The project was delayed by severe weather.
+            - question: 8. cloud. / The / information / in / stored / users / by / is / the
+              user_ans: []
+              is_correct: ''
+              ans:
+                - The information is stored by users in the cloud.
+  - chunks:
+    - content:
+        - questions:
+            - question: 1. panels. / Engineers / efficient / design / solar
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Engineers design efficient solar panels.
+            - question: 2. serve / did / not / parents. / his / old / He
+              user_ans: []
+              is_correct: ''
+              ans:
+                - He did not serve his old parents.
+            - question: 3. construct / roads. / and / engineers / Civil / plan
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Civil engineers plan and construct roads.
+            - question: 4. wiring. / Electrical / require / circuits / careful
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Electrical circuits require careful wiring.
+            - question: 5. applications. / develop / programmers / software / Computer
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Computer programmers develop software applications.
+            - question: 6. properties / metals. / the / of / study / engineers / Materials
+              user_ans: []
+              is_correct: ''
+              ans:
+                - Materials engineers study the properties of metals.
+            - question: 7. break. / the / during / lunch / canteen / the / in / met / We
+              user_ans: []
+              is_correct: ''
+              ans:
+                - We met in the canteen during the lunch break.
+            - question: 8. celebrated / birthday / her / friends. / with / She
+              user_ans: []
+              is_correct: ''
+              ans:
+                - She celebrated her birthday with friends.
+
+  
+listen_and_answer_questions:
+  - chunks:
+      - audio_url: em2/EM2_AR1.mp3
+        instructions_as_text: |
+          <p>These are the components of Verbal communication as we have already understood.</p>
+          <ul><li>Thought process</li>
+              <li>Diction and Vocabulary</li>
+              <li>Grammatical correctness</li>
+              <li>Fluency – flow and efficiency in communication</li>
+              <li>Listening and comprehension</li></ul>
+          <p>Keep these points in mind as you listen to the conversation.</p>
+
+        voiceover: |
+          <p><b>Anne</b>: What kind of things do you like to do in your free time?</p>
+          <p><b>Darshan</b>: I like playing basketball. I play on a city team every Saturday afternoon.</p>
+          <p><b>Mansoor</b>: I didn't know that. How long have you been playing?</p>
+          <p><b>Darshan</b>: For about a year now. But it's not the only thing I like to do. I also enjoy painting. It's great for relieving stress.</p>
+          <p><b>Anne</b>: Really? Are you pretty good at it?</p>
+          <p><b>Darshan</b>: Not too bad. But I'm not a Picasso or MF Hussain. How about you guys? What do you like to do as a hobby?</p>
+          <p><b>Mansoor</b>: Well, a couple of times a month I go up to the North Hill with some friends and go hang gliding.</p>
+          <p><b>Anne</b>: No way! You do? That sounds dangerous! Aren't you scared?</p>
+          <p><b>Mansoor</b>: Not at all. It's fascinating. It's so beautiful up there. I feel as free as a bird. You should try it sometime.</p>
+          <p><b>Anne</b>: It sounds awesome, but I think I'm too much of a scaredy cat to try it.</p>
+          <p><b>Darshan</b>: Wow! I might want to try it sometime. Do you think I could?</p>
+          <p><b>Mansoor</b>: Sure, how about this Saturday? I'll let you know the details later.</p>
+          <p><b>Darshan</b>: Sounds great! I can't believe I'm going to do it. By the way Anne, you never told us what you do in your spare time.</p>
+          <p><b>Anne</b>: Well, uh, I like to try cooking vegetarian fusion…</p>
+
+        listen_now: yes
+
+
+      - instructions_as_text: |
+          Let’s check your understanding now. Answer the questions below by choosing true or false.
+        tech: |
+          Tech – Once the users choose True or False – highlight the correct answer in green and wrong in red. The conversation will be on screen as they listen.
+
+        content:
+          - question_passage: |
+
+              <p><b>Anne</b>: What kind of things do you like to do in your free time?</p>
+              <p><b>Darshan</b>: I like playing basketball. I play on a city team every Saturday afternoon.</p>
+              <p><b>Mansoor</b>: I didn't know that. How long have you been playing?</p>
+              <p><b>Darshan</b>: For about a year now. But it's not the only thing I like to do. I also enjoy painting. It's great for relieving stress.</p>
+              <p><b>Anne</b>: Really? Are you pretty good at it?</p>
+              <p><b>Darshan</b>: Not too bad. But I'm not a Picasso or MF Hussain. How about you guys? What do you like to do as a hobby?</p>
+              <p><b>Mansoor</b>: Well, a couple of times a month I go up to the North Hill with some friends and go hang gliding.</p>
+              <p><b>Anne</b>: No way! You do? That sounds dangerous! Aren't you scared?</p>
+              <p><b>Mansoor</b>: Not at all. It's fascinating. It's so beautiful up there. I feel as free as a bird. You should try it sometime.</p>
+              <p><b>Anne</b>: It sounds awesome, but I think I'm too much of a scaredy cat to try it.</p>
+              <p><b>Darshan</b>: Wow! I might want to try it sometime. Do you think I could?</p>
+              <p><b>Mansoor</b>: Sure, how about this Saturday? I'll let you know the details later.</p>
+              <p><b>Darshan</b>: Sounds great! I can't believe I'm going to do it. By the way Anne, you never told us what you do in your spare time.</p>
+              <p><b>Anne</b>: Well, uh, I like to try cooking vegetarian fusion…</p>
+
+          - questions:
+            - question: 1.  Mansoor likes to play basketball.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'False'
+            - question: 2.  Darshan thinks basketball is great for relieving stress.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'False'
+            - question: 3. Mansoor goes hang gliding every Saturday.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'False'
+            - question: 4. Anne doesn't want to try hang gliding.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'True'
+            - question: 5. Mansoor and Darshan will go hang gliding on Sunday.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'False'
+            - question: 6. Anne can make things with vegetables.
+              options:
+              - 'True'
+              - 'False'
+              user_ans: []
+              is_correct: ''
+              ans:
+              - 'True'
+  
+          
+speak_now: 
+  - chunks:
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>What kind of things do you like to do in your free time? Speak about this in 6 to 10 sentences.</b>
+              claude_instruction: Evaluate the given input_sentence and check if the content is relevant to what one does in their free time. Check if the content focuses on the topic. The response should show a logical flow and relevance to the topic
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 6
+              record_time_limit_in_mins: 1
+  - chunks:
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>What is your favorite type of food, and why do you enjoy it? Speak about this in 6 to 10 sentences.</b>
+              claude_instruction: Evaluate the given input_sentence and check if the content is relevant to what is ones favourite food, type of food or cuisine. Check if the content focuses on the topic. The response should show a logical flow and relevance to the topic
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 6
+              record_time_limit_in_mins: 1
+  - chunks:
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>Talk about a hobby or skill you would like to learn and why. Speak about this in 6 to 10 sentences.</b>
+              claude_instruction: Evaluate the given input_sentence and check if the content is relevant to a hobby or skill the user would like to learn and why. . Check if the content focuses on the topic. The response should show a logical flow and relevance to the topic
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 6
+              record_time_limit_in_mins: 1
+  - chunks:
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>What is your favorite movie or TV show, and what do you like about it? Speak about this in 6 to 10 sentences.</b>
+              claude_instruction: Evaluate the given input_sentence and check if the content is relevant to the users favorite movie or TV show, or anything around the same. Check if the content focuses on the topic. The response should show a logical flow and relevance to the topic
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 6
+              record_time_limit_in_mins: 1
+  - chunks:
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+            - question: |
+                <b>Describe your dream vacation destination and what you would do there.? Speak about this in 6 to 10 sentences.</b>
+              claude_instruction: Evaluate the given input_sentence and check if the content is relevant to the users dream vacation destination and what they would do there? Check if the content focuses on the topic. The response should show a logical flow and relevance to the topic
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 6
+              record_time_limit_in_mins: 1
+  

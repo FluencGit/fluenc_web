@@ -1,0 +1,260 @@
+mod: Module 1
+topics:
+- uniq_id: ptm1t1
+  order: 1
+  name: Topic 1
+  title: Smart tips to fluent English
+  video:
+    uniq_id: ptm1t1in
+    url: m1/m1t1/M1T1_V1.mp4
+    code: IN EM1T1VR1
+    voiceover: |
+      Learners think that English is a difficult language. Let us understand some of the common reasons as to why they think so, as English is different from other languages across the globe.
+      a. Words with the same spelling can have different pronunciations in English
+      b. Grammatical "Rules" too often have exceptions
+      c. English uses a lot of Idioms, that are not meant to be taken literally
+      d. English has different dialects like American English, British English, and Australian English
+      e. Vocabulary can also differ from region to region so finding the right words can be challenging
+      Despite these challenges, there's always value in learning new languages, especially those like English which you will use commonly, socially, in college or at work. That is why it's a good idea to get some extra help when using English.
+      So, if you're keen to be a great communicator in English, consider these Smart Tips to make it easy for you.
+      If you add the following ideas to your day-to-day language learning, you will see some marked improvement.
+
+      • Don't worry too much about Making Mistakes
+      • Don't Speak Very Fast
+      • Be a Confident Speaker
+      • Don't follow written English Style / don't learn by heart
+      • Speak Spontaneously
+      • Don't worry about starting trouble
+      • Hear English Everywhere
+      • Watch Television, films, and relevant  social media
+      • Learn English idioms and phrases
+      • Converse with friends and family
+      • Develop your vocabulary
+      • Communicate with confidence
+  sections:
+  - uniq_id: ptm1t1r1
+    tech: Text display, 1 min per screen, 1 tips in a screen i.e., 12 screens
+    title: Read
+    subtitle:
+    type: text-reading
+    instructions_as_text: Now that you are done listening, begin reading to understand the Smart Tips in detail.
+    chunks:
+    - content:
+      - text: |
+          <br>
+          <b>1. Don't worry too much about Making Mistakes</b><br>
+      - image_url: pt1/m1t1/Tip_1.jpg
+      - text: |
+          <br>
+          Many learners feel nervous about making mistakes or worry that others won’t understand them. English is not your first language, so it’s normal to feel like you’re making a lot of mistakes. But the truth is, you are probably making the same few mistakes again and again. Don’t be shy or afraid. Speak as much as you can! The more you practice, the faster you will learn and the easier it will get.
+
+    - content:
+      - text: |
+          <br>
+          <b>2. Don't Speak Very Fast</b><br>
+      - image_url: pt1/m1t1/Tip_2.jpeg
+      - text: |
+          <br>
+          Fluency doesn’t mean speaking fast. It’s better to speak slowly and clearly than quickly and unclearly. If you talk too fast with the wrong tone, people may not understand you. Don’t worry if you speak slowly—what matters most is that your listener understands you.
+
+    - content:
+      - text: |
+          <br>
+          <b>3. Be a Confident Speaker</b><br>
+      - image_url: pt1/m1t1/Tip_3.jpg
+      - text: |
+          <br>
+          Speaking is easier when you have something to say and enjoy the conversation. Practice and planning can help you speak more confidently. Stay relaxed—worrying too much about mistakes can cause pauses. Saying, “Every day, my English is getting better,” helps you learn faster. Practice this daily, and you’ll see your English and confidence improve.
+
+    - content:
+      - text: |
+          <br>
+          <b>4. Don't follow written English Style / don't learn by heart</b><br>
+      - image_url: pt1/m1t1/Tip_4.jpg
+      - text: |
+          <br>
+          Don’t try to speak in formal written English while talking. You don’t need to use full, complete sentences like in writing. Also, avoid using too many linking words like "above all" or "in addition to." Keep it simple and natural.
+
+    - content:
+      - text: |
+          <br>
+          <b>5. Speak Spontaneously</b><br>
+      - image_url: pt1/m1t1/Tip_5.jpeg
+      - text: |
+          <br>
+          Don’t translate sentences from your mother tongue when speaking English. Instead, try to speak naturally. Practice by talking to yourself and preparing for conversations. Listen to good English, copy the way it sounds, and pay attention to tone, stress, and speed. This will help you think in English, speak more fluently, and feel less nervous.
+
+    - content:
+      - text: |
+          <br>
+          <b>6. Don't worry about starting trouble</b><br>
+      - image_url: pt1/m1t1/Tip_6.png
+      - text: |
+          <br>
+          Even people who speak English as their first language (native speakers) sometimes find it hard to start talking. Don’t let this worry you. Using words like okay, all right, well, or you know can help. These words give you a moment to think before you continue speaking.
+
+    - content:
+      - text: |
+          <br>
+          <b>7. Hear English Everywhere</b><br>
+      - image_url: pt1/m1t1/Tip_7.png
+      - text: |
+          <br>
+          If you can speak well in one language, you can do the same in other languages. Think about how you learned your first language. You didn’t study it—you just started speaking it when you were very young. At first, you used only a few words, not full sentences. It wasn’t magic—it was because you heard others speaking the language. In the beginning, you weren’t really paying attention, but you still needed to hear the language a lot to start speaking it. The more you hear English now, the easier it will be for you to speak it.
+
+    - content:
+      - text: |
+          <br>
+          <b>8. Watch Television, films, and relevant social media</b><br>
+      - image_url: pt1/m1t1/Tip_8.jpeg
+      - text: |
+          <br>
+          Television and films are excellent sources for hearing and listening to English. The pictures help you understand what is being said. Look at the lip movements of the speakers. Repeat what they are saying, imitating the intonation and rhythm of their speech. If you need to, read the subtitles, at least you’ll be hearing English even if you don’t understand. Your social media can be a good way to learn communicative English. If you turn your Instagram, Facebook, Twitter, and other smartphone settings to ‘English’ then you can continue to learn the language while you’re communicating with friends.
+
+    - content:
+      - text: |
+          <br>
+          <b>9. Learn English idioms and phrases</b><br>
+      - image_url: pt1/m1t1/Tip_9.jpg
+      - text: |
+          <br>
+          There are many aspects of the English language that you will not always find in school or college books. Idioms and phrases are extremely common in everyday English conversations. If you manage to learn these then you’ll find it much easier to talk and understand others.
+
+    - content:
+      - text: |
+          <br>
+          <b>10. Converse with Friends and family</b><br>
+      - image_url: pt1/m1t1/tip_10.jpg
+      - text: |
+          <br>
+          Try to practise English with your friends and family members. Of course, this will help you in speaking as well as listening. If you want to speak English better in the future, speak it as much as possible with people who will not judge you.
+
+    - content:
+      - text: |
+          <br>
+          <b>11. Develop your vocabulary</b><br>
+      - image_url: pt1/m1t1/tip_11.jpg
+      - text: |
+          <br>
+          Be active in learning new words. If you find 5 new words a day, 6 days a week, you’ll learn about 130 words each month. Keep a notebook or use your phone to write down words and phrases that seem useful. When you use these words in the right way, you’ll sound more fluent. Look up the meaning and pronunciation of words that are hard for you to say.
+    - content:
+      - text: |
+          <br>
+          <b>12. Communicate with confidence</b><br>
+      - image_url: pt1/m1t1/Tip_12.jpg
+      - text: |
+          <br>
+          Breathe! To speak English confidently, you need to practice, practice, and practice more. Stay consistent, keep a positive attitude, stay calm, be okay with making mistakes, and celebrate your progress.
+
+
+  - uniq_id: ptm1t1r2
+    tech: Text display, 1 min per screen, 1 tips in a screen i.e., 12 screens
+    title: Read
+    subtitle:
+    type: text-reading
+    chunks:
+
+    - content:
+      - text: |
+          <p><b>Are you feeling confident, yet?</b></p>
+          <p><b>Commit to trying one of these smart tips today and see how much more confident it makes you in Communicating in English.</b></p>
+
+  - uniq_id: ptm1t1wp1
+    tech: This exercise can be done as a multi choice question with 2 options. Correct version pops up after the user submits the answer. Check box or tick box
+    title: Write
+    subtitle: Practice 1
+    type: multiple_choice_q_a
+    capture_q_a: yes
+    total_marks: 0
+    score: 0
+    percentage: 0
+    chunks:
+      - instructions_as_text: Choose the right smart tip that matches the following scenarios.
+        content:
+          - questions:
+              - question: 1. My friend Kapil encouraged me not to stress too much about making mistakes while explaining technical concepts in English, which helped me share my ideas confidently during our group project.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Don't worry too much about making mistakes
+                options:
+                - Communicate with confidence
+                - Don't worry too much about making mistakes
+              - question: 2. Our engineering professor explained the complex concept of electrical circuits in a simple and step-by-step manner, making it easy for all of us to grasp.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Don't speak very fast
+                options:
+                - Don't speak very fast
+                - Be a confident speaker
+              - question: 3. Geeta was from a  non-English medium school, but with time, she spoke in English with ease.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Speak Spontaneously
+                options:
+                - Speak Spontaneously
+                - Don't follow written English style/ don't learn by heart
+              - question: 4. I listened to 'The English' podcast every day for an hour for two months, and now my ability to explain engineering concepts in English has drastically improved.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Hear English everywhere
+                options:
+                - Hear English everywhere
+                - Learn English idioms and phrases
+              - question: 5.  Our English professor always advised us to have a pocket dictionary handy and learn new words everyday as it will really help us during interviews.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Develop your vocabulary
+                options:
+                - Don't worry about starting trouble
+                - Develop your vocabulary
+  - uniq_id: ptm1t1sp2
+    tech: |
+      Speaking for a set time of 60 seconds on a topic - Any 1 of the 5 topics displayed below. They can get 3 trials and then submit. Once they submit, Grammar check by Grammarly or similar
+    title: Speak
+    subtitle: Practice 2
+    type: speaking-on-a-topic
+    chunks:
+      - instructions_as_text_and_voiceover: There are five topics below. Choose the one you like the best and speak on it for 60 seconds. You can write before you speak. Remember the Smart tips, especially the first one - Don't worry too much about Making Mistakes.
+         You have 3 practice attempts.
+        content:
+          - questions:
+              - question: |
+                  
+                topics:
+                - 1. Communicative English helps engineering students in getting job opportunities.
+                - 2. The role of technology in the world today.
+                - 3. Engineering as a good career option.
+                - 4. Pros and cons of automated machinery in manufacturing.
+                - 5. My daily routine as a student.
+
+                claude_instruction:
+                  - Evaluate if the user's response is relevant to the topic Communicative English helps engineering students in getting job opportunities.
+                  - Evaluate if the user's response is relevant to the topic The role of technology in the world today.
+                  - Evaluate if the user's response is relevant to the topic Engineering as a good career option.
+                  - Evaluate if the user's response is relevant to the topic Pros and cons of automated machinery in manufacturing.
+                  - Evaluate if the user's response is relevant to the topic My daily routine as a student.
+                options: []
+                ans: []
+                user_ans: []
+                user_selected_topic: ''
+                user_audio_1_url: ''
+                user_audio_2_url: ''
+                user_audio_3_url: ''
+                user_audio_final_url: ''
+                user_audio_final_to_text: []
+                grammar_checked_ans: []
+                write_here: yes
+                speak_now: yes
+                no_of_retries: 3
+                no_times_recorded: 0
+                grammar_check: yes
+                record_time_limit_in_mins: 1
+
+  closing: |
+    <p><b>You have successfully completed Topic 1.</b></p>
+    <p><b>All the best for Topic 2!</b></p>

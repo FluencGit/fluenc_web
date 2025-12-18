@@ -1,0 +1,419 @@
+mod: Module 3
+uniq_id: ptm3
+fill_in_blanks_ans:
+  - uniq_id: ptm3asrw1
+    type: fill_in_blanks_ans
+    capture_q_a: yes
+    score_weightage: 60
+    score_obtained: ''
+    title: Read and Write
+    tech: the users have to type in the correct forms of the words given. Correct answers can then be shown in green highlight and wrong in red highlight.
+    instructions_as_text: |
+      Complete the exercise with correct forms of the given nouns. It could be using the right number or gender. You can use each noun only once.
+      
+      father, women, husband, loaf, tooth, discovery, fish, packs
+
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. Innovative $blank$ are developed continuously in the tech industry.
+                options: []
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Innovative discoveries are developed continuously in the tech industry.
+                bold_ans:
+                - Innovative <span style="background:lightgreen;">discoveries</span> are developed continuously in the tech industry.  
+              - question: |
+                  2. The baker quickly made several more $blank$ for the crowd was growing.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The baker quickly made several more loaves for the crowd was growing.
+                bold_ans:
+                - The baker quickly made several more <span style="background:lightgreen;">loaves</span> for the crowd was growing. 
+              - question: 3. He remembered when he lost his baby $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                - He remembered when he lost his baby teeth .
+                bold_ans:
+                - He remembered when he lost his baby <span style="background:lightgreen;">teeth</span> .  
+              - question: |
+                  4. There were many $blank$ in the aquarium.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - There were many fish in the aquarium.
+                bold_ans:
+                - There were many <span style="background:lightgreen;">fish</span> in the aquarium.  
+              - question: 5. Studies suggest that $blank$ typically respond to stress differently than women.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Studies suggest that men typically respond to stress differently than women.
+                bold_ans:
+                - Studies suggest that <span style="background:lightgreen;">men</span> typically respond to stress differently than women. 
+              - question: |
+                  6. A $blank$ of wolves was spotted near the forest.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - A pack of wolves was spotted near the forest.
+                bold_ans:
+                - A <span style="background:lightgreen;">pack</span> of wolves was spotted near the forest.  
+              - question: 7. His $blank$ works as a doctor in the city hospital.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - His wife works as a doctor in the city hospital.
+                bold_ans:
+                - His <span style="background:lightgreen;">wife</span> works as a doctor in the city hospital.
+              - question: 8. She is a very kind and caring $blank$ to her children.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - She is a very kind and caring mother to her children.
+                bold_ans:
+                - She is a very kind and caring <span style="background:lightgreen;">mother</span> to her children.  
+  - uniq_id: ptm3asrw1
+    type: fill_in_blanks_ans
+    capture_q_a: yes
+    score_weightage: 60
+    score_obtained: ''
+    title: Read and Write
+    tech: the users have to type in the correct forms of the words given. Correct answers can then be shown in green highlight and wrong in red highlight.
+    instructions_as_text: |
+      Complete the exercise with correct forms of the given nouns. It could be using the right number or gender. You can use each noun only once.
+      
+      knife, woman, material, pencil, nephew , flock, David, deer
+
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. Three $blank$ entered the room quietly.
+                options: []
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Three women entered the room quietly.
+                bold_ans:
+                - Three <span style="background:lightgreen;">women</span> entered the room quietly.  
+              - question: |
+                  2. $blank$ father is very tall.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - David’s father is very tall.
+                bold_ans:
+                - <span style="background:lightgreen;">David’s</span> father is very tall.  
+              - question: 3. The rest of the $blank$ were missing.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The rest of the knives were missing.
+                bold_ans:
+                - The rest of the <span style="background:lightgreen;">knives</span> were missing.  
+              - question: |
+                  4. My sister’s daughter is my $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                - My sister’s daughter is my niece .
+                bold_ans:
+                - My sister’s daughter is my <span style="background:lightgreen;">niece</span> .  
+              - question: 5. Sunitha and Sayeeda are researching sustainable $blank$ for construction.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Sunitha and Sayeeda are researching sustainable materials for construction.
+                bold_ans:
+                - Sunitha and Sayeeda are researching sustainable <span style="background:lightgreen;">materials</span> for construction.  
+              - question: |
+                  6.  $blank$ of birds are always a beautiful sight.
+                user_ans: []
+                is_correct: ''
+                ans:
+                -  Flocks of birds are always a beautiful sight.
+                bold_ans:
+                -  <span style="background:lightgreen;">Flocks</span> of birds are always a beautiful sight.  
+              - question: 7. A single deer was grazing in the field, but later, a group of $blank$ appeared.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - A single deer was grazing in the field, but later, a group of deer appeared.
+                bold_ans:
+                - A single deer was grazing in the field, but later, a group of <span style="background:lightgreen;">deer</span> appeared.  
+              - question: 8. One was sharp, but the other $blank$ in the drawer were dull.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - One was sharp, but the other pencils in the drawer were dull.
+                bold_ans:
+                - One was sharp, but the other <span style="background:lightgreen;">pencils</span> in the drawer were dull.  
+  - uniq_id: ptm3asrw1
+    type: fill_in_blanks_ans
+    capture_q_a: yes
+    score_weightage: 60
+    score_obtained: ''
+    title: Read and Write
+    tech: the users have to type in the correct forms of the words given. Correct answers can then be shown in green highlight and wrong in red highlight.
+    instructions_as_text: |
+      Complete the exercise with correct forms of the given nouns. It could be using the right number or gender. You can use each noun only once.
+      
+      batches, women, child, King, attorney,  foot, nephew, youth
+
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. The foot was sore, but both $blank$ hurt after the hike.
+                options: []
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The foot was sore, but both feet hurt after the hike.
+                bold_ans:
+                - The foot was sore, but both <span style="background:lightgreen;">feet</span> hurt after the hike.  
+              - question: |
+                  2. Studies show that $blank$ process information differently from women.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Studies show that men process information differently from women.
+                bold_ans:
+                - Studies show that <span style="background:lightgreen;">men</span> process information differently from women.  
+              - question: 3. Maria needed some legal advice for her businesses, so she contacted two $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Maria needed some legal advice for her businesses, so she contacted two attorneys .
+                bold_ans:
+                - Maria needed some legal advice for her businesses, so she contacted two <span style="background:lightgreen;">attorneys</span> .  
+              - question: |
+                  4. The final year $blank$ will graduate this June.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The final year batches will graduate this June.
+                bold_ans:
+                - The final year <span style="background:lightgreen;">batches</span> will graduate this June. 
+              - question: 5. Several $blank$ were playing near the park.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Several children were playing near the park.
+                bold_ans:
+                - Several <span style="background:lightgreen;">children</span> were playing near the park.  
+              - question: |
+                  6.  The $blank$ addressed her subjects with great wisdom.
+                user_ans: []
+                is_correct: ''
+                ans:
+                -  The queen addressed her subjects with great wisdom.
+                bold_ans:
+                -  The <span style="background:lightgreen;">queen</span> addressed her subjects with great wisdom.  
+              - question: 7. My sister’s daughter is my $blank$ . 
+                user_ans: []
+                is_correct: ''
+                ans:
+                - My sister’s daughter is my niece .
+                bold_ans:
+                - My sister’s daughter is my <span style="background:lightgreen;">niece</span> .  
+              - question: 8. A group of energetic $blank$ volunteered at the tech fest. 
+                user_ans: []
+                is_correct: ''
+                ans:
+                - A group of energetic youth volunteered at the tech fest.
+                bold_ans:
+                - A group of energetic <span style="background:lightgreen;">youth</span> volunteered at the tech fest.
+  - uniq_id: ptm3asrw1
+    type: fill_in_blanks_ans
+    capture_q_a: yes
+    score_weightage: 60
+    score_obtained: ''
+    title: Read and Write
+    tech: the users have to type in the correct forms of the words given. Correct answers can then be shown in green highlight and wrong in red highlight.
+    instructions_as_text: |
+      Complete the exercise with correct forms of the given nouns. It could be using the right number or gender. You can use each noun only once.
+      
+      tool, classes, student, axis, buses, leaf, watches,  bench
+
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. All the $blank$ were working hard in the workshop.
+                options: []
+                user_ans: []
+                is_correct: ''
+                ans:
+                - All the students were working hard in the workshop.
+                bold_ans:
+                - All the <span style="background:lightgreen;">students</span> were working hard in the workshop.  
+              - question: |
+                  2. The teacher explained the graph along the X and Y $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The teacher explained the graph along the X and Y axes .
+                bold_ans:
+                - The teacher explained the graph along the X and Y <span style="background:lightgreen;">axes</span> .  
+              - question: 3. My friend forgot his blue $blank$ in the hostel room.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - My friend forgot his blue watch in the hostel room.
+                bold_ans:
+                - My friend forgot his blue <span style="background:lightgreen;">watch</span> in the hostel room.
+              - question: |
+                  4. Several $blank$ were lying unused in the toolbox.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Several tools were lying unused in the toolbox.
+                bold_ans:
+                - Several <span style="background:lightgreen;">tools</span> were lying unused in the toolbox.
+              - question: 5. The new $blank$ arrived at the campus gate on time.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The new bus arrived at the campus gate on time.
+                bold_ans:
+                - The new <span style="background:lightgreen;">bus</span> arrived at the campus gate on time.  
+              - question: |
+                  6.  The carpenter polished all the wooden $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                -  The carpenter polished all the wooden benches .
+                bold_ans:
+                -  The carpenter polished all the wooden <span style="background:lightgreen;">benches</span> .  
+              - question: 7. During autumn, many $blank$ fall from the trees. 
+                user_ans: []
+                is_correct: ''
+                ans:
+                - During autumn, many leaves fall from the trees.
+                bold_ans:
+                - During autumn, many <span style="background:lightgreen;">leaves</span> fall from the trees.  
+              - question: 8. The $blank$ was full of noise during the lecture.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The class was full of noise during the lecture.
+                bold_ans:
+                - The <span style="background:lightgreen;">class</span> was full of noise during the lecture.
+  - uniq_id: ptm3asrw1
+    type: fill_in_blanks_ans
+    capture_q_a: yes
+    score_weightage: 60
+    score_obtained: ''
+    title: Read and Write
+    tech: the users have to type in the correct forms of the words given. Correct answers can then be shown in green highlight and wrong in red highlight.
+    instructions_as_text: |
+      Complete the exercise with correct forms of the given nouns. It could be using the right number or gender. You can use each noun only once.
+      
+      assignment, alumnus, deer, machine, box, teeth, hero’s, material
+
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. A group of $blank$ visited the polytechnic library together.
+                options: []
+                user_ans: []
+                is_correct: ''
+                ans:
+                - A group of alumni visited the polytechnic library together.
+                bold_ans:
+                - A group of <span style="background:lightgreen;">alumni</span> visited the polytechnic library together.
+              - question: |
+                  2. The lathe $blank$ were serviced last week.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The lathe machines were serviced last week.
+                bold_ans:
+                - The lathe <span style="background:lightgreen;">machines</span> were serviced last week.
+              - question: 3. Our seniors submitted their final year $blank$ on time.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Our seniors submitted their final year assignments on time.
+                bold_ans:
+                - Our seniors submitted their final year <span style="background:lightgreen;">assignments</span> on time.  
+              - question: |
+                  4. One $blank$ was grazing near the campus ground.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - One deer was grazing near the campus ground.
+                bold_ans:
+                - One <span style="background:lightgreen;">deer</span> was grazing near the campus ground. 
+              - question: 5. The $blank$ of the story inspired all the students.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The hero of the story inspired all the students.
+                bold_ans:
+                - The <span style="background:lightgreen;">hero</span> of the story inspired all the students. 
+              - question: |
+                  6. The laboratory received new $blank$ for testing.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The laboratory received new materials for testing.
+                bold_ans:
+                - The laboratory received new <span style="background:lightgreen;">materials</span> for testing.
+              - question: 7. The $blank$ in my mouth is aching badly.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The tooth in my mouth is aching badly.
+                bold_ans:
+                - The <span style="background:lightgreen;">tooth</span> in my mouth is aching badly.  
+              - question: 8. Several $blank$ of tools were stored in the lab. 
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Several boxes of tools were stored in the lab.
+                bold_ans:
+                - Several <span style="background:lightgreen;">boxes</span> of tools were stored in the lab.
+  
+form_story:
+  - chunks:
+    - instructions_as_text_and_voiceover: |
+        Listen to this audio byte about a group of friends. Create your own story about them in about 10-12 sentences after you listen. You can write the story in the box below before you speak it out.
+      audio_url: em3/EM3_AR21.mp3 
+      listen_now: yes
+      voiceover: |
+        <p><b>Ila</b> is a creative and artistic person. She loves to draw, paint, and create crafts. She is very outgoing and is always up for trying new things, meeting others and exploring new places.</p>
+        <p><b>Mike</b> is a very deep person. He loves to solve puzzles and listen to podcasts. He is introverted and quiet, but he is always willing to help his friends.</p>
+        <p><b>Sara</b> is a very athletic person. She loves sports and outdoor activities. She is very independent and likes to be alone at times.</p>
+        <p><b>Dev</b> is very academic. He loves to read and learn about new things. He enjoys having deep conversations with his friends, especially Mike.</p>
+        <p>Despite their differences, these four friends have a strong bond and respect for each other's unique qualities. They often challenge each other to try new things and learn from each other's perspectives. <br>
+        <i>Now use these four characters and tell us an interesting story about them in about ten sentences.</i></p>
+
+    - score: 0
+      content:
+        - questions:
+            - question:
+              claude_instruction: Ila is a creative and artistic person. She loves to draw, paint, and create crafts.She is very outgoing and is always up for trying new things, meeting others and exploring new places.Mike is a very deep person. He loves to solve puzzles and listen to podcasts. He is introverted and quiet, but he is always willing to help his friends.Sara is a very athletic person. She loves sports and outdoor activities. She is very independent and likes to be alone at times.Dev is very academic.He loves to read and learn about new things. He enjoys having deep conversations with his friends, especially Mike.Despite their differences, these four friends have a strong bond and respect for each other's unique qualities. They often challenge each other to try new things and learn from each other's perspectives.Now use these four characters and tell us an interesting story about them in about ten sentences.Evaluate if the story includes Ila, Mike, Sara, and Dev, and whether it reflects their personalities and friendship in any meaningful way, even loosely or creatively.
+              user_ans: []
+              ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []
+              write_here: yes
+              speak_now: yes
+              no_of_sentences: 10
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              record_time_limit_in_mins: 1
+     

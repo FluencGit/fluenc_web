@@ -1,0 +1,390 @@
+mod: Module 7
+uniq_id: ptm7
+topics:
+  - name: Topic 1
+    title: Active and Passive Voice
+    order: 1
+    uniq_id: ptm7t1
+    video:
+      uniq_id: ptm7t1in
+      url: m7/m7t1/M7T1.mp4
+      voiceover: |
+        The voice of a verb tells whether the subject in a sentence performs or receives an
+        action. There are two voices in the English language: Active and Passive.
+        In an active sentence, the subject of the sentence is doing the action, while in a passive sentence, the subject of the sentence is being acted upon.
+
+        The choice between active and passive voice can have a significant impact on communication.
+
+        Using active voice in sentences like "I have changed the event schedule" is better for communicating clearly with your events team. It makes it clear that you are responsible for the change and gives them clear instructions.
+        In passive voice, "The event schedule has been changed" where it seems like you have no control over the events.
+        Active voice is used when the focus is on the person or thing doing the action and creates a more simple and clear sentence structure.
+        Passive voice is often used when the focus of the sentence is on the object or action being done, rather than the person or thing doing the action.
+
+        However, it is generally recommended to use active voice in most cases, as it is more direct and easier to understand.
+
+    sections:
+      - title: Read
+        uniq_id: ptm7t1r1
+        type: text-reading 
+        chunks:
+          - instructions_as_text: Active and Passive voice
+            content: 
+              - image_url: pt7/m7t1/Active_voice_new_image.jpg
+                text: |
+                  <br><b><u>Active voice</u></b><br>
+                  In active voice, the subject does the action of the verb. The subject is the one who is acting or doing something.<br>
+                  <b><em>For example,</em></b><br>
+                  <em>"Arun repaired the machine."<br>
+                  Here, <b>Arun</b> is the subject (the one doing the action), and <b>repaired</b> is the action.</em><br>
+                  The subject and action are clear and direct.
+
+              - image_url: pt7/m7t1/Passive_voice_new_image.jpg
+                text: |
+                  <b><u>Passive voice</u></b><br>
+                  In passive voice, the subject receives the action of the verb. The subject is acted upon, not performing the action itself.<br>
+                  <b><em>For example,</em></b><br>
+                     <em>"The machine was repaired by Arun."<br>
+                  Here, the <b>machine</b> is the subject (the one receiving the action), and <b>was repaired</b> is the verb phrase. </em><br>
+                  The action is happening to the subject.
+
+          - instructions_as_text: Converting Active Voice and Passive Voice
+            content:
+              - |
+                <p>When you change a sentence from active to passive voice or vice versa, the tenses and pronouns change. The table below shows how these changes happen.</p>
+              - image_url: pt7/m7t1/Change_of_Tenses_new_image_1.jpeg
+                text: |
+                  <br><b><u>Change of Tenses</u></b><br>
+              - table:
+                  -
+                    - <b>Tense</b>
+                    - <b>Voice</b>
+                    - <b>Present Tense</b>
+                    - <b>Past Tense</b>
+                    - <b>Future Tense</b>
+                  -
+                    - <b>Simple</b>
+                    - Active
+                    - Raj plays the violin.
+                    - Raj played the violin.
+                    - Raj will play the violin.
+                  -
+                    - <b>Simple</b>
+                    - Passive
+                    - The Violin is played by Raj.
+                    - The Violin was played by Raj.
+                    - The Violin will be played by Raj.
+                  -
+                    - <b>Perfect</b>
+                    - Active
+                    - Raj has played the violin.
+                    - Raj had played the violin.
+                    - Raj will have played the violin.
+                  -
+                    - <b>Perfect</b>
+                    - Passive
+                    - The Violin has been played by Raj.
+                    - The Violin had been played by Raj.
+                    - The Violin will have been played by Raj.
+                  -
+                    - <b>Continuous</b>
+                    - Active
+                    - Raj is playing the violin.
+                    - Raj was playing the violin.
+                    - Raj will be playing the violin.
+                  -
+                    - <b>Continuous</b>
+                    - Passive
+                    - The Violin is being played by Raj.
+                    - The Violin was being played by Raj.
+
+          - instructions_as_text: Converting Active Voice and Passive Voice
+            content:
+              - |
+                <br><b><u>Change of Pronouns</u></b>
+              - table:
+                  -
+                    - <b>Active voice</b>
+                    - <b>Passive voice</b>
+                    - <b>Example</b>
+                  -
+                    - I
+                    - Me
+                    - |
+                      <ul>
+                       <li>Active - <b>I</b> finished the report.</li>
+                       <li>Passive - The report was finished by <b>me</b>.</li></ul>
+                  -
+                    - We
+                    - Us
+                    - |
+                      <ul>
+                       <li>Active - <b>We</b> planned the picnic.</li>
+                       <li>Passive - The picnic was planned by <b>us</b>.</li></ul>
+                  -
+                    - She
+                    - Her
+                    - |
+                      <ul>
+                       <li>Active - <b>She</b> ate the whole pizza.</li>
+                       <li>Passive - The whole pizza was eaten by <b>her</b>.</li></ul>
+                  -
+                    - He
+                    - Him
+                    - |
+                       <ul>
+                        <li>Active - <b>He</b> assembled the parts of the machine.</li>
+                        <li>Passive - Parts of the machine were assembled by <b>him</b>.</li></ul>
+                  -
+                    - They
+                    - Them
+                    - |
+                       <ul>
+                        <li>Active - <b>They</b> are conducting experiments.</li>
+                        <li>Passive - Experiments are being conducted by <b>them</b>.</li></ul>
+
+      - title: Write
+        subtitle: Practice 1              
+        tech: "Tech instructions - Make it dropdown with two options for each sentence. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version. Correct answers are in Green."
+        uniq_id: ptm7t1p1
+        type: multiple_choice_q_a
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Identify if the following sentences are active or passive.
+            score: 0
+            total_marks: 0
+            percentage: 0
+            content:
+              - questions:
+
+                  - question: 1. The team completed the project. 
+                    options:
+                      - Active
+                      - Passive
+                    ans:
+                      - Active
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 2. The lab was cleaned by Rose.
+                    options:
+                      - Active
+                      - Passive
+                    ans:
+                      - Passive
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 3. Anil fixed the computer.
+                    options:
+                      - Active
+                      - Passive
+                    ans:
+                      - Active
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 4. The poster was designed by Ravi.
+                    options:
+                      - Active
+                      - Passive
+                    ans:
+                      - Passive
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 5. Students built the bridge.
+                    options:
+                      - Active
+                      - Passive
+                    ans:
+                      - Active
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Listen
+        subtitle: Practice 2
+        uniq_id: ptm7t1lwp2
+        type: change-voice
+        capture_q_a: yes
+
+        tech: "Tech instructions - After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        chunks:
+          - instructions_as_text: Change the voice of the following sentences.
+            audio_url: em7/em7t1/PEM7T1R2.mp3
+            content:
+              - questions:
+
+                  - question: |
+                      Listen to the following sentence in active voice and convert it to passive voice.
+                      1. Shalini wrote the email.
+                    ans:
+                      - The email was written by Shalini.              
+                    user_ans: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    grammar_check : yes
+
+                  - question: |
+                      Listen to the following sentence in passive voice and convert it to active voice.
+                      2. The Harry Potter novels are written by J. K. Rowling.
+                    ans:
+                      - J. K. Rowling wrote the Harry Potter novels.                    
+                    user_ans: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    grammar_check : yes
+
+                  - question: |
+                      Listen to the following  sentence in active voice and convert it to passive voice.
+                      3. Praveen conducted the experiment.
+                    ans:
+                      - The experiment was conducted by Praveen.                  
+                    user_ans: []
+                    grammar_checked_ans: []                    
+                    is_correct: ''
+                    write_here: yes
+                    grammar_check : yes
+
+                  - question: |
+                      Listen to the following sentence in active voice and convert it to passive voice.
+                      4. Harshit cooked the meal.
+                    ans:
+                      - The meal was cooked by Harshit.
+                    user_ans: []
+                    grammar_checked_ans: []                    
+                    is_correct: ''
+                    write_here: yes
+                    grammar_check : yes
+
+                  - question: |
+                      Listen to the following paragraph in passive voice and convert it to active voice.
+                      5. The blueprint was designed by Ravi.
+                    ans:
+                      - Ravi designed the blueprint.
+                    user_ans: []
+                    grammar_checked_ans: []                    
+                    is_correct: ''
+                    write_here: yes
+                    grammar_check : yes
+
+
+      - title: Speak
+        subtitle: Practice 3.1
+        uniq_id: ptm7t1sp3
+        tech: "Tech instructions - Grammar check."
+        type: picture_narration
+        capture_q_a: yes
+        capture_audio: yes
+
+        chunks:
+          - instructions_as_text: |
+              Look at Pictures 1 and 2 carefully. For each picture, speak for a short time describing what you see. Make sure to include both active and passive voice sentences in your speech. You can write your ideas first if it helps. Use the example sentences below the pictures as a reference to guide you.
+            score: 0
+            content:
+              - questions:
+                  - question: |
+                      Examples:
+                      Active voice - Adil repaired the car.
+                      Passive voice - The car was repaired by Adil.
+                    
+                    image_url: pt7/m7t1/active_and_passive_voice_new_image_1.jpeg  
+                    tech: "Tech - Display image of a girl repairing the car"
+                    claude_instruction: Evaluate if the user is describing a person repairing the car by giving a brief description that incorporates both active and passive voice sentences.
+                    ans: []
+                    user_ans: []                    
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    write_here: yes
+                    speak_now: yes
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+                    grammar_check: yes
+                    no_of_sentences: 2
+      
+      - title: Speak
+        subtitle: Practice 3.2
+        uniq_id: ptm7t1sp3a
+        tech: "Tech instructions - Grammar check."
+        type: picture_narration
+        capture_q_a: yes
+        capture_audio: yes
+
+        chunks:
+          - instructions_as_text: |
+              Look at Pictures 1 and 2 carefully. For each picture, speak for a short time describing what you see. Make sure to include both active and passive voice sentences in your speech. You can write your ideas first if it helps. Use the example sentences below the pictures as a reference to guide you.
+            score: 0
+            content:
+              - questions:
+                  - question: |
+                      Examples:
+                      Active voice - Surya built the machine in the lab.
+                      Passive voice - The machine was built in the lab by Surya.
+                    claude_instruction: Evaluate if the user is describing a person building a machine by giving a brief description that incorporates both active and passive voice sentences. 
+                    image_url: pt7/m7t1/active_and_passive_voice_new_image_2.jpeg
+                    tech: "Tech - Display image of a boy building the machine "
+                    ans: []
+                    user_ans: []                   
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    write_here: yes
+                    speak_now: yes
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    record_time_limit_in_mins: 1
+                    grammar_check: yes
+                    no_of_sentences: 2
+
+      - title: Speak
+        subtitle: Practice 4         
+        tech: "Tech instructions - Highlight the mistakes in red after they write and submit. Display the correct version after a few seconds and then enable the speak now button."
+        uniq_id: ptm7t1p4        
+        type: read_write_correct_version_speak
+        score: 0
+        chunks:                      
+          - instructions_as_text: The following paragraph contains a mix of active and passive voice sentences that are all jumbled. Your task is to rearrange the sentences to form a clear and meaningful paragraph. Once you have arranged the sentences in the correct order, speak out the paragraph with clear pronunciation and expression.
+            content:
+              - questions:
+                  - question: |
+                      Once he finished, the bike was ready for a test run. Vishnu started his day with enthusiasm. He repaired his motorbike himself, carefully checking each part. Eager to see if his work paid off, he took it for a spin. The bike ran smoothly, thanks to the repairs he had made. He was also assisted by Amogh.
+                    ans: 
+                    - Vishnu started his day with enthusiasm. He repaired his motorbike himself, carefully checking each part. He was also assisted by Amogh.  Once he finished, the bike was ready for a test run. Eager to see if his work paid off, took it for a spin. The bike ran smoothly, thanks to the repairs he had made.
+                    bold_ans:
+                    - Vishnu started his day with enthusiasm. He repaired his motorbike himself, carefully checking each part. He was also assisted by Amogh.  Once he finished, the bike was ready for a test run. Eager to see if his work paid off, took it for a spin. The bike ran smoothly, thanks to the repairs he had made.
+                    claude_instruction: Vishnu started his day with enthusiasm. He repaired his motorbike himself, carefully checking each part. He was also assisted by Amogh.  Once he finished, the bike was ready for a test run. Eager to see if his work paid off, took it for a spin. The bike ran smoothly, thanks to the repairs he had made. Check if the user has retold the original passage in their own words, keeping a similar order of events. The topic should still be about construction, renovation, or something similar.
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    write_ans_check: true
+                    user_write_ans: []
+                    grammar_check: yes
+                    write_here: yes
+                    speak_now: yes
+                    no_of_write_sentences: 5
+                    no_of_sentences: 5
+                    record_time_limit_in_mins: 1
+                    
+
+    closing: |
+      <p>
+       <b>You have successfully completed Topic 1.</b><br>
+       <b>All the best for Topic 2!</br></b></p> 
+
+

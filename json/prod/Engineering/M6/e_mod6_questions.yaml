@@ -1,0 +1,587 @@
+mod: Module 6
+uniq_id: em6
+q_ans_drop_down:
+  - chunks:
+    - instructions_as_text: For each sentence, choose the single best relationship word as the answer.
+      score: 0
+      content:
+        - questions: 
+            - question: 1. I'll be ready to leave $select$ about twenty minutes.
+              ans:
+              - I'll be ready to leave in about twenty minutes.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - I'll be ready to leave <span style="background:lightgreen;">in</span> about twenty minutes.
+              options:
+
+                - in
+                - "on"
+                - at
+
+            - question: 2. I think she spent the entire afternoon $select$ the phone.
+              ans:
+              - I think she spent the entire afternoon on the phone.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - I think she spent the entire afternoon <span style="background:lightgreen;">on</span> the phone.  
+              options:
+
+                - "on"
+                - in
+                - at
+            - question: 3. The lifespan of a building is determined by the quality $select$ the materials used in its construction.
+              ans: 
+              - The lifespan of a building is determined by the quality of the materials used in its construction.                    
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The lifespan of a building is determined by the quality <span style="background:lightgreen;">of</span> the materials used in its construction.                      
+              options:
+
+                - about
+                - to
+                - of
+            - question: 4. Gavi stayed up $select$ two in the morning to finish the assignment.
+              ans:
+              - Gavi stayed up until two in the morning to finish the assignment.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - Gavi stayed up <span style="background:lightgreen;">until</span> two in the morning to finish the assignment.
+              options:
+
+                - since
+                - for
+                - until
+            - question: 5. Ankit usually travels to his hometown from the hostel $select$ train.
+              ans:
+              - Ankit usually travels to his hometown from the hostel by train.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - Ankit usually travels to his hometown from the hostel <span style="background:lightgreen;">by</span> train.
+              options:
+
+                - by
+                - at
+                - with
+            - question: 6. The professor from South Africa amazed the engineering students $select$ her stories.
+              ans:
+              - The professor from South Africa amazed the engineering students with her stories.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The professor from South Africa amazed the engineering students <span style="background:lightgreen;">with</span> her stories.
+              options:
+
+                - from
+                - of
+                - with
+            - question: 7. It's been raining $select$ yesterday morning.
+              ans:
+              - It's been raining since yesterday morning.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - It's been raining <span style="background:lightgreen;">since</span> yesterday morning.
+              options:
+
+                - since
+                - for
+                - until
+            - question: 8. The software is programmed to retrieve data $select$ multiple sources.
+              ans: 
+              - The software is programmed to retrieve data from multiple sources.                  
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The software is programmed to retrieve data <span style="background:lightgreen;">from</span> multiple sources.   
+              options:
+
+                - for
+                - from
+                - of
+  - chunks:
+    - instructions_as_text: For each sentence, choose the single best relationship word as the answer.
+      score: 0
+      content:
+        - questions: 
+            - question: 1. I am studying mechanical engineering $select$ the university.
+              ans:
+              - I am studying mechanical engineering at the university.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - I am studying mechanical engineering <span style="background:lightgreen;">at</span> the university.
+              options:
+
+                - in
+                - "on"
+                - at
+
+            - question: 2. The project requires a lot $select$ technical drawings.
+              ans:
+              - The project requires a lot of technical drawings.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The project requires a lot <span style="background:lightgreen;">of</span> technical drawings. 
+              options:
+
+                - of
+                - in
+                - at
+            - question: 3. Our professor taught us $select$ thermodynamics last week.
+              ans: 
+              - Our professor taught us about thermodynamics last week.                    
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - Our professor taught us <span style="background:lightgreen;">about</span> thermodynamics last week.                      
+              options:
+
+                - about
+                - to
+                - for
+            - question: 4. I enjoy working $select$ robotics during my free time.
+              ans:
+              - I enjoy working on robotics during my free time.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - I enjoy working <span style="background:lightgreen;">on</span> robotics during my free time.
+              options:
+
+                - since
+                - for
+                - "on"
+            - question: 5. We will design a bridge $select$ our final project.
+              ans:
+              - We will design a bridge as our final project.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - We will design a bridge <span style="background:lightgreen;">as</span> our final project.
+              options:
+
+                - as
+                - for
+                - with
+            - question: 6. I participated $select$ a workshop on 3D printing last week.
+              ans:
+              - I participated in a workshop on 3D printing last week.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - I participated <span style="background:lightgreen;">in</span> a workshop on 3D printing last week.
+              options:
+
+                - from
+                - of
+                - in
+            - question: 7. We need to submit the report $select$ Friday.
+              ans:
+              - We need to submit the report by Friday.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - We need to submit the report <span style="background:lightgreen;">by</span> Friday.
+              options:
+
+                - for
+                - until
+                - by
+            - question: 8. Our class partnered $select$ a local firm for a real-world project.
+              ans: 
+              - Our class partnered with a local firm for a real-world project.                  
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - Our class partnered <span style="background:lightgreen;">with</span> a local firm for a real-world project.   
+              options:
+
+                - for
+                - with
+                - of
+  - chunks:
+    - instructions_as_text: For each sentence, choose the single best relationship word as the answer.
+      score: 0
+      content:
+        - questions: 
+            - question: 1. I learned how to use CAD software $select$ my engineering lab.
+              ans:
+              - I learned how to use CAD software in my engineering lab.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - I learned how to use CAD software <span style="background:lightgreen;">in</span> my engineering lab.
+              options:
+
+                - in
+                - "on"
+                - at
+
+            - question: 2. The testing phase is crucial $select$ any engineering project.
+              ans:
+              - The testing phase is crucial for any engineering project.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The testing phase is crucial <span style="background:lightgreen;">for</span> any engineering project.
+              options:
+
+                - for
+                - in
+                - at
+            - question: 3. Our professor taught us $select$ thermodynamics last week.
+              ans: 
+              - Our professor taught us about thermodynamics last week.                    
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - Our professor taught us <span style="background:lightgreen;">about</span> thermodynamics last week.                     
+              options:
+
+                - to
+                - about
+                - around
+            - question: 4. I hope $select$ become a civil engineer after graduation.
+              ans:
+              - I hope to become a civil engineer after graduation.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - I hope <span style="background:lightgreen;">to</span> become a civil engineer after graduation.
+              options:
+
+                - since
+                - for
+                - to
+            - question: 5. Our class partnered $select$ a local firm for a real-world project.
+              ans:
+              - Our class partnered with a local firm for a real-world project.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - Our class partnered <span style="background:lightgreen;">with</span> a local firm for a real-world project.
+              options:
+
+                - with
+                - along
+                - for
+            - question: 6. We worked in teams $select$ 5 to solve engineering problems.
+              ans:
+              - We worked in teams of 5 to solve engineering problems.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - We worked in teams <span style="background:lightgreen;">of</span> 5 to solve engineering problems.
+              options:
+
+                - from
+                - of
+                - to
+            - question: 7. We haven’t received any updates $select$ the last meeting.
+              ans:
+              - We haven’t received any updates since the last meeting.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - We haven’t received any updates <span style="background:lightgreen;">since</span> the last meeting.
+              options:
+
+                - since
+                - for
+                - until
+            - question: 8. They are working $select$ a solution to improve efficiency.
+              ans: 
+              - They are working toward a solution to improve efficiency.                  
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - They are working <span style="background:lightgreen;">toward</span> a solution to improve efficiency.   
+              options:
+
+                - toward
+                - for
+                - of
+  - chunks:
+    - instructions_as_text: For each sentence, choose the single best relationship word as the answer.
+      score: 0
+      content:
+        - questions: 
+            - question: 1. Our professor discussed the latest trends $select$ engineering technology.
+              ans:
+              - Our professor discussed the latest trends in engineering technology.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - Our professor discussed the latest trends <span style="background:lightgreen;">in</span> engineering technology.
+              options:
+
+                - in
+                - "on"
+                - at
+
+            - question: 2. My friends and I built a model wind turbine $select$ our project.
+              ans:
+              - My friends and I built a model wind turbine for our project.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - My friends and I built a model wind turbine <span style="background:lightgreen;">for</span> our project. 
+              options:
+
+                - about
+                - to
+                - for
+            - question: 3. I have learned $select$ fluid mechanics this semester.
+              ans: 
+              - I have learned about fluid mechanics this semester.                    
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - I have learned <span style="background:lightgreen;">about</span> fluid mechanics this semester.                      
+              options:
+
+                - since
+                - for
+                - about
+            - question: 4. The goal $select$ our project is to improve energy efficiency.
+              ans:
+              - The goal of our project is to improve energy efficiency.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The goal <span style="background:lightgreen;">of</span> our project is to improve energy efficiency.
+              options:
+
+                - of
+                - at
+                - with
+            - question: 5. I went $select$ a conference on artificial intelligence in engineering.
+              ans:
+              - I went to a conference on artificial intelligence in engineering.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - I went <span style="background:lightgreen;">to</span> a conference on artificial intelligence in engineering.
+              options:
+
+                - from
+                - of
+                - to
+            - question: 6. We presented our findings $select$ the engineering expo last month.
+              ans:
+              - We presented our findings at the engineering expo last month.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - We presented our findings <span style="background:lightgreen;">at</span> the engineering expo last month.
+              options:
+
+                - at
+                - for
+                - until
+            - question: 7. We were divided $select$ groups for the lab activity.
+              ans:
+              - We were divided into groups for the lab activity.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - We were divided <span style="background:lightgreen;">into</span> groups for the lab activity.
+              options:
+
+                - into
+                - between
+                - among
+            - question: 8. The professor insisted $select$ punctuality during the seminar.
+              ans:
+              - The professor insisted on punctuality during the seminar.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The professor insisted <span style="background:lightgreen;">on</span> punctuality during the seminar.
+              options:
+
+                - in
+                - "on"
+                - about
+  - chunks:
+    - instructions_as_text: For each sentence, choose the single best relationship word as the answer.
+      score: 0
+      content:
+        - questions: 
+            - question: 1. Collaboration is key $select$ successful engineering design.
+              ans:
+              - Collaboration is key to successful engineering design.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - Collaboration is key <span style="background:lightgreen;">to</span> successful engineering design.
+              options:
+
+                - to
+                - "on"
+                - at
+
+            - question: 2. The blueprint was designed $select$ the lead engineer.
+              ans:
+              - The blueprint was designed by the lead engineer.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The blueprint was designed <span style="background:lightgreen;">by</span> the lead engineer.
+              options:
+
+                - by
+                - in
+                - at
+            - question: 3. We read $select$ real world scenarios to understand engineering challenges for better results.
+              ans: 
+              - We read about real world scenarios to understand engineering challenges for better results.                   
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - We read <span style="background:lightgreen;">about</span> real world scenarios to understand engineering challenges for better results.                      
+              options:
+
+                - about
+                - to
+                - of
+            - question: 4. My favorite subject has been materials science $select$ my engineering days.
+              ans:
+              - My favorite subject has been materials science since my engineering days.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - My favorite subject has been materials science <span style="background:lightgreen;">since</span> my engineering days.
+              options:
+
+                - from
+                - for
+                - since
+            - question: 5. I want to specialize $select$ software engineering in the future.
+              ans:
+              - I want to specialize in software engineering in the future.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - I want to specialize <span style="background:lightgreen;">in</span> software engineering in the future.
+              options:
+
+                - in
+                - at
+                - with
+            - question: 6. The engineering curriculum includes both theory and practice $select$ practical applications.
+              ans:
+              - The engineering curriculum includes both theory and practice alongside practical applications.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The engineering curriculum includes both theory and practice <span style="background:lightgreen;">alongside</span> practical applications.
+              options:
+
+                - from
+                - of
+                - alongside
+            - question: 7. The company has grown rapidly $select$ launching its latest product.
+              ans:
+              - The company has grown rapidly since launching its latest product.
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - The company has grown rapidly <span style="background:lightgreen;">since</span> launching its latest product.
+              options:
+
+                - for
+                - since
+                - until
+            - question: 8. We will arrive $select$ 7 pm.
+              ans: 
+              - We will arrive around 7 pm.                  
+              user_ans: []
+              is_correct: ''
+              bold_ans:
+              - We will arrive <span style="background:lightgreen;">around</span> 7 pm.   
+              options:
+
+                - for
+                - around
+                - of
+
+
+form_story_using_words:
+  - chunks:
+    - instructions_as_text: |
+        Use at least 3 conjunctions and 3 prepositions from the list to write a short story (10–12 sentences) about Sam, Sid, and Dia. Make sure the story flows well and naturally includes the selected words.<br>            
+    
+      listen_now: yes
+      audio_url: em6/EM6_AR1_1.mp3
+      voiceover: |
+        <ol>
+          <li>Sam is the silent but dependable person in the group.</li>
+          <li>Sid is the irritating person in the group and always thinks he is right. But he usually takes care of everyone.</li>
+          <li>Dia is sweet but she always forgets things and worries.</li></ol>
+
+    
+      content:
+        - questions:
+            - question:
+                <b>Prepositions</b><br>
+                by, for, among, in spite of, during, in, at, on, with, except, through, according to<br>
+                <b>Conjunctions</b><br>
+                and, but, by, for, as well as, however, because, or, so that, after, than, if 
+                      
+                
+
+              claude_instruction: Check if the story includes all three characters—Sam, Sid, and Dia—and reflects their described personalities:Sam should come across as quiet but reliable.Sid should appear irritating and overconfident but caring.Dia should be sweet, forgetful, and prone to worrying.
+
+
+              ans: []
+              user_ans: []
+              grammar_checked_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              is_correct: ''
+              write_here: yes
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 10
+              record_time_limit_in_mins: 1
+              multi_word_phrases: true
+              no_of_prowords : 3
+              no_of_conwords : 3
+              prowords:
+              - by
+              - from
+              - among
+              - in spite of
+              - during
+              - in
+              - at
+              - "on"
+              - with
+              - except
+              - through
+              - according to
+              conwords :
+              - and
+              - but
+              - by 
+              - for 
+              - as well as 
+              - however
+              - because 
+              - or 
+              - so that
+              - after
+              - than
+              - if

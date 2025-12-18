@@ -1,0 +1,179 @@
+mod: Module 10
+uniq_id: ptm10 
+assess:
+  title: Assessment10
+  uniq_id: ptm10as
+  pass_weightage: 40
+  sections: 
+    - title: Read and write
+      capture_q_a: yes
+      score_weightage: 40
+      score_obtained: ''
+      uniq_id: ptm10asrw1
+      tech: |
+        Tech – Provide space for users to type in the correct forms of the sentences given. Highlight correct answers in green and wrong answers in red.
+
+      type: read-write-corrected-version
+      chunks:
+        - instructions_as_text: |
+            Complete the exercise by correcting the sentences given below. They could have wrong words or incorrect grammar.
+          content:
+            - questions:
+
+                - question: 1. There is many tasks to complete before the deadline.
+                  user_ans: []
+                  ans:
+                    - There are many tasks to complete before the deadline.
+                  is_correct: 
+
+                - question:  2. He don’t like working late hours.
+                  user_ans: []
+                  ans:
+                    - He doesn't like working late hours.
+                  is_correct: 
+
+                - question:  3. Neela can sings very well.
+                  user_ans: []
+                  ans:
+                    - Neela can sing very well.
+                  is_correct: 
+
+                - question: 4.  The team were excited about the results.
+                  user_ans: []
+                  ans:
+                    - The team was excited about the results.
+                  is_correct: 
+
+                - question: 5. We discussed about the project proposal in the meeting.
+                  user_ans: []
+                  ans:
+                    - We discussed the project proposal in the meeting.
+                  is_correct: 
+
+                - question: 6. The engineer explained us the process clearly.
+                  user_ans: []
+                  ans:
+                    - The engineer explained the process to us clearly.
+                  is_correct: 
+
+                - question: 7. He always arrives more earlier than everyone else.
+                  user_ans: []
+                  ans:
+                    - He always arrives earlier than everyone else.
+                  is_correct: 
+
+                - question: 8. I haven’t seen him since three weeks.
+                  user_ans: []
+                  ans:
+                    - I haven't seen him for three weeks.
+                  is_correct: 
+
+                - question: 9. I will join the meeting by 3 PM sharp.
+                  user_ans: []
+                  ans:
+                    - I will join the meeting at 3 PM sharp.
+                  is_correct: 
+
+                - question: 10. I will revert back to you on this matter.
+                  user_ans: []
+                  ans:
+                    - I will revert to you on this matter.
+                  is_correct: 
+
+    - title: Listen and Speak
+      uniq_id: ptm10asls1
+      type: picture_narration
+      score_weightage: 20
+      tech: |
+        Tech - Grammar check      
+      capture_q_a: yes  
+      chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: PT10_AS1_friends_new_image_1.jpeg
+                  claude_instruction: The image shows a group whose body language, clothing, and overall demeanor give a general impression of being at ease and engaged with one another. Their posture, expressions, and casual appearance suggest an informal and friendly setting. Determine if the user’s response provides a broadly reasonable interpretation of the group’s body language and overall atmosphere.
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+    
+    - title: Listen and Speak
+      uniq_id: ptm10asls1a
+      type: picture_narration
+      score_weightage: 20
+      tech: |
+        Tech - Grammar check
+      type: picture_narration
+      capture_q_a: yes  
+      chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: EM10_AS2_people_greeting.jpg
+                  claude_instruction: Check if the response gives a clear and reasonable sense of the group’s body language—such as posture, expressions, gestures, clothing, or overall demeanor. It should capture the impression of a relaxed, positive interaction, showing signs of comfort, friendliness, or attentiveness. The description can be brief, as long as it conveys the general atmosphere and key indicators of engagement.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+
+    - title: Listen and Speak
+      type: speaking-on-a-topic
+      tech: |
+        Tech - Grammar check
+      uniq_id: ptm10asp2
+      score_weightage: 20      
+      chunks:
+        - instructions_as_text: |
+            Listen to the audio clip and describe the communication in terms of visual, verbal, and vocal elements. In your response, explain how each aspect contributes to the overall interaction. You have 60 seconds to speak.
+          listen_now: yes
+          audio_url: em10/PEM10AR1.mp3
+          voiceover: |
+            Sahil and Priya were nervously preparing for their final project presentation. Sahil kept adjusting his glasses and tapping his foot, his face tense with worry. Priya, on the other hand, kept flipping through her project notes, her brows furrowed in concentration.
+            <br>Their classmate, Anjali, noticed their anxiety and approached them with a smile. In a calm, encouraging voice, she told them to relax and trust in the effort they had put into their work. She reminded them that no matter the outcome, it was a great learning experience. Her positive tone and reassuring words gave them the confidence to calm down and focus.
+            <br>Just then, their professor, Dr. Sharma, walked into the room with a nod of approval. With a friendly tone, he reassured them that they were more than ready and that the presentation would go well. Priya smiled, feeling more at ease, while Sahil exhaled deeply and straightened up. He quickly texted his family, his voice filled with excitement as he shared the news of the upcoming presentation. The three of them entered the classroom with renewed energy, ready to present their project with confidence.
+        - content:
+            - questions:
+                - question: 
+                  claude_instruction: Sahil and Priya were nervously preparing for their final project presentation. Sahil kept adjusting his glasses and tapping his foot, his face tense with worry. Priya, on the other hand, kept flipping through her project notes, her brows furrowed in concentration.Their classmate, Anjali, noticed their anxiety and approached them with a smile. In a calm, encouraging voice, she told them to relax and trust in the effort they had put into their work. She reminded them that no matter the outcome, it was a great learning experience. Her positive tone and reassuring words gave them the confidence to calm down and focus.Just then, their professor, Dr. Sharma, walked into the room with a nod of approval. With a friendly tone, he reassured them that they were more than ready and that the presentation would go well. Priya smiled, feeling more at ease, while Sahil exhaled deeply and straightened up. He quickly texted his family, his voice filled with excitement as he shared the news of the upcoming presentation. The three of them entered the classroom with renewed energy, ready to present their project with confidence.Evaluate if the response explains how communication is shown in the story through visual (body language, expressions), verbal (words spoken), and vocal (tone, pace) elements. The answer should connect these aspects to the emotions and interactions, showing how they built confidence and moved the story forward.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 0
+

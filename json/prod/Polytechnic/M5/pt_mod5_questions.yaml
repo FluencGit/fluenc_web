@@ -1,0 +1,251 @@
+mod: Module 5
+uniq_id: ptm5
+fill_in_blanks_match_ans:
+  - chunks:
+    - content:
+        - questions:
+
+            - question: 1. New engineers (must followed) $blank$ safety guidelines.
+              ans:
+              - New engineers "must follow" safety guidelines.
+              bold_ans:
+              - New engineers <span style="background:lightgreen;">must follow</span> safety guidelines.
+              user_ans: []
+              is_correct: ''
+
+            - question: 2. He (wrote) $blank$ code for the system’s user interface regularly.
+              ans:
+              - He writes code for the system’s user interface regularly.
+              bold_ans:
+              - He <span style="background:lightgreen;">writes</span> code for the system’s user interface regularly.
+              user_ans: []
+              is_correct: ''
+
+            - question: 3. I (make) $blank$ new friends at the orientation program.
+              ans:
+              - I made new friends at the orientation program.
+              bold_ans:
+              - I <span style="background:lightgreen;">made</span> new friends at the orientation program.
+              user_ans: []
+              is_correct: ''
+
+            - question: 4. We (visit) $blank$ the campus lab every week.
+              ans:
+              - We visit the campus lab every week.
+              bold_ans:
+              - We <span style="background:lightgreen;">visit</span> the campus lab every week.
+              user_ans: []
+              is_correct: ''
+
+            - question: 5. I (participate) $blank$ in a robotics competition last month, but I (not/prepare) $blank$ enough.
+              ans:
+              - I participated in a robotics competition last month, but I "did not prepare" enough.
+              bold_ans:
+              - I <span style="background:lightgreen;">participated</span> in a robotics competition last month, but I <span style="background:lightgreen;">did not prepare</span> enough.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - content:
+        - questions:
+
+            - question: 1. I (learn) $blank$ English for seven years now. 
+              ans:
+              - I "have been learning" English for seven years now.
+              bold_ans:
+              - I <span style="background:lightgreen;">have been learning</span> English for seven years now.
+              user_ans: []
+              is_correct: ''
+
+            - question: 2. But last year I (not / work) $blank$ hard enough for English, that's why my marks (be/ not) $blank$ really that good then.
+              ans:
+              - But last year I "did not work" hard enough for English, that's why my marks "were not" really that good then. 
+              bold_ans:
+              - But last year I <span style="background:lightgreen;">did not work</span> hard enough for English, that's why my marks <span style="background:lightgreen;">were not</span> really that good then.
+              user_ans: []
+              is_correct: ''
+
+            - question: 3. As I ( want/pass) $blank$ my English exam successfully next year, I (study) $blank$ harder this term.
+              ans:
+              - As I "want to pass" my English exam successfully next year, I studied harder this term.
+              bold_ans:
+              - As I <span style="background:lightgreen;">want to pass</span> my English exam successfully next year, I <span style="background:lightgreen;">studied</span> harder this term.
+              user_ans: []
+              is_correct: ''
+
+            - question: 4. During my last summer holidays, my parents (send) $blank$ me on a language course to London.
+              ans:
+              - During my last summer holidays, my parents sent me on a language course to London.
+              bold_ans:
+              - During my last summer holidays, my parents <span style="background:lightgreen;">sent</span> me on a language course to London.
+              user_ans: []
+              is_correct: ''
+
+            - question: 5. It (be) $blank$ great and I (think) $blank$ I (learn) $blank$ a lot.
+              ans:
+              - It was great and I think I learnt a lot.
+              bold_ans:
+              - It <span style="background:lightgreen;">was</span> great and I <span style="background:lightgreen;">think</span> I <span style="background:lightgreen;">learnt</span> a lot.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - content:
+        - questions:
+
+            - question: 1. She (analyzed) $blank$ data to optimize performance each day.
+              ans:
+              - She analyzes data to optimize performance each day.
+              bold_ans:
+              - She <span style="background:lightgreen;">analyzes</span> data to optimize performance each day.
+              user_ans: []
+              is_correct: ''
+
+            - question: 2. I (be) $blank$ happy to join this polytechnic.
+              ans:
+              - I am happy to join this polytechnic.
+              bold_ans:
+              - I <span style="background:lightgreen;">am</span> happy to join this polytechnic.
+              user_ans: []
+              is_correct: ''
+
+            - question: 3. She (study) $blank$ engineering drawing in her first semester.
+              ans:
+              - She studied engineering drawing in her first semester.
+              bold_ans:
+              - She <span style="background:lightgreen;">studied</span> engineering drawing in her first semester.
+              user_ans: []
+              is_correct: ''
+
+            - question: 4. I (start) $blank$ my engineering course last year.
+              ans:
+              - I started my engineering course last year.
+              bold_ans:
+              - I <span style="background:lightgreen;">started</span> my engineering course last year.
+              user_ans: []
+              is_correct: ''
+
+            - question: 5. She (study) $blank$ hard for her math exam.
+              ans:
+              - She studied hard for her math exam.
+              bold_ans:
+              - She <span style="background:lightgreen;">studied</span> hard for her math exam.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - content:
+        - questions:
+
+            - question: 1. They (work) $blank$ on a project together this semester.
+              ans:
+              - They "are working" on a project together this semester.
+              bold_ans:
+              - They <span style="background:lightgreen;">are working</span> on a project together this semester.
+              user_ans: []
+              is_correct: ''
+
+            - question: 2. We (not/attend) $blank$ the workshop last week.
+              ans:
+              - We "did not attend" the workshop last week.
+              bold_ans:
+              - We <span style="background:lightgreen;">did not attend</span> the workshop last week.
+              user_ans: []
+              is_correct: ''
+
+            - question: 3. My friend (help) $blank$ me with my assignment yesterday.
+              ans:
+              - My friend helped me with my assignment yesterday.
+              bold_ans:
+              - My friend <span style="background:lightgreen;">helped</span> me with my assignment yesterday.
+              user_ans: []
+              is_correct: ''
+
+            - question: 4. We (attend) $blank$ the seminar on renewable energy tomorrow.
+              ans:
+              - We "will attend" the seminar on renewable energy tomorrow.
+              bold_ans:
+              - We <span style="background:lightgreen;">will attend</span> the seminar on renewable energy tomorrow.
+              user_ans: []
+              is_correct: ''
+
+            - question: 5. I (not/understand) $blank$ the problem at first, but later I solved it.
+              ans:
+              - I "did not understand" the problem at first, but later I solved it.
+              bold_ans:
+              - I <span style="background:lightgreen;">did not understand</span> the problem at first, but later I solved it.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - content:
+        - questions:
+
+            - question: 1. They (check) $blank$ the measurements before starting the construction.
+              ans:
+              - They checked the measurements before starting the construction.
+              bold_ans:
+              - They <span style="background:lightgreen;">checked</span> the measurements before starting the construction.  
+              user_ans: []
+              is_correct: ''
+
+            - question: 2. I (learn) $blank$ how to code this month.
+              ans:
+              - I "am learning" how to code this month.
+              bold_ans:
+              - I <span style="background:lightgreen;">am learning</span> how to code this month.
+              user_ans: []
+              is_correct: ''
+
+            - question: 3. He (complete) $blank$ his internship in July.
+              ans:
+              - He completed his internship in July.
+              bold_ans:
+              - He <span style="background:lightgreen;">completed</span> his internship in July.
+              user_ans: []
+              is_correct: ''
+
+            - question: 4. They (decide) $blank$ to join the robotics club.
+              ans:
+              - They decided to join the robotics club.
+              bold_ans:
+              - They <span style="background:lightgreen;">decided</span> to join the robotics club.
+              user_ans: []
+              is_correct: ''
+
+            - question: 5. The interns (completed) $blank$ their first project successfully.
+              ans:
+              - The interns "have completed" their first project successfully.
+              bold_ans:
+              - The interns <span style="background:lightgreen;">have completed</span> their first project successfully.
+              user_ans: []
+              is_correct: ''
+
+
+form_story:
+  - chunks:
+    - listen_now: yes
+      instructions_as_text: Listen to this audio byte about your daily routine.
+      audio_url: em5/EM5_AR1.mp3
+      voiceover: |
+        <br>As a student your daily routine typically involves a combination of activities related to college, extracurriculars, socializing, and personal time. Your typical day might include waking up early, getting dressed, having breakfast, and commuting to college. Once at college, you attend classes, take notes, complete assignments, and participate in class discussions.<br>
+        After college, you might participate in extracurricular activities such as sports, music, or clubs. Alternatively, you may have to work on homework, study for exams, or attend tuitions. In the evening, you may spend time with friends, family, or engage in hobbies or interests.<br>
+        This routine varies depending on your individual circumstances. Overall, your daily routine is focused on balancing academic, social, and personal responsibilities.
+    - content:
+      - instructions_as_text: |
+          Now that you've listened, talk about your week in 10–12 sentences. Use the past tense for events that happened yesterday or earlier, the present tense for today, and the future tense for your plans for tomorrow or later. You can first write about your week if you’d like, and then speak it out.
+
+        questions:
+          - question: 
+            claude_instruction: Check if the user's response gives a clear and logical account of their week by appropriately using verb tenses to reflect time. The response should include past events (using the past tense) for things that happened earlier in the week, present activities (using the present tense) for what is happening today, and future plans (using the future tense) for what they intend to do tomorrow or later. Evaluate whether the user stays on topic, covers all three time frames (past, present, and future), and uses language that accurately reflects the timing of each event.
+            write_here: yes
+            speak_now: yes
+            grammar_check: yes
+            ans: []
+            user_ans: []
+            user_audio_1_url: ''
+            user_audio_2_url: ''
+            user_audio_3_url: ''
+            user_audio_final_url: ''
+            user_audio_final_to_text: []
+            grammar_checked_ans: []
+            no_of_sentences: 10
+            no_of_retries: 3
+            no_times_recorded: 0
+            record_time_limit_in_mins: 1

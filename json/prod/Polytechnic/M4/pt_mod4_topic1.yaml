@@ -1,0 +1,439 @@
+mod: Module 4
+uniq_id: ptm4
+topics:
+  - name: Topic 1
+    uniq_id: ptm4t1
+    order: 1  
+    title: Naming words and their substitutions
+    video:
+      uniq_id: ptm4t1in
+      url: m4/m4t1/M4T1.mp4
+      voiceover: |
+        Let me tell you a short story about a person named 'John'.
+        John woke up in the morning. John went to the store. John bought some bread. John paid for the bread. John came back home and John ate the bread.
+
+        Don't you feel the word John is very repetitive?
+        Here is where we need to use a substitute word for John. A pronoun is a substitute for the noun. A pronoun is a word used in the place of a noun to avoid repetition and it makes the sentence sound less repetitive.
+
+        There are many types of pronouns which are important in their own way, and each serves a specific purpose in communication. However, personal pronouns are generally considered the most important type of pronouns; they  indicate the gender, number, and person of the subject or object. They help us to communicate more effectively by avoiding repetitive use of nouns. Personal pronouns can also be used to show respect and sensitivity towards individuals' gender identities and cultural backgrounds.
+        Overall, pronouns are an important tool for effective and efficient communication in English, allowing speakers and writers to convey meaning clearly and concisely.
+
+    sections:
+      - uniq_id: ptm4t1r1
+        title: Read
+        tech:
+        type: text-reading
+
+        instructions_as_text: Personal pronouns and classifications
+        chunks:
+          - content:
+              - |
+                <br><b>Pronouns are an essential part of communication, and they play a significant role in how we express ourselves and interact with others.</b><br>
+                Personal pronouns are words that refer to specific people or things in a conversation. They show who is being talked about. There are three types:
+              - image_url: pt4/m4t1/First_person_new_image_1.jpeg
+                text: |
+                  <ul><li><b>First person:</b> "I" or "we" (talking about yourself or a group you are part of).</li></ul>
+              - image_url: pt4/m4t1/Second_person_new_image_1.jpeg
+                text: |
+                  <ul><li><b>Second person:</b> "You" (talking directly to someone).</li></ul>
+              - image_url: pt4/m4t1/third_person_new_image_1.jpeg
+                text: |
+                  <ul><li><b>Third person:</b> "He," "she," "it," or "they" (talking about someone else or something).</li></ul>
+              - |
+                <p>Using personal pronouns helps make communication clearer and sets the tone. For example, "I" creates a personal connection, while "he" or "she" sounds more formal. 
+                It's important to use the right pronouns and respect people's gender identity. Some people may prefer gender-neutral pronouns like "they" or "them" instead of "he" or "she."</p>
+                <br>Examples:
+                <ul><li>Veda is my friend. I enjoy <b>their</b> company.</li>
+                    <li>Prince is a dog. <b>He</b> is very friendly.</li>
+                    <li>Sid is a student. This book belongs to <b>him.</b></li></ul>
+
+          - content:
+              - |
+                <br><b><u>Person and Pronouns</u></b><br>
+                Now let us dig deeper and understand Singular, Plural and Subject and Object pronouns. Observe the table below.
+
+              - table:
+                  -
+                    - ""
+                    - <b>Person</b>
+                    - <b>Personal Pronoun</b>
+                    - <b>Personal Pronoun</b>
+                  -
+                    - ""
+                    - ""
+                    - <b>Subject</b>
+                    - <b>Object</b>
+                  -
+                    - <b>Singular</b>
+                    - 1st
+                    - i
+                    - me
+                  -
+                    - <b>Singular</b>
+                    - 2nd 
+                    - you
+                    - you
+                  -
+                    - <b>Singular</b>
+                    - 3rd
+                    - he, she, it
+                    - him, her, it
+                  -
+                    - <b>Plural</b>
+                    - 1st
+                    - we
+                    - us
+                  -
+                    - <b>Plural</b>
+                    - 2nd 
+                    - you
+                    - you
+                  -
+                    - <b>Plural</b>
+                    - 3rd
+                    - they
+                    - them
+
+      - uniq_id: ptm4t1r2
+        instructions_as_text: We will now learn more about the other types of pronouns
+        type: text-reading
+        title: Read
+
+        chunks:
+          - content: 
+              - |
+                <br><b><u>Reflexive pronouns:</u></b><br>
+                  Reflexive pronouns are used when the subject and the object are the same person or thing. They are formed by adding -self or -selves to personal pronouns.<br>
+                  <b>Examples:</b>
+                  <ul>
+                   <li>I cut <b>myself</b> while shaving.</li>
+                   <li>They built the house <b>themselves.</b></li>
+                   <li>We tested the product <b>ourselves.</b></li></ul>
+                
+          - content: 
+              - |
+                <br><b><u>Demonstrative Pronouns:</u></b><br>
+                  Demonstrative pronouns are used to refer to things near or far from the speaker.<br>
+                  <b>Examples:</b>
+                  <ul><li><b>This</b> is my pen and <b>that</b> is yours.</li>
+                      <li><b>This</b> is the same book, which I read sometime back.</li>
+                      <li>Did you complete <b>that</b> water storage project?</li></ul>
+
+          - content: 
+              - |
+                <br><b><u>Interrogative Pronouns</u></b><br>
+                  They are used in questions – who, which, whose<br>
+                  <b>Examples:</b>
+                    <ul><li><b>Who</b> is the thief?</li>
+                        <li><b>Which</b> dish do you prefer?</li>
+                        <li><b>Whose</b> design was selected?</li></ul>
+
+          - content: 
+              - |
+                <br><b><u>Relative Pronouns</u></b><br>
+                  Relative pronouns refer to nouns mentioned earlier.<br>
+                  <b>Examples:</b>
+                  <ul><li>He is the boy <b>who</b> danced at the party.</li>
+                      <li> This is the bungalow, <b>which</b> my uncle has bought.</li>
+                      <li> This is our CEO, <b>who</b> has just returned from our head office in the USA.</li></ul>
+              
+          - content: 
+              - |
+                <br><b><u>Indefinite Pronouns</u></b><br>
+                  Indefinite pronouns are used to talk about people or things in a general way, without specifying them.<br>
+                  <b>Examples:</b>
+                  <ul><li><b>Everyone</b> is coming to the party.</li>
+                      <li><b>Each</b> of us will participate.</li>
+                      <li><b>Someone</b> was interested in resolving the technical issue.</li></ul>
+
+      - uniq_id: ptm4t1p1
+        title: Write
+        subtitle: Practice 1
+        tech: Tech instructions – The users should be able to drag the green box or highlight the correct answer in green. After completing all 6, correct ones remain in green and the wrong ones turn red.  Correct answers are in green.
+
+        type: multiple_choice_q_a
+        capture_q_a: yes
+
+        instructions_as_text: You will see six sentences below. Identify the pronoun or the naming word substitute in the sentence by choosing the right word.
+        score: 0
+
+        chunks:
+          - content:
+              - questions:
+
+                  - question: 1. Sarah herself / she completed the final report.
+                    ans:
+                      - herself
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - herself
+                      - she
+                  - question: 2. This design project belongs to hers / her.
+                    ans:
+                      - her
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - hers
+                      - her
+                  - question: 3. Somebody / Anyone should review the test results before submission.
+                    ans:
+                      - Somebody
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Somebody
+                      - Anyone
+                  - question: 4. We / Us are designing new safety protocols for construction sites.
+                    ans:
+                      - We
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - We
+                      - Us
+                  - question: 5.  Whose / Who is handling the data analysis for this experiment?
+                    ans:
+                      - Who
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - Whose
+                      - Who
+                  - question: 6. They / Them are conducting research on renewable energy solutions.
+                    ans:
+                      - They
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - They
+                      - Them
+
+      - uniq_id: ptm4t1wp2
+        title: Write
+        subtitle: Practice 2
+        tech: Tech instructions – The users should be able to drag and drop the answers to fill in the blank spaces. After final submission, correct answers can be highlighted in green and wrong answers can be highlighted in red.
+        instructions_as_text: |
+            The sentences below don't have pronouns. Choose the correct one from the list and click on it to save.
+          
+        type: q_ans_drop_down
+
+        capture_q_a: yes
+
+        chunks:
+          - content:
+
+              - questions:
+
+                  - question: 1. $select$ is fixing the car.
+                    ans:
+                    - He is fixing the car.
+                    bold_ans:
+                    - <span style="background:lightgreen;">He</span> is fixing the car.                     
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - He 
+                      - Everyone 
+                      - themselves 
+                      - We 
+                      - Who 
+                      - You 
+                      - It 
+                      - Which
+
+                  - question: 2. $select$ is the correct answer?
+                    ans:
+                    - Which is the correct answer?
+                    bold_ans:
+                    - <span style="background:lightgreen;">Which</span> is the correct answer?
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - He 
+                      - Everyone 
+                      - themselves 
+                      - We 
+                      - Who 
+                      - You 
+                      - It 
+                      - Which
+
+                  - question: 3. $select$ is dancing together.
+                    ans:
+                    - Everyone is dancing together.
+                    bold_ans:
+                    - <span style="background:lightgreen;">Everyone</span> is dancing together. 
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - He 
+                      - Everyone 
+                      - themselves 
+                      - We 
+                      - Who 
+                      - You 
+                      - It 
+                      - Which
+                         
+                  - question: 4. $select$ is raining outside.
+                    ans:
+                    -  It is raining outside.
+                    bold_ans:
+                    - <span style="background:lightgreen;">It</span> is raining outside. 
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - He 
+                      - Everyone 
+                      - themselves 
+                      - We 
+                      - Who 
+                      - You 
+                      - It 
+                      - Which
+
+                  - question: 5. $select$, ourselves, are conducting a quality check.
+                    ans:
+                    - We, ourselves, are conducting a quality check.
+                    bold_ans:
+                    - <span style="background:lightgreen;">We</span>, ourselves, are conducting a quality check.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - He 
+                      - Everyone 
+                      - themselves 
+                      - We 
+                      - Who 
+                      - You 
+                      - It 
+                      - Which
+
+                  - question: 6. $select$ know that, you should wear a helmet.
+                    ans:
+                    - You know that, you should wear a helmet.
+                    bold_ans: 
+                    - <span style="background:lightgreen;">You</span> know that, you should wear a helmet.
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - He 
+                      - Everyone 
+                      - themselves 
+                      - We 
+                      - Who 
+                      - You 
+                      - It 
+                      - Which
+
+                  - question: 7. $select$ is managing the electrical circuit design?
+                    ans:
+                    - Who is managing the electrical circuit design?
+                    bold_ans:
+                    - <span style="background:lightgreen;">Who</span> is managing the electrical circuit design?
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - He 
+                      - Everyone 
+                      - themselves 
+                      - We 
+                      - Who 
+                      - You 
+                      - It 
+                      - Which
+                  - question: 8. Why are they doubting $select$ about the process?
+                    ans:
+                    - Why are they doubting themselves about the process?
+                    bold_ans:
+                    - Why are they doubting <span style="background:lightgreen;">themselves</span> about the process?  
+                    user_ans: []
+                    is_correct: ''
+                    options:
+                      - He 
+                      - Everyone 
+                      - themselves 
+                      - We 
+                      - Who 
+                      - You 
+                      - It 
+                      - Which
+
+      - uniq_id: ptm4t1lp3
+        type: listen-write-correct-version
+        title: Listen
+        subtitle: Practice 3
+        tech: Tech instructions – Check if the answers are correct after they write and submit. Highlight the mistakes in red for a few seconds and then display the correct version.
+        score: 0
+        compare_sentence: yes
+        chunks:
+          - instructions_as_text: |
+              Listen to the passage. They do not have pronouns. The nouns are repeated.
+              Does it sound correct?
+              It doesn't, right.
+              Add the appropriate pronouns and write the corrected version below.
+            listen_now: yes
+            audio_url: em4/em4t1/EM4_T1_R2.mp3
+            voiceover: |
+              <p>Maya had always been fascinated by how infrastructure and buildings were constructed. Maya was determined to make a positive impact on Maya's community through Maya's work. Maya studied civil engineering in college and graduated with top honours. Maya's first job was with a construction firm that specialises in building bridges. Throughout Maya's career, Maya continued to make a significant impact on various infrastructure projects, from roads to buildings to water supply systems. Maya actively mentored and inspired other aspiring engineers, encouraging engineers to pursue engineer's dreams. Maya's contributions were highly valued, and Maya's projects made a tangible difference in the lives of many people. Maya continued to push boundaries and make a positive impact on Maya's community, leaving a lasting legacy as a skilled and passionate civil engineer.</p>
+
+            content:
+             - questions:
+                - question: |
+                    Maya had always been fascinated by how infrastructure and buildings were constructed. $blank$ was determined to make a positive impact on $blank$ community through $blank$ work. She studied civil engineering in college and graduated with top honours. $blank$ first job was with a construction firm that specialises in building bridges. Throughout $blank$ career, she continued to make a significant impact on various infrastructure projects, from roads to buildings to water supply systems. $blank$ actively mentored and inspired other aspiring engineers, encouraging $blank$ to pursue $blank$ dreams. $blank$ contributions were highly valued, and $blank$ projects made a tangible difference in the lives of many people. $blank$ continued to push boundaries and make a positive impact on $blank$ community, leaving a lasting legacy as a skilled and passionate civil engineer.
+                  ans: |
+                    Maya had always been fascinated by how infrastructure and buildings were constructed. She was determined to make a positive impact on her community through her work. She studied civil engineering in college and graduated with top honours. Her first job was with a construction firm that specialises in building bridges. Throughout her career, she continued to make a significant impact on various infrastructure projects, from roads to buildings to water supply systems. She actively mentored and inspired other aspiring engineers, encouraging them to pursue their dreams. Her contributions were highly valued, and her projects made a tangible difference in the lives of many people. She continued to push boundaries and make a positive impact on her community, leaving a lasting legacy as a skilled and passionate civil engineer.
+                  user_ans: []
+                  is_correct: ''
+                  bold_ans: |
+                    Maya had always been fascinated by how infrastructure and buildings were constructed. <span style="background:lightgreen;">She</span> was determined to make a positive impact on <span style="background:lightgreen;">her</span> community through <span style="background:lightgreen;">her</span> work. She studied civil engineering in college and graduated with top honours. <span style="background:lightgreen;">Her</span> first job was with a construction firm that specialises in building bridges. Throughout <span style="background:lightgreen;">her</span> career, she continued to make a significant impact on various infrastructure projects, from roads to buildings to water supply systems. <span style="background:lightgreen;">She</span> actively mentored and inspired other aspiring engineers, encouraging <span style="background:lightgreen;">them</span> to pursue <span style="background:lightgreen;">their</span> dreams. <span style="background:lightgreen;">Her</span> contributions were highly valued, and <span style="background:lightgreen;">her</span> projects made a tangible difference in the lives of many people.<span style="background:lightgreen;">She</span> continued to push boundaries and make a positive impact on <span style="background:lightgreen;">her</span> community, leaving a lasting legacy as a skilled and passionate civil engineer.
+
+      - uniq_id: ptm4t1sp4
+        title: Speak
+        subtitle: Practice 4
+        tech: Tech instructions – The users will read, write the correct version and then speak. Check if the answers are correct after they write and submit. Highlight the mistakes in red. Enable the speak  now button after they correct all the grammar mistakes.
+        type: read-write-correct-version-speak
+        score: 0
+        chunks:
+          - instructions_as_text: |
+                The pronouns in the following passage are incorrect. Read the passage carefully and rewrite it using the correct pronouns. First, write and submit your corrected version for feedback. Once it's reviewed and corrected if needed, go ahead and speak it out.
+            content:              
+              - question_passage: |
+                   The teacher asked James and I to stay after class. He told us that you need to finish the project by next week. We gave him my opinion about the topic, and he said that they will consider it. After that, he asked Michael and Sarah if she could help them with the research. We told him that we could do it together. Later, I saw Sarah and she walking to the library. They were discussing the same project, but themselves didn't know if them should submit it next week. I were all excited to complete it.                
+              - instructions_as_text: |
+                   You can write the corrected version below and then speak out.
+
+              - questions:
+                - question: |
+                     The teacher asked James and $blank$ to stay after class. He told $blank$ that we need to finish the project by next week. We gave him $blank$ opinion about the topic, and he said that $blank$ will consider it. After that, he asked Michael and Sarah if $blank$ could help $blank$ with the research. We told him that we could do it together. Later, I saw Sarah and $blank$ walking to the library. They were discussing the same project, but $blank$ didn't know if $blank$ should submit it next week. $blank$ were all excited to complete it.
+                 
+                  tech: corrected version
+
+                  ans: |
+                     The teacher asked James and me to stay after class. He told us that we need to finish the project by next week. We gave him our opinion about the topic, and he said that he will consider it. After that, he asked Michael and Sarah if they could help us with the research. We told him that we could do it together. Later, I saw Sarah and him walking to the library. They were discussing the same project, but they didn't know if they should submit it next week. We were all excited to complete it.
+                  bold_ans: |
+                     The teacher asked James and <span style="background:lightgreen;">me</span> to stay after class. He told <span style="background:lightgreen;">us</span> that we need to finish the project by next week. We gave him <span style="background:lightgreen;">our</span> opinion about the topic, and he said that <span style="background:lightgreen;">he</span> will consider it. After that, he asked Michael and Sarah if <span style="background:lightgreen;">they</span> could help <span style="background:lightgreen;">us</span> with the research. We told him that we could do it together. Later, I saw Sarah and <span style="background:lightgreen;">him</span> walking to the library. They were discussing the same project, but <span style="background:lightgreen;">they</span> didn't know if <span style="background:lightgreen;">they</span> should submit it next week. <span style="background:lightgreen;">We</span> were all excited to complete it.
+                 
+                  claude_instruction: The teacher asked James and me to stay after class. He told us that we need to finish the project by next week. We gave him our opinion about the topic, and he said that he will consider it. After that, he asked Michael and Sarah if they could help us with the research. We told him that we could do it together. Later, I saw Sarah and him walking to the library. They were discussing the same project, but they didn't know if they should submit it next week. We were all excited to complete it.Evaluate if the user’s response captures the same characters, events, and overall context as the given passage, even if expressed in different words.
+                  user_ans: []                  
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  write_ans_check: true
+                  user_write_ans: []
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  grammar_check: yes
+                  record_time_limit_in_mins: 1
+
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 1.</b><br>
+        <b>All the best for Topic 2!</b></p>

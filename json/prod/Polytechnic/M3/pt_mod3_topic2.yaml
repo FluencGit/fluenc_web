@@ -1,0 +1,396 @@
+mod: Module 3
+uniq_id: ptm3
+topics:
+- uniq_id: ptm3t2
+  order: 2
+  name: Topic 2
+  title: Naming words and types
+  video:
+    url: m3/m3t2/M3T2_V1.mp4
+    code: ''
+    voiceover: |
+
+      Naming words in functional English refer to people, things, ideas around us. Naming words are also known as "nouns" and they are the most important base of language.
+
+      Naming words play a crucial role in communication because they allow us to refer to people and things in a specific way. For example, instead of saying "There is something over there," we can use a word like "book" to refer to the specific object. By using correct nouns to names, we avoid confusion and misunderstandings.
+
+      More importantly without naming words you really don't know what you are talking about. The effective usage of the different types of nouns allows us to communicate with minimal errors.
+
+      And did you know that the word ‘noun' is itself a noun?
+
+      Here are a few reasons why nouns are important in communication:
+      • Clarity: Nouns help us to be specific and clear in our communication. For example, if we use the noun "dog" instead of "animal," we can communicate exactly what we mean.
+      • Context: Nouns provide context to the conversation. They help us to identify the subject of a sentence, and provide details about the setting or situation we are talking about.
+      • Memorization: Nouns are often used as key words or phrases that help us to remember important information. For example, when learning a new language, we often start with vocabulary lists that include many nouns.
+      • Efficiency: Nouns help us to communicate efficiently. When we use the right nouns, we can convey complex ideas quickly and accurately.
+
+      Without nouns, our conversations would be much less effective and much more confusing.
+
+  sections:
+  - uniq_id: ptm3t2r1
+    tech: ''
+    title: Read
+    type: text-reading
+    instructions_as_text: |
+      Let's read about different types of nouns.
+    chunks:
+
+    - content:
+        - |
+          <br>
+          <p>A <b>noun</b> is a word used to name a person, place, thing, or idea. In English, nouns are often the subject (who or what the sentence is about) or the object (what receives the action).
+          <br>
+          <b>Types of Nouns</b><br>
+          Nouns come in a lot of different shapes and sizes. The major ones are proper nouns, common nouns, abstract nouns, possessive nouns, and collective nouns.</p>
+
+    - content:
+        - text: |
+            <br>
+            <b>Proper Nouns:</b><br>
+            <p>These name specific people, places, or things.<br>
+            <ul><li><b>Example:</b> Ravi is studying engineering. (Ravi is a proper noun.)</li>
+              <li><b>Example:</b> I visited Bengaluru. (Bengaluru is a proper noun.)</li>
+              <li>e.g. – India, Bangalore, BMW, Café Coffee Day</li></ul></p>
+          image_url: pt3/m3t2/proper_noun_new_image.jpg
+    - content:
+
+        - text: |
+            <br>
+            <b>Common Nouns:</b><br>
+            <p>These name general people, places, or things.<br>
+            <ul><li><b>Example:</b> The student is working hard. (Student is a common noun.)</li>
+              <li><b>Example:</b> The park is clean. (Park is a common noun.)</li>             
+              <li>e.g. – cars, city, hotels, coffee or girl</li></ul></p>
+          image_url: pt3/m3t2/Common_new_image_2.jpeg
+
+    - content:
+        - text: |
+             <br>
+             <b>Collective Nouns:</b><br>
+             <p>These name groups of people, animals, or things.<br>
+             <ul><li><b>Example:</b> The class is writing a test. (Class is a collective noun.)</li>
+               <li><b>Example:</b> A team of engineers is working on the project. (Team is a collective noun.)</li>
+               <li>e.g. – committee, group, nest, class</li></ul></p>
+          image_url: pt3/m3t2/Collective_new_image_4.jpeg 
+
+    - content:
+        - text: |
+            <br>
+             <b>Abstract Nouns:</b><br>
+             <p>These name ideas, feelings, or qualities.<br>
+             <ul><li><b>Example:</b> Honesty is a good quality. (Honesty is an abstract noun.)</li>
+               <li><b>Example:</b> She has great courage. (Courage is an abstract noun.)</li>
+               <li>e.g. – Justice, Love, Excellence, Intelligence</li></ul></p>
+          image_url: pt3/m3t2/Abstract_new_image_2.jpeg
+
+    - content:
+        - text: |
+           <br>
+           <b>Possessive Nouns:</b><br>
+           <p>These show ownership.<br>
+           <ul><li><b>Example:</b> This is Ravi’s book. (Ravi’s is a possessive noun.)</li>
+             <li><b>Example:</b> The teacher’s desk is clean. (Teacher’s is a possessive noun.)</li>
+             <li>e.g. – a man's story, the flower's fragrance</li></ul></p>
+          image_url: pt3/m3t2/Possessive_Nouns_new_image.jpeg
+
+    - content:
+        - text: |
+            <br>
+            <b>Compund Nouns:</b><br>
+            <ul><li>Compound nouns talk about a common combination of things.</li>
+              <li>The <b>playground</b> is full of children.</li>
+              <li>He missed the <b>bus stop</b> this morning.</li>
+              <li>e.g. – Swimming pool, winter coat, feather pillow</li></ul></p>
+          image_url: pt3/m3t2/Compound_new_image_1.jpeg
+
+  - uniq_id: ptm3t2p1
+    type: color_btn_q_a
+    capture_q_a: yes
+    title: Read
+    subtitle: Practice 1
+    tech: We can make it choose the right answer with four options. Correct answers are in green.
+    instructions_as_text: Identify the type of noun in the sentences given below.
+    chunks:
+      - content:
+          - questions:
+              - question: |
+                 1. <u>The student</u> is repairing a motor.
+                options:
+                - Proper noun
+                - Common noun
+                - Abstract noun
+                - Possessive noun
+                user_ans: []
+                ans:
+                - Common noun
+              - question: |
+                 2. The <u>blueprint</u> for the project is ready.
+                options:
+                - Common noun
+                - Compound noun
+                - Abstract noun
+                - Possessive noun
+                user_ans: []
+                ans:
+                - Compound noun
+              - question: |
+                 3. Ravi attends <u>PES Polytechnic College.</u>
+                options:
+                - Proper noun
+                - Common noun
+                - Compound noun
+                - Abstract noun
+                user_ans: []
+                ans:
+                - Proper noun
+              - question: |
+                 4. The <u>machine’s</u> speed is too high.
+                options:
+                - Proper noun
+                - Collective noun
+                - Compound noun
+                - Possessive noun
+                user_ans: []
+                ans:
+                - Possessive noun
+              - question: |
+                 5. <u>Creativity</u> is important in engineering projects.
+                options:
+                - Possessive noun
+                - Proper noun
+                - Abstract noun
+                - Compound noun
+                user_ans: []
+                ans:
+                - Abstract noun
+              - question: |
+                 6. The <u>team</u> won the match.
+                options:
+                - Abstract noun
+                - Collective noun
+                - Possessive noun
+                - Proper noun
+                user_ans: []
+                ans:
+                - Collective noun
+  - uniq_id: ptm3t2wp2
+    type: q_a_drop_down
+    capture_q_a: yes
+    title: Write
+    subtitle: Practice 2
+    tech: Make it dropdown with 2 options.
+    chunks:
+      - content:
+          - questions:
+
+              - question: |
+                  <b>1. Choose the right possessive noun from the given options.</b>
+                  <ul><li>The $select$ collar is blue.</li>
+                    </ul>
+                user_ans : []
+                ans:
+                - The dog’s collar is blue.
+                bold_ans:
+                - The <span style="background:lightgreen;">dog’s</span> collar is blue.
+                options:
+                - dogs
+                - dog’s 
+              - question: |
+                  <ul><li>This is $select$ notebook.</li></ul>
+                user_ans : []
+                ans:
+                - This is Anil’s notebook.
+                bold_ans:
+                - This is <span style="background:lightgreen;">Anil’s</span> notebook. 
+                options:
+                - Anils
+                - Anil’s
+              - question: |
+                  <b>2. Choose the appropriate collective noun from the given options.</b>
+                    <ul><li>The $select$ is organizing a seminar for students.</li></ul>
+                user_ans : []
+                ans:
+                - The faculty is organizing a seminar for students.
+                bold_ans:
+                - The <span style="background:lightgreen;">faculty</span> is organizing a seminar for students.
+                options:
+                - faculty
+                - family
+              - question: |
+                  <ul><li>The $select$ completed the assignment together.</li></ul>
+                user_ans : []
+                ans:
+                - The group completed the assignment together.
+                bold_ans:
+                - The <span style="background:lightgreen;">group</span> completed the assignment together.  
+                options:
+                - group
+                - swarm
+              - question: |
+                  <b>3. Choose the correct abstract nouns from the given options.</b>
+                  <ul><li>$select$ is the best policy.</li></ul>
+                ans:
+                - Honesty is the best policy.
+                bold_ans:
+                - <span style="background:lightgreen;">Honesty</span> is the best policy.
+                options:
+                - Honesty
+                - Ownership
+              - question: |
+                  <ul><li>$select$ is essential for success in engineering.</li></ul>
+                ans:
+                -  Knowledge is essential for success in engineering.
+                bold_ans:
+                - <span style="background:lightgreen;">Knowledge</span> is essential for success in engineering.
+                options:
+                - Knowledge
+                - Courage
+
+  - uniq_id: ptm3t2lp3
+    title: Listen
+    subtitle: Practice 3
+    instructions_as_text_and_voiceover: |
+      Let us play a memory game. You will now listen to an interesting story. Once you are done listening, you will have to choose all the nouns in the story from the words in the table below.
+    tech: |
+      No text, only voiceover.
+      Once upon a time, in a small town of Channapatna, there lived a young student named Rahul. Rahul was a diligent and hardworking student who excelled in his studies. He had a passion for science and spent hours conducting experiments in his small laboratory at home. Rahul's parents were modest farmers who struggled to make ends meet, but they always supported Rahul's education and encouraged him to pursue his dreams. One day, Rahul came across a science competition organized by a renowned research institute in the nearby city. With the support of his teachers and parents, Rahul participated in the science competition. He presented his innovative project on renewable energy and impressed the team of judges. His hard work paid off, and Rahul won the first prize, along with a scholarship that would cover his further studies.
+    capture_q_a: yes
+    type: multi_ans
+    chunks:
+      - listen_now: yes
+        audio_url: em3/em3t2/EM3_T2_R3.mp3
+      - content:
+        - text: <b>Noun list</b>
+        - questions:
+              - question: 
+                options :
+                - Town
+                - student
+                - Rahul
+                - Channapatna
+                - science
+                - math
+                - country
+                - home
+                - laboratory
+                - city
+                - hours
+                - college
+                - minutes
+                - experiments
+                - children
+                - parents
+                - lawyers 
+                - farmers
+                - village 
+                - scholarship
+                - prevention
+                - ends 
+                - education
+                - research institute
+                - team
+                - project
+                - energy
+                - groups
+                - work
+                - competition
+                - studies
+                - leader
+                - judges
+                - dreams
+                - teachers
+                - prize  
+                ans:
+                - Town
+                - student
+                - Rahul
+                - Channapatna
+                - science
+                - home
+                - laboratory
+                - city
+                - hours
+                - experiments
+                - parents
+                - farmers
+                - scholarship
+                - ends 
+                - education
+                - research institute
+                - team
+                - energy
+                - work
+                - competition
+                - studies
+                - judges
+                - dreams
+                - teachers
+                - prize
+                min_no_of_ans: 5
+                user_ans: []  
+                
+  - uniq_id: ptm3t2sp4
+    type: picture-narration
+    title: Speak
+    subtitle: Practice 4
+    tech:  the words can come in table format and  grammarly check after they speak
+    instructions_as_text_and_voiceover: |
+      Imagine your messy room. You have to clean it before your mother or hostel warden sees it. Make a list below of the steps you would take and then speak about how you cleaned your room for 60 seconds. You will see that you are using many nouns to do the same.  You can use the nouns in the list below to help you.
+
+    capture_audio: yes
+    capture_q_a: yes
+    score: 0
+    chunks:
+      - instructions_as_text: Noun list - Speak out in 8-10 sentences.
+        content:        
+          - questions:              
+              - table :
+                  -
+                    - Paper
+                    - Table
+                    - Drawers
+                    - Towel
+                    - Mouse
+                  - 
+                    - Bed sheets
+                    - Racquet 
+                    - Coffee
+                    - Lipstick
+                    - Monitor
+                  - 
+                    - Mirror
+                    - Ball
+                    - Book
+                    - Bed
+                    - Teddy
+                  - 
+                    - Mug
+                    - Pillow
+                    - Cap
+                    - Ring
+                    - Pen
+
+              - image_url: m3/m3t2/messy_room.png  
+                question:
+                claude_instruction:  Evaluate the input_sentence and check if it describes any aspect of cleaning one's room — such as organizing, tidying, dusting, or any other related activity.
+                ans: []
+                user_ans: []
+                user_audio_final_url: ''
+                user_audio_1_url: ''
+                user_audio_2_url: ''
+                user_audio_3_url: ''
+                is_correct: ''                
+                grammar_checked_ans : []
+                speak_now: yes
+                write_here: yes
+                grammar_check: yes
+                record_time_limit_in_mins: 1
+                no_of_retries: 3
+                no_times_recorded: 0
+                no_of_sentences: 8              
+
+  closing: |
+      <p>
+        <b>You have successfully completed Topic 2.<br>
+          All the best for Topic 3!</b>
+      </p>

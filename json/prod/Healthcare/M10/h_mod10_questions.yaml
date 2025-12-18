@@ -1,0 +1,567 @@
+mod: Module 10
+uniq_id: hm10 
+read-write-corrected-version:
+  - chunks:
+    - instructions_as_text: |
+        Complete the exercise by correcting the sentences given below. They could have wrong words or incorrect grammar.
+      content:
+        - questions:
+
+          - question: 1. Can you come with we?
+            user_ans: []
+            ans:
+              - Can you come with us?
+              - Can we come with you?
+            is_correct: 
+
+          - question:  2. I doesn't know the correct answer.
+            user_ans: []
+            ans:
+              - I don't know the correct answer.
+            is_correct: 
+
+          - question:  3. This is they're house.
+            user_ans: []
+            ans:
+              - This is their house.
+            is_correct: 
+
+          - question: 4.  I looked at me in the mirror.
+            user_ans: []
+            ans:
+              - I looked at myself in the mirror.
+            is_correct: 
+
+          - question: 5. She is taller compared to her sister.
+            user_ans: []
+            ans:
+              - She is taller than her sister.
+            is_correct: 
+
+          - question: 6. The hot weather has no affect on me.
+            user_ans: []
+            ans:
+              - The hot weather has no effect on me.
+            is_correct: 
+
+          - question: 7. Can you pass me too apples from the basket?
+            user_ans: []
+            ans:
+              - Can you pass me two apples from the basket?
+            is_correct: 
+
+          - question: 8. I have a good news for you.
+            user_ans: []
+            ans:
+              - I have good news for you.
+            is_correct: 
+
+          - question: 9. I will cut my hair today.
+            user_ans: []
+            ans:
+              - I will get my haircut today.
+            is_correct: 
+
+          - question: 10. Don't do any mistakes in the math exam.
+            user_ans: []
+            ans:
+              - Don't make any mistakes in the math exam.
+            is_correct: 
+  - chunks:
+    - instructions_as_text: |
+        Complete the exercise by correcting the sentences given below. They could have wrong words or incorrect grammar.
+      content:
+        - questions:
+
+          - question: 1. Could you coming with me to the hospital, please?
+            user_ans: []
+            ans:
+              - Could you accompany me to the hospital, please?
+            is_correct: 
+
+          - question:  2. I'm not entirely unsure about the diagnosing.
+            user_ans: []
+            ans:
+              - I'm not entirely sure about the diagnosis.
+            is_correct: 
+
+          - question:  3. This is them medical practice.
+            user_ans: []
+            ans:
+              - This is their medical practice.
+            is_correct: 
+
+          - question: 4. Her blood pressure is highest than her sister's.
+            user_ans: []
+            ans:
+              - Her blood pressure registers higher than her sister's.
+            is_correct:
+
+          - question: 5. Could you passing me two syringes from the tray, please?
+            user_ans: []
+            ans:
+              - Can you pass me two syringes from the tray?
+            is_correct: 
+
+          - question: 6. The nurse give me a injection.
+            user_ans: []
+            ans:
+              - The nurse gave me an injection.
+            is_correct: 
+
+          - question: 7. He don't take his medicines regularly.
+            user_ans: []
+            ans:
+              - He doesn't take his medicines regularly.
+            is_correct: 
+
+          - question: 8. The patient were checked yesterday.
+            user_ans: []
+            ans:
+              - The patient was checked yesterday.
+            is_correct: 
+
+          - question: 9. Doctor has suggested me to take rest.
+            user_ans: []
+            ans:
+              - The doctor has suggested I take rest.
+            is_correct: 
+
+          - question: 10. The hospital provide good care.
+            user_ans: []
+            ans:
+              - The hospital provides good care.
+            is_correct: 
+  - chunks:
+    - instructions_as_text: |
+        Complete the exercise by correcting the sentences given below. They could have wrong words or incorrect grammar.
+      content:
+        - questions:
+
+          - question: 1. She was suffered from fever.
+            user_ans: []
+            ans:
+              - She was suffering from fever.
+            is_correct: 
+
+          - question:  2. My blood pressure are high.
+            user_ans: []
+            ans:
+              - My blood pressure is high.
+            is_correct: 
+
+          - question:  3. He taken the wrong tablet.
+            user_ans: []
+            ans:
+              - He took the wrong tablet.
+            is_correct: 
+
+          - question: 4. The test results is ready.
+            user_ans: []
+            ans:
+              - The test results are ready.
+            is_correct: 
+
+          - question: 5. Nurse doesn't knows the room number.
+            user_ans: []
+            ans:
+              - The nurse doesn't know the room number.
+            is_correct: 
+
+          - question: 6. They was admitted in the ward.
+            user_ans: []
+            ans:
+              - They were admitted to the ward.
+            is_correct: 
+
+          - question: 7. She give advice to drink more water.
+            user_ans: []
+            ans:
+              - She gave advice to drink more water.
+            is_correct: 
+
+          - question: 8. The ambulance were arrived late.
+            user_ans: []
+            ans:
+              - The ambulance arrived late.
+            is_correct: 
+
+          - question: 9. He is taking treatment since two weeks.
+            user_ans: []
+            ans:
+              - He has been taking treatment for two weeks.
+            is_correct: 
+
+          - question: 10. The hospital staffs is friendly.
+            user_ans: []
+            ans:
+              - The hospital staff is friendly.
+            is_correct: 
+  - chunks:
+    - instructions_as_text: |
+        Complete the exercise by correcting the sentences given below. They could have wrong words or incorrect grammar.
+      content:
+        - questions:
+
+          - question: 1. The doctor examine him very quick.
+            user_ans: []
+            ans:
+              - The doctor examined him very quickly.
+            is_correct: 
+
+          - question:  2. The report were not correct.
+            user_ans: []
+            ans:
+              - The report was not correct.
+            is_correct: 
+
+          - question:  3. Patient are waiting for medicine.
+            user_ans: []
+            ans:
+              - Patients are waiting for medicine.
+            is_correct: 
+
+          - question: 4. He didn't took the injection.
+            user_ans: []
+            ans:
+              - He didn't take the injection.
+            is_correct: 
+
+          - question: 5. The surgery were successful.
+            user_ans: []
+            ans:
+              - The surgery was successful.
+            is_correct: 
+
+          - question: 6. The nurse don't check the patient's blood pressure.
+            user_ans: []
+            ans:
+              - The nurse didn't check the patient's blood pressure.
+            is_correct: 
+
+          - question: 7. He give the wrong dose of medicine yesterday.
+            user_ans: []
+            ans:
+              - He gave the wrong dose of medicine yesterday.
+            is_correct: 
+
+          - question: 8. The reports is not ready yet.
+            user_ans: []
+            ans:
+              - The reports are not ready yet.
+            is_correct: 
+
+          - question: 9. The doctor were busy in the operation theater.
+            user_ans: []
+            ans:
+              - The doctor was busy in the operation theater.
+            is_correct: 
+
+          - question: 10. She doesn't knew how to use the stethoscope.
+            user_ans: []
+            ans:
+              - She didn't know how to use the stethoscope.
+            is_correct: 
+  - chunks:
+    - instructions_as_text: |
+        Complete the exercise by correcting the sentences given below. They could have wrong words or incorrect grammar.
+      content:
+        - questions:
+
+          - question: 1. The patients was waiting in the lobby.
+            user_ans: []
+            ans:
+              - The patients were waiting in the lobby.
+            is_correct: 
+
+          - question:  2. He don't has enough practice with injections.
+            user_ans: []
+            ans:
+              - He doesn't have enough practice with injections.
+            is_correct: 
+
+          - question:  3. The thermometer show high fever.
+            user_ans: []
+            ans:
+              - The thermometer shows high fever.
+            is_correct: 
+
+          - question: 4. She taken the wrong file from the table.
+            user_ans: []
+            ans:
+              - She took the wrong file from the table.
+            is_correct: 
+
+          - question: 5. The lab assistant didn't completed the test.
+            user_ans: []
+            ans:
+              - The lab assistant didn't complete the test.
+            is_correct: 
+
+          - question: 6. Their is no oxygen in this cylinder.
+            user_ans: []
+            ans:
+              - There is no oxygen in this cylinder.
+            is_correct: 
+
+          - question: 7. The nurse tell the patient attenders to sit quietly.
+            user_ans: []
+            ans:
+              - The nurse told the patient attenders to sit quietly.
+            is_correct: 
+
+          - question: 8. He was do the dressing incorrectly.
+            user_ans: []
+            ans:
+              - He did the dressing incorrectly.
+            is_correct: 
+
+          - question: 9. The ward boy clean the room yesterday.
+            user_ans: []
+            ans:
+              - The ward boy cleaned the room yesterday.
+            is_correct: 
+
+          - question: 10. The nurse are check the vital signs.
+            user_ans: []
+            ans:
+              - The nurse is checking the vital signs.
+            is_correct: 
+
+
+picture_narration:
+  -
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: HM10_AS1_Doctors.jpg
+                  claude_instruction: Check if the response gives a clear, accurate sense of the body language shown—such as handshakes, smiles, eye contact, posture, and gestures. It should reflect a professional, positive interaction like greeting, agreement, or attentiveness. The description can be brief but should still cover key signs of engagement and respect.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: M10_AS1_friends.jpg
+                  claude_instruction: In the image, the body language of the people suggests a professional and positive interaction. One woman is standing and reaching out to shake hands with another woman seated at the table, which indicates a greeting or agreement. The others are seated with upright postures, smiling, and making eye contact, showing attentiveness and engagement. The overall body language—firm handshakes, smiles, and open gestures—reflects a collaborative and respectful business environment.  Determine if the user's response accurately describes the body language of the individuals in the image.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+  -
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: hm10/V2_image_1.jpeg
+                  claude_instruction: Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: hm10/V2_image_2.jpeg
+                  claude_instruction: Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+  -
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: hm10/V3_image_1.jpeg
+                  claude_instruction: Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: hm10/V3_image_2.jpeg
+                  claude_instruction: Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+  -
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: hm10/V4_image_1.jpeg
+                  claude_instruction: Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: hm10/V4_image_2.jpeg
+                  claude_instruction: Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+  -
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: hm10/V5_image_1.jpeg
+                  claude_instruction: Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3
+    - chunks:
+        - instructions_as_text: |
+            Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+          content:
+            - questions:
+                - question: 
+                  image_url: hm10/V5_image_2.jpeg
+                  claude_instruction: Observe the posture, gestures, and positioning of each person in the images. Focus on their facial expressions and the overall interaction between them. Are they engaged with each other? Are there any signs of confidence, openness, or discomfort? Provide your analysis based on these observations, considering how their body language reflects their communication and mood in the scene, in 3 -5 sentences.
+                  ans: []
+                  user_ans: []                   
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  write_here: yes
+                  speak_now: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  grammar_check: yes
+                  no_of_sentences: 3

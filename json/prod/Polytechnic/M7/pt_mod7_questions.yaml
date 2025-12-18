@@ -1,0 +1,173 @@
+mod: Module 7
+uniq_id: ptm7
+read-write-corrected-version:
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Active</b><br>1. Students completed their assignments on time.<br><b>Passive</b>
+              ans:
+                - The assignments were completed by the students on time.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>2. The teacher explained the lesson clearly.<br><b>Passive</b>
+              ans:
+                - The lesson was explained clearly by the teacher.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>3. A beautiful landscape is painted by the artist.<br><b>Active</b>
+              ans:
+                - The artist painted a beautiful landscape.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>4. A delicious meal is being  prepared by the chef.<br><b>Active</b>
+              ans:
+                - The chef is preparing a delicious meal.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>5. They submitted their projects at the end of the semester.<br><b>Passive</b>
+              ans:
+                - The projects were submitted by them at the end of the semester. 
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Passive</b><br>1. The lesson is explained by the teacher.<br><b>Active</b>
+              ans:
+                - The teacher explains the lesson.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>2. They build bridges.<br><b>Passive</b>
+              ans:
+                - Bridges are built by them.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>3. The project was completed by us.<br><b>Active</b>
+              ans:
+                - We completed the project.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>4. She designs the poster.<br><b>Passive</b>
+              ans:
+                - The poster is designed by her.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>5. The students organized the event.<br><b>Passive</b>
+              ans:
+                - The event was organized by the students.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Active</b><br>1. He repaired the machine.<br><b>Passive</b>
+              ans:
+                - The machine was repaired by him.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>2. Experiments are conducted in the lab by us.<br><b>Active</b>
+              ans:
+                - We conduct experiments in the lab.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>3. The company launched a new product.<br><b>Passive</b>
+              ans:
+                - A new product was launched by the company.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>4. They clean the classroom every day.<br><b>Passive</b>
+              ans:
+                - The classroom is cleaned every day by them.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>5. The report was written by her.<br><b>Active</b>
+              ans:
+                - She wrote the report.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Active</b><br>1. The professor checks the assignments.<br><b>Passive</b>
+              ans:
+                - The assignments are checked by the professor.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>2. The lathe machine is operated by him.<br><b>Active</b>
+              ans:
+                - He operates the lathe machine.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>3. We watched the movie.<br><b>Passive</b>
+              ans:
+                - The movie was watched by us.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>4. The bridge was designed by the engineer.<br><b>Active</b>
+              ans:
+                - The engineer designed the bridge.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>5. Sheila answered the question.<br><b>Passive</b>
+              ans:
+                - The question was answered by Sheila.
+              user_ans: []
+              is_correct: ''
+  - chunks:
+    - instructions_as_text: Change the voice of the sentences given below and test your understanding.
+      score: 0
+      content:
+        - questions:
+            - question: <b>Active</b><br>1. They painted the wall.<br><b>Passive</b>
+              ans:
+                - The wall was painted by them.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>2. The car is driven carefully by Himesh.<br><b>Active</b>
+              ans:
+                - Himesh drives the car carefully.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>3. We submitted the assignment.<br><b>Passive</b>
+              ans:
+                - The assignment was submitted by us.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Active</b><br>4. The committee approved the plan.<br><b>Passive</b>
+              ans:
+                - The plan was approved by the committee.
+              user_ans: []
+              is_correct: ''
+
+            - question: <b>Passive</b><br>5. Football is played every evening by them.<br><b>Active</b>
+              ans:
+                - They play football every evening.
+              user_ans: []
+              is_correct: ''

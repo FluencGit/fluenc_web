@@ -1,0 +1,365 @@
+mod: Module 3
+uniq_id: ptm3
+topics:
+- uniq_id: ptm3t1
+  order: 1
+  name: Topic 1
+  title: Statements, Questions, Commands/ Requests and Exclamations
+  tech: |
+    Topic starts with these three questions popping up one after the other. No video on this topic. The users will have to write the answer. Once they are done the right answers will be shown
+  video:
+    url: m3/m3t1/M3T1.mp4
+    code: ''
+    voiceover: |
+      Understanding the different types of sentences in English can help you communicate more clearly and effectively. Each type of sentence has a different purpose, and knowing which type to use in a given situation can help you convey your message more effectively.
+
+      In writing, it helps you create more varied, engaging and interesting sentences. It also helps you in reading. By identifying the type of sentence, you can better understand the author's purpose and the tone of the writing.
+
+      A sentence typically contains a subject (who or what the sentence is about) and a predicate (what the subject is doing or what is happening to it). A sentence can be used for providing information, making a request, asking questions or expressing an emotion and based on that sentence has been classified into 4 types.
+
+      They are,
+          1. Declarative sentences  for Statements
+          2. Interrogative sentences for Questions
+          3. Exclamatory sentences for Expressions
+          4. Imperative sentences for Commands/ Requests
+
+      Overall, learning about the different types of sentences in English is an important part of developing strong communication skills in both spoken and written language.
+
+  sections:
+  - uniq_id: ptm3t1r1
+    title: Read
+    type: text-reading
+    instructions_as_text: |
+      Let's read about different types of sentences in detail.
+    chunks:
+    - content:
+      - image_url: pt3/m3t1/Declarative_Sentences_new_image_1.jpeg
+        text: |
+          <p><b><u>Declarative Sentences</u></b>
+            <ul><li>A declarative sentence is a simple sentence that gives information or makes a statement.</li>
+                <li>It shares facts, opinions, or ideas and always ends with a full stop.</li></ul></p>
+          <p><b>Examples:</b>
+            <ul><li>Machines help us work faster.</li>
+                <li>Engineers design strong buildings.</li></ul></p>
+
+          <p><b>Common uses of declarative sentences with examples,</b>
+            <ol><li><b>Providing information about something casual</b><br>  
+                    Example: I like working with machines.
+                    Example: My favorite subject is workshop practice.</li>
+              <li><b>Informing your audience about something specific</b><br>  
+                  Example: Our classroom has 30 students. 
+                  Example: The lab opens at 9 am every day.</li>
+              <li><b>Stating general or scientific facts</b><br> 
+                  Example: Steel is stronger than wood.  
+                  Example: Concrete hardens after it sets.</li>
+              <li><b>Explaining something</b><br>  
+                  Example: Gears are used to transmit motion in machines. 
+                  Example: A beam supports the weight of a building.</li></ol></p>
+
+    - content:
+      - image_url: pt3/m3t1/Imperative_Sentences_new_image_1.jpeg
+        text: |
+          <p><b><u>Imperative Sentences</u></b><br>
+          An imperative sentence gives a command, order, or instruction. It can also make a request or give directions. These sentences end with a full stop or an exclamation mark.</p>
+          <p><b>Examples:</b>
+            <ul><li>Switch off the machine after use.</li>
+                <li>Please check the circuit.</li></ul></p>
+
+          <p><b>Common uses of imperative sentences with examples,</b>
+            <ol><li><b>To make a request</b><br> 
+                    Example: Please pass me the book. 
+                    Example: Help me connect the wires.</li>
+              <li><b>To give a command</b><br>  
+                  Example: Stop talking and listen carefully. 
+                  Example: Assemble the parts carefully.</li>
+              <li><b>To lend an invitation</b><br>   
+                  Example: Join us for the lab session after lunch. 
+                  Example: Come and celebrate the festival with us.</li>
+              <li><b>To give an instruction</b><br>  
+                  Example: Read the instructions carefully before starting. 
+                  Example: Check the battery before starting the motor.</li></ol></p>
+
+    - content:
+      - image_url: pt3/m3t1/Exclamatory_Sentence_new_image_1.jpeg 
+        text: |
+          <p><b><u>Exclamatory Sentences</u></b><br>
+          An exclamatory sentence shows strong feelings like happiness, surprise, or anger. It always ends with an exclamation mark (!).</p>
+          <p><b>Examples:</b>
+            <ul><li>What a great machine this is!</li>
+                <li>Oh no, the circuit is not working!</li></ul></p>
+
+          <p><b>Common uses of exclamatory sentences with examples,</b>
+            <ol><li><b>To express happiness</b><br>   
+                    Example: Hurray, we completed the project! 
+                    Example: Wow, our machine is running perfectly!</li>
+              <li><b>To express anger</b><br>  
+                  Example: How could you forget the tools! 
+                  Example: Stop breaking the rules!</li>
+              <li><b>To express surprise</b><br>  
+                  Example: Oh wow, the engine is so powerful! 
+                  Example: I can’t believe we finished on time!</li>
+              <li><b>To express excitement</b><br>  
+                  Example: Yay, the design looks amazing! 
+                  Example: Fantastic, we passed the test!</li></ol></p>
+
+    - content:
+      - image_url: pt3/m3t1/Interrogative_Sentences_new_image_1.jpeg
+        text: |
+          <p><b><u>Interrogative Sentences</u></b><br>
+          An interrogative sentence asks a question to gather information. It always ends with a question mark (?).</p>
+          <p><b>Examples:</b>
+            <ul><li>What is your name?</li>
+                <li>How does this work?</li></ul></p>
+
+          <p><b>Uses of interrogative sentences with examples,</b>
+            <ol><li><b>To ask a direct question</b><br>   
+                    Example: Where are you going? 
+                    Example: When does the lab session start?</li>
+              <li><b>To request clarification</b><br>  
+                  Example: Can you explain this again? 
+                  Example: Are you sure this is the correct circuit?</li>
+              <li><b>To confirm something</b><br>  
+                  Example: Is this your final answer? 
+                  Example: Did you complete the wiring?</li>
+              <li><b>To gather information</b><br>  
+                  Example: What is the time now? 
+                  Example: Which tools are needed for this task?</li></ol></p>
+
+    - content:
+      - |
+          <br>      
+          <p><b>Sentences can be changed from one type to another</b><br>
+            For example,
+           <ul>
+            <li>Declarative: The tool is missing.  
+                Interrogative: Is the tool missing?</li>
+            <li>Imperative: Start the motor now.
+                Interrogative: Could you start the motor now?</li>
+            <li>Declarative: This project is amazing.
+                Exclamatory: What an amazing project!</li></ul>
+
+    - content:
+      - |
+        <br>
+        <p>In spoken sense, sentences can be changed to another type just with a change in intonation.<br>
+           For example,<br>
+           <ul><li><b>Making a question sound like an exclamation</b><br>  
+                   <i>Wow, can Jo play the piano!</i>(Expressing surprise with a rising tone.)</li>
+               <li><b>Making a statement sound like a question</b><br>  
+                   <i>Microsoft has launched a new windows version?</i>(Add a rising tone at the end.)</li></ul></p>
+
+    - content:
+      - |
+        <br>
+        <p><b>What is intonation?</b><br>
+            <b>Intonation</b> is the <i>rise and fall of your voice</i> when you speak. 
+            It adds emotion, meaning, and makes your speech interesting.<br>
+            <b>Why is intonation important?</b><br>
+            <ul><li>It shows if you're happy, surprised, confused, or serious.</li>
+              <li>It helps people understand your feelings and intentions.</li></ul></p>
+
+  - uniq_id: ptm3t1p1
+    title: Read
+    subtitle: Practice 1
+    type: color_btn_q_a
+    capture_q_a: yes
+    tech: |
+      We can make it choose the right answer with four options. The 4 options can be colour coded or coloured boxes and they can click on the right answer. If the answer is correct, highlight in green and if wrong, highlight in red. Correct answers are in green.
+    instructions_as_text: |
+      Identify the type of each sentence given below:
+    chunks:
+      - content:
+          - questions:
+              - question: |
+                  1. Steel is used in construction for its strength.
+                options:
+                - Declarative
+                - Imperative
+                - Interrogative
+                - Exclamatory
+                user_ans: []
+                ans:
+                - Declarative
+              - question: |
+                  2. What a beautiful day it is!
+                options:
+                - Declarative
+                - Imperative
+                - Interrogative
+                - Exclamatory
+                user_ans: []
+                ans:
+                - Exclamatory
+              - question: 3. When is the project submission date?
+                options:
+                - Declarative
+                - Imperative
+                - Interrogative
+                - Exclamatory
+                user_ans: []
+                ans:
+                - Interrogative
+              - question: 4. Please hand me the spanner.
+                options:
+                - Declarative
+                - Imperative
+                - Interrogative
+                - Exclamatory
+                user_ans: []
+                ans:
+                - Imperative
+              - question: 5. I love reading books.
+                options:
+                - Declarative
+                - Imperative
+                - Interrogative
+                - Exclamatory
+                user_ans: []
+                ans:
+                - Declarative
+              - question: |
+                  6. Oh no, the circuit has blown!
+                options:
+                - Declarative
+                - Imperative
+                - Interrogative
+                - Exclamatory
+                user_ans: []
+                ans:
+                - Exclamatory
+              - question: 7. Can you help me with this task?
+                options:
+                - Declarative
+                - Imperative
+                - Interrogative
+                - Exclamatory
+                user_ans: []
+                ans:
+                - Interrogative
+              - question: 8. Kindly submit your reports by 5 pm.
+                options:
+                - Declarative
+                - Imperative
+                - Interrogative
+                - Exclamatory
+                user_ans: []
+                ans:
+                - Imperative
+  - uniq_id: ptm3t1wp2
+    title: Write
+    subtitle: Practice 2
+    type: convert-sentence-type
+    capture_q_a: yes
+    tech: Give space below each one to write the answers.
+    instructions_as_text: Convert the following sentence types
+    chunks:
+      - content:
+          - questions:
+              - question: |
+                  1. Change the following declarative sentence into an interrogative sentence.<br>
+                  <b>The engine is running smoothly.</b>
+                either_or: yes
+                user_ans: []
+                ans:
+                - Is the engine running smoothly?
+              - question: |
+                  2. Change the following interrogative sentence into a declarative sentence.<br>
+                  <b>Is the blueprint ready for approval?</b>
+                either_or: yes
+                user_ans: []
+                ans:
+                - The blueprint is ready for approval.
+              - question: |
+                  3. Change the following interrogative sentence to an imperative sentence.<br>
+                  <b>Would you check the wiring before starting the motor?</b>
+                either_or: yes
+                user_ans: []
+                ans:
+                - Check the wiring before starting the motor.
+              - question: |
+                  4. Change the following exclamatory sentence into a declarative sentence.<br>
+                  <b>How amazing this machine is!</b>
+                either_or: yes
+                user_ans: []
+                ans:
+                - This machine is amazing.
+
+  - uniq_id: ptm3t1lp3
+    title: Listen
+    subtitle: Practice 3
+    type: audio_bytes
+    chunks:
+      - listen_now: yes
+        audio_url: em3/em3t1/EM3_T1_R3.mp3
+        instructions_as_text_and_voiceover: |
+          Listen to the following conversation which uses all four types of sentences. Different intonations can be used for different types of sentences. Observe the rise and fall of the intonations.
+        voiceover: |
+          <p><b>Tom:</b> <b>Hey!</b> How are you doing today?
+           <b>Sara:</b> I'm doing well.
+           <b>Tom:</b> You won't believe what happened <b>yesterday!</b>
+           <b>Sara:</b> What happened?
+           <b>Tom:</b> Our team won the <b>Smart India hackathon!</b>
+           <b>Sara:</b> <b>Really?</b> I can't believe that!
+           <b>Tom:</b> <b>It's true!</b> I still can't believe it myself.
+           <b>Sara:</b> You should all treat yourself to something nice.
+           <b>Tom:</b> You're right, we should. Maybe we will plan a <b>holiday somewhere</b> after the exams.
+           <b>Sara:</b> That sounds like a great <b>idea!</b></p>
+
+    persons:
+    - Tom
+    - Sara
+
+  - uniq_id: ptm3t1sp4
+    capture_audio: yes
+    title: Speak
+    subtitle: Practice 4
+    type: speaking-on-a-topic
+    tech: |
+      Give them a space to write before they speak. Allow 3 to 4 practices before final submission. Any grammatical errors will be highlighted and it will remain there in red for a few seconds. Then it will auto correct and the correct version will pop up.
+    instructions_as_text: |
+      Using all the four types of sentences makes a paragraph interesting. Now write an interesting paragraph using the four types of sentences on any one of the topics given below and speak out. Make sure your paragraph is not more than 8 lines.
+    chunks:
+
+    - instructions_as_text: |
+        Before starting, here is an example for you to read and listen to.
+      listen_now: yes
+      audio_url: em3/em3t1/EM3_T1_R4.mp3
+      voiceover: |
+        <p>As I woke up this morning, I looked outside and saw the sun shining brightly. What a beautiful day!  I decided to take a walk and enjoy the weather. As I went into the neighbourhood park, I heard a beautiful voice ''Can you please help me?'' It was a little girl asking me to push her on the swing.  Seeing this the other kids ran over to me, asking me to push them too. I happily obliged, pushing them higher and higher. It was a wonderful day to be outside and enjoying the company of others.</p>
+
+    - content:
+        - questions:
+            - question:
+              topics:
+              - Effective Time Management for Students
+              - My family
+              - College life
+              - Why is safety important in Workshops?
+              - Importance of Technology
+              claude_instruction:
+                - Evaluate if the user's response is relevant to the topic Effective Time Management for Students
+                - Evaluate if the user's response is relevant to the topic My family
+                - Evaluate if the user's response is relevant to the topic College life
+                - Evaluate if the user's response is relevant to the topic Why is safety important in Workshops?
+                - Evaluate if the user's response is relevant to the topic Importance of Technology
+              write_here: yes
+              speak_now: yes
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              no_of_sentences: 8
+              record_time_limit_in_mins: 1
+              user_selected_topic: ''
+              ans: []
+              user_ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []
+
+  closing: |
+    <p>
+      <b>You have successfully completed Topic 1.</b><br>
+      <b>All the best for Topic 2!</b></p>

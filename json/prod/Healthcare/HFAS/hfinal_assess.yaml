@@ -184,7 +184,7 @@ assess:
               questions:                
                 - question: |
                     <b>1.</b> 
-                  claude_instruction: Check if the user gives actual question (not statement) that show  interest and relate to the research lab in any sense. The question should broadly connect to the lab’s work—like its technology, research, tools, tests or innovations. They don’t need to be detailed—just about the lab setting in a broad sense.
+                  claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about pharmaceutical research, medicines, or lab activities. The questions don’t need to be very technical—anything loosely connected to drugs, safety, or research is acceptable.
                   ans: []
                   grammar_check: yes
                   user_ans: []
@@ -194,7 +194,7 @@ assess:
 
                 - question: |
                     <b>2.</b> 
-                  claude_instruction: Check if the user gives actual question (not statement) that show  interest and relate to the research lab in any sense. The question should broadly connect to the lab’s work—like its technology, research, tools, tests or innovations. They don’t need to be detailed—just about the lab setting in a broad sense.
+                  claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about pharmaceutical research, medicines, or lab activities. The questions don’t need to be very technical—anything loosely connected to drugs, safety, or research is acceptable.
                   ans: []
                   grammar_check: yes
                   user_ans: []
@@ -204,7 +204,7 @@ assess:
 
                 - question: |
                     <b>3.</b> 
-                  claude_instruction: Check if the user gives actual question (not statement) that show  interest and relate to the research lab in any sense. The question should broadly connect to the lab’s work—like its technology, research, tools, tests or innovations. They don’t need to be detailed—just about the lab setting in a broad sense.
+                  claude_instruction: Check if the user gives three real questions (not statements) that show some curiosity about pharmaceutical research, medicines, or lab activities. The questions don’t need to be very technical—anything loosely connected to drugs, safety, or research is acceptable.
                   ans: []
                   grammar_check: yes
                   user_ans: []

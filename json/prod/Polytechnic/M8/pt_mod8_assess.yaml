@@ -1,0 +1,128 @@
+mod: Module 8
+uniq_id: ptm8
+assess:
+  title: Assessment8
+  uniq_id: ptm8as
+  pass_weightage: 40
+  sections:
+    - title: Read and write
+      uniq_id: ptm8asrw1
+      score: 0
+      tech: "Tech - Grammar check"
+      type: listen_ans_q_na
+      capture_q_a: yes
+      score_weightage: 60
+      score_obtained: ''
+      instructions_as_text: Read the situation and write one or two sentences expressing the emotion in it by answering the questions
+      chunks:        
+        - content:
+            - questions:
+                - question: |
+                    1. Vastav was overjoyed to meet his favorite author unexpectedly at a bookstore. How did he express his admiration?
+                  claude_instruction: Vastav was overjoyed to meet his favorite author unexpectedly at a bookstore. How did he express his admiration? Check whether the users response shows genuine excitement in a respectful way. Referring to the author’s books, sharing personal inspiration, or asking meaningful questions reflects sincere admiration.
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: ""
+                  no_of_sentences: 1
+                  grammar_checked_ans: []
+
+                - question: |
+                    2. Anusha was enrolling in a polytechnic course and was asked to choose her preferred department. How did she make her decision?
+                  claude_instruction: Anusha was enrolling in a polytechnic course and was asked to choose her preferred department. How did she make her decision? Check if the users explanation or decision comes across as thoughtful. Linking their choice to personal interest, strengths, or career goals indicates clear and confident decision-making.
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: ""
+                  no_of_sentences: 1
+                  grammar_checked_ans: []
+
+
+                - question: |
+                    3. Your student team was assigned a robotics project with a tight deadline, making it hard to complete on time. How will you express your concerns to your teacher?
+                  claude_instruction: Your student team was assigned a robotics project with a tight deadline, making it hard to complete on time. How will you express your concerns to your teacher? Check whether the users concerns are shared politely. Pointing out difficulties, suggesting alternatives, or asking for guidance shows responsible communication.
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: ""
+                  no_of_sentences: 1
+                  grammar_checked_ans: []
+
+
+                - question: |
+                    4. Anitha, a diploma student in civil engineering, was asked to share her ideas on creating eco-friendly designs for a community park. How did she present her suggestions?
+                  claude_instruction: Anitha, a diploma student in civil engineering, was asked to share her ideas on creating eco-friendly designs for a community park. How did she present her suggestions? Check if the users ideas are expressed clearly and creatively. Using examples, focusing on sustainability, or proposing practical solutions reflects confident and thoughtful presentation.
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: ""
+                  no_of_sentences: 1
+                  grammar_checked_ans: []
+
+
+
+    - title: Listen and Speak
+      uniq_id: ptm8asls1
+      tech: "Tech - Grammar check"
+      score: 0
+      type: speaking-on-a-topic
+      capture_q_a: yes
+      capture_audio: yes
+      score_weightage: 40
+      chunks:       
+        - instructions_as_text: |
+            Listen to the audio where Rashmi expresses her admiration for his role model and mentor. 
+          listen_now: yes
+          audio_url: em8/EM8_AR1.mp3
+          voiceover: |
+            I just wanted to take a moment to express my deepest admiration for you. Your talent, hard work, and dedication have been a true inspiration to me and so many others.
+
+            I have followed your journey for years now, and I am constantly amazed by the incredible impact you have had on the field of technology and the world at large. Your vision, determination, and unwavering commitment to excellence have set a high standard for all of us to strive towards.
+
+            As a young person aspiring for a career in technology, I am grateful for your example and the impact you have had on the industry. You are a true role model, and I hope to one day emulate your success and dedication to making the world a better place through technology.
+
+            I feel incredibly fortunate to have the opportunity to witness your brilliance and to learn from your example. Please know that you have my deepest respect and admiration, and I look forward to continuing to follow your journey.
+
+            Thank you for being such an incredible role model.
+
+        - instructions_as_text: |
+
+              Now, imagine you are speaking to your own role model. Write and speak a similar message of admiration and respect. You can use the words below to help frame your speech. Aim to speak for about 60 seconds or in 10-12 sentences.
+                   
+          content:
+            - questions:
+                - question: 
+                  speak_now: yes
+                  write_here: yes
+                  grammar_check: yes
+                  words:
+                  - Inspiring 
+                  - Grateful 
+                  - Motivating 
+                  - Talented 
+                  - Admire 
+                  - Respect 
+                  - Happy 
+                  - Excited 
+                  - Hopeful 
+                  - Surprised 
+                  - Positive 
+                  - Brilliant 
+                  - Remarkable 
+                  - Dedicated 
+                  - Creative
+                  claude_instruction: Evaluate the user’s response based on whether it stays focused on the topic of admiration for their role model. Check if the entire paragraph is dedicated to the role model and their influence. Ensure that the tone is sincere and respectful, expressing genuine admiration, and that the speech is coherent and follows a clear structure, with a logical flow of ideas from the introduction to the conclusion.
+                  ans: []
+                  user_ans: []
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  is_correct: ''
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  no_of_sentences: 10
+                  record_time_limit_in_mins: 1
+

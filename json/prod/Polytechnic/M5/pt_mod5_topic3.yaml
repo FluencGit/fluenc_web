@@ -1,0 +1,436 @@
+mod: Module 5
+uniq_id: ptm5
+topics:
+  - name: Topic 3
+    title: Modals and Modifying words
+    uniq_id: ptm5t3
+    order: 3    
+    video:
+      uniq_id: ptm5t3in
+      url: m5/m5t3/M5T3.mp4
+      voiceover: |
+        Shall we talk about modal verbs?
+        Did you know that the word 'can' is a modal verb?
+
+        But what are these modals?
+
+        Modal verbs are one of the most important sections of English grammar. When a speaker is speaking about possibility and probability, or making requests, making offers or asking for permissions they use modal verbs.
+
+        The modal verbs are actually different from the normal verbs, that is because modal verbs are not used separately. They do not reflect a certain action or state and are always used along with other action words. They also do not have tenses like Action verbs. They are the Emoticons of language.
+
+        Modal verbs are not main verbs but are helping verbs that indicate various levels of concepts like certainty, possibility, duty.
+        Modal verbs have only one form. They do not change for person or tense.
+        Modal verbs cannot be used alone, without a main verb in a sentence, except in short answers:
+        For example-
+        • "Can you see him?"
+        • " Yes, I can."
+        • "Should I call him?"
+        • "No, you shouldn't.
+
+    sections:
+      - title: Read
+        uniq_id: ptm5t3r1
+
+        type: text-reading
+
+        chunks:
+          - instructions_as_text: |
+              Modals - The Emoticons of language
+              Let us look at them in detail
+              Use of Can, Could, May and Might
+            content:
+              - cards:
+                  - expression:
+                      image_url: pt5/m5t3/ability_and_capabilty.jpeg
+                      text: Ability or capacity
+                      modal: Can
+                    ex: |
+                      <ul><li>We <b>can</b> solve the problem together.</li>
+                          <li>You <b>can</b> finish the project on time.</li></ul>
+
+                  - expression:
+                      image_url: pt5/m5t3/Possibility.jpeg
+                      text: |
+                        Possibility of an action or event.( May is usually used to refer to a less likely possibility than Can)
+                      modal: Can, May
+                    ex: |
+                      <ul><li>We<b>Can</b> meet at the library if there’s time.</li>
+                          <li>We <b>may</b> go to the beach tomorrow.</li></ul>
+
+                  - expression:
+                      image_url: pt5/m5t3/a_wish.jpeg
+                      text: A wish
+                      modal: May
+                    ex: |
+                      <ul><li><b>May</b> you live happily.</li>
+                          <li><b>May</b> your product launch be successful.</li></ul>
+
+                  - expression:
+                      image_url: pt5/m5t3/could.jpeg
+                      text: Past equivalents of Can and May
+                      modal: Could, Might
+                    ex: |
+                      <ul><li>He <b>could</b> have forgotten his keys at home.</li>
+                          <li>She <b>might</b> have missed the train if she hadn’t left early.</li></ul>
+
+                  - expression:
+                      text: Less positive versions of Can and May
+                      modal: Could, Might
+                    ex: |
+                      <ul><li>It <b>might</b> rain tonight.</li>
+                          <li>I <b>could</b> attend the seminar on Automation.</li></ul>
+
+                  - expression:
+                      image_url: pt5/m5t3/permission.jpeg
+                      text: Permission, to make a request
+                      modal: Could
+                    ex: |
+                      <ul><li><b>Could</b> you pass me the water jug?</li>
+                          <li><b>Could</b> you help me with this task?</li></ul>
+
+      - title: Read
+        uniq_id: ptm5t3r2
+
+        type: text-reading
+
+        chunks:
+          - instructions_as_text: |
+              Use of Shall, Will, Would, Should, Ought to and Must
+            content:
+              - cards:
+                  - expression:
+                      image_url: pt5/m5t3/The_simple_future.jpeg
+                      text: The simple future
+                      modal: Will, Shall
+                    ex: |
+                      <ul><li>When <b>shall</b> we see you again?</li>
+                          <li>We <b>will</b> have to launch the product tomorrow.</li></ul>
+
+                  - expression:
+                      image_url: pt5/m5t3/Questions_in_the_first_person.jpeg
+                      text: Questions in the first-person
+                      modal: Shall
+                    ex: |
+                      <ul><li><b>Shall</b> I bring some snacks for the trip?</li>
+                          <li><b>Shall</b> we go for a walk after dinner?</li></ul>
+
+                  - expression:
+                      image_url: pt5/m5t3/Making_suggestions.jpeg
+                      text: |
+                        Making suggestions,
+                        Making an offer
+                        Asking for advice
+                      modal: Shall
+                    ex: |
+                      <ul><li><b>Shall</b> Shall we work on the project after class?</li>
+                          <li>We <b>shall</b> begin the assembly at 9 AM tomorrow</li></ul>
+
+                  - expression:
+                      image_url: pt5/m5t3/Willingness_promise.jpeg
+                      text: Willingness, promise, determination, threat, and refusal
+                      modal: Will
+                    ex: |
+                      <ul><li>I <b>will</b> pay for the snacks tomorrow.</li>
+                          <li>I <b>will</b> help you with your project.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Past_equivalents_of_Shall_and_Will.png
+                      text: Past equivalents of Shall and Will
+                      modal: Would, Should
+                    ex: |
+                      <ul><li>You <b>should</b> finish on time.</li>
+                          <li>She said she <b>would</b> help me with my work.</li></ul>
+                  - expression:
+                      image_url: pt5/m5t3/Advice.jpeg
+                      text: Advice, Make recommendations, Duty
+                      modal: Should, Ought to
+                    ex: |
+                      <ul><li>I feel you <b>should</b> think again.</li>
+                          <li>You <b>ought to</b> finish your project work before the deadline.</li></ul>
+
+                  - expression:
+                      image_url: m5/m5t3/Obligation.jpg
+                      text: Obligation, Necessity
+                      modal: Ought to, Need to
+                    ex: |
+                      <ul><li>The team <b>ought to</b> apologize for being late.</li>
+                          <li>We <b>need to</b> finalize the report by Friday.</li></ul>
+
+                  - expression:
+                      image_url: pt5/m5t3/Urgency_or_importance_in_a_situation.jpeg
+                      text: |
+                        Urgency or importance in a situation,
+                        Strong obligation or necessity
+                      modal: Must
+                    ex: |
+                      <ul><li>You <b>must</b> wear a helmet when riding a bike.</li>
+                          <li>He <b>must</b> study harder to pass the exam.</li></ul>
+
+      - title: Write
+        subtitle: Practice 1
+        tech: "Tech instructions - Grammar check"
+        uniq_id: ptm5t3p1
+        type: form_sentence_using_modal
+        capture_q_a: yes
+        chunks:
+          - instructions_as_text: Form sentences using these Modals.
+            content:
+              - questions:
+
+                  - question: Can
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: May
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: Might
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: Shall
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: Will
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: Should
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+                  - question: Must
+                    ans: []
+                    user_ans: []
+                    is_correct: ''
+                    grammar_corrected_ans: []
+                    grammar_check: yes
+
+      - title: Listen
+        instructions_as_text: Modifying words
+        uniq_id: ptm5t3r3
+        type: audio_bytes
+        chunks:
+          - voiceover: |
+              <ul><li>Adverbs are really important in communication because they give more details about actions or states.</i></li>
+                  <li>For example, without an adverb: <b>"She walked to the store."</b>
+                      This just tells us that she walked, but it doesn’t tell us how fast, how long, or how she felt.</i></b></li>
+                  <li>Now, with adverbs: <b>"She briskly walked to the store in just ten minutes, feeling energized."</b>
+                      Here, the adverbs “briskly” tell us how she walked, “just” tells us the time, and “energized” tells us how she felt. They make the sentence clearer and more detailed.</li></ul>
+
+            audio_url: em5/em5t3/PTM5T3R2.mp3
+            listen_now: yes
+
+      - title: Read
+        uniq_id: ptm5t3r4
+        type: text-reading
+        chunks:
+
+          - instructions_as_text: Let us understand them better
+            content: |
+              <p><b><u>Modifying words</u></b><br>
+              Adverbs are a type of word that gives more information about a verb, an adjective, or another adverb. They often end in <b>-ly.</b></p>
+              <p>Here are some examples.
+               <ul>
+                <li><i>Please move it carefully.</i></li>
+                <li><i>Sheela swims well.</i></li>
+                <li><i>Rehan runs fast.</i></li>
+                <li><i>I haven't met her recently.</i></li></ul></p>
+
+          - content: 
+              - |
+                <p><b><u>Adverbs: meanings and functions</u></b></p>
+                <p>Adverbs are really important because they show us when, how, where, how much, and how often something happens. They give more details about actions, like when something happened, how it happened, or how often it happens.</p>
+
+              - table:
+                  -
+                    - Time
+                    - Next semester, they will start the new project.
+                  -
+                    - Manner
+                    - She completed the task carefully to ensure accuracy.
+                  -
+                    - Place
+                    - The workshop is downstairs.
+                  -
+                    - Degree
+                    - The machine works efficiently even under heavy load.
+                  -
+                    - Frequency
+                    - We check the system daily to prevent issues.
+
+
+      - title: Write
+        subtitle: Practice 2
+        uniq_id: ptm5t3wp2
+        tech: "Tech instructions – Users will drag and drop the words into the blanks. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+
+        type: q_ans_drop_down
+        capture_q_a: yes
+
+        score: 0
+
+        chunks:
+        - instructions_as_text: Choose an appropriate adverb from the list below. 
+            
+          content:
+            - questions:
+
+                - question: 1. She $select$ solved the complex problem.
+                  options:
+                    - quickly 
+                    - smoothly 
+                    - easily 
+                    - carefully 
+                    - often
+                  ans:
+                    - She easily solved the complex problem.
+                  bold_ans:
+                    - She <span style="background:lightgreen;">easily</span> solved the complex problem.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: 2. The car $select$ drove down the highway.
+                  options:
+                    - quickly 
+                    - smoothly 
+                    - easily 
+                    - carefully 
+                    - often
+                  ans:
+                    - The car smoothly drove down the highway.
+                  bold_ans:
+                    - The car <span style="background:lightgreen;">smoothly</span> drove down the highway.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: 3. He $select$ practices playing the guitar.
+                  options:
+                    - quickly 
+                    - smoothly 
+                    - easily 
+                    - carefully 
+                    - often
+                  ans:
+                    - He often practices playing the guitar.
+                  bold_ans:
+                    - He <span style="background:lightgreen;">often</span> practices playing the guitar.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: 4. They finished the project $select$. 
+                  options:
+                    - quickly 
+                    - smoothly 
+                    - easily 
+                    - carefully 
+                    - often
+                  ans:
+                    - They finished the project quickly.
+                  bold_ans:
+                    - They finished the project <span style="background:lightgreen;">quickly</span>.
+                  user_ans: []
+                  is_correct: ''
+
+                - question: 5. She worked $select$ on her presentation.
+                  options:
+                    - quickly 
+                    - smoothly 
+                    - easily 
+                    - carefully 
+                    - often
+                  ans:
+                     - She worked carefully on her presentation.
+                  bold_ans:
+                     - She worked <span style="background:lightgreen;">carefully</span> on her presentation.
+                  user_ans: []
+                  is_correct: ''
+
+      - uniq_id: ptm5t3lp3
+        title: Listen
+        subtitle: Practice 3
+        tech: "Tech instructions - Grammar check"
+        type: audio_bytes
+
+        chunks:
+          - audio_url: em5/em5t3/EM5_T3_R3.mp3
+            instructions_as_text: |
+              Can you do anything creative? 
+              For example, can you sing, dance, play a musical instrument, paint, draw, or write poetry?
+              You might become famous tomorrow.
+              Listen to this audio byte about how I became famous and then you can speak about how you are going to develop your skills to become famous like me.
+            listen_now: yes
+
+            voiceover: |
+              Hi, I am Michael and I have a keen interest in robotics. I <b>can</b> solve problems with ease and I <b>used to</b> dream of making a difference in the world through my technical skills. My mother has said that I <b>would</b> play with gadgets even as a kid. Once, I enrolled in an international robotics competition and had a strong urge that I <b>must</b> win the competition. I know that i <b>have to</b> use my creativity and technical knowledge to build a cutting-edge robot for the competition . I <b>should</b> carefully test and refine my robot, making sure it was optimised for performance. During the competition, my robot performed exceptionally well, showcasing its capabilities. My robot completed the tasks with precision and efficiency, impressing the judges and the audience alike. My hard work  paid off and I won the competition. It gained me widespread recognition in the engineering community. I <b>ought to</b> express my gratitude to my parents and teachers who always supported me.
+
+      - uniq_id: ptm5t3sp4
+        title: Speak
+        subtitle: Practice 4
+        tech: "Tech instructions - Grammar check"
+
+        type: form_story_using_words
+        chunks:
+        - instructions_as_text: |
+            Use the modals given below to talk about your abilities and strengths. You can write about them in 10–12 sentences for your reference, and then speak.
+
+          content:
+   
+            - questions:
+                - question: 
+                  words:
+                    - Can
+                    - Could
+                    - May
+                    - Might
+                    - Shall
+                    - Will
+                    - Would
+                    - Should
+                    - Ought to
+                    - Must
+                  claude_instruction: Check whether the user's response is relevant to the topic of their abilities and strengths. Specifically, evaluate if they describe their personal skills, qualities, or talents that reflect what they are good at or capable of doing. The response should clearly highlight the user’s strengths through specific examples or explanations.
+                  ans: []
+                  user_ans: []
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  is_correct: '' 
+                  write_here: yes
+                  speak_now: yes
+                  grammar_check: yes
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  no_of_sentences: 10
+                  record_time_limit_in_mins: 1
+          
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 3.<br>
+           All the best for Pronunciation and Vocabulary!</b></p>
+
+
+

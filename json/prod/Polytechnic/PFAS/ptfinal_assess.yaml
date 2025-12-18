@@ -1,0 +1,549 @@
+
+title: Final Assessment  
+uniq_id: ptfas
+no_of_retries: 3
+no_times_recorded: 0
+tech: Tech – correct answers  in green. The users should read the wrong version first and understand errors. Then they can access the exercise. 
+image_url: fas_Final_assessment_image_1.jpg     
+assess:
+  pass_weightage: 40
+  image_url: fas_Final_assessment_image_1.jpg     
+  uniq_id: ptfas
+  sections:   
+    - title: Read and Write
+      subtitle: Section 1
+      order: 1
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: ptfasrw1
+      score_weightage: 10
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. The passage has some errors. Choose the correct answers from the options given to correct them.
+          content:
+            - question_passage: |
+                 As polytechnic students, we was always excited about our upcoming projects and assignments. Last semester, we have learn many important concepts in our classes, and they will help us in our future careers. I remember the first time I will attend a workshop on motor mechanics, and I feel so nervous. It was an incredible experience, and I discover so much during that event.
+
+                 This semester, we will be going to work on a challenging project that requires a lot of research and analysis. We had been designing a new tool that will help improve the efficiency of vehicle servicing.
+
+                 I hope that we was able to successfully completed this project, and it will be a great addition to our portfolios.
+
+              questions:
+                - question: |
+                     As polytechnic students, we $select$ always excited about our upcoming projects and assignments. Last semester, we $select$ many important concepts in our classes, and they will help us in our future careers. I remember the first time I $select$ a workshop on motor mechanics, and I $select$ so nervous. It was an incredible experience, and I $select$ so much during that event. <br> This semester, we $select$ to work on a challenging project that requires a lot of research and analysis. We $select$ a new tool that will help  improve the efficiency of vehicle servicing. <br> I hope that $select$ to successfully $select$ this project, and it will be a great addition to our portfolios.
+                  tech: corrected version
+                  ans: 
+                  -  As polytechnic students, we are always excited about our upcoming projects and assignments. Last semester, we learnt many important concepts in our classes, and they will help us in our future careers. I remember the first time I attended a workshop on motor mechanics, and I felt so nervous. It was an incredible experience, and I discovered so much during that event. <br> This semester, we "are going" to work on a challenging project that requires a lot of research and analysis. We "have been designing" a new tool that will help  improve the efficiency of vehicle servicing. <br> I hope that "we will be able" to successfully complete this project, and it will be a great addition to our portfolios. 
+                  bold_ans: |
+                     As polytechnic students, we <span style="background:lightgreen;">are</span> always excited about our upcoming projects and assignments. Last semester, we <span style="background:lightgreen;">learnt</span> many important concepts in our classes, and they will help us in our future careers. I remember the first time I <span style="background:lightgreen;">attended</span> a workshop on motor mechanics, and I <span style="background:lightgreen;">felt</span> so nervous. It was an incredible experience, and I <span style="background:lightgreen;">discovered</span> so much during that event. <br> This semester, we <span style="background:lightgreen;">are going</span> to work on a challenging project that requires a lot of research and analysis. We <span style="background:lightgreen;">have been designing</span> a new tool that will help improve the efficiency of vehicle servicing. <br> I hope that <span style="background:lightgreen;">we will be able</span> to successfully <span style="background:lightgreen;">complete</span> this project, and it will be a great addition to our portfolios.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - are
+                  - discovered                  
+                  - learnt
+                  - are going
+                  - attended
+                  - felt
+                  - have been designing
+                  - we will be able
+                  - complete
+                  correct_options:
+                  - are
+                  - learnt
+                  - attended
+                  - felt
+                  - discovered
+                  - are going
+                  - have been designing
+                  - we will be able
+                  - complete
+
+    - title: Read and Write      
+      type: q_ans_drop_down
+      uniq_id: ptfasrw2
+      score_weightage: 5
+      score_obtained: ''
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: 2. Complete the following sentences by choosing the correct word from the choices given.
+          content:
+            - questions:
+                - question: 1. She needs to decide $select$ to invite to the seminar.               
+                  ans:
+                  - She needs to decide whom to invite to the seminar.
+                  bold_ans:
+                  - She needs to decide <span style="background:lightgreen;">whom</span> to invite to the seminar.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - who
+                  - whom
+                  - whose 
+                               
+                - question: 2. The report is due $select$ Friday afternoon.              
+                  ans:
+                  - The report is due on Friday afternoon.
+                  bold_ans:
+                  - The report is due <span style="background:lightgreen;">on</span> Friday afternoon.  
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - by
+                  - "on"
+                  - at  
+
+                - question: 3. Ritwick is one of those employees who $select$ their work seriously.                 
+                  ans:
+                  - Ritwick is one of those employees who takes their work seriously.
+                  bold_ans:
+                  - Ritwick is one of those employees who <span style="background:lightgreen;">takes</span> their work seriously.   
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - takes
+                  - take
+                  - taken
+                
+                - question: 4. We couldn’t believe that the results were so $select$ .             
+                  ans:
+                  - We couldn’t believe that the results were so accurate .
+                  bold_ans:
+                  - We couldn’t believe that the results were so <span style="background:lightgreen;">accurate</span> .
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - accurate
+                  - accurately
+                  - accuracy
+
+                - question: 5. The team $select$ preparing for the final presentation yesterday.               
+                  ans:
+                  - The team was preparing for the final presentation yesterday.
+                  bold_ans:
+                  - The team <span style="background:lightgreen;">was</span> preparing for the final presentation yesterday.
+                  user_ans: []
+                  is_correct: ''                    
+                  options:
+                  - was
+                  - are
+                  - were
+
+    - title: Read and Write      
+      type: q_ans_drop_down
+      uniq_id: ptfasrw3
+      score_weightage: 10
+      score_obtained: ''
+      score: 0
+      compare_sentence: yes
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: 3. Select the correct prepositions and conjunctions from the drop down list.
+          content:
+          - questions:
+              - question: |
+                   $select$ the project submission was scheduled $select$ yesterday, it took longer than expected to complete. $select$, we managed $select$ finish the final details and successfully presented it to our instructor. We are almost done, but we need another hour to prepare the documentation. We appreciate everyone's support $select$ we work through the final touches. $select$ the delay, we finalized and presented it successfully. Nevertheless, the documentation needs one more hour. $select$ it was delayed, we worked quickly, $select$ needed more time. $select$ of the delays, we finished the tasks $select$ still needed more time for the final touches.
+                ans: 
+                - Although the project submission was scheduled for yesterday, it took longer than expected to complete. However, we managed to finish the final details and successfully presented it to our instructor. We are almost done, but we need another hour to prepare the documentation. We appreciate everyone's support while we work through the final touches. Despite the delay, we finalized and presented it successfully. Nevertheless, the documentation needs one more hour. Since it was delayed, we worked quickly, yet needed more time. Because of the delays, we finished the tasks but still needed more time for the final touches.
+                bold_ans: 
+                - <span style="background:lightgreen;">Although</span> the project submission was scheduled <span style="background:lightgreen;">for</span> yesterday, it took longer than expected to complete. <span style="background:lightgreen;">However</span>, we managed <span style="background:lightgreen;">to</span> finish the final details and successfully presented it to our instructor. We are almost done, but we need another hour to prepare the documentation. We appreciate everyone's support <span style="background:lightgreen;">while</span> we work through the final touches. <span style="background:lightgreen;">Despite</span> the delay, we finalized and presented it successfully. Nevertheless, the documentation needs one more hour. <span style="background:lightgreen;">Since</span> it was delayed, we worked quickly, <span style="background:lightgreen;">yet</span> needed more time. <span style="background:lightgreen;">Because</span> of the delays, we finished the tasks <span style="background:lightgreen;">but</span> still needed more time for the final touches.
+                user_ans: []
+                is_correct: ''                    
+                options:
+                - However
+                - Although
+                - while
+                - to 
+                - for
+                - but
+                - Because
+                - Since 
+                - Despite
+                - yet
+                correct_options:
+                - Although
+                - for
+                - However
+                - to
+                - while
+                - Despite
+                - Since
+                - yet
+                - Because
+                - but
+
+    - title: Read and Write      
+      type: write_qus
+      uniq_id: ptfasrw4
+      score_weightage: 3
+      score_obtained: ''
+      capture_q_a: yes
+      instructions_as_text: 4. Imagine that you have an opportunity to visit a professional development center. What are the top three questions you would ask during the tour?
+      chunks:        
+        - content:
+            - image_url: None/Professional_development_center.png 
+              questions:                
+                - question: |
+                    <b>1.</b> 
+                  claude_instruction: Check if the user gives real question (not statement) that show interest in the Professional Development Center or related topics. The question should be at least loosely connected to the center—like its training programs, resources, career support, technology, or research. As long as all three are actual questions and linked to the Professional Development Center in some way, they’re acceptable.
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: "" 
+                  no_of_sentences: 1                 
+                  grammar_checked_ans: []
+
+                - question: |
+                    <b>2.</b> 
+                  claude_instruction: Check if the user gives real question (not statement) that show interest in the Professional Development Center or related topics. The question should be at least loosely connected to the center—like its training programs, resources, career support, technology, or research. As long as all three are actual questions and linked to the Professional Development Center in some way, they’re acceptable.
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: "" 
+                  no_of_sentences: 1                 
+                  grammar_checked_ans: []
+
+                - question: |
+                    <b>3.</b> 
+                  claude_instruction: Check if the user gives real question (not statement) that show interest in the Professional Development Center or related topics. The question should be at least loosely connected to the center—like its training programs, resources, career support, technology, or research. As long as all three are actual questions and linked to the Professional Development Center in some way, they’re acceptable.
+                  ans: []
+                  grammar_check: yes
+                  user_ans: []
+                  is_correct: "" 
+                  no_of_sentences: 1                 
+                  grammar_checked_ans: []
+
+       
+    - title: Vocabulary
+      subtitle: Section 2
+      type: q_ans_drop_down
+      capture_q_a: yes
+      uniq_id: ptfasrw5
+      score_weightage: 5
+      score_obtained: ''
+      chunks:
+        - instructions_as_text: 1. Select the best answer and test your word power.
+          content:
+            - questions:
+                - question: 1. The student will $select$ the design to meet the project's requirements.
+                  ans:
+                  - The student will adapt the design to meet the project's requirements.
+                  bold_ans:
+                  - The student will <span style="background:lightgreen;">adapt</span> the design to meet the project's requirements.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - adapt
+                    - adept
+                    - adopt
+                    - access
+
+                - question: 2. The professor will $select$ the new research assistant to the team.
+                  ans:
+                  - The professor will accept the new research assistant to the team.
+                  bold_ans:
+                  - The professor will <span style="background:lightgreen;">accept</span> the new research assistant to the team. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - accept
+                    - except
+                    - affect
+                    - effect
+
+                - question: 3. The heavy online traffic resulted in $select$ damage to the database.
+                  ans:
+                  - The heavy online traffic resulted in extensive damage to the database.
+                  bold_ans:
+                  - The heavy online traffic resulted in <span style="background:lightgreen;">extensive</span> damage to the database.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - extend
+                    - progressive
+                    - extensive
+                    - extension
+
+                - question: 4. The group leader will $select$ the new team members to their roles.
+                  ans:
+                  - The group leader will assign the new team members to their roles.
+                  bold_ans:
+                  - The group leader will <span style="background:lightgreen;">assign</span> the new team members to their roles.  
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - assign
+                    - align
+                    - allocate
+                    - appoint
+
+                - question: 5. The committee decided to $select$ the task of organizing the event to the student council.
+                  ans:
+                  - The committee decided to entrust the task of organizing the event to the student council.
+                  bold_ans:
+                  - The committee decided to <span style="background:lightgreen;">entrust</span> the task of organizing the event to the student council. 
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                    - charge
+                    - entrust
+                    - invest
+                    - confer
+
+    - title: Vocabulary
+      subtitle: 2. Engineering Concepts - A Day in the Lab
+      type: q_ans_drop_down
+      uniq_id: efasrw6
+      score_weightage: 10
+      score_obtained: ''
+      tech: Tech - correct words are numbered here and in the blanks for reference. Don't keep numbers in the blanks          
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: Read the passage below and choose the most appropriate terms from the list to complete the sentences.                   
+          content:
+            - image_url: None/Lab_-_computer.jpg 
+              questions:
+                - question: |
+                     In the classroom, students are $select$ to $select$ on projects, fostering a sense of $select$. They are expected to demonstrate their $select$ through $select$ and $select$. The curriculum $select$ the importance of $select$ thinking and $select$ competencies, preparing students for $select$ challenges. Assignments are designed to $select$ students' ability to $select$ theoretical knowledge in $select$ situations. Regular $select$ from instructors help students $select$ their skills and achieve academic success.
+                  ans:
+                  - In the classroom, students are encouraged to collaborate on projects, fostering a sense of community. They are expected to demonstrate their comprehension through presentations and discussions. The curriculum accentuates the importance of analytical thinking and problem-solving competencies, preparing students for pragmatic challenges. Assignments are designed to evaluate students' ability to apply theoretical knowledge in empirical situations. Regular critiques from instructors help students refine their skills and achieve academic success.
+                  bold_ans: |
+                     In the classroom, students are <span style="background:lightgreen;">encouraged</span> to <span style="background:lightgreen;">collaborate</span> on projects, fostering a sense of <span style="background:lightgreen;">community</span>. They are expected to demonstrate their <span style="background:lightgreen;">comprehension</span> through <span style="background:lightgreen;">presentations</span> and <span style="background:lightgreen;">discussions</span>. The curriculum <span style="background:lightgreen;">accentuates</span> the importance of <span style="background:lightgreen;">analytical</span> thinking and <span style="background:lightgreen;">problem-solving</span> competencies, preparing students for <span style="background:lightgreen;">pragmatic</span> challenges. Assignments are designed to <span style="background:lightgreen;">evaluate</span> students' ability to <span style="background:lightgreen;">apply</span> theoretical knowledge in <span style="background:lightgreen;">empirical</span> situations. Regular <span style="background:lightgreen;">critiques</span> from instructors help students <span style="background:lightgreen;">refine</span> their skills and achieve academic success.
+                  user_ans: []
+                  is_correct: ''
+                  options:
+                  - pragmatic 
+                  - encouraged 
+                  - comprehension 
+                  - analytical 
+                  - critiques 
+                  - presentations 
+                  - apply 
+                  - refine 
+                  - empirical 
+                  - evaluate 
+                  - accentuates 
+                  - collaborate 
+                  - problem-solving 
+                  - community 
+                  - discussions
+                  correct_options:
+                  - encouraged
+                  - collaborate
+                  - community 
+                  - comprehension 
+                  - presentations
+                  - discussions
+                  - accentuates 
+                  - analytical
+                  - problem-solving
+                  - pragmatic
+                  - evaluate
+                  - apply
+                  - empirical
+                  - critiques
+                  - refine
+
+    - title: Listen and Speak  
+      subtitle: Section 3
+      type: speaking-on-a-topic
+      uniq_id: ptfasls1
+      score_weightage: 12
+      score_obtained: ''
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: 1. Listen carefully to the audio or story. After that, you will speak to show how well you understood it. Make sure to use the words from the box below in your response.
+          listen_now: yes
+          audio_url: None/PEFAR1.mp3
+          voiceover: |
+            Around the college campus!
+            <br>On a bright morning, Arjun, a new student, decided to get familiar with the college campus. He was eager to explore the surroundings and find his way to the main building. His senior, Priya, had kindly offered to show him around. However she was busy and gave directions instead.            
+            <br>Start at the college entrance near the main gate.
+            <br>Walk straight for about three minutes until you see the library building on your left.
+            <br>Take a right turn just after the library and continue walking towards the student center.
+            <br>As you walk, you'll pass the canteen on your right-hand side. Keep walking straight.
+            <br>After the canteen, take the first left onto the path beside the auditorium.
+            <br>Walk down this path until you see a large fountain in the middle of the courtyard.
+            <br>Once you reach the fountain, turn left and continue walking until you see the big clock tower straight ahead.
+            <br>The administration building will be just next to the clock tower on your left.
+            <br>Take a right after the clock tower, and within a few minutes, you’ll arrive at the main building.
+            <br>Congratulations, you’ve made it to the heart of the campus!
+            <br>Now imagine that you are <b>Arjun</b> and you meet <b>Priya</b> again the next day. Share your experience in going around the college with her in 10-12 sentences. You have 60 seconds to do it. You can write before you speak.        
+
+          content:
+            - questions:
+                - question:              
+                  claude_instruction: On a bright morning, Arjun, a new student, decided to get familiar with the college campus. He was eager to explore the surroundings and find his way to the main building. His senior, Priya, had kindly offered to show him around. However she was busy and gave directions instead.Start at the college entrance near the main gate.Walk straight for about three minutes until you see the library building on your left.Take a right turn just after the library and continue walking towards the student center.As you walk, you'll pass the canteen on your right-hand side. Keep walking straight.After the canteen, take the first left onto the path beside the auditorium.Walk down this path until you see a large fountain in the middle of the courtyard.Once you reach the fountain, turn left and continue walking until you see the big clock tower straight ahead.The administration building will be just next to the clock tower on your left.Take a right after the clock tower, and within a few minutes, you’ll arrive at the main building.Congratulations, you’ve made it to the heart of the campus!.Now imagine that you are Arjun and you meet Priya again the next day. Share your experience in going around the college with her in 10-12 sentences. You have 60 seconds to do it. You can write before you speak.Evaluate if the user’s response shows a general understanding of the directions given by Priya. The user doesn’t need to recall every detail perfectly, but they should mention several key parts of the route—like starting at the main gate, passing the library, turning near the student center or canteen, walking by the auditorium, noticing the fountain, reaching the clock tower, and finally arriving at the main building. It’s okay if the exact order or wording isn’t perfect, as long as the main idea and flow of the journey make sense. The story should sound natural, like someone casually sharing their experience with a friend. Focus more on whether the response stays connected to the directions and makes sense overall, rather than being exact or word-for-word.
+                  write_here: yes
+                  speak_now: yes
+                  grammar_check: yes
+                  ans: []
+                  user_ans: []
+                  user_audio_final_url: ''
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  is_correct: ''                
+                  grammar_checked_ans : []                
+                  record_time_limit_in_mins: 1
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  no_of_words: 5
+                  multi_word_phrases: true
+                  no_of_sentences: 7
+                  words:                  
+                  - Arjun 
+                  - main building
+                  - clock tower
+                  - college entrance
+                  - library 
+                  - student center 
+                  - canteen 
+                  - auditorium 
+                  - courtyard 
+                  - fountain
+                    
+    - title: Listen and Speak      
+      type: speaking-on-a-topic
+      uniq_id: ptfasls1
+      score_weightage: 15
+      score_obtained: ''
+      capture_q_a: yes
+      instructions_as_text: |
+        <b>2. Imagine you get to meet your role model in person. You have exactly 60 seconds to speak to them. In your short speech, express how much you admire them, how happy you are to meet them, and your hope to be like them one day. You should speak in 10–12 sentences and use at least 6 of the words or phrases from the list given. Try to use the words naturally while showing your feelings and respect.</b>
+        <ol><li>Start with gratitude</li>
+            <li>Share your admiration and pleasure in the meeting</li>
+            <li>Highlight common interests or experiences</li>
+            <li>Express your aspirations</li> 
+            <li>Seek advice and guidance</li>
+            <li>Be open to a conversation</li>
+            <li>Respect their time and boundaries</li>
+            <li>Follow up with gratitude</li></ol> 
+      chunks:
+        - instructions_as_text: Listen to this example first.
+          listen_now: yes
+          audio_url: None/PEFAR2.mp3
+          voiceover: |
+             "Thank you for this incredible opportunity. I’ve been following your career, and your work in the field has really inspired me as I pursue my diploma. Meeting you today is a fantastic experience, and I’m enjoying our conversation. Your expertise in the industry motivates me to focus on applying the technical skills I’m learning in my course and pushing myself to excel.<br>
+              I’d be grateful for any advice you can offer from your experience in the field. I’m eager to learn and would love to discuss topics that can help me grow as a future professional in the industry.<br>
+              I understand your time is valuable, so please feel free to let me know if you have any time preferences or constraints. Thank you again for meeting with me. I’ll send a follow-up note to express my gratitude. This experience is invaluable, and I truly appreciate your insights."
+          content:
+            - questions:
+                - question:
+                  claude_instruction: Evaluate the user's response and check if it generally follows the purpose of talking to a role model. The user should express admiration, happiness about the meeting, and a hope to be like their role model one day. Look for signs that they’re respectful, thankful, and open to learning or conversation. It’s good if they mention things they have in common or ask for advice. Also, check that they use several of the words or expressions from the list—at least six—though it’s okay if they don’t use every step perfectly. The overall message should feel polite, sincere, and connected to the goal of meeting and speaking with someone they admire.                               
+                  write_here: yes
+                  speak_now: yes
+                  grammar_check: yes
+                  ans: []
+                  user_ans: []
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  no_of_sentences: 10
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 1
+                  no_of_words: 6
+                  multi_word_phrases: true
+                  words:
+                  - ecstatic 
+                  - overjoyed 
+                  - interested 
+                  - awkward 
+                  - grateful 
+                  - passionate 
+                  - appreciate
+                  - optimistic 
+                  - disappointed 
+                  - let down 
+                  - fleeting doubt 
+                  - puzzled 
+                  - curious 
+                  - amazed 
+                  - satisfied 
+                  - frustrated 
+                  - positive 
+                  - gratitude
+                  - respect                   
+                  - admiration 
+                  - invaluable 
+                  - aspirations  
+         
+    - title: Listen and Speak
+      subtitle: 3. Your best self-introduction
+      type: speaking-on-a-topic
+      uniq_id: ptfasls2
+      score_weightage: 15
+      score_obtained: ''
+      capture_q_a: yes
+      chunks:
+        - listen_now: yes
+          audio_url: None/EFA_R3.mp3
+          voiceover: |
+             <p>We have learnt the importance of introducing yourself and the importance of the same in creating the best impression of yourself. As you have been learning and practicing grammar, conversation, communication, pronunciation and vocabulary, you will be able to create the best version now. Use the cues below as you wish and create a very interesting version. You may use only the cues you wish to and not all of them. You can write it before you speak.</p>
+             You have 2 minutes to give the most rocking Self introduction of yourself.
+
+          instructions_as_text: 
+          content:
+            - questions:
+                - question:                
+                    <b>Here are some Cues –</b><br>
+                    Name, Age, Place of birth, Current location, Educational background, Hobbies and interests, Favourite books, movies, music genres, travel destinations, food or cuisine, Languages spoken, Unique talents or skills, Personal goals or aspirations or motivations<br> 
+                    <b>Your personality in three to four words –</b><br>
+                    like smart, quirky, funny, active, Any funny or interesting anecdotes about yourself, Any significant achievements or milestones, Something you want to learn or improve upon, Share a memorable experience, Any volunteer work or community involvement or any cause you're passionate about, Your fashion style, Pets… 
+                  claude_instruction: Name, Age, Place of birth, Current location, Educational background, Hobbies and interests, Favourite books, movies, music genres, travel destinations, food or cuisine, Languages spoken, Unique talents or skills, Personal goals or aspirations or motivations. Your personality in three to four words – like smart, quirky, funny, active, Any funny or interesting anecdotes about yourself, Any significant achievements or milestones, Something you want to learn or improve upon, Share a memorable experience, Any volunteer work or community involvement or any cause you're passionate about, Your fashion style, Pets. Check if the user’s is speaking a self-introduction. It should also be relevant and connected to the cues provided. They don’t need to include everything, but they should talk meaningfully about a few areas such as their name, background, hobbies, goals, experiences, or personality. The introduction should feel personal and genuine, with some interesting or unique details. It should be clear, easy to follow, and show that the user is trying to make a good impression. Also, see if they’ve used at least a few cues in a natural way. Check if the response is engaging, relevant to the task, and shows a good effort to express themselves.
+                  write_here: yes
+                  speak_now: yes
+                  grammar_check: yes
+                  ans: []
+                  user_ans: []
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  user_audio_final_url: ''
+                  user_audio_final_to_text: []
+                  grammar_checked_ans: []
+                  no_of_sentences: 10
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  record_time_limit_in_mins: 2                                    
+
+    - title: Listen and Speak   
+      type: form_story      
+      uniq_id: ptfasls3
+      score_weightage: 15
+      score_obtained: ''
+      capture_q_a: yes
+      chunks:
+        - instructions_as_text: 4. Your learning experience.
+          listen_now: yes
+          audio_url: None/EFA_R4.mp3
+          voiceover: |
+            We have come to the final section. It is time for you to share your learning experience in no less than two minutes. Tell us what you have learnt so far, and the impact it has had on your day-to-day life. You can write it before you speak.<br> 
+            <b>I am now ‘Confident to Communicate In English’.</b>
+          content:
+
+            - questions:
+                - question:
+                  claude_instruction: read the user’s response and check how well they describe their learning experience. The user should mention what they’ve learned so far, whether it’s about grammar, communication, pronunciation, or any other relevant skill. They should also explain how these learnings have impacted their day-to-day life, such as in their communication, confidence, or practical skills. The response should be clear, with good grammar and structure, and provide meaningful insight into how the learning has affected them. Pay attention to whether the user speaks for at least two minutes and covers both the what they learned and the impact on their daily life. Ensure the response feels personal, reflective, and relevant to the topic.
+                  write_here: yes
+                  speak_now: yes
+                  grammar_check: yes
+                  ans: []
+                  user_ans: []
+                  user_audio_final_url: ''
+                  user_audio_1_url: ''
+                  user_audio_2_url: ''
+                  user_audio_3_url: ''
+                  is_correct: ''                
+                  grammar_checked_ans : []                
+                  record_time_limit_in_mins: 2
+                  no_of_retries: 3
+                  no_times_recorded: 0
+                  no_of_sentences: 10
+                  
+
+

@@ -1,0 +1,584 @@
+mod: Module 5
+uniq_id: ptm5
+topics:
+  - name: Topic 2
+    title: Action words - types and usage
+    uniq_id: ptm5t2
+    order: 2    
+    video:
+      uniq_id: ptm5t2in
+      url: m5/m5t2/M5T2.mp4
+      voiceover: |
+        Action verbs, also called dynamic verbs, express an action whether it be physical or mental. An action verb explains what the subject of the sentence is doing or has done.
+        Run, walk, jump, talk, sing, speak, eat, drink, cry, skip, pull, push, fetch, give, make, bake, try, bring, teach, study are some examples of action verbs.
+        They are generally put into three categories: past, present, and future.
+
+        Every English sentence must have at least two parts – a subject and a verb. As you all know, the subject can be a noun or a pronoun and the verb determines the tense of the sentence. Verbs which are used to indicate an action or a state of being, can be used in different tenses to show whether the action took place or is taking place or will take place in the future.
+        The impact of tenses in communication is significant as it determines how accurately the message is conveyed to the listener or reader. Using the wrong tense can lead to confusion and misunderstanding, making it difficult for the listener or reader to understand the intended meaning of the message. For example, if someone were to use the present tense to describe something that happened in the past, it would be confusing and potentially misleading.
+        Hence, using the correct verb tense is crucial for conveying accurate information in spoken English.
+
+    sections:
+      - title: Read
+        uniq_id: ptm5t2r1
+        type: text-reading
+
+        chunks:
+          - instructions_as_text: Verbs and Tenses
+            content:
+              - |
+                <p> As we have already understood, action verbs are used to express action; something that an animal, a person or a thing does. They are the main verbs in a sentence.</p>
+                <p> For example, in each of the following sentences, we have a main verb.</p>
+              - image_url: pt5/m5t2/The_student_read_a_book.jpeg
+                text: |
+                  <ul>
+                    <li><b>Past Tense:</b> The student <b>read</b> a book.</b></li></ul>
+              - image_url: pt5/m5t2/The_student_writes_neatly.jpeg
+                text: |
+                  <ul>
+                    <li><b>Present Tense:</b> The student <b>writes</b> neatly.</b></li></ul>
+              - image_url: pt5/m5t2/The_student_will_learn_new_topics_tomorrow.jpeg
+                text: |
+                  <ul>
+                   <li><b>Future Tense:</b> The student <b>will learn</b> new topics tomorrow.</li></ul>
+
+          - content:
+              - image_url : pt5/m5t2/past_present_future.jpeg
+                text: |
+                  <br><i>Verb tenses tell us <b>when</b> an action happens: in the <b>past, present,</b> or <b>future.</b></i>:<br>
+                  <ul>
+                   <li><b>Past tense:</b> Talks about actions that already happened (e.g., yesterday, last week).
+                       Example: I <b>played</b> cricket yesterday.</li>
+                   <li><b>Present tense:</b> Talks about actions happening now or things that keep happening.
+                       Example: I <b>play</b> cricket every day.</li>
+                   <li><b>Future tense:</b> Talks about actions that will happen later (e.g., tomorrow, next week).
+                       Example: I <b>will play</b> cricket tomorrow.</li></ul>
+
+          - content:
+              - image_url: pt5/m5t2/simple_continuous_perfect_and_perfect_continuous.jpeg
+                text: |
+                  <br><i>Verb tenses also tell us more details, like how long an action happens or if a past action affects the present. These details come from <b>simple, continuous, perfect,</b> and <b>perfect continuous</b> tenses:</i><br>
+                  <ul>
+                   <li><b>Simple tense:</b> Says <b>when</b> the action happens (past, present, or future).
+                       Example: She <b>writes</b> every day.</li></p>
+                   <li><b>Continuous tense:</b> Shows the action is <b>ongoing</b> at a specific time.
+                       Example: She is <b>writing</b> now.</li>
+                   <li><b>Perfect tense:</b> Shows the action is <b>finished</b> or will be finished by a certain time.
+                       Example: She <b>has written</b> the report.</li>
+                   <li><b>Perfect continuous tense:</b> Shows the action started earlier and is <b>still happening</b> or happened for some time.
+                       Example: She <b>has been writing</b> for an hour.</li></ul>
+
+          - content:
+              - image_url: pt5/m5t2/Regular_verb.jpeg
+                text: |
+                  <br><b><u>Regular Verbs</u></b><br>
+                  If you can make the <b>past tense</b> of a verb by adding <b>-ed</b> or <b>-d</b> at the end, it is a regular verb.<br>
+                  Examples                  
+                  <ul>
+                   <li><b>Walk → Walked</b></li>
+                   <li><b>Play → Played</b></li>
+                   <li><b>Close → Closed</b></li></ul>
+                  <br>It’s that simple!
+
+          - content:
+              - image_url: pt5/m5t2/Irregular_verb.jpeg
+                text: |
+                  <br><b><u>Irregular Verbs</u></b><br>
+                  These verbs don’t follow the regular rule of adding <b>-ed</b> or <b>-d</b> to make the past tense. Some irregular verbs <b>stay the same</b> in all their forms (present, past, and past perfect).
+              - |
+                <br>No changes are needed for these verbs in different tenses!<br>
+              - table:
+                  -
+                    - <b>V1 - Simple Present</b> 
+                    - <b>V2 -Simple Past</b> 
+                    - <b>V3 - Past Perfect</b> 
+                    - <b>V1+ing Continuous-ing form</b>
+                  -
+                    - Hit
+                    - Hit
+                    - Hit
+                    - Hitting
+                  -
+                    - Cut
+                    - Cut
+                    - Cut
+                    - Cutting
+
+          - content:
+              - |
+                <p>1.The following is a group of verbs that have the same past tense and past perfect tense.</p>
+              - table:
+                  -                  
+                    - <b>V1 - Simple Present</b> 
+                    - <b>V2 -Simple Past</b> 
+                    - <b>V3 - Past Perfect</b> 
+                    - <b>V1+ing Continuous-ing form</b>
+                  -
+                    - Spend
+                    - Spent
+                    - Spent
+                    - Spending
+                  -
+                    - Make
+                    - Made
+                    - Made
+                    - Making
+
+          - content:
+              - |
+                <p> 2.Some irregular verbs change their <b>vowel</b> in the past tense and past perfect tense, but both forms are the same. The vowel in the verb changes to show it is in the past!</p>
+              - table:
+                  -
+                    - <b>V1 - Simple Present</b> 
+                    - <b>V2 -Simple Past</b> 
+                    - <b>V3 - Past Perfect</b> 
+                    - <b>V1+ing Continuous-ing form</b>                    
+                  - 
+                    - Sing 
+                    - Sang
+                    - Sang 
+                    - Singing                 
+                  -
+                    - Break 
+                    - Broke 
+                    - Broke
+                    - Breaking
+
+          - content:
+              - |
+                <p>3.These irregular verbs have the same past tense and past perfect form, but they also change their <b>vowel</b> and <b>add</b> a <b>-d</b> or <b>-t</b> ending. The vowel changes along with adding the ending! </p>
+              - table:
+                  -
+                    - <b>V1 - Simple Present</b> 
+                    - <b>V2 -Simple Past</b> 
+                    - <b>V3 - Past Perfect</b> 
+                    - <b>V1+ing Continuous-ing form</b>
+                  -
+                    - Feel 
+                    - Felt 
+                    - Felt 
+                    - Feeling
+                  -
+                    - Sell 
+                    - Sold 
+                    - Sold 
+                    - Selling
+
+          - content:
+              - |
+                <p>4.The following irregular verbs are different in all the three parts.</p>
+              - table:
+                  -
+                    - <b>V1 - Simple Present</b> 
+                    - <b>V2 -Simple Past</b> 
+                    - <b>V3 - Past Perfect</b> 
+                    - <b>V1+ing Continuous-ing form</b>
+                  -
+                    - Do 
+                    - Did 
+                    - Done 
+                    - Doing
+                  -
+                    - "Is, are, am"
+                    - "Was, were" 
+                    - Been 
+                    - Being
+
+          - content:
+              - |
+                <p>5. The following irregular verbs are different in all the three parts as a result of two separate vowel changes.</p>
+              - table:
+                  -
+                    - <b>V1 - Simple Present</b> 
+                    - <b>V2 -Simple Past</b> 
+                    - <b>V3 - Past Perfect</b> 
+                    - <b>V1+ing Continuous-ing form</b>
+                  - 
+                    - Begin 
+                    - Began 
+                    - Begun 
+                    - Beginning
+                  -
+                    - Drink 
+                    - Drank 
+                    - Drunk 
+                    - Drinking
+
+          - content:
+              - |
+                <p>6. Some verbs from the past tense by changing the vowel in the present and form the past perfect by adding an ‘n’ to the present.</p>
+              - table:
+                  -
+                    - <b>V1 - Simple Present</b> 
+                    - <b>V2 -Simple Past</b> 
+                    - <b>V3 - Past Perfect</b> 
+                    - <b>V1+ing Continuous-ing form</b>
+                  -
+                    - Arise 
+                    - Arose 
+                    - Arisen 
+                    - Arising
+                  -
+                    - Throw 
+                    - Threw 
+                    - Thrown 
+                    - Throwing
+
+          - content:
+              - |
+                <p>7. A similar group of words forms the past tense by changing the vowel in the present and forms the past perfect by adding an ‘n’ to the past.</p>
+              - table:
+                  -
+                    - <b>V1 - Simple Present</b> 
+                    - <b>V2 -Simple Past</b> 
+                    - <b>V3 - Past Perfect</b> 
+                    - <b>V1+ing Continuous-ing form</b>
+                  -
+                    - Tear 
+                    - Tore 
+                    - Torn 
+                    - Tearing
+                  - 
+                    - Choose 
+                    - Chose 
+                    - Chosen 
+                    - Choosing
+
+          - content:
+              - |
+                <p>8. This category contains a troublesome verb to lie, meaning to recline. It is often confused with to lie, meaning to tell a falsehood, and to lay, meaning to set out. Each verb has its own instinct set of verb forms.</p>
+              - table:
+                  -
+                    - <b>V1 - Simple Present</b> 
+                    - <b>V2 -Simple Past</b> 
+                    - <b>V3 - Past Perfect</b> 
+                    - <b>V1+ing Continuous-ing form</b>                   
+                  -
+                    - Lie(to tell a falsehood) 
+                    - Lied 
+                    - Lied 
+                    - Lying
+                  -
+                    - Lie (to recline) 
+                    - Lay 
+                    - Lain 
+                    - Lying
+                  -
+                    - Lay (to set out) 
+                    - Laid 
+                    - Laid 
+                    - Laying
+
+          - content:
+              - |
+                <p>9. When we add any prefix to an irregular verb the resultant verb retains its irregular nature.</p>
+              - table:
+                  -
+                    - <b>V1 - Simple Present</b> 
+                    - <b>V2 -Simple Past</b> 
+                    - <b>V3 - Past Perfect</b> 
+                    - <b>V1+ing Continuous-ing form</b>                    
+                  -
+                    - Forget 
+                    - Forgot 
+                    - Forgotten 
+                    - Forgetting
+                  - 
+                    - Telecast 
+                    - Telecast 
+                    - Telecast 
+                    - Telecasting
+
+          - content:
+              - |
+                <p>10. Examples of verbs not included in the list.</p>
+              - table:
+                  -
+                    - <b>V1 - Simple Present</b> 
+                    - <b>V2 -Simple Past</b> 
+                    - <b>V3 - Past Perfect</b> 
+                    - <b>V1+ing Continuous-ing form</b>                      
+                  -
+                    - Dream 
+                    - Dreamt 
+                    - Dreamt 
+                    - Dreaming
+                  -
+                    - Leave 
+                    - Left 
+                    - Left 
+                    - Leaving
+
+          - content:
+              - |
+                <p><b><u>Table of English Tenses</u></b><br>
+                Observe this example with all 12 tenses, where S means Subject, O means Object and V1, V2 and V3 are the three forms of the verb.</p>
+              - cards:
+                  - tense: Simple Tense
+                    Past Tense: |
+                      S+V2+O<br>
+                      Action happened or took place in the past<br>
+                      <i>I spoke English.</i>
+                    Present Tense: |
+                      S+V1+O<br>
+                      Action happens or takes place in the present<br>
+                      <i>I speak English.</i>
+                    Future Tense: |
+                      S+WILL+V1+O<br>
+                      Action will happen or take place in the future<br>
+                      <i>I will speak English.</i>
+
+                  - tense: Continuous Tense
+                    Past Tense: |
+                      S+WAS/WERE/+V1+ING+O<br>
+                      Action was continuing in the past<br>
+                      <i>I was speaking English.</i>
+                    Present Tense: |
+                      S+AM/IS/ARE+V1+ING+O<br>
+                      Action is continuing in the present<br>
+                      <i>I am speaking English.</i>
+                    Future Tense: |
+                      S+WILL BE+V1+ING+O<br>
+                      Action will be continuing in the future<br>
+                      <i>I will be speaking English.</i>
+
+                  - tense: Perfect Tense
+                    Past Tense: |
+                      S+HAD+V3+O<br>
+                      Action had completed in the past<br>
+                      <i>I had spoken English.</i>
+                    Present Tense: |
+                      S+HAS/HAVE+V3+O<br>
+                      Action has completed in the present<br>
+                      <i>I have spoken English.</i>
+                    Future Tense: |
+                      S+WILL HAVE+V3+O<br>
+                      Action will have completed in the future<br>
+                      <i>I will have spoken English.</i>
+
+                  - tense: Perfect Continuous Tense
+                    Past Tense: |
+                      S + HAD BEEN + V1 +  ING + O<br>
+                      Action began in the past continued for some time and completed in the past<br>
+                      <i>I had been speaking English</i>
+                    Present Tense: |
+                      S + HAS/HAVE BEEN + V1 + ING + O<br>
+                      Action began in the past and is continuing till the present<br>
+                      <i>I have been speaking English</i>
+                    Future Tense: |
+                      S + WILL HAVE BEEN + V1 + ING + O<br>
+                      Action will begin in the future, continue for some time and will be completed in the future<br>
+                      <i>I will have been speaking English.</i>           
+
+      - title: Write
+        subtitle: Practice 1
+        uniq_id: ptm5t2p1
+        tech: "Tech instructions – Users read each sentence as they pop up one after the other and they write their version below.  After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        instructions_as_text: Correct these sentences to check your understanding of tenses so far. You can write the correct version in the space provided below each sentence.
+        type: sentence-correction
+        score: 0
+        chunks:
+          - content:
+              - questions:
+
+                  - question: 1. The email has already came.
+                    ans:
+                      - The email has already come.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 2. Chandra was mop the house with an old rag.
+                    ans:
+                      - Chandra was mopping the house with an old rag.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 3. I have saw Jack with that colleague many times during presentations.
+                    ans:
+                      - I have seen Jack with that colleague many times during presentations.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 4. He will be going to the event last night.
+                    ans:
+                      - He went to the event last night.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 5. Sandhya will see him last night at the convention.
+                    ans:
+                      - Sandhya saw him last night at the convention.
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Write
+        subtitle: Practice 2
+        uniq_id: ptm5t2wp2
+        tech: "Tech – Scroll and write in the blank spaces.  After each sentence, highlight correct answers in green and wrong answers in red and then display the correct version."
+        instructions_as_text: You have been given a sentence in simple present tense. Go ahead and write the correct forms of the same sentence based on the tense and formula in the space provided below each sentence.
+
+        type: write-correct-form-of-sentence
+
+        chunks:
+          - content:
+              - question_passage: |
+                  Simple Present Tense - S+V1+O
+                  <b><i>Ahmed completes the project.</i></b>
+
+              - questions:
+
+                  - question: |
+                      Simple Past Tense - S+V2+O
+                    ans:
+                      - Ahmed completed the project.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                      Simple Future Tense - S+WILL+V1+O
+                    ans:
+                      - Ahmed will complete the project.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                      Present Continuous Tense - S+AM/IS/ARE+V1+ING+O
+                    ans:
+                      - Ahmed is completing the project.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                      Past Continuous Tense - S+WAS/WERE/+V1+ING+O
+                    ans:
+                      - Ahmed was completing the project.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                      Future Continuous Tense - S+WILL BE+V1+ING+O
+                    ans:
+                      - Ahmed will be completing the project.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                      Present Perfect Tense - S+HAS/HAVE+V3+O
+                    ans:
+                      - Ahmed has completed the project.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                      Past Perfect Tense - S+HAD+V3+O
+                    ans:
+                      - Ahmed had completed the project.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: |
+                      Future Perfect Tense - S+WILL HAVE+V3+O
+                    ans:
+                      - Ahmed will have completed the project.
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Listen
+        subtitle: Practice 3
+        uniq_id: ptm5t2lp3
+        tech: "Tech instructions - Grammar check"
+
+        type: complete-story
+
+        chunks:
+          - instructions_as_text: Listen carefully to the audio story. The story is not complete. Your task is to finish the story in your own words. Use at least 5 of the verbs given (you can change their tense). Write your ending in 6 to 8 sentences in the space below.
+            listen_now: yes
+            audio_url: em5/em5t2/PTM5T2R2.mp3
+            voiceover: |
+              <p>Ravi, Priya, and Ayesha were close friends, studying together in college. One afternoon, at around 2 PM, they received a message about a sudden test scheduled for the next day. Concerned about their preparation, they decided to stay late in the library to study. As it got darker outside, they realized they had lost track of time. It was almost midnight  when they finally left the library, only to find their bikes wouldn’t start.</p>
+
+          - content:
+
+              - questions:
+                  - question: 
+                    claude_instruction: Ravi, Priya, and Ayesha were close friends, studying together in college. One afternoon, at around 2 PM, they received a message about a sudden test scheduled for the next day. Concerned about their preparation, they decided to stay late in the library to study. As it got darker outside, they realized they had lost track of time. It was almost midnight when they finally left the library, only to find their bikes wouldn’t start. Evaluate if the user's response logically continues the story. Check for:Relevance to the setting and characters Natural progression or explanation of the story
+                    write_here: yes
+                    grammar_check: yes
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    no_of_sentences: 6
+                    no_of_words: 5
+                    words_desc: Verbs
+                    words:
+                    - received
+                    - imagine
+                    - keep
+                    - stayed
+                    - get
+                    - understood
+                    - realized
+                    - remain
+                    - found
+                    - lost
+                    - getting
+                    - were
+                    - will 
+                    - decide
+                    - thinking
+                    - stood
+                    - suggested
+                    - chosen
+                    - have
+                    - finding
+
+                    ans: []
+                    user_ans: []
+
+      - title: Speak
+        subtitle: Practice 4
+        uniq_id: ptm5t2sp4
+        tech: "Tech instructions - Grammar check"
+        type: form_story_using_words
+        instructions_as_text: |
+          Talk about your achievements — what you have done in the past, what you are working on now, and what your goals are for the future. Also explain how you plan to achieve them. You can first write about it in 10–12 sentences for your own reference and then speak for about 60 seconds. You can use the reference words given below to help you.
+
+        chunks:
+          - content:
+              - questions:
+                  - question: 
+                    grammar_check: yes
+                    write_here: yes
+                    speak_now: yes
+                    no_of_sentences: 10
+                    words:
+                    - once
+                    - had been
+                    - able to
+                    - proud
+                    - currently
+                    - recently
+                    - goal
+                    - hope
+                    - plan
+                    - continue
+                    - achieve
+                    - focus
+                    - value
+                    claude_instruction: Check whether the user's response effectively covers all four key areas:past achievements, current work, future goals, and the plan to achieve those goals. Specifically, look for whether the user reflects on meaningful accomplishments from their past, clearly describes what they are currently working on, outlines their aspirations or goals for the future, and explains the steps or strategies they plan to use to achieve those goals.
+                    ans: []
+                    user_ans: []
+                    user_audio_final_url: ''
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    is_correct: ''                
+                    grammar_checked_ans : []                    
+                    record_time_limit_in_mins: 1
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    
+    closing: |
+      <p>
+        <b>You have successfully completed Topic 2.<br> 
+           All the best for Topic 3!</b></p>
+
+

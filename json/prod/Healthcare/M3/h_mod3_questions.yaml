@@ -1,0 +1,419 @@
+mod: Module 3
+uniq_id: hm3
+fill_in_blanks_ans:
+  - uniq_id: hm3asrw1
+    type: fill_in_blanks_ans
+    capture_q_a: yes
+    score_weightage: 60
+    score_obtained: ''
+    title: Read and Write
+    tech: the users have to type in the correct forms of the words given. Correct answers can then be shown in green highlight and wrong in red highlight.
+    instructions_as_text: |
+      Complete the exercise with correct forms of the given nouns. It could be using the right number or gender. You can use each noun only once.
+      
+      women, attorney, discovery, king, tooth, nephew, flocks, David
+
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. The age at which the first tooth appears differs greatly from child to child. Very occasionally, children are born with $blank$ .
+                options: []
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The age at which the first tooth appears differs greatly from child to child. Very occasionally, children are born with teeth .
+                bold_ans:
+                - The age at which the first tooth appears differs greatly from child to child. Very occasionally, children are born with <span style="background:lightgreen;">teeth</span> .  
+              - question: |
+                  2. Studies show that $blank$ process information differently from women.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Studies show that men process information differently from women.
+                bold_ans:
+                - Studies show that <span style="background:lightgreen;">men</span> process information differently from women.  
+              - question: 3. Maria needed some legal advice for her businesses, so she contacted two $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Maria needed some legal advice for her businesses, so she contacted two attorneys .
+                bold_ans:
+                - Maria needed some legal advice for her businesses, so she contacted two <span style="background:lightgreen;">attorneys</span> .  
+              - question: |
+                  4. New scientific $blank$ are made every day in the world.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - New scientific discoveries are made every day in the world.
+                bold_ans:
+                - New scientific <span style="background:lightgreen;">discoveries</span> are made every day in the world.  
+              - question: 5. The people decided to name the $blank$ as the ruler after her husband abdicated the throne.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The people decided to name the queen as the ruler after her husband abdicated the throne.
+                bold_ans:
+                - The people decided to name the <span style="background:lightgreen;">queen</span> as the ruler after her husband abdicated the throne.  
+              - question: |
+                  6. My sister's daughter is my $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                - My sister's daughter is my niece .
+                bold_ans:
+                - My sister's daughter is my <span style="background:lightgreen;">niece</span> .  
+              - question: 7. A $blank$ of birds is always a beautiful sight.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - A flock of birds is always a beautiful sight.
+                bold_ans:
+                - A <span style="background:lightgreen;">flock</span> of birds is always a beautiful sight.  
+              - question: 8. $blank$ father is very tall.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - David's father is very tall.
+                bold_ans:
+                - <span style="background:lightgreen;">David's</span> father is very tall.  
+  - uniq_id: hm3asrw1
+    type: fill_in_blanks_ans
+    capture_q_a: yes
+    score_weightage: 60
+    score_obtained: ''
+    title: Read and Write
+    tech: the users have to type in the correct forms of the words given. Correct answers can then be shown in green highlight and wrong in red highlight.
+    instructions_as_text: |
+      Complete the exercise with correct forms of the given nouns. It could be using the right number or gender. You can use each noun only once.
+      
+      duke, great-uncle, hive, mentor, nephew, employee, teams, ability
+
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. The age at which $blank$ reach their full potential differs greatly person to person.
+                options: []
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The age at which reach employees reach their full potential differs greatly person to person.
+                bold_ans:
+                - The age at which <span style="background:lightgreen;">employees</span> reach their full potential differs greatly person to person.  
+              - question: |
+                  2. Linda needed some advice for her startup, so she consulted two experienced $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Linda needed some advice for her startup, so she consulted two experienced mentors .
+                bold_ans:
+                - Linda needed some advice for her startup, so she consulted two experienced <span style="background:lightgreen;">mentors</span> .  
+              - question: 3. My sister’s daughter is my $blank$ , and she aspires to be a nurse.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - My sister’s daughter is my niece , and she aspires to be a nurse.
+                bold_ans:
+                - My sister’s daughter is my <span style="background:lightgreen;">niece</span> , and she aspires to be a nurse. 
+              - question: |
+                  4. A $blank$ of medical experts is always essential for successful surgery.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - A team of medical experts is always essential for successful surgery.
+                bold_ans:
+                - A <span style="background:lightgreen;">team</span> of medical experts is always essential for successful surgery.  
+              - question: 5. My grandmother’s sister is my $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                - My grandmother’s sister is my great-aunt .
+                bold_ans:
+                - My grandmother’s sister is my <span style="background:lightgreen;">great-aunt</span> .  
+              - question: |
+                  6.  Some children are born with early cognitive $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                -  Some children are born with early cognitive abilities .
+                bold_ans:
+                -  Some children are born with early cognitive <span style="background:lightgreen;">abilities</span> .  
+              - question: 7. The villagers chose the $blank$ as their leader after her husband’s sudden illness.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The villagers chose the duchess as their leader after her husband’s sudden illness.
+                bold_ans:
+                - The villagers chose the <span style="background:lightgreen;">duchess</span> as their leader after her husband’s sudden illness. 
+              - question: 8. The $blank$ of bees worked diligently to produce honey.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The hives of bees worked diligently to produce honey.
+                bold_ans:
+                - The <span style="background:lightgreen;">hives</span> of bees worked diligently to produce honey.  
+  - uniq_id: hm3asrw1
+    type: fill_in_blanks_ans
+    capture_q_a: yes
+    score_weightage: 60
+    score_obtained: ''
+    title: Read and Write
+    tech: the users have to type in the correct forms of the words given. Correct answers can then be shown in green highlight and wrong in red highlight.
+    instructions_as_text: |
+      Complete the exercise with correct forms of the given nouns. It could be using the right number or gender. You can use each noun only once.
+      
+      athlete, child, advance, leaf, person, grandfather, woman, fishes
+
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. A school of $blank$ moves in perfect sync to avoid predators.
+                options: []
+                user_ans: []
+                is_correct: ''
+                ans:
+                - A school of fish moves in perfect sync to avoid predators.
+                bold_ans:
+                - A school of <span style="background:lightgreen;">fish</span> moves in perfect sync to avoid predators.  
+              - question: |
+                  2. Evidence indicates that $blank$ are more likely to develop language fluency earlier than men.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Evidence indicates that women are more likely to develop language fluency earlier than men.
+                bold_ans:
+                - Evidence indicates that <span style="background:lightgreen;">women</span> are more likely to develop language fluency earlier than men.  
+              - question: 3. My mother’s mother is my $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                - My mother’s mother is my grandmother .
+                bold_ans:
+                - My mother’s mother is my <span style="background:lightgreen;">grandmother</span> .  
+              - question: |
+                  4. Significant $blank$ in AI are transforming industries worldwide.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Significant advances in AI are transforming industries worldwide.
+                bold_ans:
+                - Significant <span style="background:lightgreen;">advances</span> in AI are transforming industries worldwide.  
+              - question: 5. One leaf turns yellow, and soon all the $blank$ will fall.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - One leaf turns yellow, and soon all the leaves will fall.
+                bold_ans:
+                - One leaf turns yellow, and soon all the <span style="background:lightgreen;">leaves</span> will fall.  
+              - question: |
+                  6. A crowd of $blank$ gathered around the accident immediately.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - A crowd of people gathered around the accident immediately.
+                bold_ans:
+                - A crowd of <span style="background:lightgreen;">people</span> gathered around the accident immediately.  
+              - question: 7. Research shows that single $blank$ often develop independence skills earlier.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Research shows that single children often develop independence skills earlier.
+                bold_ans:
+                - Research shows that single <span style="background:lightgreen;">children</span> often develop independence skills earlier. 
+              - question: 8. Studies show that $blank$ who train in groups often achieve better results than those who train alone.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Studies show that athletes who train in groups often achieve better results than those who train alone.
+                bold_ans:
+                - Studies show that <span style="background:lightgreen;">athletes</span> who train in groups often achieve better results than those who train alone. 
+  - uniq_id: hm3asrw1
+    type: fill_in_blanks_ans
+    capture_q_a: yes
+    score_weightage: 60
+    score_obtained: ''
+    title: Read and Write
+    tech: the users have to type in the correct forms of the words given. Correct answers can then be shown in green highlight and wrong in red highlight.
+    instructions_as_text: |
+      Complete the exercise with correct forms of the given nouns. It could be using the right number or gender. You can use each noun only once.
+      
+      bacteria, uncle, investor, family, cactus, pride, brother, breakthrough 
+
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. A group of $blank$ expressed interest in funding the new app.
+                options: []
+                user_ans: []
+                is_correct: ''
+                ans:
+                - A group of investors expressed interest in funding the new app.
+                bold_ans:
+                - A group of <span style="background:lightgreen;">investors</span> expressed interest in funding the new app.  
+              - question: |
+                  2. Evidence shows that larger $blank$ often foster stronger teamwork skills among children.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Evidence shows that larger families often foster stronger teamwork skills among children.
+                bold_ans:
+                - Evidence shows that larger <span style="background:lightgreen;">families</span> often foster stronger teamwork skills among children.  
+              - question: 3. Many $blank$ require specific care to thrive.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Many cacti require specific care to thrive.
+                bold_ans:
+                - Many <span style="background:lightgreen;">cacti</span> require specific care to thrive.  
+              - question: |
+                  4. A $blank$ was identified in the sample, revealing various bacteria present.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - A bacterium was identified in the sample, revealing various bacteria present.
+                bold_ans:
+                - A <span style="background:lightgreen;">bacterium</span> was identified in the sample, revealing various bacteria present. 
+              - question: 5. A $blank$ of lions typically works together to hunt for food.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - A pride of lions typically works together to hunt for food.
+                bold_ans:
+                - A <span style="background:lightgreen;">pride</span> of lions typically works together to hunt for food.  
+              - question: |
+                  6. My cousin’s mother is my $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                - My cousin’s mother is my aunt.
+                bold_ans:
+                - My cousin’s mother is my <span style="background:lightgreen;">aunt</span> .  
+              - question: 7. Major $blank$ in medicine occur almost daily.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Major breakthroughs in medicine occur almost daily.
+                bold_ans:
+                - Major <span style="background:lightgreen;">breakthroughs</span> in medicine occur almost daily. 
+              - question: 8. My niece’s mother is my $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                - My niece’s mother is my sister .
+                bold_ans:
+                - My niece’s mother is my <span style="background:lightgreen;">sister</span> . 
+  - uniq_id: hm3asrw1
+    type: fill_in_blanks_ans
+    capture_q_a: yes
+    score_weightage: 60
+    score_obtained: ''
+    title: Read and Write
+    tech: the users have to type in the correct forms of the words given. Correct answers can then be shown in green highlight and wrong in red highlight.
+    instructions_as_text: |
+      Complete the exercise with correct forms of the given nouns. It could be using the right number or gender. You can use each noun only once.
+      
+      flowers, father, prince, theory, session, childern’s, advisor, boys 
+
+    score: 0
+    chunks:
+      - content:
+          - questions:
+              - question: 1. Regular training $blank$ enhance employee skills and productivity.
+                options: []
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Regular training sessions enhance employee skills and productivity.
+                bold_ans:
+                - Regular training <span style="background:lightgreen;">sessions</span> enhance employee skills and productivity.  
+              - question: |
+                  2. Each $blank$ personality is unique.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Each child's personality is unique.
+                bold_ans:
+                - Each <span style="background:lightgreen;">child's</span> personality is unique.  
+              - question: 3. New $blank$ in physics are being proposed regularly by researchers.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - New theories in physics are being proposed regularly by researchers.
+                bold_ans:
+                - New <span style="background:lightgreen;">theories</span> in physics are being proposed regularly by researchers.  
+              - question: |
+                  4. The people decided to crown Alice, the $blank$ as the ruler after the king retired.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - The people decided to crown Alice, the princess as the ruler after the king retired.
+                bold_ans:
+                - The people decided to crown Alice, the <span style="background:lightgreen;">princess</span> as the ruler after the king retired.
+              - question: 5. Research shows that $blank$ tend to develop language skills earlier than boys.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Research shows that girls tend to develop language skills earlier than boys.
+                bold_ans:
+                - Research shows that <span style="background:lightgreen;">girls</span> tend to develop language skills earlier than boys.  
+              - question: |
+                  6. Sarah needed financial guidance for her investments, so she met with two $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                - Sarah needed financial guidance for her investments, so she met with two advisors .
+                bold_ans:
+                - Sarah needed financial guidance for her investments, so she met with two <span style="background:lightgreen;">advisors</span> .  
+              - question: 7. His $blank$ is a very kind and caring woman.
+                user_ans: []
+                is_correct: ''
+                ans:
+                - His mother is a very kind and caring woman.
+                bold_ans:
+                - His <span style="background:lightgreen;">mother</span> is a very kind and caring woman.  
+              - question: 8. He brought her a bouquet of $blank$ .
+                user_ans: []
+                is_correct: ''
+                ans:
+                - He brought her a bouquet of flowers .
+                bold_ans:
+                - He brought her a bouquet of <span style="background:lightgreen;">flowers</span> . 
+  
+form_story:
+  - chunks:
+    - instructions_as_text_and_voiceover: |
+        Listen to this audio byte about a group of friends. Create your own story about them in about 10-12 sentences after you listen. You can write the story in the box below before you speak it out.
+      audio_url: em3/EM3_AR21.mp3 
+      listen_now: yes
+      voiceover: |
+        <p><b>Ila</b> is a creative and artistic person. She loves to draw, paint, and create crafts. She is very outgoing and is always up for trying new things, meeting others and exploring new places.</p>
+        <p><b>Mike</b> is a very deep person. He loves to solve puzzles and listen to podcasts. He is introverted and quiet, but he is always willing to help his friends.</p>
+        <p><b>Sara</b> is a very athletic person. She loves sports and outdoor activities. She is very independent and likes to be alone at times.</p>
+        <p><b>Dev</b> is very academic. He loves to read and learn about new things. He enjoys having deep conversations with his friends, especially Mike.</p>
+        <p>Despite their differences, these four friends have a strong bond and respect for each other's unique qualities. They often challenge each other to try new things and learn from each other's perspectives. <br>
+        <i>Now use these four characters and tell us an interesting story about them in about ten sentences.</i></p>
+
+    - score: 0
+      content:
+        - questions:
+            - question:
+              claude_instruction: Ila is a creative and artistic person. She loves to draw, paint, and create crafts.She is very outgoing and is always up for trying new things, meeting others and exploring new places.Mike is a very deep person. He loves to solve puzzles and listen to podcasts. He is introverted and quiet, but he is always willing to help his friends.Sara is a very athletic person. She loves sports and outdoor activities. She is very independent and likes to be alone at times.Dev is very academic.He loves to read and learn about new things. He enjoys having deep conversations with his friends, especially Mike.Despite their differences, these four friends have a strong bond and respect for each other's unique qualities. They often challenge each other to try new things and learn from each other's perspectives.Now use these four characters and tell us an interesting story about them in about ten sentences.Evaluate if the story includes Ila, Mike, Sara, and Dev, and whether it reflects their personalities and friendship in any meaningful way, even loosely or creatively.
+              user_ans: []
+              ans: []
+              user_audio_1_url: ''
+              user_audio_2_url: ''
+              user_audio_3_url: ''
+              user_audio_final_url: ''
+              user_audio_final_to_text: []
+              grammar_checked_ans: []
+              write_here: yes
+              speak_now: yes
+              no_of_sentences: 10
+              grammar_check: yes
+              no_of_retries: 3
+              no_times_recorded: 0
+              record_time_limit_in_mins: 1
+     

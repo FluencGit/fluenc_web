@@ -1,0 +1,187 @@
+mod: Module 10
+uniq_id: ptm10
+topics:
+  - name: Pronunciation & Vocabulary
+    title : Pronunciation and Vocabulary 
+    uniq_id: ptm10pv
+    order: 4
+    sections:
+      - title: Pronunciation tip
+        uniq_id: ptm10pvr1
+        type: text-reading
+        chunks:
+          - instructions_as_text: |
+              Top 10 Pronunciation tips and tricks
+            content: 
+              - |
+                <b>1. Listen to yourself and discover your mistakes</b><br>
+              - image_url: pt10/m10pv/Listen_to_yourself.jpg
+
+              - |
+                Recording and listening to your voice, even while speaking, helps improve your language by  allowing you to spot and avoid common mistakes.              
+                <br><b>2. Slow down</b><br>
+                Speak slower and with more clarity. Remember syllable stress. Make sure you pronounce each word correctly and clearly.  
+                <br><b>3. Picture it</b><br>
+              - image_url: pt10/m10pv/Picture_it.png 
+
+              - |
+                We are visual thinkers. Creating mental images of what you want to say helps you remember the words and how to frame sentences.
+                <br><b>4. Copy the experts</b><br>
+                Listen to great speakers around you and on social media and practice to sound like them.    
+                <br><b>5. Practice English alone</b><br>
+              - image_url: pt10/m10pv/Practice_English_alone.png
+
+              - |
+                The mirror is your friend. Practice in front of the mirror. Observe your mouth while you speak.    
+                <br><b>6. Find a language buddy</b><br>
+              - image_url: pt10/m10pv/language_buddy.png
+              
+              - |
+                Family, friends, co-workers or even someone else who is learning. Find someone who will not make you feel bad and practice with them.    
+                <br><b>7. Pay attention to intonation and stress</b><br>
+                Remember how word stress and shifting stress affect your listener's understanding. Focus and use the correct intonation.    
+                <br><b>8. Read aloud</b><br>
+                Read books, newspapers, magazines, anything in English that you can get your hands on. Remember to read aloud and listen to yourself. When you are doubtful of the way a word is pronounced, check it out and continue reading.
+                <br><b>9. Listen to English Pronunciation-Focused Podcasts and Videos</b><br>                              
+              - image_url: pt10/m10pv/Podcasts_and_Videos.png
+              
+              - |
+                Listening to podcasts and videos helps you learn pronunciation by letting you replay and compare English pronunciations with your own.
+                
+      
+      - title: Pronunciation tip
+        uniq_id: ptm10pvr2
+        type: text-reading
+        chunks:    
+          - content:
+              - |
+                <b>10.Practice with tongue twisters</b><br>
+                Now for the fun part! Tongue twisters mix similar sounds, making them tricky to say. Start with easy ones, speaking slowly, and gradually speed up as you gain control. Here are some popular ones to try.
+
+              - audio_url: em10/em10pv/EM10_PVR1.mp3
+                listen_now: yes
+              - |
+                <ul><li>She sells seashells by the seashore.</li>
+                    <li>If a dog chews shoes, whose shoes does he choose?</li>
+                    <li>How many cookies could a good cook cook, if a good cook could cook cookies?</li></ul>
+      
+      - title: Listen and Speak        
+        uniq_id: ptm10pvr3
+        tech: Tech – No corrections are needed. They can try multiple times and they can listen to their recorded voice after saying it.
+        type: toungue_twister
+        instructions_as_text: Listen to this and try it out
+        speak_now: yes
+        listen_to_yourself: yes
+        chunks: 
+          - audio_url: em10/em10pv/EM10_PVR2.mp3
+            listen_now: yes
+            voiceover: |
+              Betty bought some butter. The butter was bitter. Betty bought some better butter to make the bitter butter better.
+            content:
+              - questions:
+                  - question: |
+                      Betty bought some butter. The butter was bitter. Betty bought some better butter to make the bitter butter better.
+                    ans:
+                    - Betty bought some butter. The butter was bitter. Betty bought some better butter to make the bitter butter better.  
+                  
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []                                        
+                    is_correct: '' 
+                    no_of_retries: 3
+                    no_times_recorded: 0                    
+                    record_time_limit_in_mins: 1                                        
+                    grammar_check: yes
+                    toungue_twister: true
+                    twister_checked_ans: []
+      
+      - uniq_id: ptm10pvr4
+        type: text-reading
+        title: Pronunciation tip
+        chunks: 
+          - instructions_as_text: |
+              Top ten mispronounced words and their correct pronunciations.
+            audio_url: em10/em10pv/EM10_PVR4.mp3
+            content:              
+              - table:
+                  -
+                    - <b>Word</b> 
+                    - <b>Correct</b> 
+                    - <b>Incorrect</b>
+
+                  -
+                    - Library
+                    - LIE-BRAIR-EE
+                    - LI-BA-RARY
+                  -
+                    - Pronunciation
+                    - PRO-NUN-SEE-AY-SHUN
+                    - PRO-NOUN-SEE-AY-SHUN
+                  -
+                    - Often
+                    - AW-FUHN
+                    - AWF-TEN
+                  -
+                    - Definitely
+                    - DEF-UH-NIT-LEE
+                    - DEAF-UH-NATE-LY
+                  -
+                    - Wednesday
+                    - WENZ-DAY
+                    - WED-NES-DAY
+                  -
+                    - Stomach
+                    - STU-MUK
+                    - STO-MAK
+                  -
+                    - Clothes
+                    - KLOHTHZ
+                    - KLOH-THES
+                  -
+                    - Prescription
+                    - PRIH-SKRIP-SHUN
+                    - PER-SKRIP-SHUN
+                  -
+                    - Women
+                    - WI-MIN
+                    - WO-MEN
+                  -
+                    - Mischievous
+                    - MIS-CHIV-US
+                    - MISS-CHEE-VEE-US
+
+      - tech: |
+          Tech - Highlight the background of each particular row for 5 seconds when a specific word is being spoken.
+        uniq_id: ptm10pvd
+        type: dictionary
+        title: Listen
+        listen_now: yes
+        audio_url: 
+        chunks:
+          - instructions_as_text:
+              Look at these words below. Let’s first learn the meaning and then pronounce them correctly.
+            content:
+              - cards:
+                  - word: Machine
+                    meaning: A mechanical device that uses power to perform a specific task or work.
+                    pronun:
+                      text: Ma<b>chine</b>
+                      audio_url: m10/m10pv/E_M10_PV_Word_2.mp3
+                    ex: The team repaired the faulty machine as part of their practical training.
+                  
+                  - word: Electricity
+                    meaning: It refers to a form of energy produced by the movement of electrons.
+                    pronun:
+                      text: Elec<b>tri</b>city
+                      audio_url: m10/m10pv/E_M10_PV_Word_1.mp3
+                    ex: The students learned how electricity powers various machines in their workshop.
+                  
+                  - word: Perseverance
+                    meaning: Quality of persisting in a course of action or belief despite difficulties or obstacles.
+                    pronun:
+                      text: Perse<b>ver</b>ance
+                      audio_url: m10/m10pv/E_M10_PV_Word_3.mp3
+                    ex: Kapil showed great perseverance in completing the challenging project despite several setbacks.

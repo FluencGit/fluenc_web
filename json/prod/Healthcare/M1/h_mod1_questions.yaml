@@ -1,0 +1,277 @@
+mod: Module 1
+uniq_id: hm1
+radiobox_checkbox_q_a:
+  -
+    - instructions_as_text: Which of the following are Smart tips to fluent English?
+      content:
+        - questions:
+            - question:
+              options:
+                - Think before you speak
+                - Be a Confident Speaker
+                - Don't worry about starting trouble
+                - Always be with people who speak only English
+                - Develop your vocabulary 
+
+              user_ans: []
+              is_correct: ""
+              ans:
+                - Be a Confident Speaker
+                - Don't worry about starting trouble
+                - Develop your vocabulary
+              multiple_ans: yes
+
+    - instructions_as_text: Which of the following are Smart tips to fluent English?
+      content:
+        - questions:
+            - question:
+              options:
+                - Don’t speak very fast
+                - Positive Mindset, Speedy Recovery
+                - Don’t worry about starting trouble
+                - Think before you speak, always be with people who speak only well.
+                - Converse with Friends and family
+
+              user_ans: []
+              is_correct: ""
+              ans:
+                - Don’t speak very fast
+                - Don’t worry about starting trouble 
+                - Converse with Friends and family
+              multiple_ans: yes
+
+    - instructions_as_text: Which of the following are Smart tips to fluent English?
+      content:
+        - questions:
+            - question:
+              options:
+                - Hear English Everywhere
+                - Be Aware of Cultural Differences
+                - Learn English idioms and phrases
+                - Practice Emotional Intelligence
+                - Develop your vocabulary
+
+              user_ans: []
+              is_correct: ""
+              ans:
+                - Hear English Everywhere 
+                - Learn English idioms and phrases 
+                - Develop your vocabulary
+              multiple_ans: yes
+    
+    - instructions_as_text: Which of the following are Smart tips to fluent English?
+      content:
+        - questions:
+            - question:
+              options:
+                - Respect others' time
+                - Speak Spontaneously
+                - Show Empathy and Compassion
+                - Be a Confident Speaker
+                - Watch Television, films, and relevant social media
+ 
+              user_ans: []
+              is_correct: ""
+              ans:
+                - Speak Spontaneously
+                - Be a Confident Speaker
+                - Watch Television, films, and relevant social media
+              multiple_ans: yes
+    
+    - instructions_as_text: Which of the following are Smart tips to fluent English?
+      content:
+        - questions:
+            - question:
+              options:
+                - Don’t follow written English Style / don’t learn by heart
+                - Don’t worry about starting trouble
+                - Stay Calm During Emotional Outbursts
+                - Develop your vocabulary 
+                - Collaborate with Family Members
+ 
+              user_ans: []
+              is_correct: ""
+              ans:
+                - Don’t follow written English Style / don’t learn by heart
+                - Don’t worry about starting trouble 
+                - Develop your vocabulary
+              multiple_ans: yes
+
+  -
+    - instructions_as_text: Tick on the correct greetings according to the situations.
+      content:
+        - questions:
+          - question: 1. Greeting your interviewer
+            options:
+              - Good morning, thank you for meeting me.
+              - Hello, how have you been?
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Good morning, thank you for meeting me.
+          - question: 2. Meeting a close friend after many years
+            options:
+              - Hi, it's great to see you.
+              - Good evening, how are you feeling today?
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Hi, it's great to see you.
+          - question: 3. Presentation in front of your teachers and classmates
+            options:
+              - Hello, I'm delighted to meet you today.
+              - Hi everyone, thank you for this opportunity.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Hi everyone, thank you for this opportunity.
+    
+    - instructions_as_text: Tick on the correct greetings according to the situations.
+      content:
+        - questions:
+          - question: 1. Greeting your healthcare provider during a consultation
+            options:
+              - Good morning, thank you for taking the time to see me today.
+              - Hello, how have you been?
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Good morning, thank you for taking the time to see me today.
+          - question: 2. Meeting a patient you haven’t seen for sometime in the hospital
+            options:
+              - Hi, it’s great to see you here again
+              - Hello! How have you been?
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Hello! How have you been?
+          - question: 3. Presentation to healthcare professionals at a conference
+            options:
+              - Hello, I'm happy to see you today.
+              - Hello everyone, I appreciate the chance to speak with you today about this important topic in healthcare.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Hello everyone, I appreciate the chance to speak with you today about this important topic in healthcare.
+    
+    - instructions_as_text: Tick on the correct greetings according to the situations.
+      content:
+        - questions:
+          - question: 1. Thanking a healthcare worker after a procedure
+            options:
+              - Good morning, thank you for meeting me.
+              - Thank you so much for your care and attention during my treatment.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Thank you so much for your care and attention during my treatment.
+          - question: 2. Introducing yourself to a new patient
+            options:
+              - Hi, I’m Neha, and I’ll be taking care of you today. How are you feeling?
+              - Good evening, how are you feeling today?
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Hi, I’m Neha, and I’ll be taking care of you today. How are you feeling?
+          - question: 3. Discussing a new treatment plan with a patient
+            options:
+              - Good afternoon, I’m excited to talk about some new options that could really help with your condition.
+              - Hi everyone, thank you for this opportunity.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Good afternoon, I’m excited to talk about some new options that could really help with your condition.
+
+    - instructions_as_text: Tick on the correct greetings according to the situations.
+      content:
+        - questions:
+          - question: 1. Comforting a patient’s family after a procedure
+            options:
+              - Your loved one’s procedure went well, and we're monitoring them.
+              - Hello, how have you been lately?
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Your loved one’s procedure went well, and we're monitoring them.
+          - question: 2. Speaking with a patient about lifestyle changes
+            options:
+              - Hi, I hope you feel better.
+              - Hello, Considering your history, I recommend lifestyle changes.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Hello, Considering your history, I recommend lifestyle changes.
+          - question: 3. Collaborating with a fellow nurse during shift change
+            options:
+              - Hi, Thanks for the handover. Let's align on the care plan.
+              - Hi everyone, thank you for the care given.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Hi, Thanks for the handover. Let's align on the care plan.
+
+    - instructions_as_text: Tick on the correct greetings according to the situations.
+      content:
+        - questions:
+          - question: 1. Explaining test results to a patient
+            options:
+              - Good morning, thank you for coming over today.
+              - Good morning, let's review your test results and treatment.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Good morning, let's review your test results and treatment.
+          - question: 2. Reassuring a patient before surgery
+            options:
+              - Hello, Let’s go over the procedure so you feel more comfortable.
+              - Good evening, how are you feeling today?
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Hello, Let’s go over the procedure so you feel more comfortable.
+          - question: 3. Discussing a follow-up appointment with a patient
+            options:
+              - Hello, I'm delighted to meet you today.
+              - Ok then, Let’s schedule a follow-up to review your progress.
+            user_ans: []
+            is_correct: ""
+            ans:
+              - Ok then, Let’s schedule a follow-up to review your progress.
+
+
+speak_now:
+  - chunks:
+    - type: listen_now
+      listen_now: yes
+      instructions_as_text: |
+        Listen carefully to this short yet effective self-introduction.
+
+      voiceover: |
+        Hello, my name is Shyla, and I am honoured to be joining the nursing team as an intern. I recently graduated from K G I with a degree in Bachelor of Science in Nursing, and I am excited to apply my knowledge and skills to the field of nursing. I am passionate about caring for people and helping them achieve better health outcomes. As an intern in this department, I am eager to learn from the experienced nursing staff and contribute to the care of our patients. I am excited to work as part of a team that is dedicated to providing compassionate, patient-centred care. Thank you for the opportunity to be a part of this team, and I look forward to a meaningful and rewarding experience.
+      audio_url: hm1/HM1_AR1.mp3
+
+    - type: speak_now
+      score: 0
+      content:
+        - questions:
+          - question: |
+              Now speak a short and crisp self introduction of your own based on what you have learnt. Note, it should not be longer than 5 sentences. You can use the space provided to write before you speak.
+            claude_instruction: Evaluate if the user's response is a relevant self-introduction. Check for the use of the words appropriately, inclusion of key personal details like background, interests, strengths and relevance to the self-introduction model
+            ans: []
+            user_ans: []
+            grammar_checked_ans: []
+            user_audio_1_url: ""
+            user_audio_2_url: ""
+            user_audio_3_url: ""
+            user_audio_final_url: ""
+            user_audio_final_to_text: []
+            is_correct: ""
+
+            write_here: yes
+            speak_now: yes
+            grammar_check: yes
+            no_of_sentences: 5
+            no_of_retries: 3
+            no_times_recorded: 0
+            record_time_limit_in_mins: 1
+ 

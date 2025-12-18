@@ -1,0 +1,529 @@
+mod: Module 5
+uniq_id: ptm5
+topics:
+  - name: Topic 1
+    uniq_id: ptm5t1
+    order: 1    
+    title: Action, state or linking and helping Verbs
+    video:
+      uniq_id: ptm5t1in
+      url: m5/m5t1/M5T1.mp4
+      voiceover: |
+        Verbs, as we know, are the most important part of speech. English has over 12,000 verbs, making it one of the richest languages in terms of verbs. In fact, it is difficult to frame a sentence without a verb.
+        Verbs are used to convey important information such as when an action took place, how frequently it occurs, and whether it is ongoing or completed.  Verbs can also be used to convey emotions, attitudes, and opinions, which can add depth and personality to spoken English.
+        We have already understood that a noun shows a subject, an adjective describes and now we will understand what a verb does.
+        A verb shows what the subject of a sentence is doing.
+        Verbs can indicate physical or mental actions, occurrences, and states of being. A sentence may either have a main verb, a helping verb or both.
+        There are three types of verbs: action verbs, linking verbs, and helping verbs.
+        Each of these have different functions.
+        By mastering the use of verbs, one can express themselves more clearly and make their speech more engaging and memorable.
+
+    sections:
+      - title: Read
+        uniq_id: ptm5t1r1
+        type: "text-reading"
+        instructions_as_text: Let's understand different types of verbs and their functions.
+        chunks:
+          - content:
+              - image_url: pt5/m5t1/action_verb.jpeg
+                text: |
+                  <p>Most verbs are <b>action verbs</b> that describe what someone <b>does</b> or what <b>happens.</b></p>
+                  <br><b>Examples</b></br>
+              - image_url: pt5/m5t1/The_student_welds_metal_pieces_in_the_workshop.jpeg
+                text: |
+                  <b>Weld:</b> The student welds metal pieces in the workshop. (describes an action)<br>
+                  <b>Rain:</b> It rained yesterday. (describes an event)
+
+          - content:
+              - image_url: pt5/m5t1/Linking_verb.jpeg
+                text: |
+                 <p>Some verbs are <b>linking verbs,</b> not action verbs. They connect the subject to more information, like a description or identity. They often relate to the five senses: <b>feel, look, smell, sound, taste.</b></p>
+                  <br><b>Examples</b>
+                  <ul>
+                   <li><b>Feel:</b> The metal feels cold to touch. <i>(links "metal" to "cold")</i></li>
+                   <li><b>Look:</b> The machine looks complicated. <i>(links "machine" to "complicated")</i></li>
+                   <li><b>Look:</b> She looks happy today. <i>(links "she" to "happy")</i></li></ul>
+              - image_url: pt5/m5t1/She_looks_happy_today.jpeg
+
+          - content:
+              - image_url: pt5/m5t1/Helping_verb.jpeg
+                text: |
+                  <br><b>Helping Verbs</b> (be, do, and have) are used with main verbs to show different tenses. Common forms include:
+                  <ul>
+                   <li><b>to be</b> - am, is, are, was, were, be, been, being</li>
+                   <li><b>to have</b> - have, has, had, having</li>
+                   <li><b>to do</b> - do, does, did</li></ul>
+                  <br><b>Examples</b>                   
+              - image_url: pt5/m5t1/The_blueprint_was_drawn_by_the_students_last_week.jpeg
+                text: |
+                  <ul>
+                   <li><b>To be:</b> She <b>is</b> reading a book.</li>
+                   <li><b>To be:</b> The blueprint <b>was</b> drawn by the students last week.</li>
+                   <li><b>To have:</b> They <b>have</b> finished their homework.</li>
+                   <li><b>To have:</b> Ravi <b>had</b> assembled the engine before the test began.</li>
+                   <li><b>To do:</b> He <b>does</b> not like spicy food.</li>
+                   <li><b>To do:</b> Did you <b>do</b> the circuit testing?</li></ul>
+              - image_url: pt5/m5t1/She_is_reading_a_book.jpeg
+
+          - content:
+              - |
+                <br><b> Helping Verbs can also be used as main verbs.</b><br>
+                <b>Examples</b>
+              - image_url: pt5/m5t1/The_equipment_is_faulty.jpeg
+                text: |
+                  <ul>
+                   <li><b>To be:</b> The equipment <b>is</b> faulty.</li>
+                   <li><b>To have:</b> We <b>have</b> all the tools needed for the project.</li>
+                   <li><b>To do:</b> She <b>does</b> her assignments in the workshop.</li></ul></p>
+
+
+      - title: Read
+        subtitle: Practice 1
+        type: identify_by_single_clicking
+        capture_q_a: yes
+        uniq_id: ptm5t1p1
+        tech: "Tech instructions – The word the user clicks on will get highlighted. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version."
+        instructions_as_text: Click on the verbs in the sentences.
+        score: 0
+        chunks:
+          - content:
+              - questions:
+
+                  - question: 1. Ravi / is / busy / with / his / prototype / for the / project. 
+                    ans:
+                      - is
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 2. The / group / has / designed / a new / circuit / board. 
+                    ans:
+                      - has
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 3. She / does / her / lab / work / carefully. 
+                    ans:
+                      - does
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 4. Ankit / inspected / the / workshop / for / safety. 
+                    ans:
+                      - inspected
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 5. They / assembled / the / robotic / arm / for the / project. 
+                    ans:
+                      - assembled
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 6. The / metal / feels / smooth / after / polishing. 
+                    ans:
+                      - feels
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Write
+        subtitle: Practice 2
+        uniq_id: ptm5t1wp2
+        type: q_ans_drop_down
+        capture_q_a: yes
+        tech: "Tech instructions – Users will drag and drop the words into the blanks. After final submission, highlight correct answers in green and wrong answers in red and then display the correct version. Check answers with grammarly."
+        instructions_as_text: Choose any one of the verbs to complete the sentences.
+        score: 0
+        chunks:
+          - content:
+              - questions:
+
+                  - question: 1. The teacher $select$ explaining the lab instructions clearly. 
+                    ans:
+                      - The teacher is explaining the lab instructions clearly.
+                    bold_ans:
+                      - The teacher <span style="background:lightgreen;">is</span> explaining the lab instructions clearly.
+                    options:
+                      - is
+                      - will
+                      - was
+                      - tested
+                      - are
+                      - operates
+                      - assembled
+                      - were
+                      - feels
+                      - inspected
+
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 2. The students $select$ working on the machine assembly last evening. 
+                    options:
+                      - is
+                      - will
+                      - was
+                      - tested
+                      - are
+                      - operates
+                      - assembled
+                      - were
+                      - feels
+                      - inspected
+                    ans:
+                      - The students were working on the machine assembly last evening.
+                    bold_ans:
+                      - The students <span style="background:lightgreen;">were</span> working on the machine assembly last evening.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 3. Ravi $select$ the machine components before assembling them. 
+                    options:
+                      - is
+                      - will
+                      - was
+                      - tested
+                      - are
+                      - operates
+                      - assembled
+                      - were
+                      - feels
+                      - inspected
+                    ans:
+                      - Ravi inspected the machine components before assembling them.
+                    bold_ans:
+                      - Ravi <span style="background:lightgreen;">inspected</span> the machine components before assembling them.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 4. The technician $select$ the new equipment before installation. 
+                    options:
+                      - is
+                      - will
+                      - was
+                      - tested
+                      - are
+                      - operates
+                      - assembled
+                      - were
+                      - feels
+                      - inspected
+                    ans:
+                      - The technician tested the new equipment before installation.
+                    bold_ans:
+                      - The technician <span style="background:lightgreen;">tested</span> the new equipment before installation.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 5. The tools $select$ arranged on the table for easy access. 
+                    options:
+                      - is
+                      - will
+                      - was
+                      - tested
+                      - are
+                      - operates
+                      - assembled
+                      - were
+                      - feels
+                      - inspected
+                    ans:
+                      - The tools are arranged on the table for easy access.
+                    bold_ans:
+                      - The tools <span style="background:lightgreen;">are</span> arranged on the table for easy access.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 6. The engineers $select$ be conducting the load test on the bridge next week.
+                    options:
+                      - is
+                      - will
+                      - was
+                      - tested
+                      - are
+                      - operates
+                      - assembled
+                      - were
+                      - feels
+                      - inspected
+                    ans:
+                      - The engineers will be conducting the load test on the bridge next week.
+                    bold_ans:
+                      - The engineers <span style="background:lightgreen;">will</span> be conducting the load test on the bridge next week.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 7. The classroom $select$ silent during the test. 
+                    options:
+                      - is
+                      - will
+                      - was
+                      - tested
+                      - are
+                      - operates
+                      - assembled
+                      - were
+                      - feels
+                      - inspected
+                    ans:
+                      - The classroom is silent during the test.
+                    bold_ans:
+                      - The classroom <span style="background:lightgreen;">is</span> silent during the test.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 8. The team $select$ the robotic arm for their project. 
+                    options:
+                      - is
+                      - will
+                      - was
+                      - tested
+                      - are
+                      - operates
+                      - assembled
+                      - were
+                      - feels
+                      - inspected
+                    ans:
+                      - The team assembled the robotic arm for their project.
+                    bold_ans:
+                      - The team <span style="background:lightgreen;">assembled</span> the robotic arm for their project.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 9. The metal $select$ cold after welding. 
+                    options:
+                      - is
+                      - will
+                      - was
+                      - tested
+                      - are
+                      - operates
+                      - assembled
+                      - were
+                      - feels
+                      - inspected
+                    ans:
+                      - The metal feels cold after welding.
+                    bold_ans:
+                      - The metal <span style="background:lightgreen;">feels</span> cold after welding.
+                    user_ans: []
+                    is_correct: ''
+
+                  - question: 10. He $select$ the lathe machine carefully during the practical. 
+                    options:
+                      - is
+                      - will
+                      - was
+                      - tested
+                      - are
+                      - operates
+                      - assembled
+                      - were
+                      - feels
+                      - inspected
+                    ans:
+                      - He operates the lathe machine carefully during the practical.
+                    bold_ans:
+                      - He <span style="background:lightgreen;">operates</span> the lathe machine carefully during the practical.
+                    user_ans: []
+                    is_correct: ''
+
+      - title: Write
+        subtitle: Practice 3
+        uniq_id: ptm5t1p3
+        tech: |
+          Tech - Sentences will come one after the other.
+
+          Action 1 - The word they click on the sentence should get highlighted.
+          Action 2 - Then they should also be able to choose verb type by clicking on the right option.
+
+          After final submission, highlight correct answers in green and wrong answers in red and then display the correct version.
+
+        type: multiple_choice_q_a_and_single_clicking
+        capture_q_a: yes
+
+        instructions_as_text: |
+          Read the following sentences and identify the verb used and the type:
+          Select the verb in the sentence first and then choose the verb type.
+
+        chunks:
+          - content:
+              - questions:
+                - question: |
+                    <b>1. She is studying for her exams.</b>
+                    Context - The verb here helps the main action verb 'studying' and forms tense.                                       
+                  user_ans: []
+                  multiple_ans: false
+                  is_correct: ''
+                  ans:
+                    - is
+                    - Helping verb
+                  options:
+                    - Action verb
+                    - Linking verb
+                    - Helping verb
+
+                - question: |
+                    <b>2. The bridge appears sturdy after structural analysis.</b>
+                    Context - The verb here describes the state or condition of the bridge.
+                  user_ans: []
+                  multiple_ans: false
+                  is_correct: ''
+                  ans:
+                    - appears
+                    - Linking verb
+                  options:
+                    - Action verb
+                    - Linking verb
+                    - Helping verb
+
+                - question: |
+                    <b>3. I eat breakfast every morning.</b>
+                    Context - The verb here represents an action or activity.
+                  user_ans: []
+                  multiple_ans: false
+                  is_correct: ''
+                  ans:
+                    - eat
+                    - Action verb
+                  options:
+                    - Action verb
+                    - Linking verb
+                    - Helping verb
+
+                - question: |
+                    <b>4. The temperature feels too high for safe operation.</b>
+                    Context - The verb here describes the state or condition.
+                  user_ans: []
+                  multiple_ans: false
+                  is_correct: ''
+                  ans:
+                    - feels
+                    - Linking verb
+                  options:
+                    - Action verb
+                    - Linking verb
+                    - Helping verb
+
+                - question: |
+                    <b>5. The software developer programmed the control algorithm.</b>
+                    Context - The verb here represents an action or activity.
+                  user_ans: []
+                  multiple_ans: false
+                  is_correct: ''
+                  ans:
+                    - programmed
+                    - Action verb
+                  options:
+                    - Action verb
+                    - Linking verb
+                    - Helping verb
+
+      - title: Speak
+        subtitle: Practice 4
+        uniq_id: ptm5t1sp4
+        tech: "Tech instructions - Grammar check"
+        instructions_as_text: Click and choose one of the two exercises below. You can first write your answer in 10–12 sentences for your reference. Then, speak it out.
+
+        type: form_story_either_one_of_two
+        capture_audio: yes
+        chunks:
+          - content:
+              - questions:
+                  - question: |
+                      <p><b>Storytelling: Tell a story using a variety of verbs.</b><br>
+                        Describe actions, emotions, and events using vivid verbs that create a visual image in the listener's mind.
+                        <p><b>For example,</b>  "I woke up to the smell of coffee, my mind full of thoughts about the upcoming presentation. I quickly decided to go over my notes one last time before going to college."</p>
+                        <br>This exercise will help you to improve your storytelling skills and make your speech more engaging and interesting.                  
+                    claude_instruction: Evaluate the input sentences. The sentences may cover any topic and should aim to maintain a reasonable level of coherence.
+                    words_desc: <b>Verbs</b>
+                    words:
+                    - Lived
+                    - woke
+                    - thinking
+                    - decided
+                    - take
+                    - pack
+                    - started
+                    - travel
+                    - enjoying
+                    - try
+                    - eat
+                    - meet
+                    - give
+                    - stay
+                    - sleep
+                    - taking                    
+                    - drive
+                    - reach
+                    - work 
+                    - jump
+                    - talk
+                    - walk                     
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    no_of_words: 0            
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 10
+                    record_time_limit_in_mins: 1
+
+                    capture_audio: yes
+                  - question: |
+                      <p><b>Use the different verbs given to describe what you are doing or what is happening in the scenario.</b></p>
+                      <p>For example, If the scenario is "ordering food at a restaurant", I sat at the last table. I ordered<br> omelettes and Idly. I started to eat when my friend called me.</p>
+                      <p><b>Scenario</b> - A student working hard and winning the competition.</p>
+                    claude_instruction: Check if the user's response matches the topic A student working hard and winning a competition.
+                    words_desc: <b>Verbs</b>
+                    words:
+                    - Study
+                    - read
+                    - write
+                    - work
+                    - spend
+                    - solve
+                    - learn
+                    - decide
+                    - help
+                    - prepare
+                    - enrol
+                    - participate
+                    - analyse
+                    - apply
+                    - win
+                    - jump
+                    - praise
+                    - pursue                      
+
+                    ans: []
+                    user_ans: []
+                    user_audio_1_url: ''
+                    user_audio_2_url: ''
+                    user_audio_3_url: ''
+                    user_audio_final_url: ''
+                    user_audio_final_to_text: []
+                    grammar_checked_ans: []
+                    is_correct: ''
+                    write_here: yes
+                    speak_now: yes
+                    grammar_check: yes
+                    no_of_words: 0            
+                    no_of_retries: 3
+                    no_times_recorded: 0
+                    no_of_sentences: 10
+                    record_time_limit_in_mins: 1
+
+    closing: |
+       <p>
+         <b>You have successfully completed Topic 1.<br> 
+            All the best for Topic 2!</b></p>
