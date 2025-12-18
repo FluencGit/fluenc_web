@@ -49,11 +49,8 @@ def create_callback_token_for_user(user, alias_type, token_type):
 
     # Special case for specific user with hardcoded mobile number
     if getattr(user, to_alias_field) == "+919441991236":
-        token = CallbackToken.objects.filter(user=user, key='123456').first()
-        if token:
-            return token
-        else:
-            return CallbackToken.objects.create(
+        CallbackToken.objects.filter(user=user).delete()
+        return CallbackToken.objects.create(
                 user=user,
                 key='123456',
                 to_alias_type=alias_type_u,

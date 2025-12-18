@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 # import whisper
 from dotenv import load_dotenv
+from celery.schedules import crontab
 # import firebase_admin
 # from firebase_admin import credentials
 load_dotenv()
@@ -65,6 +66,7 @@ INSTALLED_APPS = [
     # "custauth",
     "verification",
     "notification",
+    "django_crontab",
 ]
 SITE_ID = 1
 MIDDLEWARE = [
@@ -78,6 +80,7 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "simple_history.middleware.HistoryRequestMiddleware",
     "org.middleware.NotifyMiddleware",
+    'drfpasswordless.middleware.RequestResponseLoggingMiddleware',
 ]
 ROOT_URLCONF = "fluenc_web.urls"
 TEMPLATES = [
@@ -310,3 +313,7 @@ FIREBASE_JSON = {
     "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-y1dzk%40fluenc-84539.iam.gserviceaccount.com",
     "universe_domain": "googleapis.com",
 }
+
+CRONJOBS = [
+    ('0 0 * * *', 'drfpasswordless.tasks.delete_old_logs'),  # Run every day at 12 AM
+]

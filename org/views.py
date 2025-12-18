@@ -304,7 +304,7 @@ def stumodassess_list(request):
         progs = StuModAssess.objects.filter(
             student=student, uniq_id=uniq_id, assess_uniq_id=assess_uniq_id
         ).order_by("-created")
-        success_progs = [prog for prog in progs if prog.assess.get("assignmentStatus") == "success" or "assignmentStatus" not in prog.assess] 
+        success_progs = [prog for prog in progs if prog.assess.get("alreadytaken") is True ]  
         serializer = StuModAssessSerializer(success_progs, many=True)
         return Response(serializer.data)
 
@@ -412,10 +412,29 @@ def stumodassess(request):
         progs = StuModAssess.objects.filter(student=student, uniq_id=uniq_id).order_by(
             "-created"
         )
-        success_progs = [prog for prog in progs if prog.assess.get("assignmentStatus") == "success" or "assignmentStatus" not in prog.assess]
+        success_progs = [prog for prog in progs if prog.assess.get("alreadytaken") is True ]
         serializer = StuModAssessSerializer(success_progs, many=True)
         return Response(serializer.data)
 
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def fasRetakeCount(request, stu_id, fas_id):
+
+    student = get_object_or_404(Student, id=stu_id)
+
+    # Get the latest record based on created timestamp
+    latest_record = (
+        StuModAssess.objects
+        .filter(student=student, uniq_id=fas_id)
+        .order_by("-created")
+        .first()
+    )
+
+    if not latest_record:
+        return Response({"detail": "No assessment records found"}, status=404)
+
+    serializer = StuModAssessSerializer(latest_record)
+    return Response(serializer.data)
 
 # used
 # topic assess/practice
@@ -1499,7 +1518,7 @@ LEMONFOX_API_URL = os.getenv("LEMONFOX_API_URL")
 LEMONFOX_API_KEY = os.getenv("LEMONFOX_API_KEY")
 
 @api_view(["GET", "POST"])
-@parser_classes([FormParser, MultiPartParser])
+@parser_classes([FormParser, MultiPartParser])       
 def student_audio_transcription(request):
     student = Student.objects.get(user=request.user)
 
@@ -1563,7 +1582,7 @@ def student_audio_transcription(request):
         else:
             logger.error(serializer.errors)
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-        
+               
 # single api by loading the model in our server
 # @api_view(["GET", "POST"])
 # @parser_classes([FormParser, MultiPartParser])
@@ -2588,6 +2607,64 @@ def detail_stu_topic_prog(request, pk, inst):
     }
     return render(request, "org/detail_stu_topic_prog.html", context)
 
+class ModAssessFilterForm(forms.Form):
+    mod_uniq_id = forms.ChoiceField(
+        required=False,
+        label="Module Unique ID",
+        choices=[],
+        widget=forms.Select(attrs={'class': 'form-control'})
+    )
+    assignment_status = forms.ChoiceField(
+        required=False,
+        label="Assignment Status",
+        choices=[],
+        widget=forms.Select(attrs={'class': 'form-control'})
+    )
+
+    def __init__(self, *args, mod_uniq_id_choices=None, status_choices=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['mod_uniq_id'].choices = [('', 'All')] + [(val, val) for val in (mod_uniq_id_choices or [])]
+        self.fields['assignment_status'].choices = [('', 'All')] + [(val, val.capitalize()) for val in (status_choices or [])]
+
+def filter_mod_assess_ajax(request):
+    mod_uniq_id = request.GET.get("mod_uniq_id")
+    assignment_status = request.GET.get("assignmentStatus")
+    student_id = request.GET.get("student_id")
+
+    try:
+        student = Student.objects.get(id=student_id)
+
+        prepare, project = specs.process([
+            {
+                "mod_assess": [
+                    specs.pairs.order_by("uniq_id"),
+                    "uniq_id",
+                    "assess_uniq_id",
+                    "answer",
+                    "is_correct",
+                    "assess",
+                    "score",
+                    "percentage",
+                ]
+            }
+        ])
+        mod_assess_data = prepare(Student.objects.filter(id=student_id))
+        student_data = project(mod_assess_data[0])
+        filtered_assessments = []
+
+        for m in student_data.get("mod_assess", []):
+            assess = m.get("assess", {})
+            if (
+                m.get("uniq_id") and
+                assess.get("assignmentStatus") == assignment_status and
+                assess.get("mod_uniq_id") == mod_uniq_id
+            ):
+                filtered_assessments.append(m)
+
+        return JsonResponse({"filtered_mod_assess": filtered_assessments})
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)
+
 
 @permission_required("org.view_institution", raise_exception=True)
 @login_required
@@ -2597,6 +2674,7 @@ def detail_stu_mod_assess(request, pk, inst):
         raise PermissionDenied
 
     inst_obj = Institution.objects.get(pk=inst)
+    pass_percent_obj = PassPercent.objects.get(institution_id=inst)
     spec = [
         "id",
         "full_name",
@@ -2734,33 +2812,73 @@ def detail_stu_mod_assess(request, pk, inst):
                                 if q.get("user_ans"):
                                     if type(q.get("user_ans")) == list:
                                         if type(q.get("user_ans")[0]) == str:
-                                            user_ans_fmt = " ".join(
-                                                q.get("user_ans", [])
-                                            )
+                                            # user_ans_fmt = " ".join(
+                                            #     q.get("user_ans", [])
+                                            # )
+                                            if q.get("multiple_ans"):
+                                                # Format each answer in its own <li> line
+                                                color = "text-green-700" if q.get("is_correct") else "text-red-700"
+                                                user_ans_fmt = f"<ul class='list {color}'>"
+                                                for ans in q.get("user_ans"):
+                                                    user_ans_fmt += f"<li>{ans.strip()}</li>"
+                                                user_ans_fmt += "</ul>"
+                                            else:
+                                                sentence = " ".join(s.strip() for s in q["user_ans"])
+                                                color = "text-green-700" if q.get("is_correct") else "text-red-700"
+                                                user_ans_fmt = f"<span class='{color}'>{sentence}</span>"
+                                            
                                         elif type(q.get("user_ans")[0]) == dict:
                                             user_ans_fmt = ""
 
-                                            for part in q.get("user_ans"):
-                                                if "value" in part:
-                                                    if "highlighted" in part:
-                                                        user_ans_fmt += "{} ".format(
-                                                            part.get("value", "")
-                                                        )
-
+                                            if q.get("is_correct") is True:
+                                                # Join the bold answer (it's already HTML formatted)
+                                                user_ans_fmt = q.get("bold_ans")[0]
+                                            else:
+                                                # Highlight incorrect parts in the user's answer
+                                                for part in q.get("user_ans"):
+                                                    word = part.get("value", "")
+                                                    if part.get("highlighted") is True:
+                                                        user_ans_fmt += "<span class='bg-yellow-200 text-red-700'>{}</span> ".format(word)
                                                     else:
-                                                        user_ans_fmt += "<span class='bg-yellow-500 text-red-500'>{}</span>".format(
-                                                            part.get("value", "")
-                                                        )
+                                                        user_ans_fmt += "{} ".format(word)
+
                                         q["user_ans_fmt"] = user_ans_fmt
+                                question = q.get("question", "")
+                                if question and ("$blank$" in question or "$select$" in question):
+                                    q["question_fmt"] = question.replace("$blank$", "__________").replace("$select$", "__________")
+                                elif question:
+                                    q["question_fmt"] = question
+                                else:
+                                    q["question_fmt"] = "" 
+
                                 if q.get("user_audio_final_url"):
                                     q["user_audio_final_url"] = q["user_audio_final_url"].split("?")[0]
+    
+    mod_uniq_ids = set()
+    for m_assess in student.get("mod_assess", []):
+        # finding uniq mod id's
+        mod_id = m_assess.get("uniq_id")
+        if mod_id:
+            mod_uniq_ids.add(mod_id)
+        
+        # extracting module numbers
+        if mod_id:
+            modNum = ''.join(re.findall(r'\d+', str(mod_id)))
+            if modNum.isdigit():
+                m_assess["ModuleNum"] = f"Module {modNum}"
+            else:
+                m_assess["ModuleNum"] = f"Final Assessment"
+            
+
 
     context = {
         "student": student,
         "fas_score": fas_score,
         "fas_mod_uniq_id": fas_mod_uniq_id,
         # "mod_assess": mod_assess,
+        "mod_uniq_ids": sorted(mod_uniq_ids),
         "inst_obj": inst_obj,
+        "inst_passPercent_obj":pass_percent_obj,
         "curr_tab": "detail_stu_mod_assess",
     }
     return render(request, "org/detail_stu_mod_assess.html", context)
@@ -9432,6 +9550,7 @@ def download_cert(request, pk):
         img01_png = re.sub(r'_[^_]+\.', '.',cert_tmpl.img01_png.url.split("?")[0])
     if cert_tmpl.img02_png:
         img02_png = re.sub(r'_[^_]+\.', '.',cert_tmpl.img02_png.url.split("?")[0])
+        # cert_tmpl.img02_png.url
     if cert_tmpl.img03_png:
         img03_png = cert_tmpl.img03_png.url
     if cert_tmpl.img04_png:
@@ -10444,7 +10563,7 @@ def grammar_correction(input_sentence):
                 }}
                 Here is the input text:
                 "{input_sentence}"
-                Ensure the response is **valid JSON format** with no extra text.
+                Ensure the response is **valid JSON format** ,Do NOT provide any explanation.
                 """
     return correction_prompt
 def arrayCorrection(instruction,array):
@@ -10475,7 +10594,10 @@ def safe_claude_call(client, prompt, system_msg, max_tokens=500):
     for attempt in range(max_retries):
         try:
             response = client.messages.create(
-                model="claude-3-5-sonnet-20240620",
+                # model="claude-3-5-sonnet-20240620", #response time good- 7s,performance-good -> NO deprecated
+                # model="claude-3-5-sonnet-20241022",  #response time bad- 17s , performance-good  -> No
+                # model = "claude-3-7-sonnet-20250219", #response time good- 7s,performance-good, compare to other models less tokens-No
+                model = "claude-sonnet-4-20250514", #response time good-8s,performance-good -> Better
                 max_tokens=max_tokens,
                 temperature=0,
                 system=system_msg,
@@ -10634,6 +10756,21 @@ def analyze_text(request):
                 return correction_response 
             raw_response = correction_response.content[0].text.strip()
             try:
+                if raw_response.startswith("```"):
+                    # Remove starting and ending triple backticks and any language tag
+                    raw_response = raw_response.strip('`')
+                    # If "json" is present at the start after removing backticks
+                    if raw_response.lower().startswith("json"):
+                        raw_response = raw_response[4:].strip()
+
+                # Optionally, ensure only the JSON object remains
+                # Find the first '{' and last '}'
+                start_idx = raw_response.find('{')
+                end_idx = raw_response.rfind('}')
+                if start_idx != -1 and end_idx != -1:
+                    raw_response = raw_response[start_idx:end_idx+1]
+
+                # Now safely parse
                 corrections = json.loads(raw_response)
             except json.JSONDecodeError:
                 return JsonResponse({"success": False, "error": "Claude AI returned an invalid JSON response."}, status=500)

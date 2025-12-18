@@ -38,6 +38,7 @@ urlpatterns = [
     path("stuaudioupload/", views.student_audio_list),
     path("stuaudiouploadtranscription/", views.student_audio_transcription),
     path("stumodassessid/", views.stumodassess),
+    path("fasretakecount/<int:stu_id>/<str:fas_id>/", views.fasRetakeCount),
     path("stureg/", views.student_reg),
     # path("pricing/", views.pricing_detail),
     path("pricing/", views.get_order_amount),
@@ -179,6 +180,7 @@ urlpatterns = [
         views.detail_stu_mod_assess,
         name="detail_stu_mod_assess",
     ),
+    path("ajax/filter-mod-assess/", views.filter_mod_assess_ajax, name="filter_mod_assess_ajax"),
     path(
         "inst/<int:inst>/stu/<int:pk>/topic_assess/",
         views.detail_stu_topic_assess,
@@ -272,4 +274,5 @@ urlpatterns = [
     path("verify_qrcode_payment/", views.verify_qrcode_payment, name="verify_qrcode_payment"),
     path("close_qrcode/", views.close_qrcode, name="close_qrcode"),
     path("claude_ai_analyze_text/", views.analyze_text, name="analyze_text"),
+    # path("gpt_ai_analyze_text/", views.analyze_text_gpt, name="analyze_text_gpt"),
 ]
