@@ -99,6 +99,7 @@ from .models import (
     ChangeNotify,
     Pricing,
     CashPayments,
+    StuPostAssess,
 )
 from . import serializers
 from .serializers import (
@@ -125,6 +126,7 @@ from .serializers import (
     CourseSummSerializer,
     CourseOverviewSerializer,
     devicetoken,
+    NewStuPostAssessSerializer,
 )
 
 from drfpasswordless.models import CallbackToken
@@ -415,6 +417,33 @@ def stumodassess(request):
         success_progs = [prog for prog in progs if prog.assess.get("alreadytaken") is True ]
         serializer = StuModAssessSerializer(success_progs, many=True)
         return Response(serializer.data)
+
+@api_view([ "POST"])
+def stupostassess(request):
+    """
+    List all code snippets, or create a new snippet.
+    """
+    student = Student.objects.get(user=request.user)
+
+    if request.method == "POST":
+        serializer = NewStuPostAssessSerializer(data=request.data)
+        if serializer.is_valid():
+
+            with transaction.atomic():
+                logger.debug(serializer.validated_data)
+                uniq_id = serializer.validated_data["uniq_id"]
+                student = serializer.validated_data["student"]
+                lpa = serializer.validated_data["lpa"]
+                StuPostAssess.objects.update_or_create(
+                    uniq_id=uniq_id,
+                    student=student,
+                    defaults={
+                        "lpa": lpa
+                    }
+                )
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
     
 @api_view(["GET"])
 @permission_classes([AllowAny])
@@ -636,6 +665,7 @@ def student_convertaudiototext(request):
                         data={"language": "english"},
                         timeout=120,
                     )
+
                     if response.status_code == 200:
                         transcription_result = response.json()
                         result = transcription_result.get("text", "").strip()
