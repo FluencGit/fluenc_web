@@ -418,14 +418,27 @@ def stumodassess(request):
         serializer = StuModAssessSerializer(success_progs, many=True)
         return Response(serializer.data)
 
-@api_view([ "POST"])
+@api_view(["GET", "POST"])
 def stupostassess(request):
     """
     List all code snippets, or create a new snippet.
     """
     student = Student.objects.get(user=request.user)
 
-    if request.method == "POST":
+    if request.method == "GET":
+        is_completed = StuPostAssess.objects.filter(
+            student=student,
+        ).exists()
+
+        return Response(
+            {
+                "student": student.roll_no,
+                "is_completed": is_completed
+            },
+            status=status.HTTP_200_OK
+        )
+    
+    elif request.method == "POST":
         serializer = NewStuPostAssessSerializer(data=request.data)
         if serializer.is_valid():
 
