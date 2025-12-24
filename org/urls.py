@@ -33,6 +33,7 @@ urlpatterns = [
     path("stumodprog/", views.stumodprog_list),
     path("stumodassess/", views.stumodassess_list),
     path("stutopicassess/", views.stutopicassess_list),
+    path("stulangassess/", views.stupostassess),
     path("studentaudiotext/", views.student_convertaudiototext),
     path("studentvideotext/", views.student_convertvideototext),
     path("stuaudioupload/", views.student_audio_list),

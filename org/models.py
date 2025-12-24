@@ -811,6 +811,23 @@ class StuModAssess(TimeStampedModel):
         verbose_name = "Student Module Assessment"
         verbose_name_plural = "Student Module Assessment"
 
+class StuPostAssess(TimeStampedModel):
+    student = models.ForeignKey(
+        Student,
+        related_name="post_assess",
+        blank=True,
+        null=True,
+        on_delete=models.CASCADE,
+    )
+    uniq_id = models.CharField(max_length=50, blank=True, null=True)
+
+    lpa = models.JSONField(blank=True, null=True)
+
+    history = HistoricalRecords()
+
+    class Meta:
+        verbose_name = "Student Language Proficiency  Assessment"
+        verbose_name_plural = "Student Language Proficiency  Assessment"
 
 # using now
 class StuTopicProg(TimeStampedModel):

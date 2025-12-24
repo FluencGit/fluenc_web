@@ -46,6 +46,7 @@ from .models import (
     ChangeNotify,
     SuAdmChangeNotify,
     CashPayments,
+    StuPostAssess,
 )
 
 from .resource import (
@@ -538,6 +539,23 @@ class StuModAssessAdmin(ImportExportModelAdmin):
 
     list_select_related = ("student", "student__institution", "student__dept")
 
+@admin.register(StuPostAssess)
+class StuPostAssessAdmin(ImportExportModelAdmin):
+    search_fields = ["student__full_name", "student__roll_no"]
+    list_display = (
+        "id",
+        "created",
+        "modified",
+        "student",
+        "uniq_id",
+        "lpa",
+    )
+    list_filter = (
+        "uniq_id",
+        "student__institution",
+        "student__dept",
+        "created",
+    )
 
 @admin.register(HistoricalStuTopicProg)
 class HistoricalStuTopicProgAdmin(ImportExportModelAdmin):
