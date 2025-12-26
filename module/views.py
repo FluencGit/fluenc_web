@@ -519,6 +519,12 @@ def modtmpl_detail(request, pk):
     serializer = ModTmplSerializer(tmpl)
     tmpl_data = serializer.data
 
+    # Adding additional key "module" in tmpl data only for lpa module
+    if pk == "epas":
+        tmpl_data["module"] = {
+            "uniq_id": "epas"
+        }
+
     # Override the pass_weightage with the institution-specific value
     # pass_percent = get_pass_percent(stu.institution)
     try:
