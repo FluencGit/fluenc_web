@@ -426,14 +426,35 @@ def stupostassess(request):
     student = Student.objects.get(user=request.user)
 
     if request.method == "GET":
-        is_completed = StuPostAssess.objects.filter(
-            student=student,
-        ).exists()
+        stu_post_assess = (
+            StuPostAssess.objects
+            .filter(student=student)
+            .order_by("-id")
+            .first()
+        )
+            
+        retake_count = 0
+        is_completed = False
+        already_taken = False
+
+        if stu_post_assess and stu_post_assess.lpa:
+            lpa = stu_post_assess.lpa
+
+            if isinstance(lpa, list) and lpa:
+                last_obj = lpa[-1]
+                retake_count = last_obj.get("retakeCount", 0)
+                already_taken = last_obj.get("AlreadyTaken", False)
+
+                # completed only when retakeCount == 5
+                if retake_count >= 5:
+                    is_completed = True
 
         return Response(
             {
                 "student": student.roll_no,
-                "is_completed": is_completed
+                "retakeCount": retake_count,
+                "is_completed": is_completed,
+                "AlreadyTaken": already_taken,
             },
             status=status.HTTP_200_OK
         )
@@ -447,6 +468,25 @@ def stupostassess(request):
                 uniq_id = serializer.validated_data["uniq_id"]
                 student = serializer.validated_data["student"]
                 lpa = serializer.validated_data["lpa"]
+
+                existing_obj = StuPostAssess.objects.filter(
+                    uniq_id=uniq_id,
+                    student=student
+                ).first()
+
+                if existing_obj is None:
+                    last_obj = lpa[-1]
+                    if last_obj.get("type") == "end":
+                        last_obj["retakeCount"] = 1
+                        last_obj["AlreadyTaken"] = True
+                else:
+                    if isinstance(existing_obj.lpa, list) and lpa:
+                        prev_count = existing_obj.lpa[-1].get("retakeCount", 0)
+                        last_obj = lpa[-1]
+                        if last_obj.get("type") == "end":
+                            last_obj["retakeCount"] = prev_count + 1
+                            last_obj["AlreadyTaken"] = True
+                    
                 StuPostAssess.objects.update_or_create(
                     uniq_id=uniq_id,
                     student=student,
@@ -1576,6 +1616,9 @@ def student_audio_transcription(request):
         if serializer.is_valid():
             validated_data = serializer.validated_data
             file_data = validated_data.pop("file_data")
+            mod_uniq_id = validated_data.get("mod_uniq_id", None)
+            topic_uniq_id = validated_data.get("topic_uniq_id", None)
+            section_uniq_id = validated_data.get("section_uniq_id", None)
             audio_stream = None
             try:
                 # Decode the audio file once
@@ -1614,10 +1657,33 @@ def student_audio_transcription(request):
                 if audio_stream:
                     audio_stream.close()
 
-            # Save the file upload with minimal DB interactions
-            file_upload = StuFileUpload(student=student, **validated_data)
-            file_upload.upload_audio_file(audio_bytes, file_data)
-            file_upload.save()
+            with transaction.atomic():
+
+                if mod_uniq_id == "epas": # 
+                    # EPAS → Replace
+                    file_upload = (
+                        StuFileUpload.objects
+                        .filter(
+                            student=student,
+                            mod_uniq_id=mod_uniq_id, #
+                            topic_uniq_id=topic_uniq_id,
+                            section_uniq_id=section_uniq_id,
+                        )
+                        .order_by("-modified")
+                        .first()
+                    )
+
+                    if file_upload:
+                        file_upload.replace_audio_file(audio_bytes, file_data)
+                    else:
+                        file_upload = StuFileUpload(student=student, **validated_data)
+                        file_upload.upload_audio_file(audio_bytes, file_data)
+
+                else:
+                    # Other modules → allow duplicates
+                    file_upload = StuFileUpload(student=student, **validated_data)
+                    file_upload.upload_audio_file(audio_bytes, file_data)
+                    file_upload.save()
 
             # Prepare the response
             response_data = StuFileUploadSerializer(file_upload).data

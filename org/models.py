@@ -1061,6 +1061,15 @@ class StuFileUpload(TimeStampedModel):
         audio_file = ContentFile(audio_bytes, name=file_name)
         self.audio.save(file_name, audio_file)
         self.save()
+    
+    def replace_audio_file(self, audio_bytes, file_data):
+        """
+        Replace existing audio (EPAS only)
+        """
+        if self.audio:
+            self.audio.delete(save=False)
+
+        self.upload_audio_file(audio_bytes, file_data)
         
     def get_file_path(self):
         if settings.USE_SPACES:
