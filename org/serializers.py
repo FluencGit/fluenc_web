@@ -165,10 +165,10 @@ class NewStuPostAssessSerializer(serializers.Serializer):
         import json
 
         try:
-            attrs["lpa"] = attrs["lpa"]
+            attrs["lpa"] = json.loads(attrs["lpa"])
         except Exception as e:
             # raise e
-            raise serializers.ValidationError("Invalid Json- assess")
+            raise serializers.ValidationError("Invalid Json- lpa")
 
         return attrs
 
