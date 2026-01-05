@@ -100,6 +100,11 @@ from .models import (
     Pricing,
     CashPayments,
     StuPostAssess,
+    LpaAssessment,
+    LpaQuestionsMaster,
+    LpaQuestionResponse,
+    LpaSectionScores,
+    LpaLsrwScores,
 )
 from . import serializers
 from .serializers import (
@@ -418,6 +423,151 @@ def stumodassess(request):
         serializer = StuModAssessSerializer(success_progs, many=True)
         return Response(serializer.data)
 
+from decimal import Decimal
+def calculate_and_store_lpa_scores(student, assessment):
+    """
+    Calculates section scores, LSRW scores and updates assessment
+    """
+    # STEP 1: SECTION SCORE CALCULATION
+
+    section_data = (
+        LpaQuestionResponse.objects
+        .filter(
+            assessment=assessment,
+            student=student,
+            processing_status="completed",
+            question_score__isnull=False
+        )
+        .values(
+            "question__section",
+            "question__section_title"
+        )
+        .annotate(
+            avg_score=Avg("question_score"),
+            total_questions=Count("id"),
+            questions_attempted=Count(
+                "id",
+                filter=Q(question_score__isnull=False)
+            )
+        )
+    )
+    print(section_data,"sssssssssssssssssssssssssssssss")
+
+    section_score_map = {}
+
+    for sec in section_data:
+        section = sec["question__section"]
+        avg_score = Decimal(sec["avg_score"]).quantize(Decimal("0.01"))
+
+        section_score_map[section] = avg_score
+
+        LpaSectionScores.objects.update_or_create(
+            assessment=assessment,
+            student=student,
+            section=section,
+            defaults={
+                "section_title": sec["question__section_title"],
+                "section_score": avg_score,
+                "total_questions": sec["total_questions"],
+                "questions_attempted": sec["questions_attempted"],
+                "updated_at": timezone.now()
+            }
+        )
+
+    print(section_score_map,"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr")
+
+    # STEP 2: SECTION LOOKUP HELPER FUNCTION
+
+    def S(code):
+        return section_score_map.get(code, Decimal("0"))
+
+    A = S("A")
+    B = S("B")
+    C = S("C")
+    D = S("D")
+    E = S("E")
+    F = S("F")
+    G = S("G")
+    H = S("H")
+
+    print(A,B,C,D,E,F,G,H,"section valuesssssss")
+
+    # STEP 3: LSRW FORMULA CALCULATION
+
+    listening = (
+        (A * 10) + (B * 8) + (C * 10) + (E * Decimal("7.5")) + (H * Decimal("2.5"))
+    ) / Decimal("38")
+
+    speaking = (
+        (A * 10) + (B * 8) + (C * 10) + (G * 3)
+    ) / Decimal("31")
+
+    reading = (
+        (D * 4) + (F * 5) + (G * 3)
+    ) / Decimal("12")
+
+    writing = (
+        (D * 4) + (E * Decimal("7.5")) + (F * 5) + (H * Decimal("2.5"))
+    ) / Decimal("19")
+
+    listening = listening.quantize(Decimal("0.01"))
+    speaking = speaking.quantize(Decimal("0.01"))
+    reading = reading.quantize(Decimal("0.01"))
+    writing = writing.quantize(Decimal("0.01"))
+
+    overall_score = (
+        listening + speaking + reading + writing
+    ) / Decimal("4")
+
+    overall_score = overall_score.quantize(Decimal("0.01"))
+
+    def calculate_cefr(overall_score):
+        """
+        overall_score expected in range 0–100
+        """
+
+        score = Decimal(overall_score)
+
+        if score <= 30:
+            return "C2"
+        elif score <= 50:
+            return "C1"
+        elif score <= 70:
+            return "B2"
+        elif score <= 80:
+            return "B1"
+        elif score <= 90:
+            return "A2"
+        else:
+            return "A1"
+        
+    cefr_grade = calculate_cefr(overall_score)
+
+    # STEP 4: SAVE LSRW SCORES
+
+    LpaLsrwScores.objects.update_or_create(
+        assessment=assessment,
+        student=student,
+        defaults={
+            "listening_score": listening,
+            "speaking_score": speaking,
+            "reading_score": reading,
+            "writing_score": writing,
+            "overall_score": overall_score,
+            "cefr_grade": cefr_grade
+        }
+    )
+
+    # STEP 5: UPDATE ASSESSMENT
+
+    assessment.status = "completed"
+    assessment.scoring_status = "completed"
+    assessment.completed_at = timezone.now()
+    assessment.overall_score = overall_score
+    assessment.cefr_grade = cefr_grade
+    assessment.save()
+
+
 @api_view(["GET", "POST"])
 def stupostassess(request):
     """
@@ -494,6 +644,34 @@ def stupostassess(request):
                         "lpa": lpa
                     }
                 )
+
+                # LPA Score calculations and store
+                if last_obj.get("type") == "end":
+                    try:
+                        assessment = (
+                            LpaAssessment.objects
+                            .filter(student=student, status="in_progress")
+                            .order_by("-id")
+                            .first()
+                        )
+
+                        if not assessment:
+                            logger.warning(
+                                f"No active LPA assessment found for student {student.id}"
+                            )
+                        else:
+                            calculate_and_store_lpa_scores(student, assessment)
+
+                    except Exception as e:
+                        logger.exception(
+                            f"LPA scoring failed for student {student.id}: {str(e)}"
+                        )
+
+                        # OPTIONAL: mark assessment as error state
+                        if assessment:
+                            assessment.scoring_status = "error"
+                            assessment.save(update_fields=["scoring_status"])
+
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
@@ -1579,6 +1757,346 @@ def terms(request):
 
     serializer = TermsSerializer(terms)
     return Response(serializer.data)
+
+
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
+import anthropic
+def get_relevance_score(question, user_answer, sec_name):
+    """
+    Uses Claude to evaluate relevance score (0–100)
+    based on section type:
+    - C->conversations
+    - D->sentence builds
+    """
+
+    # Extract conversation & question safely
+    conversation = ""
+    question = question
+    if sec_name == "C" and "Question_key:" in question:
+        parts = question.split("Question_key:", 1)
+        conversation = parts[0].replace("Conversation:", "").strip()
+        question = parts[1].strip()
+
+        relevance_prompt = f"""
+        You are an English examiner.
+
+        Conversation:
+        {conversation}
+
+        Question:
+        {question}
+
+        Student Answer:
+        "{user_answer}"
+
+        Evaluate how well the student's answer correctly responds
+        to the question based on the conversation.
+
+        Give a score between 0 and 100:
+        - 100 = fully correct and relevant
+        - 50 = partially correct
+        - 0 = irrelevant or incorrect
+
+        Respond ONLY in valid JSON:
+        {{
+            "relevance_score": <number>
+        }}
+        """
+    elif sec_name == "D": 
+        relevance_prompt = f"""
+        You are an English language examiner.
+
+        Sentence with blank:
+        "{question}"
+
+        Student Answer (word for blank):
+        "{user_answer}"
+
+        Tasks:
+        1. Evaluate whether the word fits grammatically and semantically.
+        2. Evaluate spelling quality realistically.
+
+        Relevance scoring (0–100):
+        - 100 = perfect grammatical + semantic fit
+        - 80 = correct meaning, slightly awkward
+        - 50 = partially correct
+        - 0 = incorrect meaning or grammar
+
+        Spelling scoring (0–100):
+        - 100 = perfect spelling
+        - 85–95 = minor typo (1 character missing/extra)
+        - 70–85 = phonetically correct but misspelled
+        - 40–70 = multiple spelling errors
+        - 0–40 = incorrect or unrelated word
+
+        Important:
+        - Do NOT be binary.
+        - Penalize gently for small spelling mistakes.
+        - Consider real learner mistakes.
+
+        Respond ONLY in valid JSON:
+        {{
+            "relevance_score": <number>,
+            "spelling_score": <number>
+        }}
+        """
+    elif sec_name == "E":
+        relevance_prompt = f"""
+        You are an English language examiner.
+
+        Reference sentence:
+        "{question}"
+
+        Student answer:
+        "{user_answer}"
+
+        Tasks:
+        1. Check if the student sentence matches the reference sentence.
+        2. Evaluate spelling accuracy realistically.
+        3. Evaluate punctuation accuracy realistically.
+
+        Scoring rules:
+
+        Exact match score (0 or 100):
+        Exact match score:
+        - 100 = same sentence (ignore case, punctuation, articles like "the")
+        - 80 = same meaning with minor grammar differences
+        - 50 = partially same meaning
+        - 0 = different meaning
+
+        Spelling score (0–100):
+        - 100 = no spelling mistakes
+        - 85–95 = 1 minor typo
+        - 70–85 = few spelling errors but understandable
+        - 40–70 = many spelling errors
+        - 0–40 = unreadable or unrelated
+
+        Punctuation score (0–100):
+        - 100 = punctuation exactly matches
+        - 80–90 = 1 minor punctuation mistake
+        - 50–80 = multiple punctuation mistakes
+        - 0–50 = punctuation mostly incorrect or missing
+
+        Important:
+        - Penalize gently for small mistakes
+        - Do NOT be overly strict
+        - Consider real learner writing
+
+        Respond ONLY in valid JSON:
+        {{
+            "exact_match_score": <number>,
+            "spelling_score": <number>,
+            "puncuations_score": <number>
+        }}
+        """
+    elif sec_name == "F":
+        relevance_prompt = f"""
+        You are an English language examiner evaluating a REWRITE task.
+
+        Reference paragraph:
+        "{question}"
+
+        Student response:
+        "{user_answer}"
+
+        Evaluation criteria:
+
+        1. Relevance / Meaning score (0–100):
+        - 100 = meaning fully preserved, very clear
+        - 80–90 = meaning preserved with minor clarity issues
+        - 60–75 = meaning mostly preserved but some ideas unclear
+        - 40–55 = partial understanding
+        - 0–30 = meaning incorrect or missing
+
+        2. Spelling score (0–100):
+        - 100 = no spelling mistakes
+        - 90–95 = 1 very minor typo
+        - 75–90 = few spelling mistakes but readable
+        - 50–75 = many spelling mistakes
+        - 0–50 = hard to understand due to spelling
+
+        3. Punctuation score (0–100):
+        - 100 = punctuation correct and natural
+        - 85–95 = 1–2 minor punctuation errors
+        - 65–85 = multiple punctuation errors
+        - 0–65 = punctuation mostly incorrect or missing
+
+        Important instructions:
+        - Do NOT expect exact wording.
+        - Focus on meaning and clarity.
+        - Penalize gently for small mistakes.
+        - Think like a real English examiner.
+
+        Respond ONLY in valid JSON:
+        {{
+            "relevance_score": <number>,
+            "spelling_score": <number>,
+            "puncuations_score": <number>
+        }}
+        """
+    elif sec_name == "G":
+        relevance_prompt = f"""
+        You are an English language examiner.
+
+        Task type:
+        Topic-based speaking response.
+
+        Topic given to the student:
+        "{question}"
+
+        Student spoken answer (transcribed):
+        "{user_answer}"
+
+        Evaluation guidelines:
+
+        1. Relevance score (0–100):
+        - 100 = Fully on topic, clear ideas, logically structured
+        - 80–95 = On topic, minor missing details or repetition
+        - 60–80 = Mostly on topic but shallow or unclear in parts
+        - 30–60 = Partially related to topic
+        - 0–30 = Mostly or completely off-topic
+
+        2. Spelling score (0–100):
+        - 100 = No spelling errors
+        - 90–99 = 1 very minor spelling error
+        - 75–90 = Few spelling errors but meaning clear
+        - 40–75 = Multiple spelling errors
+        - 0–40 = Meaning unclear due to spelling
+
+        Note:
+        - Ignore capitalization mistakes.
+        - Do NOT penalize punctuation here.
+
+        3. Punctuation score (0–100):
+        - 100 = Correct punctuation and sentence separation
+        - 85–95 = 1–2 minor punctuation or spacing issues
+        - 60–85 = Several punctuation issues
+        - 0–60 = Very poor or missing punctuation
+
+        Important rules:
+        - Do NOT require exact wording.
+        - Judge meaning, clarity, and relevance.
+        - Penalize gently for minor mistakes.
+        - Assume this is learner English.
+
+        Respond ONLY in valid JSON:
+
+        Respond ONLY in valid JSON:
+        {{
+            "relevance_score": <number>,
+            "spelling_score": <number>,
+            "puncuations_score": <number>
+        }}
+
+        """
+    else:
+        return 0.0
+    
+    try:
+        client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
+
+        response = safe_claude_call(
+            client,
+            relevance_prompt.strip(),
+            system_msg="You are a strict evaluator. Return ONLY JSON.",
+            max_tokens=100
+        )
+
+        if isinstance(response, JsonResponse):
+            if sec_name == "D":
+                return 0.0, 0.0
+            elif sec_name == "E" or sec_name == "F" or sec_name == "G":
+                return 0.0, 0.0, 0.0
+            return 0.0
+
+        raw = response.content[0].text.strip()
+
+        # Cleanup if Claude wraps JSON
+        start = raw.find("{")
+        end = raw.rfind("}")
+        if start != -1 and end != -1:
+            raw = raw[start:end + 1]
+
+        data = json.loads(raw)
+        print(data,"relevance score")
+        if sec_name == "D":
+            return float(data.get("relevance_score", 0.0)), float(data.get("spelling_score", 0.0))
+        elif sec_name == "E":
+            return (
+                float(data.get("exact_match_score", 0.0)),
+                float(data.get("spelling_score", 0.0)),
+                float(data.get("puncuations_score", 0.0)),
+            )
+        elif sec_name == "F" or sec_name == "G":
+            return (
+                float(data.get("relevance_score", 0.0)),
+                float(data.get("spelling_score", 0.0)),
+                float(data.get("puncuations_score", 0.0)),
+            )
+        return float(data.get("relevance_score", 0.0))
+
+    except Exception as e:
+        logger.error(f"Claude relevance scoring failed: {str(e)}")
+        return 0.0
+
+
+def speechace_score_audio(audio_bytes, reference_text):
+    try:
+        files = {
+            "user_audio_file": ("audio.wav", audio_bytes, "audio/wav")
+        }
+
+        params = {
+            "key": settings.SPEECHACE_API_KEY,
+            "dialect": "en-us"
+        }
+
+        data = {
+            "text": reference_text,
+            "dialect": "en-us",
+            "include_fluency": 1
+        }
+
+        response = requests.post(
+            settings.SPEECHACE_API_URL,
+            params=params,
+            data=data,
+            files=files,
+            timeout=60
+        )
+
+        result = response.json()
+        print("SpeechAce response:", result)
+
+        if result.get("status") != "success":
+            return 0.0, 0.0
+
+        # Pronunciation score
+        pronunciation = (
+            result.get("text_score", {})
+                  .get("speechace_score", {})
+                  .get("pronunciation", 0)
+        )
+
+        # Accuracy (derived from word quality)
+        words = result.get("text_score", {}).get("word_score_list", [])
+        if words:
+            accuracy = sum(w.get("quality_score", 0) for w in words) / len(words)
+        else:
+            accuracy = 0
+        
+        # transcript = result.get("text_score", {}).get("text", "")
+        # print(transcript)
+        
+        print(f"Pronunciation: {pronunciation}, Accuracy: {accuracy}")
+
+        return round(float(pronunciation), 2), round(float(accuracy), 2)
+
+    except Exception as e:
+        print("SpeechAce Error:", e)
+        return 0.0, 0.0
+
+
 from multiprocessing import Pool
 from django.core.files.storage import default_storage
 import shutil
@@ -1601,6 +2119,7 @@ transcription_lock = Lock()
 LEMONFOX_API_URL = os.getenv("LEMONFOX_API_URL")
 LEMONFOX_API_KEY = os.getenv("LEMONFOX_API_KEY")
 
+# used
 @api_view(["GET", "POST"])
 @parser_classes([FormParser, MultiPartParser])       
 def student_audio_transcription(request):
@@ -1620,6 +2139,14 @@ def student_audio_transcription(request):
             topic_uniq_id = validated_data.get("topic_uniq_id", None)
             section_uniq_id = validated_data.get("section_uniq_id", None)
             audio_stream = None
+            # Update LPA score responses
+            pronunciation_score = 0
+            accuracy_score = 0
+            final_score = 0
+
+            relevance_score = 0
+            spelling_score = 0
+            puncuations_score = 0   
             try:
                 # Decode the audio file once
                 audio_bytes = base64.b64decode(file_data.split(",")[1])
@@ -1659,13 +2186,13 @@ def student_audio_transcription(request):
 
             with transaction.atomic():
 
-                if mod_uniq_id == "epas": # 
+                if mod_uniq_id == "epas":
                     # EPAS → Replace
                     file_upload = (
                         StuFileUpload.objects
                         .filter(
                             student=student,
-                            mod_uniq_id=mod_uniq_id, #
+                            mod_uniq_id=mod_uniq_id, 
                             topic_uniq_id=topic_uniq_id,
                             section_uniq_id=section_uniq_id,
                         )
@@ -1678,6 +2205,104 @@ def student_audio_transcription(request):
                     else:
                         file_upload = StuFileUpload(student=student, **validated_data)
                         file_upload.upload_audio_file(audio_bytes, file_data)
+                    
+                    # Storing LPA Audio response in LpaQuestionResponse table
+                    try:
+                        # Get active assessment
+                        assessment = LpaAssessment.objects.filter(
+                            student=student,
+                            status="in_progress"
+                        ).order_by("-started_at").first()
+
+                        if assessment:
+                            # Get matching question
+                            question = LpaQuestionsMaster.objects.filter(
+                                question_uniq_id=section_uniq_id,
+                                is_active=True
+                            ).first()
+
+                            if question:
+                                # Question data
+                                question_uniq_id = question.question_uniq_id
+                                section_name = question.section
+                                scoring_type = question.scoring_type
+                                question_text = question.question_text
+                                exact_match_weight = question.exact_match_weight
+                                pronounciation_weight = question.pronunciation_weight
+                                relevance_weight = question.relevance_weight
+                                spelling_weight = question.spelling_weight
+                                puncuations_weight = question.puncuations_weight
+                                
+                                # Sections A & B score handling
+                                if section_name in ["A", "B"]:
+                                    pronunciation_score, accuracy_score = speechace_score_audio(
+                                        audio_bytes,
+                                        question_text
+                                    )
+
+                                    final_score = (
+                                        (accuracy_score * float(exact_match_weight)) +
+                                        (pronunciation_score * float(pronounciation_weight))
+                                    ) / max(
+                                        float(exact_match_weight + pronounciation_weight), 1
+                                    )
+
+                                if section_name == "C":
+                                    conversation_full_text = question_text
+                                    
+                                    relevance_score = get_relevance_score(
+                                        question = question_text,
+                                        user_answer = transcription_text,
+                                        sec_name = section_name
+                                    )
+
+                                    pronunciation_score, accuracy_score = speechace_score_audio(
+                                        audio_bytes,
+                                        transcription_text
+                                    )
+                                    accuracy_score = 0  # ignore accuracy for section C
+
+                                    final_score = (
+                                        (relevance_score * float(relevance_weight)) +
+                                        (pronunciation_score * float(pronounciation_weight))
+                                    ) / max(
+                                        float(relevance_weight + pronounciation_weight), 1
+                                    )
+
+                                if section_name == "G":
+                                    relevance_score, spelling_score, puncuations_score = get_relevance_score(
+                                        question = question_text,
+                                        user_answer = transcription_text,
+                                        sec_name = section_name
+                                    )
+                                    final_score = (
+                                        (relevance_score * float(relevance_weight)) +
+                                        (spelling_score * float(spelling_weight)) +
+                                        (puncuations_score * float(puncuations_weight)) 
+                                    ) / max(
+                                        float(relevance_weight + spelling_weight + puncuations_weight), 1
+                                    )
+
+                                # Update user response in LpaQuestionResponse table
+                                LpaQuestionResponse.objects.filter(
+                                    assessment=assessment,
+                                    question=question,
+                                    student=student
+                                ).update(
+                                    user_audio_url=file_upload.audio if file_upload.audio else None,
+                                    user_response_text=transcription_text,
+                                    exact_match_score = accuracy_score,
+                                    pronunciation_score = pronunciation_score,
+                                    relevance_score = relevance_score,
+                                    spelling_score = spelling_score,
+                                    puncuations_score = puncuations_score,
+                                    question_score=round(final_score, 2),
+                                    processing_status="completed",
+                                    updated_at=timezone.now()
+                                )
+
+                    except Exception as e:
+                        logger.error(f"LPA response update failed: {str(e)}")
 
                 else:
                     # Other modules → allow duplicates
@@ -1688,6 +2313,13 @@ def student_audio_transcription(request):
             # Prepare the response
             response_data = StuFileUploadSerializer(file_upload).data
             response_data["transcription"] = transcription_text
+            if mod_uniq_id == "epas" and section_uniq_id is not None:
+                response_data["lpa_pronounciation_score"] = round(pronunciation_score, 2)
+                response_data["lpa_accuracy_score"] = round(accuracy_score, 2)
+                response_data["lpa_relevance_score"] = round(relevance_score, 2)
+                response_data["lpa_spelling_score"] = round(spelling_score, 2)
+                response_data["lpa_puncuations_score"] = round(puncuations_score, 2)
+                response_data["lpa_audio_final_score"] = round(final_score, 2)
             return Response(response_data, status=201)
         else:
             logger.error(serializer.errors)
@@ -12235,9 +12867,6 @@ def safe_claude_call(client, prompt, system_msg, max_tokens=500):
                 return JsonResponse({"error": "Retry after a minute"}, status=500, headers={"Retry-After": "60"})
 
 
-# Load API key from environment variables
-ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
-import anthropic
 @api_view(["POST"])
 @permission_classes((AllowAny,))
 def analyze_text(request):
@@ -12374,3 +13003,247 @@ def analyze_text(request):
         except Exception as e:
             return JsonResponse({"error": str(e)}, status=500)
     return JsonResponse({"error": "Only POST method is allowed"}, status=405)
+
+@api_view(["POST"])
+def start_lpa_assessment(request):
+    """
+    Start LPA Assessment:
+    - Creates LpaAssessment
+    - Creates LpaQuestionResponse entries for all questions
+    """
+
+    student_roll = request.data.get("student_roll")
+
+    if not student_roll:
+        return Response(
+            {"error": "student_roll is required"},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    try:
+        student = Student.objects.get(roll_no=student_roll)
+    except Student.DoesNotExist:
+        return Response(
+            {"error": "Invalid student_roll"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    with transaction.atomic():
+        # Create Assessment
+        assessment, _ = LpaAssessment.objects.update_or_create(
+            student=student,
+            defaults={
+                "status": "in_progress",
+                "scoring_status": "pending",
+                "overall_score": None,
+                "cefr_grade": None,
+                "completed_at": None
+            }
+        )
+        
+        # Fetch active questions
+        questions = LpaQuestionsMaster.objects.filter(is_active=True)
+
+        # Create or update response records (fresh values every time)
+        for question in questions:
+            LpaQuestionResponse.objects.update_or_create(
+                assessment=assessment,
+                question=question,
+                defaults={
+                    "student": student,
+                    "processing_status": "pending",
+                    "user_response_text": None,
+                    "user_audio_url": None,
+                    "question_score": None,
+                    "exact_match_weight": 0,
+                    "pronunciation_weight": 0,
+                    "relevance_weight": 0,
+                    "spelling_weight": 0,
+                    "puncuations_weight": 0,
+                    "updated_at": None
+                }
+            )
+        
+        # Reset section scores if assessment existed      
+        section_qs = LpaSectionScores.objects.filter(
+            student=student,
+            assessment=assessment
+        )
+
+        if section_qs.exists():
+            section_qs.update(
+                section_score=0,
+                total_questions=0,
+                questions_attempted=0,
+                updated_at=timezone.now()
+            )
+        
+        # Reset LSWR Scores if assessment existed
+        lsrw_qs = LpaLsrwScores.objects.filter(
+            student=student,
+            assessment=assessment
+        )
+
+        if lsrw_qs.exists():
+            lsrw_qs.update(
+                listening_score=0,
+                speaking_score=0,
+                reading_score=0,
+                writing_score=0,
+                overall_score=0,
+                cefr_grade="NA",
+                updated_at=timezone.now()
+            )
+
+    return Response(
+        {
+            "message": "LPA assessment started successfully",
+            "assessment_id": assessment.id,
+            "total_questions": questions.count(),
+            "status": assessment.status,
+            "scoring_status": assessment.scoring_status
+        },
+        status=status.HTTP_201_CREATED
+    )
+
+@api_view(["POST"])
+def stu_lpa_write_api(request):
+    try:
+        student_roll = request.data.get("student_roll")
+        question_id = request.data.get("question_uniq_id")
+        user_ans = request.data.get("user_ans")
+
+        # Update LPA score responses
+        pronunciation_score = 0
+        exact_match_score = 0
+        relevance_score = 0
+        spelling_score = 0
+        puncuations_score = 0   
+        final_score = 0
+
+        if not student_roll or not question_id or not user_ans:
+            return Response(
+                {"error": "student_roll, question_uniq_id, and user_ans are required."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        student = Student.objects.get(roll_no=student_roll)      
+        assessment = LpaAssessment.objects.filter(
+            student=student,
+            status="in_progress"
+        ).order_by("-started_at").first()
+
+        if assessment:
+            question = LpaQuestionsMaster.objects.filter(
+                question_uniq_id=question_id,
+                is_active=True
+            ).first()
+
+            if question:
+                # Question data
+                question_uniq_id = question.question_uniq_id
+                section_name = question.section
+                scoring_type = question.scoring_type
+                question_text = question.question_text
+                exact_match_weight = question.exact_match_weight
+                pronounciation_weight = question.pronunciation_weight
+                relevance_weight = question.relevance_weight
+                spelling_weight = question.spelling_weight
+                puncuations_weight = question.puncuations_weight
+
+                if section_name == "D":
+                    relevance_score, spelling_score = get_relevance_score(
+                        question = question_text,
+                        user_answer = user_ans,
+                        sec_name = section_name
+                    )
+
+                    final_score = (
+                        (relevance_score * float(relevance_weight)) +
+                        (spelling_score * float(spelling_weight))
+                    ) / max(
+                        float(relevance_weight + spelling_weight), 1
+                    )
+                elif section_name == "E":
+                    exact_match_score, spelling_score, puncuations_score = get_relevance_score(
+                        question = question_text,
+                        user_answer = user_ans,
+                        sec_name = section_name
+                    )
+                    final_score = (
+                        (exact_match_score * float(exact_match_weight)) +
+                        (spelling_score * float(spelling_weight)) +
+                        (puncuations_score * float(puncuations_weight))
+                    ) / max(
+                        float(exact_match_weight + spelling_weight + puncuations_weight), 1
+                    )
+                elif section_name == "F":
+                    relevance_score, spelling_score, puncuations_score = get_relevance_score(
+                        question = question_text,
+                        user_answer = user_ans,
+                        sec_name = section_name
+                    )
+                    final_score = (
+                        (relevance_score * float(relevance_weight)) +
+                        (spelling_score * float(spelling_weight)) +
+                        (puncuations_score * float(puncuations_weight))
+                    ) / max(
+                        float(relevance_weight + spelling_weight + puncuations_weight), 1
+                    )
+                else: 
+                    return Response(
+                        {"error": "Invalid section name."},
+                        status=status.HTTP_400_BAD_REQUEST
+                    )
+
+                LpaQuestionResponse.objects.filter(
+                    assessment=assessment,
+                    question=question,
+                    student=student
+                ).update(
+                    user_audio_url= None,
+                    user_response_text=user_ans,
+                    exact_match_score = exact_match_score,
+                    pronunciation_score = pronunciation_score,
+                    relevance_score = relevance_score,
+                    spelling_score = spelling_score,
+                    puncuations_score = puncuations_score,
+                    question_score=round(final_score, 2),
+                    processing_status="completed",
+                    updated_at=timezone.now()
+                )
+                return Response(
+                    {
+                        "status": "success",
+                        "student": student_roll,
+                        "question": question_text,
+                        "user_ans": user_ans,
+                        "lpa_pronounciation_score": pronunciation_score,
+                        "lpa_accuracy_score": exact_match_score,
+                        "lpa_relevance_score": relevance_score,
+                        "lpa_spelling_score": spelling_score,
+                        "lpa_puncuations_score": puncuations_score,
+                        "lpa_final_score": round(final_score, 2)
+                    },
+                    status=status.HTTP_201_CREATED
+                )
+            else:
+                return Response(
+                    {"error": "Question not found."},
+                    status=status.HTTP_404_NOT_FOUND
+                )
+        else:
+            return Response(
+                {"error": "This student have already completed the assessment or assessment not found."},
+                status=status.HTTP_404_NOT_FOUND
+            )
+    except Student.DoesNotExist:
+        return Response(
+            {"error": "Invalid student_roll"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+    except Exception as e:
+        logger.error(f"Error in stu_lpa_write_api: {str(e)}")
+        return Response(
+            {"error": "An error occurred while processing the request."},
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )

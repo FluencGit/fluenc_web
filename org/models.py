@@ -1435,3 +1435,124 @@ class Datadump(TimeStampedModel):
     class Meta:
         verbose_name = "Data dump"
         verbose_name_plural = "Data dump"
+    
+class LpaQuestionsMaster(models.Model):
+    SECTION_CHOICES = [(c, c) for c in "ABCDEFGH"]
+
+    section = models.CharField(max_length=1, choices=SECTION_CHOICES, db_index=True)
+    section_title = models.CharField(max_length=100)
+    question_uniq_id = models.CharField(max_length=10)
+    question_text = models.TextField()
+    correct_answer = models.TextField(null=True, blank=True)
+
+    scoring_type = models.CharField(max_length=50)
+
+    exact_match_weight = models.DecimalField(max_digits=5, decimal_places=2, default=0)
+    pronunciation_weight = models.DecimalField(max_digits=5, decimal_places=2, default=0)
+    relevance_weight = models.DecimalField(max_digits=5, decimal_places=2, default=0)
+    spelling_weight = models.DecimalField(max_digits=5, decimal_places=2, default=0)
+    puncuations_weight = models.DecimalField(max_digits=5, decimal_places=2, default=0)
+
+    is_active = models.BooleanField(default=True, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "LPA Question Master"
+        verbose_name_plural = "LPA Questions Master"
+
+class LpaAssessment(models.Model):
+    STATUS_CHOICES = [
+        ('in_progress', 'In Progress'),
+        ('completed', 'Completed')
+    ]
+
+    SCORING_CHOICES = [
+        ('pending', 'Pending'),
+        ('processing', 'Processing'),
+        ('completed', 'Completed'),
+        ('error', 'Error')
+    ]
+
+    student = models.ForeignKey('Student', on_delete=models.CASCADE, null=True, blank=True, related_name="lpa_assessment")
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='in_progress', db_index=True)
+    scoring_status = models.CharField(max_length=20, choices=SCORING_CHOICES, default='pending', db_index=True)
+
+    overall_score = models.DecimalField(max_digits=5, decimal_places=2, null=True)
+    cefr_grade = models.CharField(max_length=2, null=True)
+
+    started_at = models.DateTimeField(auto_now_add=True)
+    completed_at = models.DateTimeField(null=True)
+
+    class Meta:
+        verbose_name = "LPA Assessment"
+        verbose_name_plural = "LPA Assessment"
+
+class LpaQuestionResponse(models.Model):
+    PROCESSING_CHOICES = [
+        ('pending', 'Pending'),
+        ('completed', 'Completed'),
+        ('error', 'Error')
+    ]
+
+    assessment = models.ForeignKey(
+        LpaAssessment,
+        on_delete=models.CASCADE,
+        related_name='responses'
+    )
+    student = models.ForeignKey('Student', on_delete=models.CASCADE, null=True, blank=True, related_name="lpa_questionresponse")
+    question = models.ForeignKey(LpaQuestionsMaster, on_delete=models.CASCADE)
+
+    user_response_text = models.TextField(null=True)
+    user_audio_url = models.CharField(max_length=500, null=True)
+    exact_match_score = models.DecimalField(max_digits=5, decimal_places=2, default=0)
+    pronunciation_score = models.DecimalField(max_digits=5, decimal_places=2, default=0)
+    relevance_score = models.DecimalField(max_digits=5, decimal_places=2, default=0)
+    spelling_score = models.DecimalField(max_digits=5, decimal_places=2, default=0)
+    puncuations_score = models.DecimalField(max_digits=5, decimal_places=2, default=0)
+
+    question_score = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
+
+    processing_status = models.CharField(
+        max_length=20,
+        choices=PROCESSING_CHOICES,
+        default='pending',
+        db_index=True
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(null=True)
+
+    class Meta:
+        verbose_name = "LPA Qestion Response"
+        verbose_name_plural = "LPA Question Response"
+
+class LpaSectionScores(models.Model):
+    student = models.ForeignKey('Student', on_delete=models.CASCADE, null=True, blank=True, related_name="lpa_section_scores")
+    assessment = models.ForeignKey(LpaAssessment, on_delete=models.CASCADE)
+    section = models.CharField(max_length=1)
+    section_title = models.CharField(max_length=100)
+    section_score = models.DecimalField(max_digits=5, decimal_places=2)
+    total_questions = models.IntegerField()
+    questions_attempted = models.IntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "LPA Section Score"
+        verbose_name_plural = "LPA Section Score"
+
+class LpaLsrwScores(models.Model):
+    student = models.ForeignKey('Student', on_delete=models.CASCADE, null=True, blank=True, related_name="lpa_lsrw_scores")
+    assessment = models.OneToOneField(LpaAssessment, on_delete=models.CASCADE)
+
+    listening_score = models.DecimalField(max_digits=5, decimal_places=2)
+    speaking_score = models.DecimalField(max_digits=5, decimal_places=2)
+    reading_score = models.DecimalField(max_digits=5, decimal_places=2)
+    writing_score = models.DecimalField(max_digits=5, decimal_places=2)
+
+    overall_score = models.DecimalField(max_digits=5, decimal_places=2)
+    cefr_grade = models.CharField(max_length=2)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    class Meta:
+        verbose_name = "LPA LSRW Score"
+        verbose_name_plural = "LPA LSRW Score"

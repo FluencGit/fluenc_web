@@ -277,4 +277,8 @@ urlpatterns = [
     path("close_qrcode/", views.close_qrcode, name="close_qrcode"),
     path("claude_ai_analyze_text/", views.analyze_text, name="analyze_text"),
     # path("gpt_ai_analyze_text/", views.analyze_text_gpt, name="analyze_text_gpt"),
+
+    # LPA Assessment
+    path("start_lpa_assessment/", views.start_lpa_assessment, name="start_lpa_assessment"),
+    path("lpa_write_resp/", views.stu_lpa_write_api, name="stu_lpa_write_api"),
 ]

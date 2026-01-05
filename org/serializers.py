@@ -15,6 +15,7 @@ from .models import (
     StuModProg,
     StuModTopicProg,
     StuTopicAssess,
+    LpaAssessment,
 )
 
 from rest_framework.exceptions import ValidationError
@@ -700,3 +701,8 @@ class devicetoken(serializers.Serializer):
         except Exception as e:
             msg = _(e)
             raise serializers.ValidationError(msg)
+
+# class StartLpaAssessmentSerializer(serializers.Serializer):
+#     student = serializers.SlugRelatedField(read_only=True, slug_field="roll_no")
+#     if not student:
+#         raise serializers.ValidationError("Invalid RollNo.")

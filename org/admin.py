@@ -47,6 +47,11 @@ from .models import (
     SuAdmChangeNotify,
     CashPayments,
     StuPostAssess,
+    LpaQuestionsMaster,
+    LpaAssessment,
+    LpaQuestionResponse,
+    LpaSectionScores,
+    LpaLsrwScores,
 )
 
 from .resource import (
@@ -1203,4 +1208,82 @@ class CashAdmin(admin.ModelAdmin):
     )
 admin.site.register(CashPayments,CashAdmin)
 
+@admin.register(LpaQuestionsMaster)
+class LpaQuestionsMasterAdmin(ImportExportModelAdmin):
+    list_display = (
+        "id",
+        "created_at",
+        "section",
+        "section_title",
+        "scoring_type",
+        "question_uniq_id",
+        "question_text",
+        # "exact_match_weight",
+        # "pronunciation_weight",
+        # "relevance_weight",
+        # "spelling_weight",
+        # "punctuations_weight",
+    )
+    search_fields = ["question_text","question_uniq_id", "section_title"]
 
+@admin.register(LpaAssessment)
+class LpaAssessmentAdmin(ImportExportModelAdmin):
+    list_display = (
+        "id",
+        "started_at",
+        "completed_at",
+        "student",
+        "status",
+        "scoring_status",
+        "overall_score",
+        "cefr_grade",
+    )
+    search_fields = ["student__full_name","student__roll_no"]
+
+@admin.register(LpaQuestionResponse)
+class LpaQuestionResponseAdmin(ImportExportModelAdmin):
+    list_display = (
+        "id",
+        "created_at",
+        "updated_at",
+        "student",
+        "assessment",
+        "question",
+        "processing_status",
+        "user_response_text",
+        "question_score",
+    )
+    search_fields = ["assessment", "student__full_name", "student__roll_no"]
+
+@admin.register(LpaSectionScores)
+class LpaSectionScoresAdmin(ImportExportModelAdmin):
+    list_display = (
+        "id",
+        "created_at",
+        "updated_at",
+        "student",
+        "assessment",
+        "section",
+        "section_title",
+        "total_questions",
+        "questions_attempted",
+        "section_score",
+    )
+    search_fields = ["assessment__student__full_name", "assessment__student__roll_no"]
+
+@admin.register(LpaLsrwScores)
+class LpaLsrwScoresAdmin(ImportExportModelAdmin):
+    list_display = (
+        "id",
+        "created_at",
+        "updated_at",
+        "student",
+        "assessment",
+        "listening_score",
+        "speaking_score",
+        "reading_score",
+        "writing_score",
+        "overall_score",
+        "cefr_grade",
+    )
+    search_fields = ["assessment__student__full_name", "assessment__student__roll_no"]
