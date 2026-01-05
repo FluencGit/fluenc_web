@@ -13247,3 +13247,189 @@ def stu_lpa_write_api(request):
             {"error": "An error occurred while processing the request."},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
+
+
+STRONG_THRESHOLD = 75
+WEAK_THRESHOLD = 60
+
+# LEVEL MAPPING
+def get_level_from_grade(grade):
+    return {
+        "A1": "Beginner",
+        "A2": "Elementary",
+        "B1": "Intermediate",
+        "B2": "Competent",
+        "C1": "Advanced",
+        "C2": "Proficient",
+    }.get(grade, "NA")
+
+
+def build_skill_feedback(lsrw):
+    scores = {
+        "listening": float(lsrw.listening_score),
+        "speaking": float(lsrw.speaking_score),
+        "reading": float(lsrw.reading_score),
+        "writing": float(lsrw.writing_score),
+    }
+
+    strength_messages = {
+        "listening": "You understand spoken English clearly, even at natural speed.",
+        "speaking": "You communicate ideas confidently and fluently.",
+        "reading": "You comprehend written texts effectively.",
+        "writing": "You express ideas clearly in written English.",
+    }
+
+    improvement_messages = {
+        "listening": "Practice understanding different accents and fast-paced conversations.",
+        "speaking": "Work on pronunciation, fluency, and sentence formation.",
+        "reading": "Focus on reading for detail and understanding complex texts.",
+        "writing": "Focus on grammar, spelling, and sentence organization.",
+    }
+
+    strengths = []
+    improvements = []
+
+    # ---- ONE BEST STRENGTH ----
+    strong_candidates = {
+        skill: score
+        for skill, score in scores.items()
+        if score >= STRONG_THRESHOLD
+    }
+
+    if strong_candidates:
+        best_strength = max(strong_candidates, key=strong_candidates.get)
+        strengths.append({
+            "type": "success",
+            "message": strength_messages[best_strength]
+        })
+
+    # ---- ONE KEY IMPROVEMENT ----
+    weak_candidates = {
+        skill: score
+        for skill, score in scores.items()
+        if score <= WEAK_THRESHOLD
+    }
+
+    if weak_candidates:
+        worst_skill = min(weak_candidates, key=weak_candidates.get)
+        improvements.append({
+            "type": "warning",
+            "message": improvement_messages[worst_skill]
+        })
+
+    return strengths, improvements
+
+# SUMMARY GENERATION
+def build_summary(lsrw):
+    scores = {
+        "listening": float(lsrw.listening_score),
+        "speaking": float(lsrw.speaking_score),
+        "reading": float(lsrw.reading_score),
+        "writing": float(lsrw.writing_score),
+    }
+
+    strongest_skill = max(scores, key=scores.get)
+    weakest_skill = min(scores, key=scores.get)
+
+    return (
+        f"Your strongest skill is {strongest_skill.capitalize()}, "
+        f"while {weakest_skill.capitalize()} needs more focus for improvement."
+    )
+
+@api_view(["GET"])
+def get_lpa_assessment_result(request):
+    try:
+        student_roll = request.query_params.get("student_roll")
+
+        if not student_roll:
+            return Response(
+                {"error": "student_roll is required"},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        # SAME student fetch style as stu_lpa_write_api
+        student = Student.objects.get(roll_no=student_roll)
+
+        # Get latest assessment (completed or latest)
+        assessment = (
+            LpaAssessment.objects
+            .filter(student=student)
+            .order_by("-started_at")
+            .first()
+        )
+
+        if not assessment:
+            return Response(
+                {"error": "No assessment found for this student"},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        # Get LSRW scores
+        try:
+            lsrw = LpaLsrwScores.objects.get(
+                student=student,
+                assessment=assessment
+            )
+        except LpaLsrwScores.DoesNotExist:
+            return Response(
+                {"error": "Assessment scoring not completed yet"},
+                status=status.HTTP_409_CONFLICT
+            )
+
+        # Get section scores
+        sections = (
+            LpaSectionScores.objects
+            .filter(student=student, assessment=assessment)
+            .order_by("id")
+        )
+
+        detailed_sections = [
+            {
+                "name": section.section_title,
+                "score": float(section.section_score),
+                "maxScore": 100
+            }
+            for section in sections
+        ]
+
+        # Feedback & summary
+        strengths, improvements = build_skill_feedback(lsrw)
+        summary = build_summary(lsrw)
+
+        # Final response
+        response_data = {
+            "userId": student.roll_no,
+            "overall": {
+                "score": float(lsrw.overall_score),
+                "maxScore": 100,
+                "grade": lsrw.cefr_grade,
+                "level": get_level_from_grade(lsrw.cefr_grade),
+                "summary": summary,
+            },
+            "skills": {
+                "listening": {"score": float(lsrw.listening_score), "maxScore": 100},
+                "speaking": {"score": float(lsrw.speaking_score), "maxScore": 100},
+                "reading": {"score": float(lsrw.reading_score), "maxScore": 100},
+                "writing": {"score": float(lsrw.writing_score), "maxScore": 100},
+            },
+            "detailedSections": detailed_sections,
+            "feedback": {
+                "strengths": strengths,
+                "improvements": improvements,
+            }
+        }
+
+        return Response(response_data, status=status.HTTP_200_OK)
+
+    except Student.DoesNotExist:
+        return Response(
+            {"error": "Invalid student_roll"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    except Exception as e:
+        logger.error(f"Error in get_lpa_assessment_result: {str(e)}")
+        return Response(
+            {"error": "An error occurred while fetching assessment results"},
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )
