@@ -1806,7 +1806,7 @@ def get_relevance_score(question, user_answer, sec_name):
         Give a score between 0 and 100:
         - 100 = fully correct and relevant
         - 50 = partially correct
-        - 0 = irrelevant or incorrect
+        - 0 = irrelevant or incorrect or no user answer
 
         Respond ONLY in valid JSON:
         {{
@@ -1831,14 +1831,14 @@ def get_relevance_score(question, user_answer, sec_name):
         - 100 = perfect grammatical + semantic fit
         - 80 = correct meaning, slightly awkward
         - 50 = partially correct
-        - 0 = incorrect meaning or grammar
+        - 0 = incorrect meaning or grammar or no user answer
 
         Spelling scoring (0–100):
         - 100 = perfect spelling
         - 85–95 = minor typo (1 character missing/extra)
         - 70–85 = phonetically correct but misspelled
         - 40–70 = multiple spelling errors
-        - 0–40 = incorrect or unrelated word
+        - 0–40 = incorrect or unrelated word or no user answer
 
         Important:
         - Do NOT be binary.
@@ -1873,20 +1873,20 @@ def get_relevance_score(question, user_answer, sec_name):
         - 100 = same sentence (ignore case, punctuation, articles like "the")
         - 80 = same meaning with minor grammar differences
         - 50 = partially same meaning
-        - 0 = different meaning
+        - 0 = different meaning or no user answer
 
         Spelling score (0–100):
         - 100 = no spelling mistakes
         - 85–95 = 1 minor typo
         - 70–85 = few spelling errors but understandable
         - 40–70 = many spelling errors
-        - 0–40 = unreadable or unrelated
+        - 0–40 = unreadable or unrelated or no user answer
 
         Punctuation score (0–100):
         - 100 = punctuation exactly matches
         - 80–90 = 1 minor punctuation mistake
         - 50–80 = multiple punctuation mistakes
-        - 0–50 = punctuation mostly incorrect or missing
+        - 0–50 = punctuation mostly incorrect or missing or no user answer
 
         Important:
         - Penalize gently for small mistakes
@@ -1917,20 +1917,20 @@ def get_relevance_score(question, user_answer, sec_name):
         - 80–90 = meaning preserved with minor clarity issues
         - 60–75 = meaning mostly preserved but some ideas unclear
         - 40–55 = partial understanding
-        - 0–30 = meaning incorrect or missing
+        - 0–30 = meaning incorrect or missing or no user answer
 
         2. Spelling score (0–100):
         - 100 = no spelling mistakes
         - 90–95 = 1 very minor typo
         - 75–90 = few spelling mistakes but readable
         - 50–75 = many spelling mistakes
-        - 0–50 = hard to understand due to spelling
+        - 0–50 = hard to understand due to spelling or no user answer
 
         3. Punctuation score (0–100):
         - 100 = punctuation correct and natural
         - 85–95 = 1–2 minor punctuation errors
         - 65–85 = multiple punctuation errors
-        - 0–65 = punctuation mostly incorrect or missing
+        - 0–65 = punctuation mostly incorrect or missing or no user answer
 
         Important instructions:
         - Do NOT expect exact wording.
@@ -1965,14 +1965,14 @@ def get_relevance_score(question, user_answer, sec_name):
         - 80–95 = On topic, minor missing details or repetition
         - 60–80 = Mostly on topic but shallow or unclear in parts
         - 30–60 = Partially related to topic
-        - 0–30 = Mostly or completely off-topic
+        - 0–30 = Mostly or completely off-topic or no user answer
 
         2. Spelling score (0–100):
         - 100 = No spelling errors
         - 90–99 = 1 very minor spelling error
         - 75–90 = Few spelling errors but meaning clear
         - 40–75 = Multiple spelling errors
-        - 0–40 = Meaning unclear due to spelling
+        - 0–40 = Meaning unclear due to spelling or no user answer
 
         Note:
         - Ignore capitalization mistakes.
@@ -1982,7 +1982,7 @@ def get_relevance_score(question, user_answer, sec_name):
         - 100 = Correct punctuation and sentence separation
         - 85–95 = 1–2 minor punctuation or spacing issues
         - 60–85 = Several punctuation issues
-        - 0–60 = Very poor or missing punctuation
+        - 0–60 = Very poor or missing punctuation or no user answer
 
         Important rules:
         - Do NOT require exact wording.
@@ -2032,7 +2032,7 @@ def get_relevance_score(question, user_answer, sec_name):
         - 90 = 1 minor spelling mistake
         - 80 = 2 minor spelling mistakes
         - 60 = multiple spelling mistakes but still understandable
-        - 0 = many incorrect or unreadable words
+        - 0 = many incorrect or unreadable words or no user answer
 
         Important:
         - Be fair and learner-friendly.
@@ -13192,9 +13192,9 @@ def stu_lpa_write_api(request):
         puncuations_score = 0   
         final_score = 0
 
-        if not student_roll or not question_id or not user_ans:
+        if not student_roll or not question_id:
             return Response(
-                {"error": "student_roll, question_uniq_id, and user_ans are required."},
+                {"error": "student_roll and question_uniq_id are required."},
                 status=status.HTTP_400_BAD_REQUEST
             )
         student = Student.objects.get(roll_no=student_roll)      
