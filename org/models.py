@@ -1502,8 +1502,8 @@ class LpaQuestionResponse(models.Model):
     student = models.ForeignKey('Student', on_delete=models.CASCADE, null=True, blank=True, related_name="lpa_questionresponse")
     question = models.ForeignKey(LpaQuestionsMaster, on_delete=models.CASCADE)
 
-    user_response_text = models.TextField(null=True)
-    user_audio_url = models.CharField(max_length=500, null=True)
+    user_response_text = models.TextField(null=True, blank=True)
+    user_audio_url = models.CharField(max_length=500, null=True, blank=True)
     exact_match_score = models.DecimalField(max_digits=5, decimal_places=2, default=0)
     pronunciation_score = models.DecimalField(max_digits=5, decimal_places=2, default=0)
     relevance_score = models.DecimalField(max_digits=5, decimal_places=2, default=0)
