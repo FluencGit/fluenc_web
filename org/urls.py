@@ -33,7 +33,6 @@ urlpatterns = [
     path("stumodprog/", views.stumodprog_list),
     path("stumodassess/", views.stumodassess_list),
     path("stutopicassess/", views.stutopicassess_list),
-    path("stulangassess/", views.stupostassess),
     path("studentaudiotext/", views.student_convertaudiototext),
     path("studentvideotext/", views.student_convertvideototext),
     path("stuaudioupload/", views.student_audio_list),
@@ -279,6 +278,7 @@ urlpatterns = [
     # path("gpt_ai_analyze_text/", views.analyze_text_gpt, name="analyze_text_gpt"),
 
     # LPA Assessment
+    path("stulangassess/", views.stupostassess),
     path("start_lpa_assessment/", views.start_lpa_assessment, name="start_lpa_assessment"),
     path("lpa_write_resp/", views.stu_lpa_write_api, name="stu_lpa_write_api"),
     path("lpa_assessment_result/",views.get_lpa_assessment_result, name= "get_lpa_assessment_result")

@@ -451,7 +451,6 @@ def calculate_and_store_lpa_scores(student, assessment):
             )
         )
     )
-    print(section_data,"sssssssssssssssssssssssssssssss")
 
     section_score_map = {}
 
@@ -473,8 +472,6 @@ def calculate_and_store_lpa_scores(student, assessment):
                 "updated_at": timezone.now()
             }
         )
-
-    print(section_score_map,"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr")
 
     # STEP 2: SECTION LOOKUP HELPER FUNCTION
 
@@ -529,17 +526,17 @@ def calculate_and_store_lpa_scores(student, assessment):
         score = Decimal(overall_score)
 
         if score <= 30:
-            return "C2"
-        elif score <= 50:
-            return "C1"
-        elif score <= 70:
-            return "B2"
-        elif score <= 80:
-            return "B1"
-        elif score <= 90:
-            return "A2"
-        else:
             return "A1"
+        elif score <= 50:
+            return "A2"
+        elif score <= 70:
+            return "B1"
+        elif score <= 80:
+            return "B2"
+        elif score <= 90:
+            return "C1"
+        else:
+            return "C2"
         
     cefr_grade = calculate_cefr(overall_score)
 
@@ -1989,6 +1986,51 @@ def get_relevance_score(question, user_answer, sec_name):
         }}
 
         """
+    elif sec_name == "H":
+        relevance_prompt = f"""
+        You are an English language examiner.
+
+        Reference activities (heard by the student):
+        {question}
+
+        Student answer (typed by the student):
+        {user_answer}
+
+        Task:
+        1. Treat each reference activity as one scoring unit (10 marks each).
+        2. Identify how many reference activities are correctly recalled by the student.
+        3. Compare meaning, not formatting.
+
+        Scoring rules (Exact Match – Content Recall):
+        # - Total score = (Number of correctly recalled activities × 10)
+        - 100 = all activities correctly recalled (ignore case, commas, order)
+        - Maximum score = 100
+        - Deduct 10 marks for each missing or incorrect activity.
+
+        Matching rules:
+        - Ignore capitalization, commas, quotes, dots, and spacing.
+        - Ignore order of activities.
+        - Accept minor spelling mistakes if the word is clearly recognizable.
+        - Do NOT penalize punctuation differences.
+
+        Spelling score (0–100):
+        - 100 = all words spelled correctly
+        - 90 = 1 minor spelling mistake
+        - 80 = 2 minor spelling mistakes
+        - 60 = multiple spelling mistakes but still understandable
+        - 0 = many incorrect or unreadable words
+
+        Important:
+        - Be fair and learner-friendly.
+        - Do NOT be overly strict.
+        - Penalize only for missing, incorrect, or unrecognizable activities.
+
+        Respond ONLY in valid JSON:
+        {{
+        "exact_match_score": <number>,
+        "spelling_score": <number>
+        }}
+        """
     else:
         return 0.0
     
@@ -2003,7 +2045,7 @@ def get_relevance_score(question, user_answer, sec_name):
         )
 
         if isinstance(response, JsonResponse):
-            if sec_name == "D":
+            if sec_name == "D" or sec_name == "H":
                 return 0.0, 0.0
             elif sec_name == "E" or sec_name == "F" or sec_name == "G":
                 return 0.0, 0.0, 0.0
@@ -2033,6 +2075,8 @@ def get_relevance_score(question, user_answer, sec_name):
                 float(data.get("spelling_score", 0.0)),
                 float(data.get("puncuations_score", 0.0)),
             )
+        elif sec_name == "H":
+            return float(data.get("exact_match_score", 0.0)), float(data.get("spelling_score", 0.0))
         return float(data.get("relevance_score", 0.0))
 
     except Exception as e:
@@ -13055,11 +13099,11 @@ def start_lpa_assessment(request):
                     "user_response_text": None,
                     "user_audio_url": None,
                     "question_score": None,
-                    "exact_match_weight": 0,
-                    "pronunciation_weight": 0,
-                    "relevance_weight": 0,
-                    "spelling_weight": 0,
-                    "puncuations_weight": 0,
+                    "exact_match_score": 0,
+                    "pronunciation_score": 0,
+                    "relevance_score": 0,
+                    "spelling_score": 0,
+                    "puncuations_score": 0,
                     "updated_at": None
                 }
             )
@@ -13189,6 +13233,19 @@ def stu_lpa_write_api(request):
                     ) / max(
                         float(relevance_weight + spelling_weight + puncuations_weight), 1
                     )
+                elif section_name == "H":
+                    exact_match_score, spelling_score = get_relevance_score(
+                        question = question_text,
+                        user_answer = user_ans, 
+                        sec_name = section_name
+                    )
+                    final_score = (
+                        (exact_match_score * float(exact_match_weight)) +
+                        (spelling_score * float(spelling_weight))
+                    ) / max(
+                        float(exact_match_weight + spelling_weight), 1
+                    )
+
                 else: 
                     return Response(
                         {"error": "Invalid section name."},
@@ -13249,9 +13306,6 @@ def stu_lpa_write_api(request):
         )
 
 
-STRONG_THRESHOLD = 75
-WEAK_THRESHOLD = 60
-
 # LEVEL MAPPING
 def get_level_from_grade(grade):
     return {
@@ -13263,78 +13317,85 @@ def get_level_from_grade(grade):
         "C2": "Proficient",
     }.get(grade, "NA")
 
+def build_claude_prompt(lsrw):
+    return f"""
+    You are an English language assessment expert.
 
-def build_skill_feedback(lsrw):
-    scores = {
-        "listening": float(lsrw.listening_score),
-        "speaking": float(lsrw.speaking_score),
-        "reading": float(lsrw.reading_score),
-        "writing": float(lsrw.writing_score),
-    }
+    CEFR to Level mapping (DO NOT CHANGE):
+    A1 = Beginner
+    A2 = Elementary
+    B1 = Intermediate
+    B2 = Competent
+    C1 = Advanced
+    C2 = Proficient
 
-    strength_messages = {
-        "listening": "You understand spoken English clearly, even at natural speed.",
-        "speaking": "You communicate ideas confidently and fluently.",
-        "reading": "You comprehend written texts effectively.",
-        "writing": "You express ideas clearly in written English.",
-    }
+    Student scores:
+    Listening: {lsrw.listening_score}
+    Speaking: {lsrw.speaking_score}
+    Reading: {lsrw.reading_score}
+    Writing: {lsrw.writing_score}
+    CEFR Grade: {lsrw.cefr_grade}
 
-    improvement_messages = {
-        "listening": "Practice understanding different accents and fast-paced conversations.",
-        "speaking": "Work on pronunciation, fluency, and sentence formation.",
-        "reading": "Focus on reading for detail and understanding complex texts.",
-        "writing": "Focus on grammar, spelling, and sentence organization.",
-    }
+    Rules:
+    1. Use ONLY the CEFR mapping above.
+    2. Give ONE strength (best skill or skills).
+    3. Give ONE improvement (weakest skill).
+    4. Keep all messages VERY short and crisp.
+    5. Do NOT mention scores, CEFR labels, or levels.
+    6. Output STRICT JSON only.
+    7. Follow the exact structure below.
 
-    strengths = []
-    improvements = []
-
-    # ---- ONE BEST STRENGTH ----
-    strong_candidates = {
-        skill: score
-        for skill, score in scores.items()
-        if score >= STRONG_THRESHOLD
-    }
-
-    if strong_candidates:
-        best_strength = max(strong_candidates, key=strong_candidates.get)
-        strengths.append({
+    Required response format:
+    {{
+    "feedback": {{
+        "strengths": [
+        {{
             "type": "success",
-            "message": strength_messages[best_strength]
-        })
-
-    # ---- ONE KEY IMPROVEMENT ----
-    weak_candidates = {
-        skill: score
-        for skill, score in scores.items()
-        if score <= WEAK_THRESHOLD
-    }
-
-    if weak_candidates:
-        worst_skill = min(weak_candidates, key=weak_candidates.get)
-        improvements.append({
+            "message": "<short strength message (max 12 words)>"
+        }}
+        ],
+        "improvements": [
+        {{
             "type": "warning",
-            "message": improvement_messages[worst_skill]
-        })
+            "message": "<short improvement message (max 12 words)>"
+        }}
+        ]
+    }},
+    "summary": "<short summary (max 12 words)>"
+    }}
+    """
 
-    return strengths, improvements
+def generate_ai_feedback(lsrw):
+    client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
 
-# SUMMARY GENERATION
-def build_summary(lsrw):
-    scores = {
-        "listening": float(lsrw.listening_score),
-        "speaking": float(lsrw.speaking_score),
-        "reading": float(lsrw.reading_score),
-        "writing": float(lsrw.writing_score),
-    }
+    prompt = build_claude_prompt(lsrw)
 
-    strongest_skill = max(scores, key=scores.get)
-    weakest_skill = min(scores, key=scores.get)
-
-    return (
-        f"Your strongest skill is {strongest_skill.capitalize()}, "
-        f"while {weakest_skill.capitalize()} needs more focus for improvement."
+    response = safe_claude_call(
+        client,
+        prompt.strip(),
+        system_msg="You are an English assessment expert. STRICTLY return JSON only.",
+        max_tokens=350
     )
+
+    if response is None or hasattr(response, "status_code"):
+        return None, None
+
+    raw_text = response.content[0].text.strip()
+
+    # --- JSON cleanup (important for Claude) ---
+    if raw_text.startswith("```"):
+        raw_text = raw_text.strip("`")
+        if raw_text.lower().startswith("json"):
+            raw_text = raw_text[4:].strip()
+
+    start = raw_text.find("{")
+    end = raw_text.rfind("}")
+    raw_text = raw_text[start:end + 1]
+
+    data = json.loads(raw_text)
+
+    return data.get("feedback", {}), data.get("summary", "")
+
 
 @api_view(["GET"])
 def get_lpa_assessment_result(request):
@@ -13347,7 +13408,6 @@ def get_lpa_assessment_result(request):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        # SAME student fetch style as stu_lpa_write_api
         student = Student.objects.get(roll_no=student_roll)
 
         # Get latest assessment (completed or latest)
@@ -13393,8 +13453,7 @@ def get_lpa_assessment_result(request):
         ]
 
         # Feedback & summary
-        strengths, improvements = build_skill_feedback(lsrw)
-        summary = build_summary(lsrw)
+        feedback, summary = generate_ai_feedback(lsrw)
 
         # Final response
         response_data = {
@@ -13413,10 +13472,7 @@ def get_lpa_assessment_result(request):
                 "writing": {"score": float(lsrw.writing_score), "maxScore": 100},
             },
             "detailedSections": detailed_sections,
-            "feedback": {
-                "strengths": strengths,
-                "improvements": improvements,
-            }
+            "feedback": feedback
         }
 
         return Response(response_data, status=status.HTTP_200_OK)
