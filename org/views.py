@@ -430,6 +430,12 @@ def calculate_and_store_lpa_scores(student, assessment):
     """
     # STEP 1: SECTION SCORE CALCULATION
 
+    total_questions_map = dict(
+        LpaQuestionsMaster.objects
+        .filter(is_active=True)
+        .values_list("section")
+        .annotate(cnt=Count("id"))
+    )
     section_data = (
         LpaQuestionResponse.objects
         .filter(
@@ -444,9 +450,7 @@ def calculate_and_store_lpa_scores(student, assessment):
         )
         .annotate(
             avg_score=Avg("question_score"),
-            total_questions=Count("id"),
-            questions_attempted=Count(
-                "id",
+            questions_attempted=Count("id",
                 filter=Q(question_score__isnull=False)
             )
         )
@@ -457,7 +461,7 @@ def calculate_and_store_lpa_scores(student, assessment):
     for sec in section_data:
         section = sec["question__section"]
         avg_score = Decimal(sec["avg_score"]).quantize(Decimal("0.01"))
-
+        total_questions = total_questions_map.get(section, 0)
         section_score_map[section] = avg_score
 
         LpaSectionScores.objects.update_or_create(
@@ -467,7 +471,7 @@ def calculate_and_store_lpa_scores(student, assessment):
             defaults={
                 "section_title": sec["question__section_title"],
                 "section_score": avg_score,
-                "total_questions": sec["total_questions"],
+                "total_questions": total_questions,
                 "questions_attempted": sec["questions_attempted"],
                 "updated_at": timezone.now()
             }
@@ -2110,7 +2114,7 @@ def speechace_score_audio(audio_bytes, reference_text):
         )
 
         result = response.json()
-        print("SpeechAce response:", result)
+        # print("SpeechAce response:", result)
 
         if result.get("status") != "success":
             return 0.0, 0.0
@@ -2132,7 +2136,7 @@ def speechace_score_audio(audio_bytes, reference_text):
         # transcript = result.get("text_score", {}).get("text", "")
         # print(transcript)
         
-        print(f"Pronunciation: {pronunciation}, Accuracy: {accuracy}")
+        # print(f"Pronunciation: {pronunciation}, Accuracy: {accuracy}")
 
         return round(float(pronunciation), 2), round(float(accuracy), 2)
 
@@ -2271,6 +2275,7 @@ def student_audio_transcription(request):
                                 section_name = question.section
                                 scoring_type = question.scoring_type
                                 question_text = question.question_text
+                                correct_ans_text = question.correct_answer
                                 exact_match_weight = question.exact_match_weight
                                 pronounciation_weight = question.pronunciation_weight
                                 relevance_weight = question.relevance_weight
@@ -2278,10 +2283,22 @@ def student_audio_transcription(request):
                                 puncuations_weight = question.puncuations_weight
                                 
                                 # Sections A & B score handling
-                                if section_name in ["A", "B"]:
+                                if section_name == "A":
                                     pronunciation_score, accuracy_score = speechace_score_audio(
                                         audio_bytes,
                                         question_text
+                                    )
+
+                                    final_score = (
+                                        (accuracy_score * float(exact_match_weight)) +
+                                        (pronunciation_score * float(pronounciation_weight))
+                                    ) / max(
+                                        float(exact_match_weight + pronounciation_weight), 1
+                                    )
+                                if section_name == "B":
+                                    pronunciation_score, accuracy_score = speechace_score_audio(
+                                        audio_bytes,
+                                        correct_ans_text
                                     )
 
                                     final_score = (
