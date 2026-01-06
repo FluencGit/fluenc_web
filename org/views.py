@@ -450,6 +450,7 @@ def calculate_and_store_lpa_scores(student, assessment):
         )
         .annotate(
             avg_score=Avg("question_score"),
+            total_score=Sum("question_score"), 
             questions_attempted=Count("id",
                 filter=Q(question_score__isnull=False)
             )
@@ -460,9 +461,18 @@ def calculate_and_store_lpa_scores(student, assessment):
 
     for sec in section_data:
         section = sec["question__section"]
-        avg_score = Decimal(sec["avg_score"]).quantize(Decimal("0.01"))
+        total_score = Decimal(sec["total_score"] or 0)
         total_questions = total_questions_map.get(section, 0)
-        section_score_map[section] = avg_score
+
+        # Avoid division by zero
+        if total_questions > 0:
+            section_score = (total_score / Decimal(total_questions)).quantize(
+                Decimal("0.01")
+            )
+        else:
+            section_score = Decimal("0.00")
+        
+        section_score_map[section] = section_score
 
         LpaSectionScores.objects.update_or_create(
             assessment=assessment,
@@ -470,7 +480,7 @@ def calculate_and_store_lpa_scores(student, assessment):
             section=section,
             defaults={
                 "section_title": sec["question__section_title"],
-                "section_score": avg_score,
+                "section_score": section_score,
                 "total_questions": total_questions,
                 "questions_attempted": sec["questions_attempted"],
                 "updated_at": timezone.now()
