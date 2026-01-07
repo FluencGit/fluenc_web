@@ -1237,6 +1237,8 @@ class LpaAssessmentAdmin(ImportExportModelAdmin):
         "scoring_status",
         "overall_score",
         "cefr_grade",
+        "previous_attempt_score",
+        "previous_attempt_cefr_grade",
     )
     search_fields = ["student__full_name","student__roll_no"]
 
@@ -1253,7 +1255,7 @@ class LpaQuestionResponseAdmin(ImportExportModelAdmin):
         "user_response_text",
         "question_score",
     )
-    search_fields = ["assessment", "student__full_name", "student__roll_no"]
+    search_fields = ["student__full_name", "student__roll_no", "processing_status"]
 
 @admin.register(LpaSectionScores)
 class LpaSectionScoresAdmin(ImportExportModelAdmin):

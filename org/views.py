@@ -569,6 +569,9 @@ def calculate_and_store_lpa_scores(student, assessment):
     )
 
     # STEP 5: UPDATE ASSESSMENT
+    if assessment.overall_score is not None and assessment.cefr_grade is not None:
+        assessment.previous_attempt_score = assessment.overall_score
+        assessment.previous_attempt_cefr_grade = assessment.cefr_grade
 
     assessment.status = "completed"
     assessment.scoring_status = "completed"

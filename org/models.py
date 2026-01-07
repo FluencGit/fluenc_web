@@ -1480,6 +1480,9 @@ class LpaAssessment(models.Model):
     overall_score = models.DecimalField(max_digits=5, decimal_places=2, null=True)
     cefr_grade = models.CharField(max_length=2, null=True)
 
+    previous_attempt_score = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
+    previous_attempt_cefr_grade = models.CharField(max_length=2, null=True, blank=True)
+
     started_at = models.DateTimeField(auto_now_add=True)
     completed_at = models.DateTimeField(null=True)
 
