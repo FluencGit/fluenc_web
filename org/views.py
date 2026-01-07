@@ -526,8 +526,11 @@ def calculate_and_store_lpa_scores(student, assessment):
     writing = writing.quantize(Decimal("0.01"))
 
     overall_score = (
-        listening + speaking + reading + writing
-    ) / Decimal("4")
+        (listening * Decimal("0.38")) +
+        (speaking  * Decimal("0.31")) +
+        (reading   * Decimal("0.12")) +
+        (writing   * Decimal("0.19"))
+    )
 
     overall_score = overall_score.quantize(Decimal("0.01"))
 
