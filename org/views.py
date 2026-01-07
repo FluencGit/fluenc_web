@@ -461,7 +461,8 @@ def calculate_and_store_lpa_scores(student, assessment):
 
     for sec in section_data:
         section = sec["question__section"]
-        total_score = Decimal(sec["total_score"] or 0)
+        raw_total_score = sec.get("total_score", 0)
+        total_score = Decimal(raw_total_score) if raw_total_score is not None else Decimal("0")
         total_questions = total_questions_map.get(section, 0)
 
         # Avoid division by zero
@@ -500,8 +501,6 @@ def calculate_and_store_lpa_scores(student, assessment):
     F = S("F")
     G = S("G")
     H = S("H")
-
-    print(A,B,C,D,E,F,G,H,"section valuesssssss")
 
     # STEP 3: LSRW FORMULA CALCULATION
 
@@ -2098,7 +2097,7 @@ def get_relevance_score(question, user_answer, sec_name):
         return 0.0
 
 
-def speechace_score_audio(audio_bytes, reference_text):
+def speechace_score_audio(audio_bytes, reference_text,  max_retries=3):
     try:
         files = {
             "user_audio_file": ("audio.wav", audio_bytes, "audio/wav")
@@ -2115,12 +2114,13 @@ def speechace_score_audio(audio_bytes, reference_text):
             "include_fluency": 1
         }
 
-        response = requests.post(
+        response = post_with_retry(
             settings.SPEECHACE_API_URL,
             params=params,
             data=data,
             files=files,
-            timeout=60
+            timeout=60,
+            max_retries=max_retries,
         )
 
         result = response.json()
@@ -2154,6 +2154,40 @@ def speechace_score_audio(audio_bytes, reference_text):
         print("SpeechAce Error:", e)
         return 0.0, 0.0
 
+TRANSIENT_STATUS_CODES = {400, 429, 500, 502, 503, 504}
+
+def post_with_retry( url,*,max_retries=3,timeout=60,backoff_factor=1.5,retry_on_status=TRANSIENT_STATUS_CODES,**kwargs):
+    """
+    Safe POST retry with exponential backoff.
+    Retries only transient HTTP failures and network errors.
+    """
+    for attempt in range(1, max_retries + 1):
+        try:
+            response = requests.post(url, timeout=timeout, **kwargs)
+
+            if response.status_code < 400:
+                return response
+
+            if response.status_code not in retry_on_status:
+                logger.error(
+                    f"Non-retryable HTTP {response.status_code}: {response.text}"
+                )
+                return response
+
+            logger.warning(
+                f"Retryable HTTP {response.status_code} "
+                f"(attempt {attempt}/{max_retries})"
+            )
+
+        except requests.exceptions.RequestException as e:
+            logger.warning(
+                f"Request exception (attempt {attempt}/{max_retries}): {str(e)}"
+            )
+
+        if attempt < max_retries:
+            time.sleep(backoff_factor ** attempt)
+
+    raise RuntimeError("Max retries exceeded")
 
 from multiprocessing import Pool
 from django.core.files.storage import default_storage
@@ -2212,12 +2246,13 @@ def student_audio_transcription(request):
 
                 # Send the audio to LemonFox API for transcription
                 headers = {"Authorization": f"Bearer {LEMONFOX_API_KEY}"}
-                response = requests.post(
+                response = post_with_retry(
                     LEMONFOX_API_URL,
                     headers=headers,
                     files={"file": ("audio.aac", audio_stream, "audio/aac")},
                     data={"language": "english"},
                     timeout=120,
+                    max_retries=3,
                 )
 
                 if response.status_code == 200:
@@ -13106,8 +13141,8 @@ def start_lpa_assessment(request):
             defaults={
                 "status": "in_progress",
                 "scoring_status": "pending",
-                "overall_score": None,
-                "cefr_grade": None,
+                # "overall_score": None,
+                # "cefr_grade": None,
                 "completed_at": None
             }
         )
@@ -13136,35 +13171,35 @@ def start_lpa_assessment(request):
             )
         
         # Reset section scores if assessment existed      
-        section_qs = LpaSectionScores.objects.filter(
-            student=student,
-            assessment=assessment
-        )
+        # section_qs = LpaSectionScores.objects.filter(
+        #     student=student,
+        #     assessment=assessment
+        # )
 
-        if section_qs.exists():
-            section_qs.update(
-                section_score=0,
-                total_questions=0,
-                questions_attempted=0,
-                updated_at=timezone.now()
-            )
+        # if section_qs.exists():
+        #     section_qs.update(
+        #         section_score=0,
+        #         total_questions=0,
+        #         questions_attempted=0,
+        #         updated_at=timezone.now()
+        #     )
         
         # Reset LSWR Scores if assessment existed
-        lsrw_qs = LpaLsrwScores.objects.filter(
-            student=student,
-            assessment=assessment
-        )
+        # lsrw_qs = LpaLsrwScores.objects.filter(
+        #     student=student,
+        #     assessment=assessment
+        # )
 
-        if lsrw_qs.exists():
-            lsrw_qs.update(
-                listening_score=0,
-                speaking_score=0,
-                reading_score=0,
-                writing_score=0,
-                overall_score=0,
-                cefr_grade="NA",
-                updated_at=timezone.now()
-            )
+        # if lsrw_qs.exists():
+        #     lsrw_qs.update(
+        #         listening_score=0,
+        #         speaking_score=0,
+        #         reading_score=0,
+        #         writing_score=0,
+        #         overall_score=0,
+        #         cefr_grade="NA",
+        #         updated_at=timezone.now()
+        #     )
 
     return Response(
         {
@@ -13200,7 +13235,7 @@ def stu_lpa_write_api(request):
         student = Student.objects.get(roll_no=student_roll)      
         assessment = LpaAssessment.objects.filter(
             student=student,
-            status="in_progress"
+            # status="in_progress"
         ).order_by("-started_at").first()
 
         if assessment:
