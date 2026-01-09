@@ -2079,7 +2079,7 @@ def get_relevance_score(question, user_answer, sec_name):
             raw = raw[start:end + 1]
 
         data = json.loads(raw)
-        print(data,"relevance score")
+        # print(data,"relevance score")
         if sec_name == "D":
             return float(data.get("relevance_score", 0.0)), float(data.get("spelling_score", 0.0))
         elif sec_name == "E":
@@ -13406,8 +13406,8 @@ def build_claude_prompt(lsrw):
 
     Rules:
     1. Use ONLY the CEFR mapping above.
-    2. Give ONE strength (best skill or skills).
-    3. Give ONE improvement (weakest skill).
+    2. Give ONE strength (best skill or skills) and why it works
+    3. Give ONE improvement (weakest skill) its real-world impact and a concrete strategy.
     4. Keep all messages VERY short and crisp.
     5. Do NOT mention scores, CEFR labels, or levels.
     6. Output STRICT JSON only.
