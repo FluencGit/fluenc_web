@@ -317,3 +317,6 @@ FIREBASE_JSON = {
 CRONJOBS = [
     ('0 0 * * *', 'drfpasswordless.tasks.delete_old_logs'),  # Run every day at 12 AM
 ]
+
+SPEECHACE_API_URL = os.getenv("SPEECHACE_API_URL")
+SPEECHACE_API_KEY = os.getenv("SPEECHACE_API_KEY")
