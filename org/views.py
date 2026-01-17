@@ -132,6 +132,7 @@ from .serializers import (
     CourseOverviewSerializer,
     devicetoken,
     NewStuPostAssessSerializer,
+    PVSectionSerializer,
 )
 
 from drfpasswordless.models import CallbackToken
@@ -13557,3 +13558,252 @@ def get_lpa_assessment_result(request):
             {"error": "An error occurred while fetching assessment results"},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
+
+#new view
+@api_view(["POST"])
+def student_pv_audio_evaluation(request):
+    student = Student.objects.get(user=request.user)
+
+    serializer = PVSectionSerializer(data=request.data)
+    if not serializer.is_valid():
+        return Response(serializer.errors, status=400)
+
+    validated = serializer.validated_data
+    file_data = validated.pop("file_data")
+    mod_uniq_id = validated.get("mod_uniq_id")
+    topic_uniq_id = validated.get("topic_uniq_id")
+    section_uniq_id = validated.get("section_uniq_id")
+    correct_ans = validated.get("correct_ans")
+
+    audio_stream = None
+    transcription_text = ""
+    wpm = 0
+    bad_pauses = 0
+
+    try:
+        # Decode audio
+        audio_bytes = base64.b64decode(file_data.split(",")[1])
+        audio_stream = BytesIO(audio_bytes)
+
+        # --- Transcription ---
+        response = post_with_retry(
+            LEMONFOX_API_URL,
+            headers={"Authorization": f"Bearer {LEMONFOX_API_KEY}"},
+            files={"file": ("audio.aac", audio_stream, "audio/aac")},
+            data={"language": "english"},
+            timeout=120
+        )
+
+        if response.status_code != 200:
+            return Response({"error": "Transcription failed"}, status=500)
+
+        transcription_text = response.json().get("text", "").strip()
+
+        # --- Claude relevance ---
+        # is_relevant = analyze_text_relevance_only(
+        #     input_sentence=transcription_text,
+        #     topic=correct_ans
+        # )
+
+        # print("Check if the ans is relevent-", is_relevant)
+
+        # if not is_relevant:
+        #     return Response({
+        #         "transcription": transcription_text,
+        #         "is_relevant": False,
+        #         "message": "Response not relevant to question"
+        #     }, status=200)
+
+        # --- SpeechAce detailed scoring ---
+        speechace_result = speechace_for_wpm_bad_pauses(
+            audio_bytes,
+            reference_text=correct_ans
+        )
+
+        # print("speechace_result", speechace_result)
+
+        #words per minute
+        wpm = calculate_wpm(speechace_result)
+        print("words per minute", wpm)
+
+
+        #bad pauses
+        bad_pause_count, bad_pause_map = calculate_bad_pauses(speechace_result)
+        print("bad pause count:", bad_pause_count)
+        print("bad pause map:", bad_pause_map)
+
+
+        # pronunciation quality per word
+        word_quality_map = extract_word_quality_scores(speechace_result)
+
+        print("------word quality map", word_quality_map)
+
+        # Save audio
+        file_upload = StuFileUpload(student=student, **validated)
+        file_upload.upload_audio_file(audio_bytes, file_data)
+        file_upload.save()
+
+        return Response({
+            "transcription": transcription_text,
+            "wpm": wpm,
+            bad_pause_count: bad_pause_count,
+            "bad_pauses": bad_pause_map,
+            "pronunciation_words": word_quality_map
+        }, status=201)
+
+    except Exception as e:
+        logger.error(f"PV audio evaluation failed: {str(e)}")
+        return Response({"error": "PV audio evaluation failed"}, status=500)
+
+    finally:
+        if audio_stream:
+            audio_stream.close()
+
+def speechace_for_wpm_bad_pauses(audio_bytes, reference_text):
+    """
+    Returns raw SpeechAce response containing:
+    - word timings
+    - fluency data
+    """
+
+    if not reference_text or not reference_text.strip():
+        print("SpeechAce skipped: empty reference text")
+        return {
+            "words": [],
+            "audio_duration": 0
+        }
+
+    try:
+        files = {
+            "user_audio_file": ("audio.wav", audio_bytes, "audio/wav")
+        }
+
+        params = {
+            "key": settings.SPEECHACE_API_KEY
+        }
+
+        data = {
+            "dialect": "en-us",
+            "text": reference_text.strip(),
+            "include_fluency": 1
+        }
+
+        response = post_with_retry(
+            settings.SPEECHACE_API_URL,
+            params=params,
+            data=data,
+            files=files,
+            timeout=60,
+            max_retries=3,
+        )
+
+        result = response.json()
+        print("SpeechAce result:", result)
+
+        if result.get("status") != "success":
+            raise Exception(result)
+
+        return result
+
+    except Exception as e:
+        print("SpeechAce Error:", e)
+        return {
+            "words": [],
+            "audio_duration": 0
+        }
+
+def calculate_wpm(speechace_result):
+    try:
+        fluency = speechace_result.get("text_score", {}).get("fluency", {})
+        overall = fluency.get("overall_metrics", {})
+
+        word_count = overall.get("word_count", 0)
+        duration_sec = overall.get("duration", 0)
+
+        if duration_sec == 0:
+            return 0
+
+        wpm = round((word_count / duration_sec) * 60, 2)
+        return wpm
+
+    except Exception as e:
+        print("WPM calculation error:", e)
+        return 0
+
+def calculate_bad_pauses(speechace_result, pause_threshold_sec=0.8):
+    bad_pause_map = []
+
+    # Extract word timings
+    words = []
+    word_list = (
+        speechace_result
+        .get("text_score", {})
+        .get("word_score_list", [])
+    )
+
+    for idx, w in enumerate(word_list):
+        syllables = w.get("syllable_score_list", [])
+        if not syllables:
+            continue
+
+        start, end = syllables[0]["extent"]
+
+        words.append({
+            "word_index": idx,
+            "word": w.get("word"),
+            "start": start,
+            "end": end
+        })
+
+    if not words:
+        return 0, []
+
+    # Get pause list from SpeechAce
+    pause_list = (
+        speechace_result
+        .get("text_score", {})
+        .get("fluency", {})
+        .get("overall_metrics", {})
+        .get("all_pause_list", [])
+    )
+
+    # Map bad pauses after words
+    for pause_start, pause_end in pause_list:
+        pause_duration = (pause_end - pause_start) / 100  # ms → sec
+
+        if pause_duration < pause_threshold_sec:
+            continue
+
+        for i in range(len(words) - 1):
+            curr_word = words[i]
+            next_word = words[i + 1]
+
+            if curr_word["end"] <= pause_start < next_word["start"]:
+                bad_pause_map.append({
+                    "word": curr_word["word"],
+                    "pause_duration": round(pause_duration, 2)
+                })
+                break
+
+    return len(bad_pause_map), bad_pause_map 
+
+def extract_word_quality_scores(speechace_result):
+    """
+    Returns list of words with pronunciation quality score
+    """
+    results = []
+
+    word_list = (
+        speechace_result
+        .get("text_score", {})
+        .get("word_score_list", [])
+    )
+
+    for idx, w in enumerate(word_list):
+        quality = w.get("quality_score", 0)
+
+        results.append({
+            "word": w.get("word"),
+            "quality_score": quality,
+        })
+    return results
