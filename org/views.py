@@ -13573,7 +13573,9 @@ def student_pv_audio_evaluation(request):
     mod_uniq_id = validated.get("mod_uniq_id")
     topic_uniq_id = validated.get("topic_uniq_id")
     section_uniq_id = validated.get("section_uniq_id")
-    correct_ans = validated.get("correct_ans")
+    correct_ans = validated.pop("correct_ans", None)
+    sec_type = validated.pop("type", None)
+    client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
 
     audio_stream = None
     transcription_text = ""
@@ -13599,21 +13601,24 @@ def student_pv_audio_evaluation(request):
 
         transcription_text = response.json().get("text", "").strip()
 
-        # --- Claude relevance ---
-        # is_relevant = analyze_text_relevance_only(
-        #     input_sentence=transcription_text,
-        #     topic=correct_ans
-        # )
+        # relevance check
+        is_relevant = claude_pv_section_prompt_evaluation(
+            client,
+            user_text=transcription_text,
+            correct_text=correct_ans,
+            section_type = sec_type
+        )
 
-        # print("Check if the ans is relevent-", is_relevant)
-
-        # if not is_relevant:
-        #     return Response({
-        #         "transcription": transcription_text,
-        #         "is_relevant": False,
-        #         "message": "Response not relevant to question"
-        #     }, status=200)
-
+        if not is_relevant:
+            return Response(
+                {
+                    "transcription": transcription_text,
+                    "is_relevant": False,
+                    "message": "User response is not relevant to the given topic"
+                },
+                status=200
+            )
+   
         # --- SpeechAce detailed scoring ---
         speechace_result = speechace_for_wpm_bad_pauses(
             audio_bytes,
@@ -13639,14 +13644,29 @@ def student_pv_audio_evaluation(request):
         print("------word quality map", word_quality_map)
 
         # Save audio
-        file_upload = StuFileUpload(student=student, **validated)
-        file_upload.upload_audio_file(audio_bytes, file_data)
+        file_upload = (
+                        StuFileUpload.objects
+                        .filter(
+                            student=student,
+                            mod_uniq_id=mod_uniq_id, 
+                            topic_uniq_id=topic_uniq_id,
+                            section_uniq_id=section_uniq_id,
+                        )
+                        .order_by("-modified")
+                        .first()
+                    )
+
+        if file_upload:
+            file_upload.replace_audio_file(audio_bytes, file_data)
+        else:
+            file_upload = StuFileUpload(student=student, **validated)
+            file_upload.upload_audio_file(audio_bytes, file_data)
         file_upload.save()
 
         return Response({
             "transcription": transcription_text,
             "wpm": wpm,
-            bad_pause_count: bad_pause_count,
+            "bad_pause_count": bad_pause_count,
             "bad_pauses": bad_pause_map,
             "pronunciation_words": word_quality_map
         }, status=201)
@@ -13807,3 +13827,42 @@ def extract_word_quality_scores(speechace_result):
             "quality_score": quality,
         })
     return results
+
+def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section_type):
+    system_msg = (
+        f"""
+        You are an evaluator for a read-and-repeat speaking assessment.
+
+        Determine whether the user's spoken response:
+        - Retains the original meaning of the reference text
+        - Maintains high semantic similarity with the source text
+
+        Minor grammatical or pronunciation errors are acceptable.
+        Paraphrasing is acceptable only if the meaning remains the same.
+        Responses that introduce different topics, omit key ideas, or change the meaning must be marked NOT RELEVANT.
+
+        Respond with only one word:
+        YES or NO
+        """
+    )
+
+    prompt = f"""
+    Reference Text:
+    {correct_text}
+
+    User Spoken Text:
+    {user_text}
+
+    Question:
+    Is the user response semantically equivalent to the reference text?
+    """
+
+    response = safe_claude_call(
+        client=client,
+        prompt=prompt,
+        system_msg=system_msg,
+        max_tokens=10
+    )
+
+    answer = response.content[0].text.strip().upper()
+    return answer == "YES"
