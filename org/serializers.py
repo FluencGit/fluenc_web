@@ -714,3 +714,5 @@ class PVSectionSerializer(serializers.Serializer):
     section_uniq_id = serializers.CharField(required=False)
     file_data = serializers.CharField(required=True, allow_blank=False)
     correct_ans = serializers.CharField(required=False, allow_blank=False)
+    section_type = serializers.CharField(required=True, allow_blank=False)
+    accent = serializers.CharField(required=False, allow_blank=False, default="us")

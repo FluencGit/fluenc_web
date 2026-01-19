@@ -13574,13 +13574,24 @@ def student_pv_audio_evaluation(request):
     topic_uniq_id = validated.get("topic_uniq_id")
     section_uniq_id = validated.get("section_uniq_id")
     correct_ans = validated.pop("correct_ans", None)
-    sec_type = validated.pop("type", None)
+    accent = validated.pop("accent", None)
+    sec_type = validated.pop("section_type", None)
     client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
 
     audio_stream = None
     transcription_text = ""
     wpm = 0
     bad_pauses = 0
+    ACCENT_TO_DIALECT = {
+        "us": "en-us",
+        "uk": "en-gb",
+        "neutral": "en-us",
+    }
+
+    if sec_type == "listen-repeat":
+        accent = accent.lower()
+
+    dialect = ACCENT_TO_DIALECT.get(accent, "en-us")
 
     try:
         # Decode audio
@@ -13609,7 +13620,7 @@ def student_pv_audio_evaluation(request):
             section_type = sec_type
         )
 
-        if not is_relevant:
+        if is_relevant == False:
             return Response(
                 {
                     "transcription": transcription_text,
@@ -13622,26 +13633,27 @@ def student_pv_audio_evaluation(request):
         # --- SpeechAce detailed scoring ---
         speechace_result = speechace_for_wpm_bad_pauses(
             audio_bytes,
-            reference_text=correct_ans
+            reference_text=correct_ans,
+            dialect=dialect
         )
 
         # print("speechace_result", speechace_result)
 
         #words per minute
         wpm = calculate_wpm(speechace_result)
-        print("words per minute", wpm)
+        # print("words per minute", wpm)
 
 
         #bad pauses
         bad_pause_count, bad_pause_map = calculate_bad_pauses(speechace_result)
-        print("bad pause count:", bad_pause_count)
-        print("bad pause map:", bad_pause_map)
+        # print("bad pause count:", bad_pause_count)
+        # print("bad pause map:", bad_pause_map)
 
 
         # pronunciation quality per word
         word_quality_map = extract_word_quality_scores(speechace_result)
 
-        print("------word quality map", word_quality_map)
+        # print("------word quality map", word_quality_map)
 
         # Save audio
         file_upload = (
@@ -13679,7 +13691,7 @@ def student_pv_audio_evaluation(request):
         if audio_stream:
             audio_stream.close()
 
-def speechace_for_wpm_bad_pauses(audio_bytes, reference_text):
+def speechace_for_wpm_bad_pauses(audio_bytes, reference_text, dialect="en-us"):
     """
     Returns raw SpeechAce response containing:
     - word timings
@@ -13687,7 +13699,6 @@ def speechace_for_wpm_bad_pauses(audio_bytes, reference_text):
     """
 
     if not reference_text or not reference_text.strip():
-        print("SpeechAce skipped: empty reference text")
         return {
             "words": [],
             "audio_duration": 0
@@ -13703,7 +13714,7 @@ def speechace_for_wpm_bad_pauses(audio_bytes, reference_text):
         }
 
         data = {
-            "dialect": "en-us",
+            "dialect": dialect,
             "text": reference_text.strip(),
             "include_fluency": 1
         }
@@ -13718,7 +13729,7 @@ def speechace_for_wpm_bad_pauses(audio_bytes, reference_text):
         )
 
         result = response.json()
-        print("SpeechAce result:", result)
+        # print("SpeechAce result:", result)
 
         if result.get("status") != "success":
             raise Exception(result)
@@ -13726,7 +13737,7 @@ def speechace_for_wpm_bad_pauses(audio_bytes, reference_text):
         return result
 
     except Exception as e:
-        print("SpeechAce Error:", e)
+        # print("SpeechAce Error:", e)
         return {
             "words": [],
             "audio_duration": 0
@@ -13747,7 +13758,7 @@ def calculate_wpm(speechace_result):
         return wpm
 
     except Exception as e:
-        print("WPM calculation error:", e)
+        # print("WPM calculation error:", e)
         return 0
 
 def calculate_bad_pauses(speechace_result, pause_threshold_sec=0.8):
@@ -13829,8 +13840,34 @@ def extract_word_quality_scores(speechace_result):
     return results
 
 def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section_type):
-    system_msg = (
-        f"""
+    # print(section_type)
+    if section_type == "listen-repeat":
+        system_msg = """
+            You are an evaluator for a LISTEN AND REPEAT speaking assessment.
+
+            Rules:
+            - The learner must repeat the sentence EXACTLY as heard.
+            - The sentence structure, word order, and content must match.
+            - Minor pronunciation or transcription errors are acceptable.
+            - Paraphrasing, missing words, added words, or changed sentence meaning are NOT allowed.
+
+            Respond with only one word:
+            true or false
+            """
+
+        prompt = f"""
+            Expected Sentence:
+            {correct_text}
+
+            Learner Spoken Sentence:
+            {user_text}
+
+            Question:
+            Does the learner's response exactly match the expected sentence?
+            """
+
+    elif section_type == "read-repeat":
+        system_msg = """
         You are an evaluator for a read-and-repeat speaking assessment.
 
         Determine whether the user's spoken response:
@@ -13842,20 +13879,19 @@ def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section
         Responses that introduce different topics, omit key ideas, or change the meaning must be marked NOT RELEVANT.
 
         Respond with only one word:
-        YES or NO
+        true or false
         """
-    )
 
-    prompt = f"""
-    Reference Text:
-    {correct_text}
+        prompt = f"""
+        Reference Passage:
+        {correct_text}
 
-    User Spoken Text:
-    {user_text}
+        Learner Spoken Response:
+        {user_text}
 
-    Question:
-    Is the user response semantically equivalent to the reference text?
-    """
+        Question:
+        Is the user response semantically equivalent to the reference text?
+        """
 
     response = safe_claude_call(
         client=client,
@@ -13864,5 +13900,6 @@ def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section
         max_tokens=10
     )
 
-    answer = response.content[0].text.strip().upper()
-    return answer == "YES"
+    answer = response.content[0].text.strip().lower()
+    # print("Relevance evaluation answer:", answer)
+    return answer == "true"
