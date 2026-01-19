@@ -706,3 +706,13 @@ class devicetoken(serializers.Serializer):
 #     student = serializers.SlugRelatedField(read_only=True, slug_field="roll_no")
 #     if not student:
 #         raise serializers.ValidationError("Invalid RollNo.")
+
+
+class PVSectionSerializer(serializers.Serializer):
+    mod_uniq_id = serializers.CharField(required=True, allow_blank=False)
+    topic_uniq_id = serializers.CharField(required=True, allow_blank=False)
+    section_uniq_id = serializers.CharField(required=False)
+    file_data = serializers.CharField(required=True, allow_blank=False)
+    correct_ans = serializers.CharField(required=False, allow_blank=False)
+    section_type = serializers.CharField(required=True, allow_blank=False)
+    accent = serializers.CharField(required=False, allow_blank=False, default="us")

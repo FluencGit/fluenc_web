@@ -281,5 +281,6 @@ urlpatterns = [
     path("stulangassess/", views.stupostassess),
     path("start_lpa_assessment/", views.start_lpa_assessment, name="start_lpa_assessment"),
     path("lpa_write_resp/", views.stu_lpa_write_api, name="stu_lpa_write_api"),
-    path("lpa_assessment_result/",views.get_lpa_assessment_result, name= "get_lpa_assessment_result")
+    path("lpa_assessment_result/",views.get_lpa_assessment_result, name= "get_lpa_assessment_result"),
+    path("stu_pv_audio_evaluation/",views.student_pv_audio_evaluation, name= "student_pv_audio_evaluation")
 ]
