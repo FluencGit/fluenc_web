@@ -13581,6 +13581,7 @@ def student_pv_audio_evaluation(request):
     client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
 
     audio_stream = None
+    audio_url = None
     transcription_text = ""
     wpm = 0
     bad_pauses = 0
@@ -13690,8 +13691,12 @@ def student_pv_audio_evaluation(request):
             file_upload.upload_audio_file(audio_bytes, file_data)
         file_upload.save()
 
+        if file_upload and file_upload.audio:
+            audio_url = request.build_absolute_uri(file_upload.audio.url)
+
         return Response({
             "transcription": transcription_text,
+            "audio": audio_url,
             "wpm": wpm,
             "bad_pause_count": bad_pause_count,
             # "bad_pauses": bad_pause_map,
