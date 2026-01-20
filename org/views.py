@@ -147,6 +147,8 @@ import mimetypes
 import os
 import threading
 import tempfile
+from html import escape
+import math
 CUST_USER = get_user_model()
 from django.apps import apps
 import logging
@@ -13655,6 +13657,19 @@ def student_pv_audio_evaluation(request):
 
         # print("------word quality map", word_quality_map)
 
+        # corrected text with colored words
+        corrected_text = build_corrected_text(
+            correct_ans,
+            word_quality_map,
+            threshold=60
+        )
+
+        # user passage with pauses
+        user_passage_with_pause = build_passage_with_pauses(
+            correct_ans,
+            bad_pause_map
+        )
+
         # Save audio
         file_upload = (
                         StuFileUpload.objects
@@ -13679,8 +13694,10 @@ def student_pv_audio_evaluation(request):
             "transcription": transcription_text,
             "wpm": wpm,
             "bad_pause_count": bad_pause_count,
-            "bad_pauses": bad_pause_map,
-            "pronunciation_words": word_quality_map
+            # "bad_pauses": bad_pause_map,
+            # "user_passage_with_pauses": user_passage_with_pause,
+            "corrected_hilighted_text": corrected_text,
+            # "pronunciation_words": word_quality_map
         }, status=201)
 
     except Exception as e:
@@ -13762,34 +13779,41 @@ def calculate_wpm(speechace_result):
         return 0
 
 def calculate_bad_pauses(speechace_result, pause_threshold_sec=0.8):
-    bad_pause_map = []
-
-    # Extract word timings
+    """
+    Returns:
+    - total bad pause count
+    - list of all words with:
+        - bad_pause_count (each 0.8 sec = 1)
+        - pause_duration (actual duration in seconds)
+    """
+ 
     words = []
     word_list = (
         speechace_result
         .get("text_score", {})
         .get("word_score_list", [])
     )
-
+ 
+    # Build word timeline
     for idx, w in enumerate(word_list):
         syllables = w.get("syllable_score_list", [])
         if not syllables:
             continue
-
+ 
         start, end = syllables[0]["extent"]
-
+ 
         words.append({
             "word_index": idx,
             "word": w.get("word"),
             "start": start,
-            "end": end
+            "end": end,
+            "pause_duration": 0.0,
+            "bad_pause_count": 0
         })
-
+ 
     if not words:
         return 0, []
-
-    # Get pause list from SpeechAce
+ 
     pause_list = (
         speechace_result
         .get("text_score", {})
@@ -13797,26 +13821,43 @@ def calculate_bad_pauses(speechace_result, pause_threshold_sec=0.8):
         .get("overall_metrics", {})
         .get("all_pause_list", [])
     )
-
-    # Map bad pauses after words
+ 
+    total_bad_pauses = 0
+ 
+    # Assign pauses to words
     for pause_start, pause_end in pause_list:
         pause_duration = (pause_end - pause_start) / 100  # ms → sec
-
+ 
         if pause_duration < pause_threshold_sec:
             continue
-
+ 
         for i in range(len(words) - 1):
             curr_word = words[i]
             next_word = words[i + 1]
-
+ 
             if curr_word["end"] <= pause_start < next_word["start"]:
-                bad_pause_map.append({
-                    "word": curr_word["word"],
-                    "pause_duration": round(pause_duration, 2)
-                })
+                curr_word["pause_duration"] += pause_duration
+ 
+                # Split pause into 0.8 sec units
+                count = math.floor(curr_word["pause_duration"] / pause_threshold_sec)
+                curr_word["bad_pause_count"] = count
+ 
                 break
-
-    return len(bad_pause_map), bad_pause_map 
+ 
+    # Calculate total bad pauses
+    total_bad_pauses = sum(w["bad_pause_count"] for w in words)
+ 
+    # UI response
+    bad_pause_map = [
+        {
+            "word": w["word"],
+            "bad_pause_count": w["bad_pause_count"],
+            "pause_duration": round(w["pause_duration"], 2)
+        }
+        for w in words
+    ]
+ 
+    return total_bad_pauses, bad_pause_map
 
 def extract_word_quality_scores(speechace_result):
     """
@@ -13838,6 +13879,135 @@ def extract_word_quality_scores(speechace_result):
             "quality_score": quality,
         })
     return results
+
+def build_corrected_text(passage_text, word_quality_list, threshold=60):
+    word_score_map = build_word_score_map(word_quality_list)
+
+    tokens = re.compile(r"\w+|[^\w\s]").findall(passage_text)
+    result = []
+
+    i = 0
+    while i < len(tokens):
+        token = tokens[i]
+
+        # Merge contractions: Today ' s → Today's
+        if (
+            i + 2 < len(tokens)
+            and tokens[i + 1] == "'"
+            and tokens[i + 2].lower() in ("s", "t", "re", "ve", "ll", "d")
+        ):
+            merged_word = token + "'" + tokens[i + 2]
+            clean_word = merged_word.lower()
+
+            score = word_score_map.get(clean_word, 100)
+            color = "red" if score < threshold else "green"
+
+            result.append(
+                f"<span style='color:{color}'>{escape(merged_word)}</span>"
+            )
+            i += 3
+            continue
+
+        # Normal word
+        if token.isalnum():
+            clean_word = token.lower()
+            score = word_score_map.get(clean_word, 100)
+            color = "red" if score < threshold else "green"
+
+            result.append(
+                f"<span style='color:{color}'>{escape(token)}</span>"
+            )
+        else:
+            # punctuation → keep as-is
+            result.append(escape(token))
+
+        i += 1
+
+    return " ".join(result)
+
+def build_word_score_map(word_quality_list):
+    """
+    Build lookup map:
+    lowercase_word -> quality_score
+    """
+    return {
+        w["word"].lower(): w["quality_score"]
+        for w in word_quality_list
+        if w.get("word")
+    }
+
+def build_passage_with_pauses(passage_text, bad_pauses):
+    """
+    Builds passage HTML with inline PAUSE symbols (⏸)
+    based on bad_pause_count.
+    """
+
+    if not bad_pauses:
+        return escape(passage_text)
+
+    # word -> bad_pause_count
+    pause_map = {
+        p["word"].lower(): p["bad_pause_count"]
+        for p in bad_pauses
+        if p.get("word") and p.get("bad_pause_count", 0) > 0
+    }
+
+    def pause_html(count):
+        """
+        Inline PAUSE symbol (⏸)
+        """
+        pause_symbol = (
+            '<span style="'
+            'font-size:14px;'
+            'vertical-align:middle;'
+            'margin-left:4px;'
+            'color:orange;'
+            '">'
+            '&#9208;'
+            '</span>'
+        )
+
+        return pause_symbol * count
+
+    tokens = re.compile(r"\w+|[^\w\s]").findall(passage_text)
+    result = []
+
+    i = 0
+    while i < len(tokens):
+        token = tokens[i]
+
+        # Handle contractions: Today's, don't, we're
+        if (
+            i + 2 < len(tokens)
+            and tokens[i + 1] == "'"
+            and tokens[i + 2].lower() in ("s", "t", "re", "ve", "ll", "d")
+        ):
+            merged = token + "'" + tokens[i + 2]
+            clean = merged.lower()
+
+            result.append(escape(merged))
+
+            pause_count = pause_map.get(clean, 0)
+            if pause_count > 0:
+                result.append(pause_html(pause_count))
+
+            i += 3
+            continue
+
+        # Normal word
+        if token.isalnum():
+            clean = token.lower()
+            result.append(escape(token))
+
+            pause_count = pause_map.get(clean, 0)
+            if pause_count > 0:
+                result.append(pause_html(pause_count))
+        else:
+            result.append(escape(token))
+
+        i += 1
+
+    return " ".join(result)
 
 def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section_type):
     # print(section_type)
