@@ -13659,7 +13659,7 @@ def student_pv_audio_evaluation(request):
         # print("------word quality map", word_quality_map)
 
         # corrected text with colored words
-        corrected_text = build_corrected_text(
+        corrected_text, corrected_text2 = build_corrected_text(
             correct_ans,
             word_quality_map,
             threshold=60
@@ -13702,6 +13702,7 @@ def student_pv_audio_evaluation(request):
             # "bad_pauses": bad_pause_map,
             # "user_passage_with_pauses": user_passage_with_pause,
             "corrected_hilighted_text": corrected_text,
+            "corrected_hilighted_text2": corrected_text2,
             # "pronunciation_words": word_quality_map
         }, status=201)
 
@@ -13890,6 +13891,7 @@ def build_corrected_text(passage_text, word_quality_list, threshold=60):
 
     tokens = re.compile(r"\w+|[^\w\s]").findall(passage_text)
     result = []
+    result2 = []
 
     i = 0
     while i < len(tokens):
@@ -13910,6 +13912,11 @@ def build_corrected_text(passage_text, word_quality_list, threshold=60):
             result.append(
                 f"<span style='color:{color}'>{escape(merged_word)}</span>"
             )
+
+            css_class = "word_incorrect" if score < threshold else "word_correct"
+            result2.append(
+                f'<span class="{css_class}">{escape(merged_word)}</span>'
+            )
             i += 3
             continue
 
@@ -13922,13 +13929,19 @@ def build_corrected_text(passage_text, word_quality_list, threshold=60):
             result.append(
                 f"<span style='color:{color}'>{escape(token)}</span>"
             )
+
+            css_class = "word_incorrect" if score < threshold else "word_correct"
+
+            result2.append(
+                f'<span class="{css_class}">{escape(token)}</span>'
+            )
         else:
             # punctuation → keep as-is
             result.append(escape(token))
 
         i += 1
 
-    return " ".join(result)
+    return " ".join(result), " ".join(result2)
 
 def build_word_score_map(word_quality_list):
     """
@@ -14067,6 +14080,41 @@ def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section
         Question:
         Is the user response semantically equivalent to the reference text?
         """
+    
+    # elif section_type == "sentence-puzzle":
+    #     system_msg = """
+    #     You are an evaluator for a SENTENCE PUZZLE speaking assessment.
+
+    #     Task:
+    #     - The learner is shown a set of jumbled sentences.
+    #     - The learner must mentally arrange them in the correct order
+    #     and read them aloud in that correct sequence.
+
+    #     Evaluation Rules:
+    #     - The learner must speak ONLY the sentences provided.
+    #     - The learner must speak the sentences in the correct logical order.
+    #     - Minor pronunciation, tense, or speech-to-text transcription errors are acceptable.
+    #     - The meaning of each sentence must remain the same.
+    #     - Paraphrasing is NOT allowed.
+    #     - Adding new content or omitting any sentence is NOT allowed.
+    #     - If the sentence order is incorrect, the response must be marked false.
+    #     - If the content does not match the provided sentences, mark false.
+
+    #     Respond with ONLY one word:
+    #     true or false
+    #     """
+
+    #     prompt = f"""
+    #     Correct Sentence Order (Reference):
+    #     {correct_text}
+
+    #     Learner Spoken Response:
+    #     {user_text}
+
+    #     Question:
+    #     Did the learner read all the given sentences in the correct order
+    #     without changing or adding content?
+    #     """
 
     response = safe_claude_call(
         client=client,
