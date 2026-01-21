@@ -13662,14 +13662,15 @@ def student_pv_audio_evaluation(request):
         corrected_text, corrected_text2 = build_corrected_text(
             correct_ans,
             word_quality_map,
+            bad_pause_map,
             threshold=60
         )
 
         # user passage with pauses
-        user_passage_with_pause = build_passage_with_pauses(
-            correct_ans,
-            bad_pause_map
-        )
+        # user_passage_with_pause = build_passage_with_pauses(
+        #     correct_ans,
+        #     bad_pause_map
+        # )
 
         # Save audio
         file_upload = (
@@ -13886,12 +13887,30 @@ def extract_word_quality_scores(speechace_result):
         })
     return results
 
-def build_corrected_text(passage_text, word_quality_list, threshold=60):
+def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshold=60):
     word_score_map = build_word_score_map(word_quality_list)
+    pause_map = build_pause_map(bad_pause_map)
 
     tokens = re.compile(r"\w+|[^\w\s]").findall(passage_text)
     result = []
     result2 = []
+    def html_pause_symbol(count):
+        """
+        Inline PAUSE symbol (⏸)
+        """
+        pause_symbol = (
+            '<span style="'
+            'font-size:14px;'
+            'position:relative;'
+            'top:2px;'           
+            'margin-left:4px;'
+            'color:orange;'
+            '">'
+            '&#9208;'
+            '</span>'
+        )
+
+        return pause_symbol * count
 
     i = 0
     while i < len(tokens):
@@ -13906,11 +13925,14 @@ def build_corrected_text(passage_text, word_quality_list, threshold=60):
             merged_word = token + "'" + tokens[i + 2]
             clean_word = merged_word.lower()
 
+            pauses = pause_map.get(clean_word, 0)
+            pause_html = html_pause_symbol(pauses)
+
             score = word_score_map.get(clean_word, 100)
             color = "red" if score < threshold else "green"
 
             result.append(
-                f"<span style='color:{color}'>{escape(merged_word)}</span>"
+                f"<span style='color:{color}'>{escape(merged_word)}</span>{pause_html}"
             )
 
             css_class = "word_incorrect" if score < threshold else "word_correct"
@@ -13923,11 +13945,15 @@ def build_corrected_text(passage_text, word_quality_list, threshold=60):
         # Normal word
         if token.isalnum():
             clean_word = token.lower()
+
+            pauses = pause_map.get(clean_word, 0)
+            pause_html = html_pause_symbol(pauses)
+
             score = word_score_map.get(clean_word, 100)
             color = "red" if score < threshold else "green"
 
             result.append(
-                f"<span style='color:{color}'>{escape(token)}</span>"
+                f"<span style='color:{color}'>{escape(token)}</span>{pause_html}"
             )
 
             css_class = "word_incorrect" if score < threshold else "word_correct"
@@ -13954,78 +13980,89 @@ def build_word_score_map(word_quality_list):
         if w.get("word")
     }
 
-def build_passage_with_pauses(passage_text, bad_pauses):
+def build_pause_map(bad_pause_map):
     """
-    Builds passage HTML with inline PAUSE symbols (⏸)
-    based on bad_pause_count.
+    word(lowercase) -> bad_pause_count
     """
-
-    if not bad_pauses:
-        return escape(passage_text)
-
-    # word -> bad_pause_count
-    pause_map = {
-        p["word"].lower(): p["bad_pause_count"]
-        for p in bad_pauses
-        if p.get("word") and p.get("bad_pause_count", 0) > 0
+    return {
+        item["word"].lower(): item["bad_pause_count"]
+        for item in bad_pause_map
+        if item.get("word")
     }
 
-    def pause_html(count):
-        """
-        Inline PAUSE symbol (⏸)
-        """
-        pause_symbol = (
-            '<span style="'
-            'font-size:14px;'
-            'vertical-align:middle;'
-            'margin-left:4px;'
-            'color:orange;'
-            '">'
-            '&#9208;'
-            '</span>'
-        )
 
-        return pause_symbol * count
+# def build_passage_with_pauses(passage_text, bad_pauses):
+#     """
+#     Builds passage HTML with inline PAUSE symbols (⏸)
+#     based on bad_pause_count.
+#     """
 
-    tokens = re.compile(r"\w+|[^\w\s]").findall(passage_text)
-    result = []
+#     if not bad_pauses:
+#         return escape(passage_text)
 
-    i = 0
-    while i < len(tokens):
-        token = tokens[i]
+#     # word -> bad_pause_count
+#     pause_map = {
+#         p["word"].lower(): p["bad_pause_count"]
+#         for p in bad_pauses
+#         if p.get("word") and p.get("bad_pause_count", 0) > 0
+#     }
 
-        # Handle contractions: Today's, don't, we're
-        if (
-            i + 2 < len(tokens)
-            and tokens[i + 1] == "'"
-            and tokens[i + 2].lower() in ("s", "t", "re", "ve", "ll", "d")
-        ):
-            merged = token + "'" + tokens[i + 2]
-            clean = merged.lower()
+#     def pause_html(count):
+#         """
+#         Inline PAUSE symbol (⏸)
+#         """
+#         pause_symbol = (
+#             '<span style="'
+#             'font-size:14px;'
+#             'vertical-align:middle;'
+#             'margin-left:4px;'
+#             'color:orange;'
+#             '">'
+#             '&#9208;'
+#             '</span>'
+#         )
 
-            result.append(escape(merged))
+#         return pause_symbol * count
 
-            pause_count = pause_map.get(clean, 0)
-            if pause_count > 0:
-                result.append(pause_html(pause_count))
+#     tokens = re.compile(r"\w+|[^\w\s]").findall(passage_text)
+#     result = []
 
-            i += 3
-            continue
+#     i = 0
+#     while i < len(tokens):
+#         token = tokens[i]
 
-        # Normal word
-        if token.isalnum():
-            clean = token.lower()
-            result.append(escape(token))
+#         # Handle contractions: Today's, don't, we're
+#         if (
+#             i + 2 < len(tokens)
+#             and tokens[i + 1] == "'"
+#             and tokens[i + 2].lower() in ("s", "t", "re", "ve", "ll", "d")
+#         ):
+#             merged = token + "'" + tokens[i + 2]
+#             clean = merged.lower()
 
-            pause_count = pause_map.get(clean, 0)
-            if pause_count > 0:
-                result.append(pause_html(pause_count))
-        else:
-            result.append(escape(token))
+#             result.append(escape(merged))
 
-        i += 1
+#             pause_count = pause_map.get(clean, 0)
+#             if pause_count > 0:
+#                 result.append(pause_html(pause_count))
 
-    return " ".join(result)
+#             i += 3
+#             continue
+
+#         # Normal word
+#         if token.isalnum():
+#             clean = token.lower()
+#             result.append(escape(token))
+
+#             pause_count = pause_map.get(clean, 0)
+#             if pause_count > 0:
+#                 result.append(pause_html(pause_count))
+#         else:
+#             result.append(escape(token))
+
+#         i += 1
+
+#     return " ".join(result)
 
 def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section_type):
     # print(section_type)
