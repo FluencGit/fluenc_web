@@ -13632,13 +13632,21 @@ def student_pv_audio_evaluation(request):
                 },
                 status=200
             )
-   
-        # --- SpeechAce detailed scoring ---
-        speechace_result = speechace_for_wpm_bad_pauses(
-            audio_bytes,
-            reference_text=correct_ans,
-            dialect=dialect
-        )
+
+        if sec_type == "listen-paraphrase":
+            # --- SpeechAce detailed scoring for listen-paraphrase sections---
+            speechace_result = speechace_for_wpm_bad_pauses(
+                audio_bytes,
+                reference_text=transcription_text,
+                dialect=dialect
+            )
+        else:
+            # --- SpeechAce detailed scoring ---
+            speechace_result = speechace_for_wpm_bad_pauses(
+                audio_bytes,
+                reference_text=correct_ans,
+                dialect=dialect
+            )
 
         # print("speechace_result", speechace_result)
 
@@ -13659,19 +13667,22 @@ def student_pv_audio_evaluation(request):
 
         # print("------word quality map", word_quality_map)
 
-        # corrected text with colored words
-        corrected_text, corrected_text2 = build_corrected_text(
-            correct_ans,
-            word_quality_map,
-            bad_pause_map,
-            threshold=60
-        )
-
-        # user passage with pauses
-        # user_passage_with_pause = build_passage_with_pauses(
-        #     correct_ans,
-        #     bad_pause_map
-        # )
+        if sec_type == "listen-paraphrase":
+            # corrected text with colored words
+            corrected_text, corrected_text2 = build_corrected_text(
+                transcription_text,
+                word_quality_map,
+                bad_pause_map,
+                threshold=60
+            )
+        else:
+            # corrected text with colored words
+            corrected_text, corrected_text2 = build_corrected_text(
+                correct_ans,
+                word_quality_map,
+                bad_pause_map,
+                threshold=60
+            )
 
         # Save audio
         file_upload = (
@@ -14012,80 +14023,6 @@ def build_pause_map(bad_pause_map):
         if item.get("word")
     }
 
-
-# def build_passage_with_pauses(passage_text, bad_pauses):
-#     """
-#     Builds passage HTML with inline PAUSE symbols (⏸)
-#     based on bad_pause_count.
-#     """
-
-#     if not bad_pauses:
-#         return escape(passage_text)
-
-#     # word -> bad_pause_count
-#     pause_map = {
-#         p["word"].lower(): p["bad_pause_count"]
-#         for p in bad_pauses
-#         if p.get("word") and p.get("bad_pause_count", 0) > 0
-#     }
-
-#     def pause_html(count):
-#         """
-#         Inline PAUSE symbol (⏸)
-#         """
-#         pause_symbol = (
-#             '<span style="'
-#             'font-size:14px;'
-#             'vertical-align:middle;'
-#             'margin-left:4px;'
-#             'color:orange;'
-#             '">'
-#             '&#9208;'
-#             '</span>'
-#         )
-
-#         return pause_symbol * count
-
-#     tokens = re.compile(r"\w+|[^\w\s]").findall(passage_text)
-#     result = []
-
-#     i = 0
-#     while i < len(tokens):
-#         token = tokens[i]
-
-#         # Handle contractions: Today's, don't, we're
-#         if (
-#             i + 2 < len(tokens)
-#             and tokens[i + 1] == "'"
-#             and tokens[i + 2].lower() in ("s", "t", "re", "ve", "ll", "d")
-#         ):
-#             merged = token + "'" + tokens[i + 2]
-#             clean = merged.lower()
-
-#             result.append(escape(merged))
-
-#             pause_count = pause_map.get(clean, 0)
-#             if pause_count > 0:
-#                 result.append(pause_html(pause_count))
-
-#             i += 3
-#             continue
-
-#         # Normal word
-#         if token.isalnum():
-#             clean = token.lower()
-#             result.append(escape(token))
-
-#             pause_count = pause_map.get(clean, 0)
-#             if pause_count > 0:
-#                 result.append(pause_html(pause_count))
-#         else:
-#             result.append(escape(token))
-
-#         i += 1
-
-#     return " ".join(result)
-
 def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section_type):
     # print(section_type)
     if section_type == "listen-repeat":
@@ -14140,40 +14077,82 @@ def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section
         Is the user response semantically equivalent to the reference text?
         """
     
-    # elif section_type == "sentence-puzzle":
-    #     system_msg = """
-    #     You are an evaluator for a SENTENCE PUZZLE speaking assessment.
+    elif section_type == "sentence-puzzle":
+        system_msg = """
+        You are an evaluator for a SENTENCE PUZZLE speaking assessment.
 
-    #     Task:
-    #     - The learner is shown a set of jumbled sentences.
-    #     - The learner must mentally arrange them in the correct order
-    #     and read them aloud in that correct sequence.
+        Task:
+        - The learner is shown a set of jumbled sentences.
+        - The learner must mentally arrange them in the correct order
+        and read them aloud in that correct sequence.
 
-    #     Evaluation Rules:
-    #     - The learner must speak ONLY the sentences provided.
-    #     - The learner must speak the sentences in the correct logical order.
-    #     - Minor pronunciation, tense, or speech-to-text transcription errors are acceptable.
-    #     - The meaning of each sentence must remain the same.
-    #     - Paraphrasing is NOT allowed.
-    #     - Adding new content or omitting any sentence is NOT allowed.
-    #     - If the sentence order is incorrect, the response must be marked false.
-    #     - If the content does not match the provided sentences, mark false.
+        Evaluation Rules:
+        - The learner must speak ONLY the sentences provided.
+        - The learner must speak the sentences in the correct logical order.
+        - Minor pronunciation, tense, or speech-to-text transcription errors are acceptable.
+        - The meaning of each sentence must remain the same.
+        - Paraphrasing is NOT allowed.
+        - Adding new content or omitting any sentence is NOT allowed.
+        - If the sentence order is incorrect, the response must be marked false.
+        - If the content does not match the provided sentences, mark false.
 
-    #     Respond with ONLY one word:
-    #     true or false
-    #     """
+        Respond with ONLY one word:
+        true or false
+        """
 
-    #     prompt = f"""
-    #     Correct Sentence Order (Reference):
-    #     {correct_text}
+        prompt = f"""
+        Correct Sentence Order (Reference):
+        {correct_text}
 
-    #     Learner Spoken Response:
-    #     {user_text}
+        Learner Spoken Response:
+        {user_text}
 
-    #     Question:
-    #     Did the learner read all the given sentences in the correct order
-    #     without changing or adding content?
-    #     """
+        Question:
+        Did the learner read all the given sentences in the correct order
+        without changing or adding content?
+        """
+    
+    elif section_type == "listen-paraphrase":
+        system_msg = """
+        You are an evaluator for a LISTEN AND PARAPHRASE speaking assessment.
+
+        Task Description:
+        - The learner listens to an audio passage consisting of multiple sentences.
+        - The learner explains or retells the content aloud.
+
+        Evaluation Rules:
+        - The response MAY be paraphrased OR near-verbatim.
+        - Exact or near-exact repetition is ACCEPTABLE.
+        - The response does NOT need to match the original wording.
+        - The learner MUST preserve:
+            • Core meaning
+            • Key ideas
+            • Overall storyline and intent
+        - Logical sequence and correct understanding must be evident.
+        - Minor grammar, pronunciation, or transcription errors are acceptable.
+
+        Mark the response as false ONLY IF:
+        - The core meaning or storyline changes.
+        - Important ideas are missing or misunderstood.
+        - Unrelated or invented information is added.
+        - The topic significantly deviates from the audio content.
+
+        Respond with ONLY one word:
+        true or false
+        """
+
+        prompt = f"""
+        Audio Content (Reference Meaning):
+        {correct_text}
+
+        Learner Spoken Response:
+        {user_text}
+
+        Question:
+        Does the learner’s response accurately reflect the meaning
+        and storyline of the audio content, even if the wording is similar
+        or identical?
+        """
 
     response = safe_claude_call(
         client=client,
