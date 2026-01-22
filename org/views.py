@@ -13646,6 +13646,7 @@ def student_pv_audio_evaluation(request):
         wpm = calculate_wpm(speechace_result)
         # print("words per minute", wpm)
 
+        wpm_feedback = get_wpm_feedback(wpm)
 
         #bad pauses
         bad_pause_count, bad_pause_map = calculate_bad_pauses(speechace_result)
@@ -13699,6 +13700,7 @@ def student_pv_audio_evaluation(request):
             "transcription": transcription_text,
             "audio": audio_url,
             "wpm": wpm,
+            "wpm_feedback": wpm_feedback,
             "bad_pause_count": bad_pause_count,
             # "bad_pauses": bad_pause_map,
             # "user_passage_with_pauses": user_passage_with_pause,
@@ -13784,6 +13786,26 @@ def calculate_wpm(speechace_result):
     except Exception as e:
         # print("WPM calculation error:", e)
         return 0
+
+def get_wpm_feedback(wpm: float) -> str:
+    """
+    Returns pace feedback message based on Words Per Minute (WPM)
+    """
+
+    if 100 <= wpm <= 140:
+        return "Good flow, keep up the pace."
+
+    elif 75 <= wpm < 100:
+        return "Slow pace, speed up."
+
+    elif 140 < wpm <= 160:
+        return "Fast pace, slow down and add pauses."
+
+    elif wpm < 75:
+        return "Slow pace, speed up."
+
+    else:  # wpm > 160
+        return "Fast pace, slow down and add pauses."
 
 def calculate_bad_pauses(speechace_result, pause_threshold_sec=0.8):
     """
