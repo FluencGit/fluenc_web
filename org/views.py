@@ -12188,7 +12188,7 @@ def student_pv_audio_evaluation(request):
                 transcription_text,
                 word_quality_map,
                 bad_pause_map,
-                threshold=60
+                threshold=80
             )
         else:
             # corrected text with colored words
@@ -12196,7 +12196,7 @@ def student_pv_audio_evaluation(request):
                 correct_ans,
                 word_quality_map,
                 bad_pause_map,
-                threshold=60
+                threshold=80
             )
 
         # Save audio
@@ -12435,7 +12435,7 @@ def extract_word_quality_scores(speechace_result):
         })
     return results
 
-def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshold=60):
+def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshold=80):
     pause_values = normalize_pause_values(bad_pause_map)
     pause_idx = 0  
 
