@@ -13956,7 +13956,7 @@ def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshol
             and tokens[i + 2].lower() in ("s", "t", "re", "ve", "ll", "d")
         ):
             merged_word = token + "'" + tokens[i + 2]
-            clean_word = merged_word.lower()
+            clean_word = merged_word
 
             pauses = pause_map.get(clean_word, 0)
             pause_html = html_pause_symbol(pauses)
@@ -13977,7 +13977,7 @@ def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshol
 
         # Normal word
         if token.isalnum():
-            clean_word = token.lower()
+            clean_word = token
 
             pauses = pause_map.get(clean_word, 0)
             pause_html = html_pause_symbol(pauses)
@@ -14018,7 +14018,7 @@ def build_pause_map(bad_pause_map):
     word(lowercase) -> bad_pause_count
     """
     return {
-        item["word"].lower(): item["bad_pause_count"]
+        item["word"]: item["bad_pause_count"]
         for item in bad_pause_map
         if item.get("word")
     }
