@@ -257,6 +257,7 @@ if USE_SPACES:
     ]
 
     AWS_DEFAULT_ACL = "public-read"
+    AWS_QUERYSTRING_AUTH = False
     AWS_S3_SIGNATURE_VERSION = "s3v4"
     STATIC_URL = "https://%s/%s/" % (AWS_S3_ENDPOINT_URL, "staticfiles")
     MEDIA_URL = "https://%s/%s/" % (AWS_S3_ENDPOINT_URL, "mediafiles")

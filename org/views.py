@@ -132,6 +132,7 @@ from .serializers import (
     CourseOverviewSerializer,
     devicetoken,
     NewStuPostAssessSerializer,
+    PVSectionSerializer,
 )
 
 from drfpasswordless.models import CallbackToken
@@ -146,6 +147,8 @@ import mimetypes
 import os
 import threading
 import tempfile
+from html import escape
+import math
 CUST_USER = get_user_model()
 from django.apps import apps
 import logging
@@ -12073,3 +12076,633 @@ def get_lpa_assessment_result(request):
             {"error": "An error occurred while fetching assessment results"},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
+
+@api_view(["POST"])
+def student_pv_audio_evaluation(request):
+    student = Student.objects.get(user=request.user)
+
+    serializer = PVSectionSerializer(data=request.data)
+    if not serializer.is_valid():
+        return Response(serializer.errors, status=400)
+
+    validated = serializer.validated_data
+    file_data = validated.pop("file_data")
+    mod_uniq_id = validated.get("mod_uniq_id")
+    topic_uniq_id = validated.get("topic_uniq_id")
+    section_uniq_id = validated.get("section_uniq_id")
+    correct_ans = validated.pop("correct_ans", None)
+    accent = validated.pop("accent", None)
+    sec_type = validated.pop("section_type", None)
+    client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
+
+    audio_stream = None
+    audio_url = None
+    transcription_text = ""
+    wpm = 0
+    bad_pauses = 0
+    ACCENT_TO_DIALECT = {
+        "us": "en-us",
+        "uk": "en-gb",
+        "neutral": "en-us",
+    }
+
+    if sec_type == "listen-repeat":
+        accent = accent.lower()
+
+    dialect = ACCENT_TO_DIALECT.get(accent, "en-us")
+
+    try:
+        # Decode audio
+        audio_bytes = base64.b64decode(file_data.split(",")[1])
+        audio_stream = BytesIO(audio_bytes)
+
+        # --- Transcription ---
+        response = post_with_retry(
+            LEMONFOX_API_URL,
+            headers={"Authorization": f"Bearer {LEMONFOX_API_KEY}"},
+            files={"file": ("audio.aac", audio_stream, "audio/aac")},
+            data={"language": "english"},
+            timeout=120
+        )
+
+        if response.status_code != 200:
+            return Response({"error": "Transcription failed"}, status=500)
+
+        transcription_text = response.json().get("text", "").strip()
+
+        # relevance check
+        is_relevant = claude_pv_section_prompt_evaluation(
+            client,
+            user_text=transcription_text,
+            correct_text=correct_ans,
+            section_type = sec_type
+        )
+
+        if is_relevant == False:
+            return Response(
+                {
+                    "transcription": transcription_text,
+                    "is_relevant": False,
+                    "message": "User response is not relevant to the given topic"
+                },
+                status=200
+            )
+
+        if sec_type == "listen-paraphrase":
+            # --- SpeechAce detailed scoring for listen-paraphrase sections---
+            speechace_result = speechace_for_wpm_bad_pauses(
+                audio_bytes,
+                reference_text=transcription_text,
+                dialect=dialect
+            )
+        else:
+            # --- SpeechAce detailed scoring ---
+            speechace_result = speechace_for_wpm_bad_pauses(
+                audio_bytes,
+                reference_text=correct_ans,
+                dialect=dialect
+            )
+
+        # print("speechace_result", speechace_result)
+
+        #words per minute
+        wpm = calculate_wpm(speechace_result)
+        # print("words per minute", wpm)
+
+        wpm_feedback = get_wpm_feedback(wpm)
+
+        #bad pauses
+        bad_pause_count, bad_pause_map = calculate_bad_pauses(speechace_result)
+        # print("bad pause count:", bad_pause_count)
+        # print("bad pause map:", bad_pause_map)
+
+
+        # pronunciation quality per word
+        word_quality_map = extract_word_quality_scores(speechace_result)
+
+        # print("------word quality map", word_quality_map)
+
+        if sec_type == "listen-paraphrase":
+            # corrected text with colored words
+            corrected_text, corrected_text2 = build_corrected_text(
+                transcription_text,
+                word_quality_map,
+                bad_pause_map,
+                threshold=60
+            )
+        else:
+            # corrected text with colored words
+            corrected_text, corrected_text2 = build_corrected_text(
+                correct_ans,
+                word_quality_map,
+                bad_pause_map,
+                threshold=60
+            )
+
+        # Save audio
+        file_upload = (
+                        StuFileUpload.objects
+                        .filter(
+                            student=student,
+                            mod_uniq_id=mod_uniq_id, 
+                            topic_uniq_id=topic_uniq_id,
+                            section_uniq_id=section_uniq_id,
+                        )
+                        .order_by("-modified")
+                        .first()
+                    )
+
+        if file_upload:
+            file_upload.replace_audio_file(audio_bytes, file_data)
+        else:
+            file_upload = StuFileUpload(student=student, **validated)
+            file_upload.upload_audio_file(audio_bytes, file_data)
+        file_upload.save()
+
+        if file_upload and file_upload.audio:
+            audio_url = request.build_absolute_uri(file_upload.audio.url)
+
+        return Response({
+            "transcription": transcription_text,
+            "audio": audio_url,
+            "wpm": wpm,
+            "wpm_feedback": wpm_feedback,
+            "bad_pause_count": bad_pause_count,
+            "bad_pauses": bad_pause_map,
+            # "user_passage_with_pauses": user_passage_with_pause,
+            "corrected_hilighted_text": corrected_text,
+            "corrected_hilighted_text2": corrected_text2,
+            "pronunciation_words": word_quality_map
+        }, status=201)
+
+    except Exception as e:
+        logger.error(f"PV audio evaluation failed: {str(e)}")
+        return Response({"error": "PV audio evaluation failed"}, status=500)
+
+    finally:
+        if audio_stream:
+            audio_stream.close()
+
+def speechace_for_wpm_bad_pauses(audio_bytes, reference_text, dialect="en-us"):
+    """
+    Returns raw SpeechAce response containing:
+    - word timings
+    - fluency data
+    """
+
+    if not reference_text or not reference_text.strip():
+        return {
+            "words": [],
+            "audio_duration": 0
+        }
+
+    try:
+        files = {
+            "user_audio_file": ("audio.wav", audio_bytes, "audio/wav")
+        }
+
+        params = {
+            "key": settings.SPEECHACE_API_KEY
+        }
+
+        data = {
+            "dialect": dialect,
+            "text": reference_text.strip(),
+            "include_fluency": 1
+        }
+
+        response = post_with_retry(
+            settings.SPEECHACE_API_URL,
+            params=params,
+            data=data,
+            files=files,
+            timeout=60,
+            max_retries=3,
+        )
+
+        result = response.json()
+        # print("SpeechAce result:", result)
+
+        if result.get("status") != "success":
+            raise Exception(result)
+
+        return result
+
+    except Exception as e:
+        # print("SpeechAce Error:", e)
+        return {
+            "words": [],
+            "audio_duration": 0
+        }
+
+def calculate_wpm(speechace_result):
+    try:
+        fluency = speechace_result.get("text_score", {}).get("fluency", {})
+        overall = fluency.get("overall_metrics", {})
+
+        word_count = overall.get("word_count", 0)
+        duration_sec = overall.get("duration", 0)
+
+        if duration_sec == 0:
+            return 0
+
+        wpm = round((word_count / duration_sec) * 60, 2)
+        return wpm
+
+    except Exception as e:
+        # print("WPM calculation error:", e)
+        return 0
+
+def get_wpm_feedback(wpm: float) -> str:
+    """
+    Returns pace feedback message based on Words Per Minute (WPM)
+    """
+
+    if 100 <= wpm <= 140:
+        return "Good flow, keep up the pace."
+
+    elif 75 <= wpm < 100:
+        return "Slow pace, speed up."
+
+    elif 140 < wpm <= 160:
+        return "Fast pace, slow down and add pauses."
+
+    elif wpm < 75:
+        return "Slow pace, speed up."
+
+    else:  # wpm > 160
+        return "Fast pace, slow down and add pauses."
+
+def calculate_bad_pauses(speechace_result, pause_threshold_sec=0.8):
+    """
+    Returns:
+    - total bad pause count
+    - list of all words with:
+        - bad_pause_count (each 0.8 sec = 1)
+        - pause_duration (actual duration in seconds)
+    """
+ 
+    words = []
+    word_list = (
+        speechace_result
+        .get("text_score", {})
+        .get("word_score_list", [])
+    )
+ 
+    # Build word timeline
+    for idx, w in enumerate(word_list):
+        syllables = w.get("syllable_score_list", [])
+        if not syllables:
+            continue
+ 
+        start, end = syllables[0]["extent"]
+ 
+        words.append({
+            "word_index": idx,
+            "word": w.get("word"),
+            "start": start,
+            "end": end,
+            "pause_duration": 0.0,
+            "bad_pause_count": 0
+        })
+ 
+    if not words:
+        return 0, []
+ 
+    pause_list = (
+        speechace_result
+        .get("text_score", {})
+        .get("fluency", {})
+        .get("overall_metrics", {})
+        .get("all_pause_list", [])
+    )
+ 
+    total_bad_pauses = 0
+ 
+    # Assign pauses to words
+    for pause_start, pause_end in pause_list:
+        pause_duration = (pause_end - pause_start) / 100  # ms → sec
+ 
+        if pause_duration < pause_threshold_sec:
+            continue
+ 
+        for i in range(len(words) - 1):
+            curr_word = words[i]
+            next_word = words[i + 1]
+ 
+            if curr_word["end"] <= pause_start < next_word["start"]:
+                curr_word["pause_duration"] += pause_duration
+ 
+                # Split pause into 0.8 sec units
+                count = math.floor(curr_word["pause_duration"] / pause_threshold_sec)
+                curr_word["bad_pause_count"] = count
+ 
+                break
+ 
+    # Calculate total bad pauses
+    total_bad_pauses = sum(w["bad_pause_count"] for w in words)
+ 
+    # UI response
+    bad_pause_map = [
+        {
+            "word": w["word"],
+            "bad_pause_count": w["bad_pause_count"],
+            "pause_duration": round(w["pause_duration"], 2)
+        }
+        for w in words
+    ]
+ 
+    return total_bad_pauses, bad_pause_map
+
+def extract_word_quality_scores(speechace_result):
+    """
+    Returns list of words with pronunciation quality score
+    """
+    results = []
+
+    word_list = (
+        speechace_result
+        .get("text_score", {})
+        .get("word_score_list", [])
+    )
+
+    for idx, w in enumerate(word_list):
+        quality = w.get("quality_score", 0)
+
+        results.append({
+            "word": w.get("word"),
+            "quality_score": quality,
+        })
+    return results
+
+def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshold=60):
+    pause_values = normalize_pause_values(bad_pause_map)
+    pause_idx = 0  
+
+    score_values = normalize_score_values(word_quality_list)
+    score_idx = 0
+
+    tokens = re.compile(r"\w+|[^\w\s]").findall(passage_text)
+    result = []
+    result2 = []
+    def html_pause_symbol(count):
+        """
+        Inline PAUSE symbol (⏸)
+        """
+        pause_symbol = (
+            '<span style="'
+            'font-size:14px;'
+            'position:relative;'
+            'top:2px;'           
+            'margin-left:4px;'
+            'color:orange;'
+            '">'
+            '&#9208;'
+            '</span>'
+        )
+
+        return pause_symbol * count
+
+    i = 0
+    while i < len(tokens):
+        token = tokens[i]
+
+        # Merge contractions: Today ' s → Today's
+        if (
+            i + 2 < len(tokens)
+            and tokens[i + 1] in ("'", "’")
+            and tokens[i + 2].lower() in ("s", "t", "re", "ve", "ll", "d")
+        ):
+            merged_word = token + "'" + tokens[i + 2]
+
+            pauses = 0
+            if pause_idx < len(pause_values):
+                pauses = pause_values[pause_idx]
+                pause_idx += 1
+
+            pause_html = html_pause_symbol(pauses)
+
+            score = 100
+            if score_idx < len(score_values):
+                score = score_values[score_idx]
+                score_idx += 1
+
+            color = "red" if score < threshold else "green"
+
+            result.append(
+                f"<span style='color:{color}'>{escape(merged_word)}</span>{pause_html}"
+            )
+
+            css_class = "word_incorrect" if score < threshold else "word_correct"
+            result2.append(
+                f'<span class="{css_class}">{escape(merged_word)}</span>'
+            )
+            i += 3
+            continue
+
+        # Normal word
+        if token.isalnum():
+            pauses = 0
+            if pause_idx < len(pause_values):
+                pauses = pause_values[pause_idx]
+                pause_idx += 1
+            pause_html = html_pause_symbol(pauses)
+
+            score = 100
+            if score_idx < len(score_values):
+                score = score_values[score_idx]
+                score_idx += 1
+            color = "red" if score < threshold else "green"
+
+            result.append(
+                f"<span style='color:{color}'>{escape(token)}</span>{pause_html}"
+            )
+
+            css_class = "word_incorrect" if score < threshold else "word_correct"
+
+            result2.append(
+                f'<span class="{css_class}">{escape(token)}</span>'
+            )
+        else:
+            # punctuation → keep as-is
+            result.append(escape(token))
+
+        i += 1
+
+    return " ".join(result), " ".join(result2)
+
+def normalize_pause_values(bad_pause_map):
+    """
+    Normalize pause input into a flat list of integers (pause counts)
+    """
+    if isinstance(bad_pause_map, list):
+        # [{"bad_pause_count": 3, ...}]
+        if all(isinstance(x, dict) and "bad_pause_count" in x for x in bad_pause_map):
+            return [x["bad_pause_count"] for x in bad_pause_map]
+
+    raise ValueError(
+        f"Unsupported bad_pause_map format: {type(bad_pause_map)} → {bad_pause_map}"
+    )
+
+def normalize_score_values(word_quality_list):
+    """
+    Extract scores in spoken-word order from word_quality_list
+    """
+
+    if not isinstance(word_quality_list, list):
+        raise ValueError("word_quality_list must be a list")
+
+    scores = []
+
+    for item in word_quality_list:
+        if not isinstance(item, dict):
+            raise ValueError(f"Invalid word_quality_list item: {item}")
+
+        if "quality_score" in item:  
+            scores.append(item["quality_score"])
+        else:
+            raise ValueError(f"No score field found in item: {item}")
+
+    return scores
+
+def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section_type):
+    # print(section_type)
+    if section_type == "listen-repeat":
+        system_msg = """
+            You are an evaluator for a LISTEN AND REPEAT speaking assessment.
+
+            Rules:
+            - The learner must repeat the sentence EXACTLY as heard.
+            - The sentence structure, word order, and content must match.
+            - Minor pronunciation or transcription errors are acceptable.
+            - Paraphrasing, missing words, added words, or changed sentence meaning are NOT allowed.
+
+            Respond with only one word:
+            true or false
+            """
+
+        prompt = f"""
+            Expected Sentence:
+            {correct_text}
+
+            Learner Spoken Sentence:
+            {user_text}
+
+            Question:
+            Does the learner's response exactly match the expected sentence?
+            """
+
+    elif section_type == "read-repeat":
+        system_msg = """
+        You are an evaluator for a read-and-repeat speaking assessment.
+
+        Determine whether the user's spoken response:
+        - Retains the original meaning of the reference text
+        - Maintains high semantic similarity with the source text
+
+        Minor grammatical or pronunciation errors are acceptable.
+        Paraphrasing is acceptable only if the meaning remains the same.
+        Responses that introduce different topics, omit key ideas, or change the meaning must be marked NOT RELEVANT.
+
+        Respond with only one word:
+        true or false
+        """
+
+        prompt = f"""
+        Reference Passage:
+        {correct_text}
+
+        Learner Spoken Response:
+        {user_text}
+
+        Question:
+        Is the user response semantically equivalent to the reference text?
+        """
+    
+    elif section_type == "sentence-puzzle":
+        system_msg = """
+        You are an evaluator for a SENTENCE PUZZLE speaking assessment.
+
+        Task:
+        - The learner is shown a set of jumbled sentences.
+        - The learner must mentally arrange them in the correct order
+        and read them aloud in that correct sequence.
+
+        Evaluation Rules:
+        - The learner must speak ONLY the sentences provided.
+        - The learner must speak the sentences in the correct logical order.
+        - Minor pronunciation, tense, or speech-to-text transcription errors are acceptable.
+        - The meaning of each sentence must remain the same.
+        - Paraphrasing is NOT allowed.
+        - Adding new content or omitting any sentence is NOT allowed.
+        - If the sentence order is incorrect, the response must be marked false.
+        - If the content does not match the provided sentences, mark false.
+
+        Respond with ONLY one word:
+        true or false
+        """
+
+        prompt = f"""
+        Correct Sentence Order (Reference):
+        {correct_text}
+
+        Learner Spoken Response:
+        {user_text}
+
+        Question:
+        Did the learner read all the given sentences in the correct order
+        without changing or adding content?
+        """
+    
+    elif section_type == "listen-paraphrase":
+        system_msg = """
+        You are an evaluator for a LISTEN AND PARAPHRASE speaking assessment.
+
+        Task Description:
+        - The learner listens to an audio passage consisting of multiple sentences.
+        - The learner explains or retells the content aloud.
+
+        Evaluation Rules:
+        - The response MAY be paraphrased OR near-verbatim.
+        - Exact or near-exact repetition is ACCEPTABLE.
+        - The response does NOT need to match the original wording.
+        - The learner MUST preserve:
+            • Core meaning
+            • Key ideas
+            • Overall storyline and intent
+        - Logical sequence and correct understanding must be evident.
+        - Minor grammar, pronunciation, or transcription errors are acceptable.
+
+        Mark the response as false ONLY IF:
+        - The core meaning or storyline changes.
+        - Important ideas are missing or misunderstood.
+        - Unrelated or invented information is added.
+        - The topic significantly deviates from the audio content.
+
+        Respond with ONLY one word:
+        true or false
+        """
+
+        prompt = f"""
+        Audio Content (Reference Meaning):
+        {correct_text}
+
+        Learner Spoken Response:
+        {user_text}
+
+        Question:
+        Does the learner’s response accurately reflect the meaning
+        and storyline of the audio content, even if the wording is similar
+        or identical?
+        """
+
+    response = safe_claude_call(
+        client=client,
+        prompt=prompt,
+        system_msg=system_msg,
+        max_tokens=10
+    )
+
+    answer = response.content[0].text.strip().lower()
+    # print("Relevance evaluation answer:", answer)
+    return answer == "true"
