@@ -13920,7 +13920,7 @@ def extract_word_quality_scores(speechace_result):
         })
     return results
 
-def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshold=60):
+def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshold=80):
     pause_values = normalize_pause_values(bad_pause_map)
     pause_idx = 0  
 
