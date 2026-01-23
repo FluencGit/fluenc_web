@@ -13713,11 +13713,11 @@ def student_pv_audio_evaluation(request):
             "wpm": wpm,
             "wpm_feedback": wpm_feedback,
             "bad_pause_count": bad_pause_count,
-            # "bad_pauses": bad_pause_map,
+            "bad_pauses": bad_pause_map,
             # "user_passage_with_pauses": user_passage_with_pause,
             "corrected_hilighted_text": corrected_text,
             "corrected_hilighted_text2": corrected_text2,
-            # "pronunciation_words": word_quality_map
+            "pronunciation_words": word_quality_map
         }, status=201)
 
     except Exception as e:
@@ -13921,8 +13921,11 @@ def extract_word_quality_scores(speechace_result):
     return results
 
 def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshold=60):
-    word_score_map = build_word_score_map(word_quality_list)
-    pause_map = build_pause_map(bad_pause_map)
+    pause_values = normalize_pause_values(bad_pause_map)
+    pause_idx = 0  
+
+    score_values = normalize_score_values(word_quality_list)
+    score_idx = 0
 
     tokens = re.compile(r"\w+|[^\w\s]").findall(passage_text)
     result = []
@@ -13952,16 +13955,23 @@ def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshol
         # Merge contractions: Today ' s → Today's
         if (
             i + 2 < len(tokens)
-            and tokens[i + 1] == "'"
+            and tokens[i + 1] in ("'", "’")
             and tokens[i + 2].lower() in ("s", "t", "re", "ve", "ll", "d")
         ):
             merged_word = token + "'" + tokens[i + 2]
-            clean_word = merged_word
 
-            pauses = pause_map.get(clean_word, 0)
+            pauses = 0
+            if pause_idx < len(pause_values):
+                pauses = pause_values[pause_idx]
+                pause_idx += 1
+
             pause_html = html_pause_symbol(pauses)
 
-            score = word_score_map.get(clean_word, 100)
+            score = 100
+            if score_idx < len(score_values):
+                score = score_values[score_idx]
+                score_idx += 1
+
             color = "red" if score < threshold else "green"
 
             result.append(
@@ -13977,12 +13987,16 @@ def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshol
 
         # Normal word
         if token.isalnum():
-            clean_word = token
-
-            pauses = pause_map.get(clean_word, 0)
+            pauses = 0
+            if pause_idx < len(pause_values):
+                pauses = pause_values[pause_idx]
+                pause_idx += 1
             pause_html = html_pause_symbol(pauses)
 
-            score = word_score_map.get(clean_word, 100)
+            score = 100
+            if score_idx < len(score_values):
+                score = score_values[score_idx]
+                score_idx += 1
             color = "red" if score < threshold else "green"
 
             result.append(
@@ -14002,26 +14016,39 @@ def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshol
 
     return " ".join(result), " ".join(result2)
 
-def build_word_score_map(word_quality_list):
+def normalize_pause_values(bad_pause_map):
     """
-    Build lookup map:
-    lowercase_word -> quality_score
+    Normalize pause input into a flat list of integers (pause counts)
     """
-    return {
-        w["word"].lower(): w["quality_score"]
-        for w in word_quality_list
-        if w.get("word")
-    }
+    if isinstance(bad_pause_map, list):
+        # [{"bad_pause_count": 3, ...}]
+        if all(isinstance(x, dict) and "bad_pause_count" in x for x in bad_pause_map):
+            return [x["bad_pause_count"] for x in bad_pause_map]
 
-def build_pause_map(bad_pause_map):
+    raise ValueError(
+        f"Unsupported bad_pause_map format: {type(bad_pause_map)} → {bad_pause_map}"
+    )
+
+def normalize_score_values(word_quality_list):
     """
-    word(lowercase) -> bad_pause_count
+    Extract scores in spoken-word order from word_quality_list
     """
-    return {
-        item["word"]: item["bad_pause_count"]
-        for item in bad_pause_map
-        if item.get("word")
-    }
+
+    if not isinstance(word_quality_list, list):
+        raise ValueError("word_quality_list must be a list")
+
+    scores = []
+
+    for item in word_quality_list:
+        if not isinstance(item, dict):
+            raise ValueError(f"Invalid word_quality_list item: {item}")
+
+        if "quality_score" in item:  
+            scores.append(item["quality_score"])
+        else:
+            raise ValueError(f"No score field found in item: {item}")
+
+    return scores
 
 def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section_type):
     # print(section_type)
