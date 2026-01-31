@@ -13683,6 +13683,18 @@ def student_pv_audio_evaluation(request):
                 bad_pause_map,
                 threshold=80
             )
+        word_results = apply_missing_word_grey(
+            correct_ans,
+            transcription_text,
+            corrected_text
+        )
+
+        # 🔹 NEW (inject grey into HTML)
+        corrected_text = inject_grey_words_into_html(
+            corrected_text,
+            word_results
+        )
+
 
         # Save audio
         file_upload = (
@@ -13717,6 +13729,7 @@ def student_pv_audio_evaluation(request):
             # "user_passage_with_pauses": user_passage_with_pause,
             "corrected_hilighted_text": corrected_text,
             "corrected_hilighted_text2": corrected_text2,
+            "word_results": word_results,
             "pronunciation_words": word_quality_map
         }, status=201)
 
@@ -14016,6 +14029,94 @@ def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshol
 
     return " ".join(result), " ".join(result2)
 
+import re
+from collections import Counter
+
+def normalize_words(text):
+    return re.findall(r"\b\w+\b", text.lower())
+
+
+def apply_missing_word_grey(reference_text, transcribed_text, word_results):
+    """
+    Adds GREY color for words missing in transcription.
+    RED always overrides GREY.
+    GREEN remains unchanged.
+    """
+
+    ref_words = normalize_words(reference_text)
+    trans_words = normalize_words(transcribed_text)
+
+    trans_counter = Counter(trans_words)
+    used_counter = Counter()
+
+    final_output = []
+
+    # index existing results by word order
+    result_queue = list(word_results) if isinstance(word_results, list) else []
+
+    for ref_word in ref_words:
+        matched = None
+
+        for item in result_queue:
+            if item["word"].lower() == ref_word:
+                matched = item
+                break
+
+        # RED overrides everything
+        if matched and matched["color"] == "red":
+            final_output.append(matched)
+            result_queue.remove(matched)
+            continue
+
+        # Missing word → GREY
+        if used_counter[ref_word] >= trans_counter[ref_word]:
+            final_output.append({
+                "word": ref_word,
+                "color": "grey",
+                "score": None
+            })
+        else:
+            used_counter[ref_word] += 1
+            if matched:
+                final_output.append(matched)
+                result_queue.remove(matched)
+
+    return final_output
+
+from html import unescape
+
+def inject_grey_words_into_html(corrected_html, missing_words):
+    """
+    corrected_html : existing red/green HTML
+    missing_words  : list from word_results (grey words)
+    """
+
+    if not missing_words:
+        return corrected_html
+
+    grey_set = {w["word"].lower() for w in missing_words}
+
+    def replacer(match):
+        word = unescape(match.group(2))
+        lower_word = word.lower()
+
+        # already red or green → do not override
+        style = match.group(1)
+        if "color:red" in style or "color:green" in style:
+            return match.group(0)
+
+        # missing → grey
+        if lower_word in grey_set:
+            return f"<span style='color:grey'>{word}</span>"
+
+        return match.group(0)
+
+    pattern = re.compile(
+        r"<span style='([^']*)'>([^<]+)</span>",
+        re.IGNORECASE
+    )
+
+    return pattern.sub(replacer, corrected_html)
 def normalize_pause_values(bad_pause_map):
     """
     Normalize pause input into a flat list of integers (pause counts)
@@ -14052,44 +14153,25 @@ def normalize_score_values(word_quality_list):
 
 def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section_type):
     # print(section_type)
-    if section_type == "listen-repeat":
+    if section_type == "read-repeat":
         system_msg = """
-            You are an evaluator for a LISTEN AND REPEAT speaking assessment.
+        You are an evaluator for a READ & REPEAT speaking assessment.
 
-            Rules:
-            - The learner must repeat the sentence EXACTLY as heard.
-            - The sentence structure, word order, and content must match.
-            - Minor pronunciation or transcription errors are acceptable.
-            - Paraphrasing, missing words, added words, or changed sentence meaning are NOT allowed.
+        Task:
+        Evaluate whether the learner has accurately repeated the audio sentence.
 
-            Respond with only one word:
-            true or false
-            """
+        Evaluation Criteria:
+        - The learner's response must have at least 75% content match with the reference text. 
+        - The structure and wording should be mostly preserved. 
+        - Minor pronunciation, grammatical, or transcription errors are acceptable. 
+        - Small variations are allowed only if meaning and structure remain the same. 
+        - Major omissions, additions, or meaning changes are not allowed.
 
-        prompt = f"""
-            Expected Sentence:
-            {correct_text}
+        Decision Rule:
+        - Mark true if the response meets 75% content match and preserves meaning and structure. 
+        - Mark false if it falls below 75% match or changes the meaning/structure. 
 
-            Learner Spoken Sentence:
-            {user_text}
-
-            Question:
-            Does the learner's response exactly match the expected sentence?
-            """
-
-    elif section_type == "read-repeat":
-        system_msg = """
-        You are an evaluator for a read-and-repeat speaking assessment.
-
-        Determine whether the user's spoken response:
-        - Retains the original meaning of the reference text
-        - Maintains high semantic similarity with the source text
-
-        Minor grammatical or pronunciation errors are acceptable.
-        Paraphrasing is acceptable only if the meaning remains the same.
-        Responses that introduce different topics, omit key ideas, or change the meaning must be marked NOT RELEVANT.
-
-        Respond with only one word:
+        Respond with ONLY one word:
         true or false
         """
 
@@ -14101,27 +14183,68 @@ def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section
         {user_text}
 
         Question:
-        Is the user response semantically equivalent to the reference text?
+        Does the learner's response meet the 75% content match requirement and preserve the original structure and meaning?
         """
+    
+    elif section_type == "listen-repeat":
+        system_msg = """
+        You are an evaluator for a LISTEN & REPEAT speaking assessment.
+
+        Task: 
+        Evaluate whether the learner has accurately repeated the audio sentence. 
+
+        Evaluation Criteria: 
+
+        - The learner's response must have at least 75% content match with the original audio sentence. 
+        - Word order and sentence structure should be largely preserved. 
+        - Minor pronunciation, fluency, or transcription errors are acceptable. 
+        - Paraphrasing, rewording, or restructuring is not allowed. 
+        - The original meaning must remain the same. 
+
+        Decision Rule: 
+        - Mark true if the response achieves 75% content match and preserves structure and meaning. 
+        - Mark false if there is paraphrasing, major rewording, or meaning change. 
+
+        Respond with ONLY one word:
+        true or false
+        """
+
+        prompt = f"""
+        Expected Sentence:
+        {correct_text}
+
+        Learner Spoken Sentence:
+        {user_text}
+
+        Question:
+        Does the learner's response meet the 75% content match requirement and preserve the original structure and meaning?        """
+
     
     elif section_type == "sentence-puzzle":
         system_msg = """
         You are an evaluator for a SENTENCE PUZZLE speaking assessment.
 
-        Task:
-        - The learner is shown a set of jumbled sentences.
-        - The learner must mentally arrange them in the correct order
-        and read them aloud in that correct sequence.
+        Task: 
+        Evaluate whether the learner has correctly arranged and spoken the jumbled sentences. 
 
-        Evaluation Rules:
-        - The learner must speak ONLY the sentences provided.
-        - The learner must speak the sentences in the correct logical order.
-        - Minor pronunciation, tense, or speech-to-text transcription errors are acceptable.
-        - The meaning of each sentence must remain the same.
-        - Paraphrasing is NOT allowed.
-        - Adding new content or omitting any sentence is NOT allowed.
-        - If the sentence order is incorrect, the response must be marked false.
-        - If the content does not match the provided sentences, mark false.
+        Evaluation Criteria: 
+        - The learner must use only the given sentences. 
+        - The sentences must be spoken in the correct intended logical order. 
+        - The learner's spoken response must achieve at least 75% content match with the reference sentences. 
+        - No sentence may be added, removed, or replaced. 
+        - Paraphrasing is not allowed. 
+        - Minor pronunciation or transcription errors are acceptable. 
+
+        Decision Rule: 
+        Mark true if the learner: 
+        - Arranges the sentences in the correct order, and 
+        - Achieves at least 75% content match, and 
+        - Does not add, remove, or change any sentence meaning. 
+
+        Mark false if: 
+        - The order is incorrect, or 
+        - Content match falls below 75%, or 
+        - Any sentence is added, omitted, or altered. 
 
         Respond with ONLY one word:
         true or false
@@ -14135,34 +14258,31 @@ def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section
         {user_text}
 
         Question:
-        Did the learner read all the given sentences in the correct order
-        without changing or adding content?
+        Did the learner correctly arrange and speak the sentences with at least 75% content match and no content changes?
         """
     
     elif section_type == "listen-paraphrase":
         system_msg = """
         You are an evaluator for a LISTEN AND PARAPHRASE speaking assessment.
 
-        Task Description:
-        - The learner listens to an audio passage consisting of multiple sentences.
-        - The learner explains or retells the content aloud.
+        Task: 
+        Evaluate whether the learner has accurately paraphrased the audio passage. 
 
-        Evaluation Rules:
-        - The response MAY be paraphrased OR near-verbatim.
-        - Exact or near-exact repetition is ACCEPTABLE.
-        - The response does NOT need to match the original wording.
-        - The learner MUST preserve:
-            • Core meaning
-            • Key ideas
-            • Overall storyline and intent
-        - Logical sequence and correct understanding must be evident.
-        - Minor grammar, pronunciation, or transcription errors are acceptable.
+        Evaluation Criteria: 
+        - The response may be paraphrased or near-verbatim. 
+        - Exact repetition is acceptable. 
+        - The learner must preserve: Core meaning ,Key ideas ,Logical flow ,Overall intent 
+        - Wording may differ. 
+        - Minor grammar, pronunciation, or transcription errors are acceptable. 
 
-        Mark the response as false ONLY IF:
-        - The core meaning or storyline changes.
-        - Important ideas are missing or misunderstood.
-        - Unrelated or invented information is added.
-        - The topic significantly deviates from the audio content.
+        Decision Rule: 
+        Mark true if the response preserves the meaning, key ideas, and logical flow of the audio. 
+        Mark false if: 
+        - Core meaning changes 
+        - Key ideas are missing 
+        - Logical flow is broken 
+        - Content is misunderstood 
+        - Unrelated or invented information is added 
 
         Respond with ONLY one word:
         true or false
@@ -14176,9 +14296,7 @@ def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section
         {user_text}
 
         Question:
-        Does the learner’s response accurately reflect the meaning
-        and storyline of the audio content, even if the wording is similar
-        or identical?
+        Does the learner's response preserve the core meaning, key ideas, and logical flow of the audio passage?
         """
 
     response = safe_claude_call(
