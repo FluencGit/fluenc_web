@@ -1434,20 +1434,45 @@ def insertstudentinfo(request):
     stu_user = None
     user_status = "Exist"
 
+
     try:
-        stu_user = CUST_USER.objects.get(mobile=request.data.get("ph"))
+        email = (request.data.get("email") or "").strip()
+        ph = (request.data.get("ph") or "").strip()
+
+        # Require at least one
+        if not email and not ph:
+            return Response(
+                {"error": "Email or phone number is required"},
+                status=400
+            )
+
+        filters = Q()
+        if email:
+            filters |= Q(email=email)
+        if ph:
+            filters |= Q(mobile=ph)   # use correct field name
+
+        user = CUST_USER.objects.filter(filters).first()
+
+        user_status = "Exist" if user else "New"
     except CUST_USER.DoesNotExist:
-        user_status = "New"
+        user_status = "New" 
+
 
     logger.debug("Status" + user_status)
 
     if user_status == "New":
         stu_user = CUST_USER.objects.create_user(
-            request.data.get("email"),
-            email=request.data.get("email"),
+            # request.data.get("email"),
+            # email=request.data.get("email"),
+            # password="2GksoWN3",
+            # is_active=True,
+            # phone_number=request.data.get("ph"),
+            ph if ph else email,
+            email=email if email else None,
+            phone_number=ph if ph else None,
             password="2GksoWN3",
             is_active=True,
-            phone_number=request.data.get("ph"),
         )
         # add user to student group
         stu_user.is_active = True
