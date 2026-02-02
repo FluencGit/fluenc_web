@@ -1124,7 +1124,9 @@ def department(request):
 def getregisteredstudentinfo(request):
     institutionid = request.query_params["institutionid"].strip().upper()
     rollno = request.query_params["rollno"].strip().upper()
-    ph = request.query_params["phone"].strip().replace(" ", "")
+    ph = request.query_params["phone"]
+    if ph:
+        ph = ph.strip().replace(" ", "")
     # logger.info(str(institutionid))
     # logger.info(str(rollno))
     # logger.info(str(ph))
@@ -1208,14 +1210,14 @@ def getregisteredstudentinfo(request):
         # else:
         #     ph = "+91" + ph
 
-        if ph != stu.ph:
-            data = {}
-            data[
-                "error"
-            ] = "Registered Mobile Nos Missing,Please Contact Fluenc Administrator"
+        # if ph != stu.ph:
+        #     data = {}
+        #     data[
+        #         "error"
+        #     ] = "Registered Mobile Nos Missing,Please Contact Fluenc Administrator"
 
-            json_object = json.dumps(data, indent=4)
-            return HttpResponse(json_object, content_type="application/json")
+        #     json_object = json.dumps(data, indent=4)
+        #     return HttpResponse(json_object, content_type="application/json")
         
         data = {}
         inst_logo = None
