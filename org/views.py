@@ -13692,7 +13692,8 @@ def student_pv_audio_evaluation(request):
         # 🔹 NEW (inject grey into HTML)
         corrected_text = inject_grey_words_into_html(
             corrected_text,
-            word_results
+            word_results,
+            correct_ans,
         )
 
 
@@ -13788,6 +13789,7 @@ def speechace_for_wpm_bad_pauses(audio_bytes, reference_text, dialect="en-us"):
 
     except Exception as e:
         # print("SpeechAce Error:", e)
+        logging.error(f"SpeechAce Error: {str(e)}")
         return {
             "words": [],
             "audio_duration": 0
@@ -14036,11 +14038,10 @@ def normalize_words(text):
     return re.findall(r"\b\w+\b", text.lower())
 
 
-def apply_missing_word_grey(reference_text, transcribed_text, word_results):
+def apply_missing_word_grey(reference_text, transcribed_text, corrected_text):
     """
-    Adds GREY color for words missing in transcription.
-    RED always overrides GREY.
-    GREEN remains unchanged.
+    Returns a list of words that are missing in transcription
+    AND exist in corrected_text.
     """
 
     ref_words = normalize_words(reference_text)
@@ -14049,74 +14050,61 @@ def apply_missing_word_grey(reference_text, transcribed_text, word_results):
     trans_counter = Counter(trans_words)
     used_counter = Counter()
 
-    final_output = []
+    missing_words = []
 
-    # index existing results by word order
-    result_queue = list(word_results) if isinstance(word_results, list) else []
-
-    for ref_word in ref_words:
-        matched = None
-
-        for item in result_queue:
-            if item["word"].lower() == ref_word:
-                matched = item
-                break
-
-        # RED overrides everything
-        if matched and matched["color"] == "red":
-            final_output.append(matched)
-            result_queue.remove(matched)
-            continue
-
-        # Missing word → GREY
-        if used_counter[ref_word] >= trans_counter[ref_word]:
-            final_output.append({
-                "word": ref_word,
-                "color": "grey",
-                "score": None
+    for word in ref_words:
+        if used_counter[word] >= trans_counter[word]:
+            missing_words.append({
+                "word": word,
+                "color": "grey"
             })
         else:
-            used_counter[ref_word] += 1
-            if matched:
-                final_output.append(matched)
-                result_queue.remove(matched)
+            used_counter[word] += 1
 
-    return final_output
+    return missing_words
+
 
 from html import unescape
 
-def inject_grey_words_into_html(corrected_html, missing_words):
+def inject_grey_words_into_html(corrected_html, missing_words, reference_text=None):
     """
-    corrected_html : existing red/green HTML
-    missing_words  : list from word_results (grey words)
+    Recolors existing GREEN words to GREY
+    ONLY if the word already exists in corrected_html.
+    RED words are never overridden.
     """
 
     if not missing_words:
         return corrected_html
 
-    grey_set = {w["word"].lower() for w in missing_words}
+    grey_words = Counter(
+        w["word"].lower() for w in missing_words
+    )
 
-    def replacer(match):
-        word = unescape(match.group(2))
-        lower_word = word.lower()
-
-        # already red or green → do not override
-        style = match.group(1)
-        if "color:red" in style or "color:green" in style:
-            return match.group(0)
-
-        # missing → grey
-        if lower_word in grey_set:
-            return f"<span style='color:grey'>{word}</span>"
-
-        return match.group(0)
-
-    pattern = re.compile(
-        r"<span style='([^']*)'>([^<]+)</span>",
+    span_pattern = re.compile(
+        r"<span style='color:(red|green)'>([^<]+)</span>",
         re.IGNORECASE
     )
 
-    return pattern.sub(replacer, corrected_html)
+    def replacer(match):
+        color = match.group(1).lower()
+        word = unescape(match.group(2))
+        word_l = word.lower()
+
+        # 🔴 red always stays red
+        if color == "green":
+            return match.group(0)
+
+        # 🟢 green → grey only if missing
+        if grey_words[word_l] > 0:
+            grey_words[word_l] -= 1
+            return f"<span style='color:grey'>{escape(word)}</span>"
+
+        return match.group(0)
+
+    return span_pattern.sub(replacer, corrected_html)
+
+
+
 def normalize_pause_values(bad_pause_map):
     """
     Normalize pause input into a flat list of integers (pause counts)
