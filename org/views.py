@@ -1124,7 +1124,9 @@ def department(request):
 def getregisteredstudentinfo(request):
     institutionid = request.query_params["institutionid"].strip().upper()
     rollno = request.query_params["rollno"].strip().upper()
-    ph = request.query_params["phone"].strip().replace(" ", "")
+    ph = request.query_params["phone"]
+    if ph:
+        ph = ph.strip().replace(" ", "")
     # logger.info(str(institutionid))
     # logger.info(str(rollno))
     # logger.info(str(ph))
@@ -1208,14 +1210,14 @@ def getregisteredstudentinfo(request):
         # else:
         #     ph = "+91" + ph
 
-        if ph != stu.ph:
-            data = {}
-            data[
-                "error"
-            ] = "Registered Mobile Nos Missing,Please Contact Fluenc Administrator"
+        # if ph != stu.ph:
+        #     data = {}
+        #     data[
+        #         "error"
+        #     ] = "Registered Mobile Nos Missing,Please Contact Fluenc Administrator"
 
-            json_object = json.dumps(data, indent=4)
-            return HttpResponse(json_object, content_type="application/json")
+        #     json_object = json.dumps(data, indent=4)
+        #     return HttpResponse(json_object, content_type="application/json")
         
         data = {}
         inst_logo = None
@@ -1266,12 +1268,12 @@ def getunregisteredstudentinfo(request):
             json_object = json.dumps(data, indent=4)
             return HttpResponse(json_object, content_type="application/json")
 
-        studentcount = Student.objects.annotate(
+        roll_exists = Student.objects.annotate(
                 upper_roll_no=Upper('roll_no')).filter(
             institution_id=industry.id, upper_roll_no=rollno
-        ).count()
+        ).exists()
 
-        if studentcount > 0:
+        if roll_exists:
             obj = {}
             obj[
                 "error"
@@ -1280,9 +1282,14 @@ def getunregisteredstudentinfo(request):
             return HttpResponse(json_object, content_type="application/json")
 
         # TODO: enforce phno unique constraint
-        studentphcount = Student.objects.filter(ph=ph).count()
+        phone_exists = Student.objects.filter(
+            ph=ph,
+            institution_id=industry.id
+            ).exclude(
+                Q(ph__isnull=True) | Q(ph="")
+            ).exists()
 
-        if studentphcount > 0:
+        if phone_exists:
             obj = {}
             obj[
                 "error"
@@ -1383,6 +1390,11 @@ def insertstudentinfo(request):
     agreed_to_terms = request.data.get("agreed_to_terms")
     gender = request.data.get("gender")
     year_of_study = request.data.get("year_of_study")
+    email = (request.data.get("email") or "").strip()
+    ph = (request.data.get("ph") or "").strip()
+
+    if not ph:
+        ph = None
 
     # logger.debug(str(collegeid))
     # logger.debug(str(rollno))
@@ -1434,20 +1446,43 @@ def insertstudentinfo(request):
     stu_user = None
     user_status = "Exist"
 
+
     try:
-        stu_user = CUST_USER.objects.get(mobile=request.data.get("ph"))
+
+        # Require at least one
+        if not email and not ph:
+            return Response(
+                {"error": "Email or phone number is required"},
+                status=400
+            )
+
+        filters = Q()
+        if email:
+            filters |= Q(email=email)
+        if ph:
+            filters |= Q(mobile=ph)   # use correct field name
+
+        user = CUST_USER.objects.filter(filters).first()
+
+        user_status = "Exist" if user else "New"
     except CUST_USER.DoesNotExist:
-        user_status = "New"
+        user_status = "New" 
+
 
     logger.debug("Status" + user_status)
 
     if user_status == "New":
         stu_user = CUST_USER.objects.create_user(
-            request.data.get("email"),
-            email=request.data.get("email"),
+            # request.data.get("email"),
+            # email=request.data.get("email"),
+            # password="2GksoWN3",
+            # is_active=True,
+            # phone_number=request.data.get("ph"),
+            ph if ph else email,
+            email=email if email else None,
+            phone_number=ph if ph else None,
             password="2GksoWN3",
             is_active=True,
-            phone_number=request.data.get("ph"),
         )
         # add user to student group
         stu_user.is_active = True
@@ -1471,7 +1506,7 @@ def insertstudentinfo(request):
                 roll_no=rollno,
                 dept_id=request.data.get("dept"),
                 full_name=request.data.get("full_name"),
-                ph=request.data.get("ph"),
+                ph=ph,
                 email=request.data.get("email"),
                 year_of_study=year_of_study,
                 age_range=request.data.get("age_range"),
@@ -1496,7 +1531,7 @@ def insertstudentinfo(request):
                 roll_no=rollno,
                 dept_id=request.data.get("dept"),
                 full_name=request.data.get("full_name"),
-                ph=request.data.get("ph"),
+                ph=ph,
                 email=request.data.get("email"),
                 gender=request.data.get("gender"),
                 year_of_study=year_of_study,
@@ -1566,6 +1601,8 @@ def updatestudentinfo(request):
     rollno = request.data.get("rollno").strip()
     agreed_to_terms = request.data.get("agreed_to_terms")
     paid_ind = request.data.get("paid_ind")
+    phone = (request.data.get("ph") or "").strip()
+    email = (request.data.get("email") or "").strip()
 
     # logger.debug(str(collegeid))
     # logger.debug(str(rollno))
@@ -1614,16 +1651,21 @@ def updatestudentinfo(request):
         student_grp = Group.objects.get(name="student")
         stu_user = None
         try:
-            stu_user = CUST_USER.objects.get(mobile=request.data.get("ph"))
+            filters = Q()
+            if phone:
+                filters |= Q(mobile=phone)
+            if email:
+                filters |= Q(email=email)
+            stu_user = CUST_USER.objects.filter(filters).first()
 
         except CUST_USER.DoesNotExist:
             # print(e)
             stu_user = CUST_USER.objects.create_user(
-                request.data.get("email"),
-                email=request.data.get("email"),
+                username=email or phone,
+                email=email if email else None,
+                phone_number=phone if phone else None,
                 password="2GksoWN3",
                 is_active=True,
-                phone_number=request.data.get("ph"),
             )
             # add user to student group
             stu_user.groups.add(student_grp)
