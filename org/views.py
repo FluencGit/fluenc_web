@@ -1390,6 +1390,11 @@ def insertstudentinfo(request):
     agreed_to_terms = request.data.get("agreed_to_terms")
     gender = request.data.get("gender")
     year_of_study = request.data.get("year_of_study")
+    email = (request.data.get("email") or "").strip()
+    ph = (request.data.get("ph") or "").strip()
+
+    if not ph:
+        ph = None
 
     # logger.debug(str(collegeid))
     # logger.debug(str(rollno))
@@ -1443,8 +1448,6 @@ def insertstudentinfo(request):
 
 
     try:
-        email = (request.data.get("email") or "").strip()
-        ph = (request.data.get("ph") or "").strip()
 
         # Require at least one
         if not email and not ph:
@@ -1503,7 +1506,7 @@ def insertstudentinfo(request):
                 roll_no=rollno,
                 dept_id=request.data.get("dept"),
                 full_name=request.data.get("full_name"),
-                ph=request.data.get("ph"),
+                ph=ph,
                 email=request.data.get("email"),
                 year_of_study=year_of_study,
                 age_range=request.data.get("age_range"),
@@ -1528,7 +1531,7 @@ def insertstudentinfo(request):
                 roll_no=rollno,
                 dept_id=request.data.get("dept"),
                 full_name=request.data.get("full_name"),
-                ph=request.data.get("ph"),
+                ph=ph,
                 email=request.data.get("email"),
                 gender=request.data.get("gender"),
                 year_of_study=year_of_study,
