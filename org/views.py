@@ -13669,7 +13669,7 @@ def student_pv_audio_evaluation(request):
 
         if sec_type == "listen-paraphrase":
             # corrected text with colored words
-            corrected_text, corrected_text2 = build_corrected_text(
+            corrected_text = build_corrected_text(
                 transcription_text,
                 word_quality_map,
                 bad_pause_map,
@@ -13677,7 +13677,7 @@ def student_pv_audio_evaluation(request):
             )
         else:
             # corrected text with colored words
-            corrected_text, corrected_text2 = build_corrected_text(
+            corrected_text = build_corrected_text(
                 correct_ans,
                 word_quality_map,
                 bad_pause_map,
@@ -13689,7 +13689,7 @@ def student_pv_audio_evaluation(request):
             corrected_text
         )
 
-        # 🔹 NEW (inject grey into HTML)
+        # inject grey into HTML
         corrected_text = inject_grey_words_into_html(
             corrected_text,
             word_results,
@@ -13727,10 +13727,8 @@ def student_pv_audio_evaluation(request):
             "wpm_feedback": wpm_feedback,
             "bad_pause_count": bad_pause_count,
             "bad_pauses": bad_pause_map,
-            # "user_passage_with_pauses": user_passage_with_pause,
             "corrected_hilighted_text": corrected_text,
-            "corrected_hilighted_text2": corrected_text2,
-            "word_results": word_results,
+            # "word_results": word_results,
             "pronunciation_words": word_quality_map
         }, status=201)
 
@@ -13944,7 +13942,6 @@ def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshol
 
     tokens = re.compile(r"\w+|[^\w\s]").findall(passage_text)
     result = []
-    result2 = []
     def html_pause_symbol(count):
         """
         Inline PAUSE symbol (⏸)
@@ -13993,10 +13990,6 @@ def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshol
                 f"<span style='color:{color}'>{escape(merged_word)}</span>{pause_html}"
             )
 
-            css_class = "word_incorrect" if score < threshold else "word_correct"
-            result2.append(
-                f'<span class="{css_class}">{escape(merged_word)}</span>'
-            )
             i += 3
             continue
 
@@ -14018,18 +14011,13 @@ def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshol
                 f"<span style='color:{color}'>{escape(token)}</span>{pause_html}"
             )
 
-            css_class = "word_incorrect" if score < threshold else "word_correct"
-
-            result2.append(
-                f'<span class="{css_class}">{escape(token)}</span>'
-            )
         else:
             # punctuation → keep as-is
             result.append(escape(token))
 
         i += 1
 
-    return " ".join(result), " ".join(result2)
+    return " ".join(result)
 
 import re
 from collections import Counter
@@ -14090,11 +14078,11 @@ def inject_grey_words_into_html(corrected_html, missing_words, reference_text=No
         word = unescape(match.group(2))
         word_l = word.lower()
 
-        # 🔴 red always stays red
+        # green always stays green
         if color == "green":
             return match.group(0)
 
-        # 🟢 green → grey only if missing
+        # red → grey only if missing
         if grey_words[word_l] > 0:
             grey_words[word_l] -= 1
             return f"<span style='color:grey'>{escape(word)}</span>"
