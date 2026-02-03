@@ -1268,12 +1268,12 @@ def getunregisteredstudentinfo(request):
             json_object = json.dumps(data, indent=4)
             return HttpResponse(json_object, content_type="application/json")
 
-        studentcount = Student.objects.annotate(
+        roll_exists = Student.objects.annotate(
                 upper_roll_no=Upper('roll_no')).filter(
             institution_id=industry.id, upper_roll_no=rollno
-        ).count()
+        ).exists()
 
-        if studentcount > 0:
+        if roll_exists:
             obj = {}
             obj[
                 "error"
@@ -1282,9 +1282,14 @@ def getunregisteredstudentinfo(request):
             return HttpResponse(json_object, content_type="application/json")
 
         # TODO: enforce phno unique constraint
-        studentphcount = Student.objects.filter(ph=ph).count()
+        phone_exists = Student.objects.filter(
+            ph=ph,
+            institution_id=industry.id
+            ).exclude(
+                Q(ph__isnull=True) | Q(ph="")
+            ).exists()
 
-        if studentphcount > 0:
+        if phone_exists:
             obj = {}
             obj[
                 "error"
