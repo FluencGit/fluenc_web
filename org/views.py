@@ -1601,6 +1601,8 @@ def updatestudentinfo(request):
     rollno = request.data.get("rollno").strip()
     agreed_to_terms = request.data.get("agreed_to_terms")
     paid_ind = request.data.get("paid_ind")
+    phone = (request.data.get("ph") or "").strip()
+    email = (request.data.get("email") or "").strip()
 
     # logger.debug(str(collegeid))
     # logger.debug(str(rollno))
@@ -1649,16 +1651,21 @@ def updatestudentinfo(request):
         student_grp = Group.objects.get(name="student")
         stu_user = None
         try:
-            stu_user = CUST_USER.objects.get(mobile=request.data.get("ph"))
+            filters = Q()
+            if phone:
+                filters |= Q(mobile=phone)
+            if email:
+                filters |= Q(email=email)
+            stu_user = CUST_USER.objects.filter(filters).first()
 
         except CUST_USER.DoesNotExist:
             # print(e)
             stu_user = CUST_USER.objects.create_user(
-                request.data.get("email"),
-                email=request.data.get("email"),
+                username=email or phone,
+                email=email if email else None,
+                phone_number=phone if phone else None,
                 password="2GksoWN3",
                 is_active=True,
-                phone_number=request.data.get("ph"),
             )
             # add user to student group
             stu_user.groups.add(student_grp)
