@@ -1650,15 +1650,15 @@ def updatestudentinfo(request):
                 return HttpResponse(json_object, content_type="application/json")
         student_grp = Group.objects.get(name="student")
         stu_user = None
-        try:
-            filters = Q()
-            if phone:
-                filters |= Q(mobile=phone)
-            if email:
-                filters |= Q(email=email)
-            stu_user = CUST_USER.objects.filter(filters).first()
+        
+        filters = Q()
+        if phone:
+            filters |= Q(mobile=phone)
+        if email:
+            filters |= Q(email=email)
+        stu_user = CUST_USER.objects.filter(filters).first()
 
-        except CUST_USER.DoesNotExist:
+        if not stu_user:
             # print(e)
             stu_user = CUST_USER.objects.create_user(
                 username=email or phone,
@@ -4689,28 +4689,35 @@ class StudentForm(forms.ModelForm):
     def clean(self):
         cleaned_data = super().clean()
         
-        ph = self.cleaned_data["ph"].strip()
-        country_code = self.cleaned_data.get("country_code", "").strip()
+        email = (cleaned_data.get("email") or "").strip()
+        ph = (cleaned_data.get("ph") or "").strip()
+        country_code = (cleaned_data.get("country_code") or "").strip()
  
         # ph_pat = re.compile(r"(\d{10})|(\+91\d{10})|(\+91\s{1}\d{10})|(\+\d{1,3}\s?\d{4,14})")
         # if not ph_pat.fullmatch(ph):
         #     raise forms.ValidationError(
         #         "Invalid Phone number. Valid formats are: xxxxxxxxxx (India), +91xxxxxxxxxx, +91 xxxxxxxxxx, or international formats such as +<CountryCode> <Number>."
         #     )
- 
-        if not country_code:
-            self.add_error("country_code", "")
- 
-        if not ph:
-            self.add_error("ph", "'ph' is required")
- 
-        if not ph.isdigit():
-            self.add_error("ph", "Invalid phone number")
- 
-        if not country_code.startswith("+"):
-            country_code = f"+{country_code}"
- 
-        cleaned_data["ph"] = f"{country_code}{ph}"  # Store formatted phone number
+
+        if not email and not ph:
+            raise forms.ValidationError(
+                "Either Email or Phone number is required."
+            )
+
+        if ph:
+            if not country_code:
+                self.add_error("country_code", "")
+    
+            if not ph.isdigit():
+                self.add_error("ph", "Invalid phone number")
+    
+            if not country_code.startswith("+"):
+                country_code = f"+{country_code}"
+
+            if country_code:    
+                cleaned_data["ph"] = f"{country_code}{ph}"  # Store formatted phone number
+        else:
+            cleaned_data["ph"] = None
  
         # Remove 'country_code' from cleaned_data
         cleaned_data.pop("country_code", None)
@@ -4744,9 +4751,9 @@ class StudentForm(forms.ModelForm):
  
         req_flds = [
             "full_name",
-            "email",
-            "ph",
-            "gender",
+            # "email",
+            # "ph",
+            # "gender",
             # "age_range",
             # "year_of_study",
             "roll_no",
