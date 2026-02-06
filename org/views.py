@@ -1121,7 +1121,9 @@ def department(request):
 def getregisteredstudentinfo(request):
     institutionid = request.query_params["institutionid"].strip().upper()
     rollno = request.query_params["rollno"].strip().upper()
-    ph = request.query_params["phone"].strip().replace(" ", "")
+    ph = request.query_params["phone"]
+    if ph:
+        ph = ph.strip().replace(" ", "")
     # logger.info(str(institutionid))
     # logger.info(str(rollno))
     # logger.info(str(ph))
@@ -1205,14 +1207,14 @@ def getregisteredstudentinfo(request):
         # else:
         #     ph = "+91" + ph
 
-        if ph != stu.ph:
-            data = {}
-            data[
-                "error"
-            ] = "Registered Mobile Nos Missing,Please Contact Fluenc Administrator"
+        # if ph != stu.ph:
+        #     data = {}
+        #     data[
+        #         "error"
+        #     ] = "Registered Mobile Nos Missing,Please Contact Fluenc Administrator"
 
-            json_object = json.dumps(data, indent=4)
-            return HttpResponse(json_object, content_type="application/json")
+        #     json_object = json.dumps(data, indent=4)
+        #     return HttpResponse(json_object, content_type="application/json")
         
         data = {}
         inst_logo = None
@@ -1263,12 +1265,12 @@ def getunregisteredstudentinfo(request):
             json_object = json.dumps(data, indent=4)
             return HttpResponse(json_object, content_type="application/json")
 
-        studentcount = Student.objects.annotate(
+        roll_exists = Student.objects.annotate(
                 upper_roll_no=Upper('roll_no')).filter(
             institution_id=industry.id, upper_roll_no=rollno
-        ).count()
+        ).exists()
 
-        if studentcount > 0:
+        if roll_exists:
             obj = {}
             obj[
                 "error"
@@ -1277,9 +1279,14 @@ def getunregisteredstudentinfo(request):
             return HttpResponse(json_object, content_type="application/json")
 
         # TODO: enforce phno unique constraint
-        studentphcount = Student.objects.filter(ph=ph).count()
+        phone_exists = Student.objects.filter(
+            ph=ph,
+            institution_id=industry.id
+            ).exclude(
+                Q(ph__isnull=True) | Q(ph="")
+            ).exists()
 
-        if studentphcount > 0:
+        if phone_exists:
             obj = {}
             obj[
                 "error"
@@ -1319,7 +1326,6 @@ def getunregisteredstudentinfo(request):
         json_object = json.dumps(data, indent=4)
 
         return HttpResponse(json_object, content_type="application/json")
-
 
 # used
 # permission required
@@ -1380,6 +1386,11 @@ def insertstudentinfo(request):
     agreed_to_terms = request.data.get("agreed_to_terms")
     gender = request.data.get("gender")
     year_of_study = request.data.get("year_of_study")
+    email = (request.data.get("email") or "").strip()
+    ph = (request.data.get("ph") or "").strip()
+
+    if not ph:
+        ph = None
 
     # logger.debug(str(collegeid))
     # logger.debug(str(rollno))
@@ -1431,20 +1442,43 @@ def insertstudentinfo(request):
     stu_user = None
     user_status = "Exist"
 
+
     try:
-        stu_user = CUST_USER.objects.get(mobile=request.data.get("ph"))
+
+        # Require at least one
+        if not email and not ph:
+            return Response(
+                {"error": "Email or phone number is required"},
+                status=400
+            )
+
+        filters = Q()
+        if email:
+            filters |= Q(email=email)
+        if ph:
+            filters |= Q(mobile=ph)   # use correct field name
+
+        user = CUST_USER.objects.filter(filters).first()
+
+        user_status = "Exist" if user else "New"
     except CUST_USER.DoesNotExist:
-        user_status = "New"
+        user_status = "New" 
+
 
     logger.debug("Status" + user_status)
 
     if user_status == "New":
         stu_user = CUST_USER.objects.create_user(
-            request.data.get("email"),
-            email=request.data.get("email"),
+            # request.data.get("email"),
+            # email=request.data.get("email"),
+            # password="2GksoWN3",
+            # is_active=True,
+            # phone_number=request.data.get("ph"),
+            ph if ph else email,
+            email=email if email else None,
+            phone_number=ph if ph else None,
             password="2GksoWN3",
             is_active=True,
-            phone_number=request.data.get("ph"),
         )
         # add user to student group
         stu_user.is_active = True
@@ -1468,7 +1502,7 @@ def insertstudentinfo(request):
                 roll_no=rollno,
                 dept_id=request.data.get("dept"),
                 full_name=request.data.get("full_name"),
-                ph=request.data.get("ph"),
+                ph=ph,
                 email=request.data.get("email"),
                 year_of_study=year_of_study,
                 age_range=request.data.get("age_range"),
@@ -1493,7 +1527,7 @@ def insertstudentinfo(request):
                 roll_no=rollno,
                 dept_id=request.data.get("dept"),
                 full_name=request.data.get("full_name"),
-                ph=request.data.get("ph"),
+                ph=ph,
                 email=request.data.get("email"),
                 gender=request.data.get("gender"),
                 year_of_study=year_of_study,
@@ -1524,7 +1558,6 @@ def insertstudentinfo(request):
         obj["status"] = "User Already Exist"
         json_object = json.dumps(obj, indent=4)
         return HttpResponse(json_object, content_type="application/json")
-
 
 # used -- login required
 @api_view(["POST", "PUT"])
@@ -1563,6 +1596,8 @@ def updatestudentinfo(request):
     rollno = request.data.get("rollno").strip()
     agreed_to_terms = request.data.get("agreed_to_terms")
     paid_ind = request.data.get("paid_ind")
+    phone = (request.data.get("ph") or "").strip()
+    email = (request.data.get("email") or "").strip()
 
     # logger.debug(str(collegeid))
     # logger.debug(str(rollno))
@@ -1610,17 +1645,22 @@ def updatestudentinfo(request):
                 return HttpResponse(json_object, content_type="application/json")
         student_grp = Group.objects.get(name="student")
         stu_user = None
-        try:
-            stu_user = CUST_USER.objects.get(mobile=request.data.get("ph"))
+        
+        filters = Q()
+        if phone:
+            filters |= Q(mobile=phone)
+        if email:
+            filters |= Q(email=email)
+        stu_user = CUST_USER.objects.filter(filters).first()
 
-        except CUST_USER.DoesNotExist:
+        if not stu_user:
             # print(e)
             stu_user = CUST_USER.objects.create_user(
-                request.data.get("email"),
-                email=request.data.get("email"),
+                username=email or phone,
+                email=email if email else None,
+                phone_number=phone if phone else None,
                 password="2GksoWN3",
                 is_active=True,
-                phone_number=request.data.get("ph"),
             )
             # add user to student group
             stu_user.groups.add(student_grp)
@@ -1659,7 +1699,6 @@ def updatestudentinfo(request):
         obj["status"] = "Student Does Not Exist"
         json_object = json.dumps(obj, indent=4)
         return HttpResponse(json_object, content_type="application/json")
-
 
 # used
 @api_view(["GET"])
@@ -4506,28 +4545,35 @@ class StudentForm(forms.ModelForm):
     def clean(self):
         cleaned_data = super().clean()
         
-        ph = self.cleaned_data["ph"].strip()
-        country_code = self.cleaned_data.get("country_code", "").strip()
+        email = (cleaned_data.get("email") or "").strip()
+        ph = (cleaned_data.get("ph") or "").strip()
+        country_code = (cleaned_data.get("country_code") or "").strip()
  
         # ph_pat = re.compile(r"(\d{10})|(\+91\d{10})|(\+91\s{1}\d{10})|(\+\d{1,3}\s?\d{4,14})")
         # if not ph_pat.fullmatch(ph):
         #     raise forms.ValidationError(
         #         "Invalid Phone number. Valid formats are: xxxxxxxxxx (India), +91xxxxxxxxxx, +91 xxxxxxxxxx, or international formats such as +<CountryCode> <Number>."
         #     )
- 
-        if not country_code:
-            self.add_error("country_code", "")
- 
-        if not ph:
-            self.add_error("ph", "'ph' is required")
- 
-        if not ph.isdigit():
-            self.add_error("ph", "Invalid phone number")
- 
-        if not country_code.startswith("+"):
-            country_code = f"+{country_code}"
- 
-        cleaned_data["ph"] = f"{country_code}{ph}"  # Store formatted phone number
+
+        if not email and not ph:
+            raise forms.ValidationError(
+                "Either Email or Phone number is required."
+            )
+
+        if ph:
+            if not country_code:
+                self.add_error("country_code", "")
+    
+            if not ph.isdigit():
+                self.add_error("ph", "Invalid phone number")
+    
+            if not country_code.startswith("+"):
+                country_code = f"+{country_code}"
+
+            if country_code:    
+                cleaned_data["ph"] = f"{country_code}{ph}"  # Store formatted phone number
+        else:
+            cleaned_data["ph"] = None
  
         # Remove 'country_code' from cleaned_data
         cleaned_data.pop("country_code", None)
@@ -4561,8 +4607,8 @@ class StudentForm(forms.ModelForm):
  
         req_flds = [
             "full_name",
-            "email",
-            "ph",
+            # "email",
+            # "ph",
             "gender",
             # "age_range",
             # "year_of_study",
@@ -12184,7 +12230,7 @@ def student_pv_audio_evaluation(request):
 
         if sec_type == "listen-paraphrase":
             # corrected text with colored words
-            corrected_text, corrected_text2 = build_corrected_text(
+            corrected_text = build_corrected_text(
                 transcription_text,
                 word_quality_map,
                 bad_pause_map,
@@ -12192,12 +12238,25 @@ def student_pv_audio_evaluation(request):
             )
         else:
             # corrected text with colored words
-            corrected_text, corrected_text2 = build_corrected_text(
+            corrected_text = build_corrected_text(
                 correct_ans,
                 word_quality_map,
                 bad_pause_map,
                 threshold=80
             )
+        word_results = apply_missing_word_grey(
+            correct_ans,
+            transcription_text,
+            corrected_text
+        )
+
+        # inject grey into HTML
+        corrected_text = inject_grey_words_into_html(
+            corrected_text,
+            word_results,
+            correct_ans,
+        )
+
 
         # Save audio
         file_upload = (
@@ -12229,9 +12288,8 @@ def student_pv_audio_evaluation(request):
             "wpm_feedback": wpm_feedback,
             "bad_pause_count": bad_pause_count,
             "bad_pauses": bad_pause_map,
-            # "user_passage_with_pauses": user_passage_with_pause,
             "corrected_hilighted_text": corrected_text,
-            "corrected_hilighted_text2": corrected_text2,
+            # "word_results": word_results,
             "pronunciation_words": word_quality_map
         }, status=201)
 
@@ -12290,6 +12348,7 @@ def speechace_for_wpm_bad_pauses(audio_bytes, reference_text, dialect="en-us"):
 
     except Exception as e:
         # print("SpeechAce Error:", e)
+        logging.error(f"SpeechAce Error: {str(e)}")
         return {
             "words": [],
             "audio_duration": 0
@@ -12444,7 +12503,6 @@ def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshol
 
     tokens = re.compile(r"\w+|[^\w\s]").findall(passage_text)
     result = []
-    result2 = []
     def html_pause_symbol(count):
         """
         Inline PAUSE symbol (⏸)
@@ -12493,10 +12551,6 @@ def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshol
                 f"<span style='color:{color}'>{escape(merged_word)}</span>{pause_html}"
             )
 
-            css_class = "word_incorrect" if score < threshold else "word_correct"
-            result2.append(
-                f'<span class="{css_class}">{escape(merged_word)}</span>'
-            )
             i += 3
             continue
 
@@ -12518,18 +12572,87 @@ def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshol
                 f"<span style='color:{color}'>{escape(token)}</span>{pause_html}"
             )
 
-            css_class = "word_incorrect" if score < threshold else "word_correct"
-
-            result2.append(
-                f'<span class="{css_class}">{escape(token)}</span>'
-            )
         else:
             # punctuation → keep as-is
             result.append(escape(token))
 
         i += 1
 
-    return " ".join(result), " ".join(result2)
+    return " ".join(result)
+
+import re
+from collections import Counter
+
+def normalize_words(text):
+    return re.findall(r"\b\w+\b", text.lower())
+
+
+def apply_missing_word_grey(reference_text, transcribed_text, corrected_text):
+    """
+    Returns a list of words that are missing in transcription
+    AND exist in corrected_text.
+    """
+
+    ref_words = normalize_words(reference_text)
+    trans_words = normalize_words(transcribed_text)
+
+    trans_counter = Counter(trans_words)
+    used_counter = Counter()
+
+    missing_words = []
+
+    for word in ref_words:
+        if used_counter[word] >= trans_counter[word]:
+            missing_words.append({
+                "word": word,
+                "color": "grey"
+            })
+        else:
+            used_counter[word] += 1
+
+    return missing_words
+
+
+from html import unescape
+
+def inject_grey_words_into_html(corrected_html, missing_words, reference_text=None):
+    """
+    Recolors existing GREEN words to GREY
+    ONLY if the word already exists in corrected_html.
+    RED words are never overridden.
+    """
+
+    if not missing_words:
+        return corrected_html
+
+    grey_words = Counter(
+        w["word"].lower() for w in missing_words
+    )
+
+    span_pattern = re.compile(
+        r"<span style='color:(red|green)'>([^<]+)</span>",
+        re.IGNORECASE
+    )
+
+    def replacer(match):
+        color = match.group(1).lower()
+        word = unescape(match.group(2))
+        word_l = word.lower()
+
+        # green always stays green
+        if color == "green":
+            return match.group(0)
+
+        # red → grey only if missing
+        if grey_words[word_l] > 0:
+            grey_words[word_l] -= 1
+            return f"<span style='color:grey'>{escape(word)}</span>"
+
+        return match.group(0)
+
+    return span_pattern.sub(replacer, corrected_html)
+
+
 
 def normalize_pause_values(bad_pause_map):
     """
@@ -12567,44 +12690,30 @@ def normalize_score_values(word_quality_list):
 
 def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section_type):
     # print(section_type)
-    if section_type == "listen-repeat":
+    if section_type == "read-repeat":
         system_msg = """
-            You are an evaluator for a LISTEN AND REPEAT speaking assessment.
+        You are an evaluator for a READ & REPEAT speaking assessment
 
-            Rules:
-            - The learner must repeat the sentence EXACTLY as heard.
-            - The sentence structure, word order, and content must match.
-            - Minor pronunciation or transcription errors are acceptable.
-            - Paraphrasing, missing words, added words, or changed sentence meaning are NOT allowed.
+        Task: 
+        Decide whether the learner has repeated the sentence closely enough to be considered correct.
 
-            Respond with only one word:
-            true or false
-            """
+        Evaluation Criteria:
+        - The learner’s response should capture the overall meaning and main ideas of the reference sentence. 
+        - Aim for roughly 70% or higher content similarity rather than exact wording. 
+        - Natural variations such as small word changes, minor omissions, plural/singular shifts, fillers, or slight reordering are acceptable.
+        - Minor grammatical, pronunciation, or transcription errors are acceptable. 
+        - Do NOT penalise small structural changes if the sentence still sounds natural and conveys the same intent.
+        - Consider the response incorrect only if:
+            - Large portions of content are missing,
+            - Key ideas are removed or replaced,
+            - The meaning significantly changes,
+            -The sentence becomes largely unrelated to the reference.
 
-        prompt = f"""
-            Expected Sentence:
-            {correct_text}
+        Decision Rule:
+        - Mark true if the response keeps the main message and most of the content, even with small differences.
+        - Mark false only when substantial content is missing or the meaning is clearly altered.
 
-            Learner Spoken Sentence:
-            {user_text}
-
-            Question:
-            Does the learner's response exactly match the expected sentence?
-            """
-
-    elif section_type == "read-repeat":
-        system_msg = """
-        You are an evaluator for a read-and-repeat speaking assessment.
-
-        Determine whether the user's spoken response:
-        - Retains the original meaning of the reference text
-        - Maintains high semantic similarity with the source text
-
-        Minor grammatical or pronunciation errors are acceptable.
-        Paraphrasing is acceptable only if the meaning remains the same.
-        Responses that introduce different topics, omit key ideas, or change the meaning must be marked NOT RELEVANT.
-
-        Respond with only one word:
+        Respond with ONLY one word:
         true or false
         """
 
@@ -12616,84 +12725,135 @@ def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section
         {user_text}
 
         Question:
-        Is the user response semantically equivalent to the reference text?
+        Does the response match the reference well enough (70%+ similarity, same meaning)?
         """
     
-    elif section_type == "sentence-puzzle":
+    elif section_type == "listen-repeat":
         system_msg = """
-        You are an evaluator for a SENTENCE PUZZLE speaking assessment.
+        You are an evaluator for a LISTEN & REPEAT speaking assessment.
 
-        Task:
-        - The learner is shown a set of jumbled sentences.
-        - The learner must mentally arrange them in the correct order
-        and read them aloud in that correct sequence.
+        Task: 
+        Decide whether the learner has repeated the sentence closely enough to be considered correct. 
 
-        Evaluation Rules:
-        - The learner must speak ONLY the sentences provided.
-        - The learner must speak the sentences in the correct logical order.
-        - Minor pronunciation, tense, or speech-to-text transcription errors are acceptable.
-        - The meaning of each sentence must remain the same.
-        - Paraphrasing is NOT allowed.
-        - Adding new content or omitting any sentence is NOT allowed.
-        - If the sentence order is incorrect, the response must be marked false.
-        - If the content does not match the provided sentences, mark false.
+        Evaluation Guidelines: 
+
+        - The learner's response should preserve the main content and structure of the original audio sentence. 
+        - Aim for roughly 70% or higher content similarity. 
+        - Word order and sentence structure should remain largely the same.  
+        - Minor pronunciation, fluency, or transcription errors are acceptable. 
+        - Small omissions of non-essential words may be allowed if the structure remains intact. 
+        - Do NOT allow paraphrasing, major rewording, or significant restructuring.
+        - Consider the response incorrect only if: 
+            - Large portions of the sentence are missing, 
+            - Sentence structure is significantly changed, 
+            - Key words or phrases are replaced, 
+            - The meaning is altered or unclear, 
+            - The learner creates a noticeably different sentence. 
+
+        Decision Rule: 
+        - Mark true if the learner keeps most of the original wording, structure, and meaning with only minor errors.
+        - Mark false if there is clear paraphrasing, restructuring, or loss of major content.  
 
         Respond with ONLY one word:
         true or false
         """
 
         prompt = f"""
-        Correct Sentence Order (Reference):
+        Expected Sentence:
         {correct_text}
 
-        Learner Spoken Response:
+        Learner Spoken Sentence:
         {user_text}
 
         Question:
-        Did the learner read all the given sentences in the correct order
-        without changing or adding content?
+        Does the learner's response preserve the main content and structure with 70% or higher similarity?       
+        """
+
+    
+    elif section_type == "sentence-puzzle":
+        system_msg = """
+        You are an evaluator for a SENTENCE PUZZLE speaking assessment. 
+
+        Task: 
+        Decide whether the learner has correctly arranged and spoken the given sentences.  
+
+        Evaluation Guidelines:  
+        - The learner must use only the provided sentences.  
+        - The sentences should be spoken in the correct intended logical order. 
+        - Aim for roughly 70% or higher content similarity with the reference sentences.
+        - Word choice and structure should remain mostly unchanged. 
+        - Minor pronunciation, fluency, or transcription errors are acceptable. 
+        - Small function word errors may be allowed if sentence meaning remains intact. 
+        - Do NOT allow added sentences, missing sentences, or substituted content. 
+        - Do NOT allow paraphrasing or major restructuring.
+        - Consider the response incorrect only if:
+            - The order of sentences is incorrect, 
+            - A sentence is missing or replaced, 
+            - New content is added, 
+            - Content similarity falls significantly below the threshold, 
+            - Sentence meanings are altered. 
+
+        Decision Rule: 
+        - Mark true if the learner uses all sentences, keeps correct order, and preserves most of the original wording and meaning. 
+        - Mark false if order, content, or structure is substantially incorrect. 
+
+        Respond with ONLY one word:
+        true or false
+        """
+
+        prompt = f"""
+        Reference (Correct Order):
+        {correct_text}
+
+        Learner Said:
+        {user_text}
+
+        Does the learner's response:
+        - Use all provided sentences?
+        - Keep them in the correct order?
+        - Preserve 70%+ content similarity?
+
         """
     
     elif section_type == "listen-paraphrase":
         system_msg = """
-        You are an evaluator for a LISTEN AND PARAPHRASE speaking assessment.
+        You are an evaluator for a LISTEN & PARAPHRASE speaking assessment.
 
-        Task Description:
-        - The learner listens to an audio passage consisting of multiple sentences.
-        - The learner explains or retells the content aloud.
+        Task: 
+        Decide whether the learner has paraphrased the audio passage accurately enough to be considered correct. 
 
-        Evaluation Rules:
-        - The response MAY be paraphrased OR near-verbatim.
-        - Exact or near-exact repetition is ACCEPTABLE.
-        - The response does NOT need to match the original wording.
-        - The learner MUST preserve:
-            • Core meaning
-            • Key ideas
-            • Overall storyline and intent
-        - Logical sequence and correct understanding must be evident.
-        - Minor grammar, pronunciation, or transcription errors are acceptable.
+        Evaluation Guidelines: 
+        - The learner's response should preserve the core meaning, key ideas, logical flow, and overall intent of the audio
+        - Exact repetition or near-verbatim responses are acceptable. 
+        - Wording may differ as long as the message remains faithful.
+        - Minor grammar, pronunciation, or transcription errors are acceptable. 
+        - Natural rephrasing and sentence restructuring are allowed. 
+        - Do NOT allow:
+            - Missing major ideas 
+            - Incorrect or invented information 
+            - Broken logical sequence 
+            - Significant meaning change
+        - Consider the response incorrect only if:
+            - Key points are removed, 
+            - The main message changes, 
+            - The response becomes unclear or unrelated. 
 
-        Mark the response as false ONLY IF:
-        - The core meaning or storyline changes.
-        - Important ideas are missing or misunderstood.
-        - Unrelated or invented information is added.
-        - The topic significantly deviates from the audio content.
-
+        Decision Rule: 
+        - Mark true if the learner preserves the main meaning, major ideas, and logical flow despite wording differences. 
+        - Mark false if the meaning, key ideas, or intended message are clearly altered or incomplete. 
+        
         Respond with ONLY one word:
         true or false
         """
 
         prompt = f"""
-        Audio Content (Reference Meaning):
+        Original Audio Content:
         {correct_text}
 
-        Learner Spoken Response:
+        Learner Said:
         {user_text}
 
-        Question:
-        Does the learner’s response accurately reflect the meaning
-        and storyline of the audio content, even if the wording is similar
-        or identical?
+        Does the learner's paraphrase keep the main meaning, key ideas, and logical flow intact?
         """
 
     response = safe_claude_call(

@@ -25,9 +25,12 @@ class NewUserAccountManager(BaseUserManager):
         return user
 
     def create_user(self, username, email, phone_number, password, **other_fields):
-        if not email:
-            raise ValueError("Email address is required!")
-        email = self.normalize_email(email)
+        # print(email,phone_number,"emailphone")
+        # if not email:
+        #     raise ValueError("Email address is required!")
+        if email:
+            email = self.normalize_email(email)
+
         if password is not None:
             user = self.model(
                 username=username,
@@ -54,15 +57,15 @@ class NewUserAccountManager(BaseUserManager):
 
 
 class NewUser(AbstractBaseUser, PermissionsMixin):
-    email = models.EmailField(unique=True)
+    email = models.EmailField(unique=True, null=True, blank=True)
     username = models.CharField(max_length=150, unique=True)
     phone_regex = RegexValidator(
         regex=r"^\+\d{1,3}\d{4,14}$", 
         message="Please enter a valid phone number with the country code"
     )
-    mobile = models.CharField(validators=[], max_length=17, blank=True, unique=True)
+    mobile = models.CharField(validators=[], max_length=17, blank=True, unique=True,null=True)
     # need to deprecate phone_number
-    phone_number = models.CharField(validators=[], max_length=17, blank=True)
+    phone_number = models.CharField(validators=[], max_length=17, blank=True, null=True)
     is_staff = models.BooleanField(default=False)
     is_active = models.BooleanField(default=False)
 
