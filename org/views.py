@@ -14180,21 +14180,26 @@ def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section
     # print(section_type)
     if section_type == "read-repeat":
         system_msg = """
-        You are an evaluator for a READ & REPEAT speaking assessment.
+        You are an evaluator for a READ & REPEAT speaking assessment
 
-        Task:
-        Evaluate whether the learner has accurately repeated the audio sentence.
+        Task: 
+        Decide whether the learner has repeated the sentence closely enough to be considered correct.
 
         Evaluation Criteria:
-        - The learner's response must have at least 75% content match with the reference text. 
-        - The structure and wording should be mostly preserved. 
-        - Minor pronunciation, grammatical, or transcription errors are acceptable. 
-        - Small variations are allowed only if meaning and structure remain the same. 
-        - Major omissions, additions, or meaning changes are not allowed.
+        - The learner’s response should capture the overall meaning and main ideas of the reference sentence. 
+        - Aim for roughly 70% or higher content similarity rather than exact wording. 
+        - Natural variations such as small word changes, minor omissions, plural/singular shifts, fillers, or slight reordering are acceptable.
+        - Minor grammatical, pronunciation, or transcription errors are acceptable. 
+        - Do NOT penalise small structural changes if the sentence still sounds natural and conveys the same intent.
+        - Consider the response incorrect only if:
+            - Large portions of content are missing,
+            - Key ideas are removed or replaced,
+            - The meaning significantly changes,
+            -The sentence becomes largely unrelated to the reference.
 
         Decision Rule:
-        - Mark true if the response meets 75% content match and preserves meaning and structure. 
-        - Mark false if it falls below 75% match or changes the meaning/structure. 
+        - Mark true if the response keeps the main message and most of the content, even with small differences.
+        - Mark false only when substantial content is missing or the meaning is clearly altered.
 
         Respond with ONLY one word:
         true or false
@@ -14208,7 +14213,7 @@ def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section
         {user_text}
 
         Question:
-        Does the learner's response meet the 75% content match requirement and preserve the original structure and meaning?
+        Does the response match the reference well enough (70%+ similarity, same meaning)?
         """
     
     elif section_type == "listen-repeat":
