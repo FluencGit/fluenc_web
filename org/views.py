@@ -14221,19 +14221,26 @@ def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section
         You are an evaluator for a LISTEN & REPEAT speaking assessment.
 
         Task: 
-        Evaluate whether the learner has accurately repeated the audio sentence. 
+        Decide whether the learner has repeated the sentence closely enough to be considered correct. 
 
-        Evaluation Criteria: 
+        Evaluation Guidelines: 
 
-        - The learner's response must have at least 75% content match with the original audio sentence. 
-        - Word order and sentence structure should be largely preserved. 
+        - The learner's response should preserve the main content and structure of the original audio sentence. 
+        - Aim for roughly 70% or higher content similarity. 
+        - Word order and sentence structure should remain largely the same.  
         - Minor pronunciation, fluency, or transcription errors are acceptable. 
-        - Paraphrasing, rewording, or restructuring is not allowed. 
-        - The original meaning must remain the same. 
+        - Small omissions of non-essential words may be allowed if the structure remains intact. 
+        - Do NOT allow paraphrasing, major rewording, or significant restructuring.
+        - Consider the response incorrect only if: 
+            - Large portions of the sentence are missing, 
+            - Sentence structure is significantly changed, 
+            - Key words or phrases are replaced, 
+            - The meaning is altered or unclear, 
+            - The learner creates a noticeably different sentence. 
 
         Decision Rule: 
-        - Mark true if the response achieves 75% content match and preserves structure and meaning. 
-        - Mark false if there is paraphrasing, major rewording, or meaning change. 
+        - Mark true if the learner keeps most of the original wording, structure, and meaning with only minor errors.
+        - Mark false if there is clear paraphrasing, restructuring, or loss of major content.  
 
         Respond with ONLY one word:
         true or false
@@ -14247,86 +14254,94 @@ def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section
         {user_text}
 
         Question:
-        Does the learner's response meet the 75% content match requirement and preserve the original structure and meaning?        """
+        Does the learner's response preserve the main content and structure with 70% or higher similarity?       
+        """
 
     
     elif section_type == "sentence-puzzle":
         system_msg = """
-        You are an evaluator for a SENTENCE PUZZLE speaking assessment.
+        You are an evaluator for a SENTENCE PUZZLE speaking assessment. 
 
         Task: 
-        Evaluate whether the learner has correctly arranged and spoken the jumbled sentences. 
+        Decide whether the learner has correctly arranged and spoken the given sentences.  
 
-        Evaluation Criteria: 
-        - The learner must use only the given sentences. 
-        - The sentences must be spoken in the correct intended logical order. 
-        - The learner's spoken response must achieve at least 75% content match with the reference sentences. 
-        - No sentence may be added, removed, or replaced. 
-        - Paraphrasing is not allowed. 
-        - Minor pronunciation or transcription errors are acceptable. 
+        Evaluation Guidelines:  
+        - The learner must use only the provided sentences.  
+        - The sentences should be spoken in the correct intended logical order. 
+        - Aim for roughly 70% or higher content similarity with the reference sentences.
+        - Word choice and structure should remain mostly unchanged. 
+        - Minor pronunciation, fluency, or transcription errors are acceptable. 
+        - Small function word errors may be allowed if sentence meaning remains intact. 
+        - Do NOT allow added sentences, missing sentences, or substituted content. 
+        - Do NOT allow paraphrasing or major restructuring.
+        - Consider the response incorrect only if:
+            - The order of sentences is incorrect, 
+            - A sentence is missing or replaced, 
+            - New content is added, 
+            - Content similarity falls significantly below the threshold, 
+            - Sentence meanings are altered. 
 
         Decision Rule: 
-        Mark true if the learner: 
-        - Arranges the sentences in the correct order, and 
-        - Achieves at least 75% content match, and 
-        - Does not add, remove, or change any sentence meaning. 
-
-        Mark false if: 
-        - The order is incorrect, or 
-        - Content match falls below 75%, or 
-        - Any sentence is added, omitted, or altered. 
+        - Mark true if the learner uses all sentences, keeps correct order, and preserves most of the original wording and meaning. 
+        - Mark false if order, content, or structure is substantially incorrect. 
 
         Respond with ONLY one word:
         true or false
         """
 
         prompt = f"""
-        Correct Sentence Order (Reference):
+        Reference (Correct Order):
         {correct_text}
 
-        Learner Spoken Response:
+        Learner Said:
         {user_text}
 
-        Question:
-        Did the learner correctly arrange and speak the sentences with at least 75% content match and no content changes?
+        Does the learner's response:
+        - Use all provided sentences?
+        - Keep them in the correct order?
+        - Preserve 70%+ content similarity?
+
         """
     
     elif section_type == "listen-paraphrase":
         system_msg = """
-        You are an evaluator for a LISTEN AND PARAPHRASE speaking assessment.
+        You are an evaluator for a LISTEN & PARAPHRASE speaking assessment.
 
         Task: 
-        Evaluate whether the learner has accurately paraphrased the audio passage. 
+        Decide whether the learner has paraphrased the audio passage accurately enough to be considered correct. 
 
-        Evaluation Criteria: 
-        - The response may be paraphrased or near-verbatim. 
-        - Exact repetition is acceptable. 
-        - The learner must preserve: Core meaning ,Key ideas ,Logical flow ,Overall intent 
-        - Wording may differ. 
+        Evaluation Guidelines: 
+        - The learner's response should preserve the core meaning, key ideas, logical flow, and overall intent of the audio
+        - Exact repetition or near-verbatim responses are acceptable. 
+        - Wording may differ as long as the message remains faithful.
         - Minor grammar, pronunciation, or transcription errors are acceptable. 
+        - Natural rephrasing and sentence restructuring are allowed. 
+        - Do NOT allow:
+            - Missing major ideas 
+            - Incorrect or invented information 
+            - Broken logical sequence 
+            - Significant meaning change
+        - Consider the response incorrect only if:
+            - Key points are removed, 
+            - The main message changes, 
+            - The response becomes unclear or unrelated. 
 
         Decision Rule: 
-        Mark true if the response preserves the meaning, key ideas, and logical flow of the audio. 
-        Mark false if: 
-        - Core meaning changes 
-        - Key ideas are missing 
-        - Logical flow is broken 
-        - Content is misunderstood 
-        - Unrelated or invented information is added 
-
+        - Mark true if the learner preserves the main meaning, major ideas, and logical flow despite wording differences. 
+        - Mark false if the meaning, key ideas, or intended message are clearly altered or incomplete. 
+        
         Respond with ONLY one word:
         true or false
         """
 
         prompt = f"""
-        Audio Content (Reference Meaning):
+        Original Audio Content:
         {correct_text}
 
-        Learner Spoken Response:
+        Learner Said:
         {user_text}
 
-        Question:
-        Does the learner's response preserve the core meaning, key ideas, and logical flow of the audio passage?
+        Does the learner's paraphrase keep the main meaning, key ideas, and logical flow intact?
         """
 
     response = safe_claude_call(
