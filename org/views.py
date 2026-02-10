@@ -1403,10 +1403,16 @@ def insertstudentinfo(request):
         app_deviceid=request.data.get("app_deviceid")
     ).count()
 
+    logger.info(f"{request.data.get('app_deviceid')},{request.data.get('rollno')}")
+    logger.info(f"devce_id_count {studentappdevicid}")
+
     if studentappdevicid > 0:
         is_student_app_id_match = Student.objects.filter(
             app_deviceid=request.data.get("app_deviceid")
         ).exclude(email=request.data.get("email")).count()
+        logger.info(
+            f"student object : {Student.objects.filter(app_deviceid=request.data.get('app_deviceid'))}"
+        )
         if is_student_app_id_match > 0:
             obj = {}
             obj["status"] = "Your device is already registered with us. Please login with correct details."
