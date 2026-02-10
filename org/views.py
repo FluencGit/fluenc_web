@@ -14260,30 +14260,38 @@ def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section
     
     elif section_type == "sentence-puzzle":
         system_msg = """
-        You are an evaluator for a SENTENCE PUZZLE speaking assessment. 
+        You are an evaluator for a SENTENCE PUZZLE speaking assessment for early learners.
 
-        Task: 
-        Decide whether the learner has correctly arranged and spoken the given sentences.  
+        Task:
+        Decide whether the learner has arranged and spoken the sentences closely enough to be acceptable for their level.
 
-        Evaluation Guidelines:  
-        - The learner must use only the provided sentences.  
-        - The sentences should be spoken in the correct intended logical order. 
-        - Aim for roughly 70% or higher content similarity with the reference sentences.
-        - Word choice and structure should remain mostly unchanged. 
-        - Minor pronunciation, fluency, or transcription errors are acceptable. 
-        - Small function word errors may be allowed if sentence meaning remains intact. 
-        - Do NOT allow added sentences, missing sentences, or substituted content. 
-        - Do NOT allow paraphrasing or major restructuring.
-        - Consider the response incorrect only if:
-            - The order of sentences is incorrect, 
-            - A sentence is missing or replaced, 
-            - New content is added, 
-            - Content similarity falls significantly below the threshold, 
-            - Sentence meanings are altered. 
+        Evaluation Guidelines:
+        - Focus on whether the learner attempts to use the given sentences in a recognisable logical order.
+        - Accept responses with roughly 65–70% content similarity.
+        - Encourage use of the original sentences but allow small developmental errors.
 
-        Decision Rule: 
-        - Mark true if the learner uses all sentences, keeps correct order, and preserves most of the original wording and meaning. 
-        - Mark false if order, content, or structure is substantially incorrect. 
+        Allow:
+        - Minor word omissions or additions within sentences
+        - Small grammar simplifications
+        - Singular/plural differences
+        - Minor pronunciation or transcription errors
+        - Slight hesitations or repeated words
+
+        Do NOT allow:
+        - Completely new or unrelated sentences
+        - Missing most of the provided sentences
+        - A fully incorrect logical order
+        - Major meaning changes
+
+        Mark incorrect ONLY if:
+        - Most sentences are missing or changed
+        - Order makes the message unclear
+        - The learner creates mostly new content
+        - The overall meaning becomes confusing or unrelated
+
+        Decision Rule:
+        - Mark true if the learner uses recognisable versions of most sentences in a generally correct sequence.
+        - Mark false only when the response clearly fails to reflect the intended sentence set or order.
 
         Respond with ONLY one word:
         true or false
@@ -14299,8 +14307,7 @@ def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section
         Does the learner's response:
         - Use all provided sentences?
         - Keep them in the correct order?
-        - Preserve 70%+ content similarity?
-
+        - Preserve 65–70%  content similarity?
         """
     
     elif section_type == "listen-paraphrase":
