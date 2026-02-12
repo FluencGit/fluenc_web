@@ -32,6 +32,7 @@ class CreateInstForm(forms.ModelForm):
             "email",
             "ph",
             "logo",
+            "mobile_input",
             "domains",
             "sales",
             "contract",
@@ -59,6 +60,7 @@ class CreateInstForm(forms.ModelForm):
         self.fields["email"].required = True
         self.fields["ph"].required = True
         self.fields["logo"].required = False
+        self.fields["mobile_input"].required = False
         self.fields["domains"].required = True
         self.fields["sales"].required = True
         self.fields["contract"].required = False

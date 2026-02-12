@@ -203,6 +203,8 @@ class Institution(TitleSlugDescriptionModel, TimeStampedModel):
         default=InstStatus.NEW, choices=InstStatus.CHOICES, blank=True, null=True
     )
 
+    mobile_input = models.BooleanField(default=True, blank=True, null=True)
+
     # history = HistoricalRecords()
 
     def is_finance_approval_pending(self):
