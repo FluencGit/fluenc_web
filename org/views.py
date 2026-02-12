@@ -13726,7 +13726,7 @@ def student_pv_audio_evaluation(request):
 
         # print("------word quality map", word_quality_map)
 
-        if sec_type == "listen-paraphrase":
+        if sec_type == "listen-paraphrase" or sec_type =="sentence-puzzle":
             # corrected text with colored words
             corrected_text = build_corrected_text(
                 transcription_text,
@@ -13742,18 +13742,19 @@ def student_pv_audio_evaluation(request):
                 bad_pause_map,
                 threshold=80
             )
-        word_results = apply_missing_word_grey(
-            correct_ans,
-            transcription_text,
-            corrected_text
-        )
 
-        # inject grey into HTML
-        corrected_text = inject_grey_words_into_html(
-            corrected_text,
-            word_results,
-            correct_ans,
-        )
+        if sec_type != "listen-paraphrase":
+            word_results = apply_missing_word_grey(
+                correct_ans,
+                transcription_text,
+                corrected_text
+            )
+            # inject grey into HTML
+            corrected_text = inject_grey_words_into_html(
+                corrected_text,
+                word_results,
+                correct_ans,
+            )
 
 
         # Save audio
