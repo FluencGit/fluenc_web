@@ -1247,6 +1247,7 @@ def getregisteredstudentinfo(request):
         if inst.logo:
             inst_logo = inst.logo.url.split("?")[0]
         data["institution_logo"] = inst_logo
+        data["mobile_input"] = inst.mobile_input
         json_object = json.dumps(data, indent=4)
 
         return HttpResponse(json_object, content_type="application/json")
@@ -1329,6 +1330,7 @@ def getunregisteredstudentinfo(request):
         if industry.logo:
             inst_logo = industry.logo.url.split("?")[0]
         data["institution_logo"] = inst_logo
+        data["mobile_input"] = industry.mobile_input
         json_object = json.dumps(data, indent=4)
         return HttpResponse(json_object, content_type="application/json")
     else:
