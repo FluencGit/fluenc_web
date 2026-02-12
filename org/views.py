@@ -821,16 +821,22 @@ def student_detail(request):
         serializer = StudentSerializer(student, context={"pass_percent": pass_percent})
         inst_id = serializer.data.get('institution_id')
         inst_logo = None
+        inst_uniq_id = None
+        mobile_input = None
         if inst_id:
             try:
                 inst = Institution.objects.get(id=inst_id)
                 if inst.logo:
-                    inst_logo = inst.logo.url.split("?")[0]  
+                    inst_logo = inst.logo.url.split("?")[0] 
+                inst_uniq_id = inst.uniq_id
+                mobile_input = inst.mobile_input
             except Institution.DoesNotExist:
                 inst_logo = None
 
         response_data = serializer.data
         response_data["institution_logo"] = inst_logo
+        response_data["inst_uniq_id"] = inst_uniq_id
+        response_data["mobile_input"] = mobile_input
         return Response(response_data)
     elif request.method == "PUT":
         serializer = StudentSerializer(student, data=request.data)
@@ -1060,6 +1066,8 @@ def institute(request):
         data["email"] = i.email
         data["contact"] = i.contact
         data["ph"] = i.ph
+        data["inst_uniq_id"] = i.uniq_id
+        data["mobile_input"] = i.mobile_input
 
         querydata.append(data)
     json_object = json.dumps(querydata, indent=4)
@@ -4753,7 +4761,7 @@ class StudentForm(forms.ModelForm):
             "full_name",
             # "email",
             # "ph",
-            # "gender",
+            "gender",
             # "age_range",
             # "year_of_study",
             "roll_no",
