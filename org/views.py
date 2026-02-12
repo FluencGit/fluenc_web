@@ -4761,7 +4761,7 @@ class StudentForm(forms.ModelForm):
             "full_name",
             # "email",
             # "ph",
-            # "gender",
+            "gender",
             # "age_range",
             # "year_of_study",
             "roll_no",
