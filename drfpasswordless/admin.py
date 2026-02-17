@@ -60,6 +60,52 @@ class CallbackTokenAdmin(admin.ModelAdmin):
     list_filter = ("created_at", "is_active")
     date_hierarchy = "created_at"
 
+class LandingPageLogFilter(admin.SimpleListFilter):
+    title = "Landing Page Logs"
+    parameter_name = "landing_page"
+
+    def lookups(self, request, model_admin):
+        return (
+            ("registered_stu_info", "Registered Users Info Logs"),
+            ("unregistered_stu_info", "Unregistered Users Info Logs"),
+            ("insert_stu_info", "Insert Student Info Logs"),
+            ("update_stu_info", "Update Student Info Logs"),
+            ("ph_otp", "Phone OTP Logs"),
+            ("email_otp", "Email OTP Logs"),
+        )
+
+    def queryset(self, request, queryset):
+        if self.value() == "registered_stu_info":
+            return queryset.filter(
+                url__icontains="/org/getregisteredstudentinfo/"
+            )
+
+        if self.value() == "unregistered_stu_info":
+            return queryset.filter(
+                url__icontains="/org/getunregisteredstudentinfo/"
+            )
+
+        if self.value() == "insert_stu_info":
+            return queryset.filter(
+                url__icontains="/org/insertstudentinfo/"
+            )
+        
+        if self.value() == "update_stu_info":
+            return queryset.filter(
+                url__icontains="/org/updatestudentinfo/"
+            )
+        if self.value() == "ph_otp":
+            return queryset.filter(
+                url__icontains="/auth/mobile/"
+            )
+        if self.value() == "email_otp":
+            return queryset.filter(
+                url__icontains="/auth/email/"
+            )
+
+        return queryset
+
+
 class AdminRequestLog(admin.ModelAdmin):
     list_display = (
         "id",
@@ -72,7 +118,7 @@ class AdminRequestLog(admin.ModelAdmin):
         "duration",
     )
     search_fields = ("method","user","ph")
-    list_filter = ("method", "response_status")
+    list_filter = ("method", "response_status", LandingPageLogFilter)
     date_hierarchy = "timestamp"
     readonly_fields = ("timestamp",)
 admin.site.register(RequestLog, AdminRequestLog)

@@ -202,6 +202,7 @@ class Institution(TitleSlugDescriptionModel, TimeStampedModel):
     status = FSMField(
         default=InstStatus.NEW, choices=InstStatus.CHOICES, blank=True, null=True
     )
+    mobile_input = models.BooleanField(default=True, blank=True, null=True)
 
     # history = HistoricalRecords()
 
