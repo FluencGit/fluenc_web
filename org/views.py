@@ -14077,7 +14077,14 @@ def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshol
 
         i += 1
 
-    return " ".join(result)
+    html = ""
+    for part in result:
+        if html and part and part[0] in ".,!?;:)":
+            html += part          # no space before punctuation
+        else:
+            html += (" " if html else "") + part
+
+    return html
 
 import re
 from collections import Counter
