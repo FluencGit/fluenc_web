@@ -823,6 +823,7 @@ def student_detail(request):
         inst_logo = None
         inst_uniq_id = None
         mobile_input = None
+        lpa_module = None
         if inst_id:
             try:
                 inst = Institution.objects.get(id=inst_id)
@@ -830,6 +831,7 @@ def student_detail(request):
                     inst_logo = inst.logo.url.split("?")[0] 
                 inst_uniq_id = inst.uniq_id
                 mobile_input = inst.mobile_input
+                lpa_module = inst.lpa_module
             except Institution.DoesNotExist:
                 inst_logo = None
 
@@ -837,6 +839,7 @@ def student_detail(request):
         response_data["institution_logo"] = inst_logo
         response_data["inst_uniq_id"] = inst_uniq_id
         response_data["mobile_input"] = mobile_input
+        response_data["lpa_module"] = lpa_module
         return Response(response_data)
     elif request.method == "PUT":
         serializer = StudentSerializer(student, data=request.data)
@@ -1068,6 +1071,7 @@ def institute(request):
         data["ph"] = i.ph
         data["inst_uniq_id"] = i.uniq_id
         data["mobile_input"] = i.mobile_input
+        data["lpa_module"] = i.lpa_module
 
         querydata.append(data)
     json_object = json.dumps(querydata, indent=4)
@@ -1248,6 +1252,7 @@ def getregisteredstudentinfo(request):
             inst_logo = inst.logo.url.split("?")[0]
         data["institution_logo"] = inst_logo
         data["mobile_input"] = inst.mobile_input
+        data["lpa_module"] = inst.lpa_module
         json_object = json.dumps(data, indent=4)
 
         return HttpResponse(json_object, content_type="application/json")
@@ -1331,6 +1336,7 @@ def getunregisteredstudentinfo(request):
             inst_logo = industry.logo.url.split("?")[0]
         data["institution_logo"] = inst_logo
         data["mobile_input"] = industry.mobile_input
+        data["lpa_module"] = industry.lpa_module
         json_object = json.dumps(data, indent=4)
         return HttpResponse(json_object, content_type="application/json")
     else:

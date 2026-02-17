@@ -204,6 +204,7 @@ class Institution(TitleSlugDescriptionModel, TimeStampedModel):
     )
 
     mobile_input = models.BooleanField(default=True, blank=True, null=True)
+    lpa_module = models.BooleanField(default=False, blank=True, null=True)
 
     # history = HistoricalRecords()
 
