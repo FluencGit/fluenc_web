@@ -65,7 +65,7 @@ class AbstractBaseAliasAuthenticationSerializer(serializers.Serializer):
                 email = attrs.get("email")
                 if self.alias_type == "email":
                     try:
-                        stu = Student.objects.get(email=email)
+                        stu = Student.objects.get(email__iexact=email)
                         if stu.app_deviceid:
                             if stu.app_deviceid != app_deviceid:
                                 msg = _("DeviceId and email combination is not matching.")
