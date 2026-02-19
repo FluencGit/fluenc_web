@@ -6,7 +6,7 @@ from django.utils.encoding import force_str
 from .models import RequestLog
 from rest_framework.authtoken.models import Token
 
-def get_request_data(request, raw_body):
+def get_request_data(request):
     """Format full request data as a single string."""
     # Query params
     query_params = {k: request.GET.getlist(k) for k in request.GET.keys()}
@@ -28,7 +28,7 @@ def get_request_data(request, raw_body):
         "headers": headers,
         "cookies": cookies,
         "client_ip": client_ip,
-        "body": raw_body,
+        "body": getattr(request, "_cached_body", ""),
     }
 
     return "REQUEST DATA:\n" + json.dumps(data, indent=2, default=str)
@@ -41,6 +41,14 @@ class RequestResponseLoggingMiddleware(MiddlewareMixin):
         request._method = request.method
         request._full_url = request.build_absolute_uri()
         request._user_token = request.headers.get("Authorization", "").split(" ")[-1] if "Authorization" in request.headers else None
+
+        try:
+            if request.method in ["POST", "PUT", "PATCH"]:
+                request._cached_body = force_str(request.body, errors="replace")
+            else:
+                request._cached_body = ""
+        except Exception as e:
+            request._cached_body = f"Failed to read body: {str(e)}"
         
 
     def process_response(self, request, response):
@@ -95,22 +103,22 @@ class RequestResponseLoggingMiddleware(MiddlewareMixin):
 
         # Now only REAL API endpoints remain 
         # Get request body safely
-        try:
-            if request.content_type == "application/json":
-                raw_body = force_str(request.body, errors="replace")
-            elif request.content_type and request.content_type.startswith("multipart/form-data"):
-                raw_body = "Multipart form data not logged"
-            else:
-                raw_body = force_str(request.body, errors="replace")
-        except Exception as e:
-            raw_body = f"Failed to read body: {str(e)}"
+        # try:
+        #     if request.content_type == "application/json":
+        #         raw_body = force_str(request.body, errors="replace")
+        #     elif request.content_type and request.content_type.startswith("multipart/form-data"):
+        #         raw_body = "Multipart form data not logged"
+        #     else:
+        #         raw_body = force_str(request.body, errors="replace")
+        # except Exception as e:
+        #     raw_body = f"Failed to read body: {str(e)}"
         
         # Format full request data
-        formatted_body = get_request_data(request, raw_body)
+        formatted_body = get_request_data(request)
 
         # Response details
         response_status = response.status_code
-        
+
         # Determine response body safely
         content_type = response.get("Content-Type", "")
 
