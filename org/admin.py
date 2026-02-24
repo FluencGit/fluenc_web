@@ -154,6 +154,7 @@ class InstitutionAdmin(ImportExportModelAdmin):
         "uniq_id",
         "sales",
         "paid_ind",
+        "pre_assessment",
     )
     list_filter = (
         # "status_changed",
@@ -161,6 +162,7 @@ class InstitutionAdmin(ImportExportModelAdmin):
         "sales",
         "created",
         "modified",
+        "pre_assessment"
     )
     list_select_related = ("state_prov",)
     raw_id_fields = ("domains",)
