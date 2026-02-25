@@ -824,6 +824,7 @@ def student_detail(request):
         inst_uniq_id = None
         mobile_input = None
         lpa_module = None
+        pre_assessment = None
         if inst_id:
             try:
                 inst = Institution.objects.get(id=inst_id)
@@ -832,6 +833,7 @@ def student_detail(request):
                 inst_uniq_id = inst.uniq_id
                 mobile_input = inst.mobile_input
                 lpa_module = inst.lpa_module
+                pre_assessment = inst.pre_assessment
             except Institution.DoesNotExist:
                 inst_logo = None
 
@@ -840,6 +842,7 @@ def student_detail(request):
         response_data["inst_uniq_id"] = inst_uniq_id
         response_data["mobile_input"] = mobile_input
         response_data["lpa_module"] = lpa_module
+        response_data["pre_assessment"] = pre_assessment
         return Response(response_data)
     elif request.method == "PUT":
         serializer = StudentSerializer(student, data=request.data)
@@ -1072,6 +1075,7 @@ def institute(request):
         data["inst_uniq_id"] = i.uniq_id
         data["mobile_input"] = i.mobile_input
         data["lpa_module"] = i.lpa_module
+        data["pre_assessment"] = i.pre_assessment
 
         querydata.append(data)
     json_object = json.dumps(querydata, indent=4)
@@ -1253,6 +1257,7 @@ def getregisteredstudentinfo(request):
         data["institution_logo"] = inst_logo
         data["mobile_input"] = inst.mobile_input
         data["lpa_module"] = inst.lpa_module
+        data["pre_assessment"] = inst.pre_assessment
         json_object = json.dumps(data, indent=4)
 
         return HttpResponse(json_object, content_type="application/json")
@@ -1337,6 +1342,7 @@ def getunregisteredstudentinfo(request):
         data["institution_logo"] = inst_logo
         data["mobile_input"] = industry.mobile_input
         data["lpa_module"] = industry.lpa_module
+        data["pre_assessment"] = industry.pre_assessment
         json_object = json.dumps(data, indent=4)
         return HttpResponse(json_object, content_type="application/json")
     else:
