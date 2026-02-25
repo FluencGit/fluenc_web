@@ -75,6 +75,7 @@ urlpatterns = [
     path("ops/", include("ops.urls")),
     path("hostorg/", include("hostorg.urls")),
     path("", include("accounts.urls")),
+    path("preas/", include("preassess.urls")),
     path("notifications/", send_notification, name="send_notification"),
     path(
         "notifications/<str:roll>/",
