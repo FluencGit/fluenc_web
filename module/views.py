@@ -524,6 +524,10 @@ def modtmpl_detail(request, pk):
         tmpl_data["module"] = {
             "uniq_id": "epas"
         }
+    if pk == "preas":
+        tmpl_data["module"] = {
+            "uniq_id": "preas"
+        }
 
     # Override the pass_weightage with the institution-specific value
     # pass_percent = get_pass_percent(stu.institution)
