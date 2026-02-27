@@ -233,6 +233,7 @@ def stupreassess(request):
                 "student": student.roll_no,
                 "is_completed": is_completed,
                 "AlreadyTaken": already_taken,
+                "data": stu_pre_assess.lpa if stu_pre_assess_qs else ""
             },
             status=status.HTTP_200_OK
         )
@@ -1228,5 +1229,188 @@ def pre_assess_write_resp(request):
         logger.error(f"Error in stu_lpa_write_api: {str(e)}")
         return Response(
             {"error": "An error occurred while processing the request."},
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )
+
+def get_level_from_grade(grade):
+    return {
+        "A1": "Beginner",
+        "A2": "Elementary",
+        "B1": "Intermediate",
+        "B2": "Competent",
+        "C1": "Advanced",
+        "C2": "Proficient",
+    }.get(grade, "NA")
+
+def build_claude_prompt(lsrw):
+    return f"""
+    You are an English language assessment expert.
+
+    CEFR to Level mapping (DO NOT CHANGE):
+    A1 = Beginner
+    A2 = Elementary
+    B1 = Intermediate
+    B2 = Competent
+    C1 = Advanced
+    C2 = Proficient
+
+    Student scores:
+    Listening: {lsrw.listening_score}
+    Speaking: {lsrw.speaking_score}
+    Reading: {lsrw.reading_score}
+    Writing: {lsrw.writing_score}
+    CEFR Grade: {lsrw.cefr_grade}
+
+    Rules:
+    1. Use ONLY the CEFR mapping above.
+    2. Give ONE strength (best skill or skills) and why it works
+    3. Give ONE improvement (weakest skill) its real-world impact and a concrete strategy.
+    4. Keep all messages VERY short and crisp.
+    5. Do NOT mention scores, CEFR labels, or levels.
+    6. Output STRICT JSON only.
+    7. Follow the exact structure below.
+
+    Required response format:
+    {{
+    "feedback": {{
+        "strengths": [
+        {{
+            "type": "success",
+            "message": "<short strength message (max 12 words)>"
+        }}
+        ],
+        "improvements": [
+        {{
+            "type": "warning",
+            "message": "<short improvement message (max 12 words)>"
+        }}
+        ]
+    }},
+    "summary": "<short summary (max 12 words)>"
+    }}
+    """
+
+def generate_ai_feedback(lsrw):
+    client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
+
+    prompt = build_claude_prompt(lsrw)
+
+    response = safe_claude_call(
+        client,
+        prompt.strip(),
+        system_msg="You are an English assessment expert. STRICTLY return JSON only.",
+        max_tokens=350
+    )
+
+    if response is None or hasattr(response, "status_code"):
+        return None, None
+
+    raw_text = response.content[0].text.strip()
+
+    # --- JSON cleanup (important for Claude) ---
+    if raw_text.startswith("```"):
+        raw_text = raw_text.strip("`")
+        if raw_text.lower().startswith("json"):
+            raw_text = raw_text[4:].strip()
+
+    start = raw_text.find("{")
+    end = raw_text.rfind("}")
+    raw_text = raw_text[start:end + 1]
+
+    data = json.loads(raw_text)
+
+    return data.get("feedback", {}), data.get("summary", "")
+
+
+@api_view(["GET"])
+def get_pre_assess_scores(request):
+    try:
+        student_roll = request.query_params.get("student_roll")
+
+        if not student_roll:
+            return Response(
+                {"error": "student_roll is required"},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        student = Student.objects.get(roll_no=student_roll)
+
+        # Get latest assessment (completed or latest)
+        assessment = (
+            StuPreAssProg.objects
+            .filter(student=student)
+            .order_by("-started_at")
+            .first()
+        )
+
+        if not assessment:
+            return Response(
+                {"error": "No assessment found for this student"},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        # Get LSRW scores
+        try:
+            lsrw = PreAssLsrwScores.objects.get(
+                student=student,
+                assessment=assessment
+            )
+        except PreAssLsrwScores.DoesNotExist:
+            return Response(
+                {"error": "Assessment scoring not completed yet"},
+                status=status.HTTP_409_CONFLICT
+            )
+
+        # Get section scores
+        sections = (
+            PreAssSectionScores.objects
+            .filter(student=student, assessment=assessment)
+            .order_by("id")
+        )
+
+        detailed_sections = [
+            {
+                "name": section.section_title,
+                "score": float(section.section_score),
+                "maxScore": 100
+            }
+            for section in sections
+        ]
+
+        # Feedback & summary
+        feedback, summary = generate_ai_feedback(lsrw)
+
+        # Final response
+        response_data = {
+            "userId": student.roll_no,
+            "overall": {
+                "score": float(lsrw.overall_score),
+                "maxScore": 100,
+                "grade": lsrw.cefr_grade,
+                "level": get_level_from_grade(lsrw.cefr_grade),
+                "summary": summary,
+            },
+            "skills": {
+                "listening": {"score": float(lsrw.listening_score), "maxScore": 100},
+                "speaking": {"score": float(lsrw.speaking_score), "maxScore": 100},
+                "reading": {"score": float(lsrw.reading_score), "maxScore": 100},
+                "writing": {"score": float(lsrw.writing_score), "maxScore": 100},
+            },
+            "detailedSections": detailed_sections,
+            "feedback": feedback
+        }
+
+        return Response(response_data, status=status.HTTP_200_OK)
+
+    except Student.DoesNotExist:
+        return Response(
+            {"error": "Invalid student_roll"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    except Exception as e:
+        logger.error(f"Error in get_lpa_assessment_result: {str(e)}")
+        return Response(
+            {"error": "An error occurred while fetching assessment results"},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
