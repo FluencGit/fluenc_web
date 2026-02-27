@@ -24,8 +24,9 @@ from django.urls import include, path
 from . import views
 
 urlpatterns = [
-    path("stupreas/", views.stupreassess),
+    path("stupreas/", views.stupreassess, name="stupreassess"),
     path("start_pre_assessment/", views.start_pre_assessment, name="start_pre_assessment"),
     path("pre_assess_speak_resp/", views.pre_assess_speak_resp, name="pre_assess_speak_resp"),
     path("pre_assess_write_resp/", views.pre_assess_write_resp, name="pre_assess_write_resp"),
+    path("get_pre_assess_scores/",views.get_pre_assess_scores, name= "get_pre_assess_scores"),
 ]
