@@ -1436,7 +1436,7 @@ def insertstudentinfo(request):
             return HttpResponse(json_object, content_type="application/json")
 
     # unique constraint for email
-    studentcount = Student.objects.filter(email=request.data.get("email")).count()
+    studentcount = Student.objects.filter(email__iexact=email).count()
 
     if studentcount > 0:
         obj = {}
