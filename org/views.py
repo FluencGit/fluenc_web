@@ -12408,6 +12408,10 @@ def data_dump(request):
                 "SALES NAME",
                 "SALES ID",
                 "SALES TYPE",
+                # LPA columns
+                "LPA STATUS",
+                "LPA OVERALL SCORE",
+                "LPA CEFR GRADE",
             ]
             row1 = fixed_cols + flatten(
                 [
@@ -12475,6 +12479,9 @@ def data_dump(request):
                 score["institution"]["sales"].get("sales_type")
                 if score["institution"].get("sales")
                 else "",
+                score.get("lpa_status", ""),
+                score.get("lpa_overall_score", ""),
+                score.get("lpa_cefr_grade", ""),
             ] + flatten(
                 [
                     (
@@ -12491,7 +12498,6 @@ def data_dump(request):
             )
 
             return row
-
         return download_csv(scores, "data_dump", get_header_row, get_row)
 
     return render(request, "org/data_dump.html", {"curr_tab": "data_dump"})
@@ -12687,7 +12693,19 @@ def prepare_data_dump():
     }
     # *********
 
+    lpa_qs = LpaAssessment.objects.select_related("student")
+    lpa_by_student = {lpa.student_id: lpa for lpa in lpa_qs}
+
     for s in scores.get("scores"):
+        lpa = lpa_by_student.get(s["id"])
+        if lpa:
+            s["lpa_status"] = lpa.status
+            s["lpa_overall_score"] = lpa.overall_score
+            s["lpa_cefr_grade"] = lpa.cefr_grade
+        else:
+            s["lpa_status"] = ""
+            s["lpa_overall_score"] = ""
+            s["lpa_cefr_grade"] = ""
         # build curr prog
         s["m_prog_dict"] = {}
         s["module_dates"] = {}
