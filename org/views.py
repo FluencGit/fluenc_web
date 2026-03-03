@@ -1440,7 +1440,7 @@ def insertstudentinfo(request):
             return HttpResponse(json_object, content_type="application/json")
 
     # unique constraint for email
-    studentcount = Student.objects.filter(email=request.data.get("email")).count()
+    studentcount = Student.objects.filter(email__iexact=email).count()
 
     if studentcount > 0:
         obj = {}
@@ -12287,6 +12287,41 @@ def list_suadm_notifications(request):
     return render(request, "org/list_suadm_notifications.html", context)
 
 
+class DataDumpFilterForm(forms.Form):
+    institution = forms.ModelChoiceField(
+        queryset=Institution.objects.filter(status="onboarded").order_by("title"),
+        required=False,
+        empty_label="All Institutions",
+        widget=forms.Select(attrs={
+            "class": "bg-gray-50 border text-sm rounded w-full p-2.5"
+        })
+    )
+
+    year_of_study = forms.ChoiceField(
+        required=False,
+        choices=[],
+        widget=forms.Select(attrs={
+            "class": "bg-gray-50 border text-sm rounded w-full p-2.5"
+        })
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        # Dynamic Year of Study values
+        years = (
+            Student.objects
+            .filter(institution__status="onboarded")
+            .values_list("year_of_study", flat=True)
+            .distinct()
+            .order_by("year_of_study")
+        )
+
+        year_choices = [("", "All Years")]
+        year_choices += [(year, year) for year in years if year]
+
+        self.fields["year_of_study"].choices = year_choices
+
 @permission_required("org.view_datadump", raise_exception=True)
 @login_required
 def data_dump(request):
@@ -12371,8 +12406,15 @@ def data_dump(request):
 
     scores = {}
 
-    if request.method == "POST":
-        scores = prepare_data_dump()
+    form = DataDumpFilterForm(request.POST or None)
+
+    if request.method == "POST" and form.is_valid():
+        inst = form.cleaned_data.get("institution")
+        year = form.cleaned_data.get("year_of_study")
+        scores = prepare_data_dump(
+            inst_id=inst.id if inst else None,
+            year_of_study=year
+        )
 
         # print(scores)
 
@@ -12494,7 +12536,7 @@ def data_dump(request):
 
         return download_csv(scores, "data_dump", get_header_row, get_row)
 
-    return render(request, "org/data_dump.html", {"curr_tab": "data_dump"})
+    return render(request, "org/data_dump.html", {"curr_tab": "data_dump", "form": form})
 
     # this is for chained dropdown
     # inst_id = request.POST.get("institution")
@@ -12568,7 +12610,7 @@ def calc_price(p):
 
     return price
 
-def prepare_data_dump():
+def prepare_data_dump(inst_id=None, year_of_study=None):
     # prcing
     p_qs = Pricing.objects.all()
     price_lst = list(filter(lambda x: x.institution is None and x.dept is None, p_qs))
@@ -12662,6 +12704,12 @@ def prepare_data_dump():
         # end_dt__gte=today,
         institution__status="onboarded",
     )
+    # Apply filters
+    if inst_id:
+        qs = qs.filter(institution_id=inst_id)
+
+    if year_of_study:
+        qs = qs.filter(year_of_study=year_of_study)
 
     # if limit_inst:
     #     qs = qs.filter(institution_id__in=inst_ids)
