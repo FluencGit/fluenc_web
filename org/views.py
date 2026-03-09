@@ -13141,10 +13141,17 @@ def analyze_text(request):
                         total_words = len(input_sentence)
                         for t, s in zip(topic, input_sentence):
                             relevance_prompt = f"""
-                            You are a language expert. Determine if the following sentence is relevant to the given instruction.
-                            Instruction: "{t}"
-                            Text: "{s}"
-                            Respond ONLY with "Relevant" or "Not Relevant". No extra explanation.
+                            You are a strict validator. 
+
+                            Instruction: "{t}" 
+                            Apply the instruction above to the following term: "{s}" 
+
+                            Rules: 
+                            - Do NOT accept phonetic similarities or near-matches 
+                            - Do NOT guess or assume — if uncertain, reject 
+                            - The term must exactly satisfy the instruction criteria 
+
+                            Respond ONLY with "Relevant" or "Not Relevant". No extra explanation. 
                             """
                             # relevance_response = client.messages.create(
                             #     model="claude-3-5-sonnet-20240620",
