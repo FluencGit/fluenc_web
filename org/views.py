@@ -12474,7 +12474,41 @@ def data_dump(request):
         )
 
         # print(scores)
-
+        all_fixed_cols = [
+            ("institution", "INSTITUTION NAME"),
+            ("area", "AREA"),
+            ("city", "CITY"),
+            ("state", "STATE"),
+            ("pincode", "PINCODE"),
+            ("student_name", "NAME OF STUDENT"),
+            ("roll_number", "ROLL NUMBER"),
+            ("email", "EMAIL"),
+            ("phone", "PH"),
+            ("age_range", "AGE RANGE"),
+            ("year_of_study", "YEAR OF STUDY"),
+            ("gender", "GENDER"),
+            ("paid_ind", "PAID IND"),
+            ("start_dt", "START DT"),
+            ("end_dt", "END DT"),
+            ("duration", "DURATION"),
+            ("pass_percentage", "PASS PERCENTAGE"),
+            ("login_status", "LOGIN STATUS"),
+            ("started_course", "STARTED COURSE"),
+            ("final_price", "FINAL PRICE"),
+            ("department", "DEPARTMENT"),
+            ("domain", "DOMAIN"),
+            ("brand_name", "BRAND NAME"),
+            ("model_num", "MODEL NUM"),
+            ("os_name", "OS NAME"),
+            ("os_version", "OS VERSION"),
+            ("company_name", "COMPANY NAME"),
+            ("sales_name", "SALES NAME"),
+            ("sales_id", "SALES ID"),
+            ("sales_type", "SALES TYPE"),
+            ("lpa_status", "LPA STATUS"),
+            ("lpa_score", "LPA OVERALL SCORE"),
+            ("lpa_grade", "LPA CEFR GRADE"),
+        ]
         def get_header_row(scores):
             # fixed_cols = [
             #     "INSTITUTION NAME",
@@ -12512,42 +12546,7 @@ def data_dump(request):
             #     "LPA OVERALL SCORE",
             #     "LPA CEFR GRADE",
             # ]
-            all_fixed_cols = [
-                ("institution", "INSTITUTION NAME"),
-                ("area", "AREA"),
-                ("city", "CITY"),
-                ("state", "STATE"),
-                ("pincode", "PINCODE"),
-                ("student_name", "NAME OF STUDENT"),
-                ("roll_number", "ROLL NUMBER"),
-                ("email", "EMAIL"),
-                ("phone", "PH"),
-                ("age_range", "AGE RANGE"),
-                ("year_of_study", "YEAR OF STUDY"),
-                ("gender", "GENDER"),
-                ("paid_ind", "PAID IND"),
-                ("start_dt", "START DT"),
-                ("end_dt", "END DT"),
-                ("duration", "DURATION"),
-                ("pass_percentage", "PASS PERCENTAGE"),
-                ("login_status", "LOGIN STATUS"),
-                ("started_course", "STARTED COURSE"),
-                ("final_price", "FINAL PRICE"),
-                ("department", "DEPARTMENT"),
-                ("domain", "DOMAIN"),
-                ("brand_name", "BRAND NAME"),
-                ("model_num", "MODEL NUM"),
-                ("os_name", "OS NAME"),
-                ("os_version", "OS VERSION"),
-                ("company_name", "COMPANY NAME"),
-                ("sales_name", "SALES NAME"),
-                ("sales_id", "SALES ID"),
-                ("sales_type", "SALES TYPE"),
-                ("lpa_status", "LPA STATUS"),
-                ("lpa_score", "LPA OVERALL SCORE"),
-                ("lpa_grade", "LPA CEFR GRADE"),
-            ]
-
+            
             fixed_cols = [label for key, label in all_fixed_cols if key in selected_columns]
             row1 = fixed_cols + flatten(
                 [
@@ -12667,7 +12666,7 @@ def data_dump(request):
     "lpa_score": score.get("lpa_overall_score", ""),
     "lpa_grade": score.get("lpa_cefr_grade", ""),
 }
-            row = [row_map[col] for col in selected_columns if col in row_map]
+            row = [row_map[key] for key, label in all_fixed_cols if key in selected_columns]
             module_data = flatten(
                 [
                     (
