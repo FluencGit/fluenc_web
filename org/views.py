@@ -12288,6 +12288,50 @@ def list_suadm_notifications(request):
 
 
 class DataDumpFilterForm(forms.Form):
+    Select_columns = forms.MultipleChoiceField(
+        choices=[
+                ("institution", "Institution Name"),
+                ("student_name", "Student Name"),
+                ("roll_number", "Roll Number"),
+                ("email", "Email"),
+                ("phone", "Phone"),
+                ("age_range", "Age Range"),
+                ("year_of_study", "Year of Study"),
+                ("gender", "Gender"),
+                ("area", "Area"),
+                ("city", "City"),
+                ("state", "State"),
+                ("pincode", "Pincode"),
+                ("paid_ind", "Paid ind"),
+                ("start_dt", "Start Dt"),
+                ("end_dt", "End Dt"),
+                ("duration", "Duration"),
+                ("pass_percentage", "Pass Percentage"),
+                ("login_status", "Login Status"),
+                ("started_course", "Started Course"),
+                ("final_price", "Final Price"),
+                ("department", "Department"),
+                ("domain", "Domain"),
+                ("brand_name", "Brand Name"),
+                ("model_num", "Model Num"),
+                ("os_name", "OS Name"),
+                ("os_version", "OS version"),
+                ("company_name", "Company Name"),
+                ("sales_name", "Sales Name"),
+                ("sales_id", "Sales ID"),
+                ("sales_type", "Sales Type"),
+                ("lpa_status", "LPA Status"),
+                ("lpa_score", "LPA Overall Score"),
+                ("lpa_grade", "LPA CEFR Grade")
+        ],
+        required=False,
+        widget=forms.SelectMultiple(
+            attrs={
+                "id": "columns-select",
+                "class": "bg-gray-50 border text-sm rounded w-full p-2.5",
+            }
+        ),
+    )
     institution = forms.ModelChoiceField(
         queryset=Institution.objects.filter(status="onboarded").order_by("title"),
         required=False,
@@ -12409,6 +12453,19 @@ def data_dump(request):
     form = DataDumpFilterForm(request.POST or None)
 
     if request.method == "POST" and form.is_valid():
+        selected_columns = form.cleaned_data.get("Select_columns")
+
+        if not selected_columns:
+            selected_columns = [
+                "institution",
+                "student_name",
+                "roll_number",
+                "email",
+                "phone",
+                "age_range",
+                "year_of_study",
+                "gender",
+            ]        
         inst = form.cleaned_data.get("institution")
         year = form.cleaned_data.get("year_of_study")
         scores = prepare_data_dump(
@@ -12419,42 +12476,79 @@ def data_dump(request):
         # print(scores)
 
         def get_header_row(scores):
-            fixed_cols = [
-                "INSTITUTION NAME",
-                "AREA",
-                "CITY",
-                "STATE",
-                "PINCODE",
-                "NAME OF STUDENT",
-                "ROLL NUMBER",
-                "EMAIL",
-                "PH",
-                "AGE RANGE",
-                "YEAR OF STUDY",
-                "GENDER",
-                "PAID IND",
-                "START DT",
-                "END DT",
-                "DURATION",
-                "PASS PERCENTAGE ",
-                "LOGIN STATUS",
-                "STARTED COURSE",
-                "FINAL PRICE",
-                "DEPARTMENT",
-                "DOMAIN",
-                "BRAND NAME",
-                "MODEL NUM",
-                "OS NAME",
-                "OS VERSION",
-                "COMPANY NAME",
-                "SALES NAME",
-                "SALES ID",
-                "SALES TYPE",
-                # LPA columns
-                "LPA STATUS",
-                "LPA OVERALL SCORE",
-                "LPA CEFR GRADE",
+            # fixed_cols = [
+            #     "INSTITUTION NAME",
+            #     "AREA",
+            #     "CITY",
+            #     "STATE",
+            #     "PINCODE",
+            #     "NAME OF STUDENT",
+            #     "ROLL NUMBER",
+            #     "EMAIL",
+            #     "PH",
+            #     "AGE RANGE",
+            #     "YEAR OF STUDY",
+            #     "GENDER",
+            #     "PAID IND",
+            #     "START DT",
+            #     "END DT",
+            #     "DURATION",
+            #     "PASS PERCENTAGE ",
+            #     "LOGIN STATUS",
+            #     "STARTED COURSE",
+            #     "FINAL PRICE",
+            #     "DEPARTMENT",
+            #     "DOMAIN",
+            #     "BRAND NAME",
+            #     "MODEL NUM",
+            #     "OS NAME",
+            #     "OS VERSION",
+            #     "COMPANY NAME",
+            #     "SALES NAME",
+            #     "SALES ID",
+            #     "SALES TYPE",
+            #     # LPA columns
+            #     "LPA STATUS",
+            #     "LPA OVERALL SCORE",
+            #     "LPA CEFR GRADE",
+            # ]
+            all_fixed_cols = [
+                ("institution", "INSTITUTION NAME"),
+                ("area", "AREA"),
+                ("city", "CITY"),
+                ("state", "STATE"),
+                ("pincode", "PINCODE"),
+                ("student_name", "NAME OF STUDENT"),
+                ("roll_number", "ROLL NUMBER"),
+                ("email", "EMAIL"),
+                ("phone", "PH"),
+                ("age_range", "AGE RANGE"),
+                ("year_of_study", "YEAR OF STUDY"),
+                ("gender", "GENDER"),
+                ("paid_ind", "PAID IND"),
+                ("start_dt", "START DT"),
+                ("end_dt", "END DT"),
+                ("duration", "DURATION"),
+                ("pass_percentage", "PASS PERCENTAGE"),
+                ("login_status", "LOGIN STATUS"),
+                ("started_course", "STARTED COURSE"),
+                ("final_price", "FINAL PRICE"),
+                ("department", "DEPARTMENT"),
+                ("domain", "DOMAIN"),
+                ("brand_name", "BRAND NAME"),
+                ("model_num", "MODEL NUM"),
+                ("os_name", "OS NAME"),
+                ("os_version", "OS VERSION"),
+                ("company_name", "COMPANY NAME"),
+                ("sales_name", "SALES NAME"),
+                ("sales_id", "SALES ID"),
+                ("sales_type", "SALES TYPE"),
+                ("lpa_status", "LPA STATUS"),
+                ("lpa_score", "LPA OVERALL SCORE"),
+                ("lpa_grade", "LPA CEFR GRADE"),
             ]
+
+            fixed_cols = [label for key, label in all_fixed_cols if key in selected_columns]
             row1 = fixed_cols + flatten(
                 [
                     (mod.upper(), mod.upper(), mod.upper(), mod.upper(),mod.upper(),mod.upper(),mod.upper())
@@ -12478,66 +12572,102 @@ def data_dump(request):
             )
 
             return [row1, row2]
-
+        
         def get_row(score):
-            row = [
-                score["institution"]["title"],
-                score["institution"]["area"],
-                score["institution"]["city"],
-                score["institution"]["state_prov"]["title"]
-                if score["institution"].get("state_prov")
-                else "",
-                score["institution"]["pincode"],
-                score["full_name"],
-                score["roll_no"],
-                score["email"],
-                score["ph"],
-                score["age_range"],
-                score["year_of_study"],
-                score["gender"],
-                score["paid_ind"],
-                score["start_dt"],
-                score["end_dt"],
-                score["duration_in_days"],
-                score["pass_percent"],
-                "yes" if score["user_id"] else "no",
-                "yes" if score["mod_topic_progs"] else "no",
-                score["final_price"],
-                score["dept"]["title"],
-                score["dept"]["domain"]["title"],
-                score["brand_name"],
-                score["model_num"],
-                score["os_name"],
-                score["os_version"],
-                score["institution"]["sales"].get("company_name")
-                if score["institution"].get("sales")
-                else "",
-                score["institution"]["sales"].get("full_name")
-                if score["institution"].get("sales")
-                else "",
-                score["institution"]["sales"].get("sales_id")
-                if score["institution"].get("sales")
-                else "",
-                score["institution"]["sales"].get("sales_type")
-                if score["institution"].get("sales")
-                else "",
-                score.get("lpa_status", ""),
-                score.get("lpa_overall_score", ""),
-                score.get("lpa_cefr_grade", ""),
-            ] + flatten(
-                [
-                    (
-                        try_get(s, ["start_date"]),
-                        try_get(s, ["end_date"]),
-                        try_get(s, ["prog", "value"]),
-                        try_get(s, ["prog", "lsscore"]),
-                        try_get(s, ["prog", "rwscore"]),
-                        try_get(s, ["prog", "score"]),
-                        try_get(s, ["retake_count"]),
-                    )
-                    for s in score.get("reorder_scores", [])
-                ]
-            )
+            # row = [
+            #     score["institution"]["title"],
+            #     score["institution"]["area"],
+            #     score["institution"]["city"],
+            #     score["institution"]["state_prov"]["title"]
+            #     if score["institution"].get("state_prov")
+            #     else "",
+            #     score["institution"]["pincode"],
+            #     score["full_name"],
+            #     score["roll_no"],
+            #     score["email"],
+            #     score["ph"],
+            #     score["age_range"],
+            #     score["year_of_study"],
+            #     score["gender"],
+            #     score["paid_ind"],
+            #     score["start_dt"],
+            #     score["end_dt"],
+            #     score["duration_in_days"],
+            #     score["pass_percent"],
+            #     "yes" if score["user_id"] else "no",
+            #     "yes" if score["mod_topic_progs"] else "no",
+            #     score["final_price"],
+            #     score["dept"]["title"],
+            #     score["dept"]["domain"]["title"],
+            #     score["brand_name"],
+            #     score["model_num"],
+            #     score["os_name"],
+            #     score["os_version"],
+            #     score["institution"]["sales"].get("company_name")
+            #     if score["institution"].get("sales")
+            #     else "",
+            #     score["institution"]["sales"].get("full_name")
+            #     if score["institution"].get("sales")
+            #     else "",
+            #     score["institution"]["sales"].get("sales_id")
+            #     if score["institution"].get("sales")
+            #     else "",
+            #     score["institution"]["sales"].get("sales_type")
+            #     if score["institution"].get("sales")
+            #     else "",
+            #     score.get("lpa_status", ""),
+            #     score.get("lpa_overall_score", ""),
+            #     score.get("lpa_cefr_grade", ""),
+            # ] + flatten(
+            #     [
+            #         (
+            #             try_get(s, ["start_date"]),
+            #             try_get(s, ["end_date"]),
+            #             try_get(s, ["prog", "value"]),
+            #             try_get(s, ["prog", "lsscore"]),
+            #             try_get(s, ["prog", "rwscore"]),
+            #             try_get(s, ["prog", "score"]),
+            #             try_get(s, ["retake_count"]),
+            #         )
+            #         for s in score.get("reorder_scores", [])
+            #     ]
+            # )
+            row_map = {
+    "institution": score["institution"]["title"],
+    "area": score["institution"]["area"],
+    "city": score["institution"]["city"],
+    "state": score["institution"]["state_prov"]["title"] if score["institution"].get("state_prov") else "",
+    "pincode": score["institution"]["pincode"],
+    "student_name": score["full_name"],
+    "roll_number": score["roll_no"],
+    "email": score["email"],
+    "phone": score["ph"],
+    "age_range": score["age_range"],
+    "year_of_study": score["year_of_study"],
+    "gender": score["gender"],
+    "paid_ind": score["paid_ind"],
+    "start_dt": score["start_dt"],
+    "end_dt": score["end_dt"],
+    "duration": score["duration_in_days"],
+    "pass_percentage": score["pass_percent"],
+    "login_status": "yes" if score["user_id"] else "no",
+    "started_course": "yes" if score["mod_topic_progs"] else "no",
+    "final_price": score["final_price"],
+    "department": score["dept"]["title"],
+    "domain": score["dept"]["domain"]["title"],
+    "brand_name": score["brand_name"],
+    "model_num": score["model_num"],
+    "os_name": score["os_name"],
+    "os_version": score["os_version"],
+    "company_name": score["institution"]["sales"].get("company_name") if score["institution"].get("sales") else "",
+    "sales_name": score["institution"]["sales"].get("full_name") if score["institution"].get("sales") else "",
+    "sales_id": score["institution"]["sales"].get("sales_id") if score["institution"].get("sales") else "",
+    "sales_type": score["institution"]["sales"].get("sales_type") if score["institution"].get("sales") else "",
+    "lpa_status": score.get("lpa_status", ""),
+    "lpa_score": score.get("lpa_overall_score", ""),
+    "lpa_grade": score.get("lpa_cefr_grade", ""),
+}
+            row = [row_map[col] for col in selected_columns if col in row_map]
 
             return row
         return download_csv(scores, "data_dump", get_header_row, get_row)
