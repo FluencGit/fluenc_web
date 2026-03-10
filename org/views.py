@@ -12668,8 +12668,22 @@ def data_dump(request):
     "lpa_grade": score.get("lpa_cefr_grade", ""),
 }
             row = [row_map[col] for col in selected_columns if col in row_map]
+            module_data = flatten(
+                [
+                    (
+                        try_get(s, ["start_date"]),
+                        try_get(s, ["end_date"]),
+                        try_get(s, ["prog", "value"]),
+                        try_get(s, ["prog", "lsscore"]),
+                        try_get(s, ["prog", "rwscore"]),
+                        try_get(s, ["prog", "score"]),
+                        try_get(s, ["retake_count"]),
+                    )
+                    for s in score.get("reorder_scores", [])
+                ]
+            )
 
-            return row
+            return row + module_data
         return download_csv(scores, "data_dump", get_header_row, get_row)
 
     return render(request, "org/data_dump.html", {"curr_tab": "data_dump", "form": form})
