@@ -13062,8 +13062,10 @@ def arrayCorrection(instruction,array):
 from anthropic._exceptions import APIStatusError, RateLimitError, APIConnectionError
 import random
 
-def safe_claude_call(client, prompt, system_msg, max_tokens=500):
+def safe_claude_call(client, prompt, system_msg, max_tokens=500, messages=None):
     max_retries = 3
+    if messages is None:
+        messages = [{"role": "user", "content": prompt}]
     
     for attempt in range(max_retries):
         try:
@@ -13075,7 +13077,7 @@ def safe_claude_call(client, prompt, system_msg, max_tokens=500):
                 max_tokens=max_tokens,
                 temperature=0,
                 system=system_msg,
-                messages=[{"role": "user", "content": prompt}]
+                messages= messages
             )
             # print("sonnet-success")
             return response
@@ -13105,7 +13107,7 @@ def safe_claude_call(client, prompt, system_msg, max_tokens=500):
                 max_tokens=max_tokens,
                 temperature=0,
                 system=system_msg,
-                messages=[{"role": "user", "content": prompt}]
+                messages=messages
             )
             # print("haiku-success")
             return response

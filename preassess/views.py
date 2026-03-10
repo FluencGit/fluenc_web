@@ -233,6 +233,7 @@ def stupreassess(request):
                 "student": student.roll_no,
                 "is_completed": is_completed,
                 "AlreadyTaken": already_taken,
+                "retakeCount": 1 if is_completed else 0,
                 "data": stu_pre_assess.lpa if stu_pre_assess_qs else ""
             },
             status=status.HTTP_200_OK
