@@ -12683,7 +12683,11 @@ def data_dump(request):
             )
 
             return row + module_data
-        return download_csv(scores, "data_dump", get_header_row, get_row)
+        if inst:
+            file_name = f"{inst.title.replace(' ', '_')}_data_dump"
+        else:
+            file_name = "data_dump"
+        return download_csv(scores, file_name, get_header_row, get_row)
 
     return render(request, "org/data_dump.html", {"curr_tab": "data_dump", "form": form})
 
