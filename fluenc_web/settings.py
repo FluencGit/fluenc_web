@@ -67,6 +67,7 @@ INSTALLED_APPS = [
     "verification",
     "notification",
     "django_crontab",
+    "preassess",
 ]
 SITE_ID = 1
 MIDDLEWARE = [
