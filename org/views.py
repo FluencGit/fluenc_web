@@ -3005,8 +3005,7 @@ def list_institution(request):
     filtered_qs = f.qs
 
     # pagination
-    paginator = Paginator(f.qs, 10)  # Show 10 contacts per page.
-
+    paginator = Paginator(f.qs, 10)
     page_number = request.GET.get("page")
     page_obj = paginator.get_page(page_number)
     # return render(request, "list.html", {"page_obj": page_obj})
@@ -3022,9 +3021,9 @@ def list_students(request):
     stu_qs = Student.objects.all()
 
     search_query = request.GET.get("q", "").strip()
-    institution_id = request.GET.get("institution")
-    dept_id = request.GET.get("dept")
-    domain_id = request.GET.get("domain")
+    institution_id = request.GET.get("institution") or None
+    dept_id = request.GET.get("dept") or None
+    domain_id = request.GET.get("domain") or None
 
     stu_qs = Student.objects.select_related("institution", "dept")
 
@@ -3039,6 +3038,8 @@ def list_students(request):
     #Filter by Institution
     if institution_id:
         stu_qs = stu_qs.filter(institution_id=institution_id)
+    if institution_id in ["", "None"]:
+        institution_id = None
 
     #Filter by Department
     if dept_id:
@@ -3068,9 +3069,14 @@ def list_students(request):
         ).values("score")[:1]
     )
 
+    # Pagination
+    paginator = Paginator(stu_qs, 100)  
+    page_number = request.GET.get("page")
+    page_obj = paginator.get_page(page_number)
+
     modules = [f"m{i}as" for i in range(1, 11)]
 
-    for stu in stu_qs:
+    for stu in page_obj:
         mod_scores = {}
         for mod in modules:
             score = (
@@ -3161,7 +3167,8 @@ def list_students(request):
 
 
     context = {
-        "stu_qs": stu_qs,
+        "stu_qs": page_obj,   # IMPORTANT: use page_obj instead of stu_qs
+        "page_obj": page_obj,
         "institutions": institutions,
         "depts": depts,
         "domains": domains,
@@ -4469,9 +4476,14 @@ def detail_inst_stu(request, pk):
         ).values("score")[:1]
     )
 
+   # Pagination
+    paginator = Paginator(stu_qs, 100)  
+    page_number = request.GET.get("page")
+    page_obj = paginator.get_page(page_number)
+
     modules = [f"m{i}as" for i in range(1, 11)]
 
-    for stu in stu_qs:
+    for stu in page_obj:
         mod_scores = {}
         for mod in modules:
             score = (
@@ -4564,7 +4576,8 @@ def detail_inst_stu(request, pk):
     context = {
         "curr_tab": "detail_inst_stu",
         "inst": inst,
-        "stu_qs": stu_qs,
+        "stu_qs": page_obj,
+        "page_obj": page_obj,
         "institutions": institutions,
         "depts": depts,
         "domains": domains,
