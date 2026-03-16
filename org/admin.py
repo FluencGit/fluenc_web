@@ -154,6 +154,7 @@ class InstitutionAdmin(ImportExportModelAdmin):
         "uniq_id",
         "sales",
         "paid_ind",
+        "pre_assessment",
     )
     list_filter = (
         # "status_changed",
@@ -161,6 +162,7 @@ class InstitutionAdmin(ImportExportModelAdmin):
         "sales",
         "created",
         "modified",
+        "pre_assessment"
     )
     list_select_related = ("state_prov",)
     raw_id_fields = ("domains",)
@@ -561,6 +563,7 @@ class StuPostAssessAdmin(ImportExportModelAdmin):
         "student__dept",
         "created",
     )
+
 
 @admin.register(HistoricalStuTopicProg)
 class HistoricalStuTopicProgAdmin(ImportExportModelAdmin):
@@ -1288,5 +1291,3 @@ class LpaLsrwScoresAdmin(ImportExportModelAdmin):
         "cefr_grade",
     )
     search_fields = ["assessment__student__full_name", "assessment__student__roll_no"]
-
-

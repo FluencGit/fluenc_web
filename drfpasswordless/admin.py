@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.urls import reverse
 
-from drfpasswordless.models import CallbackToken, RequestLog
+from drfpasswordless.models import CallbackToken,RequestLog
 
 
 class UserLinkMixin(object):

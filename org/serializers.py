@@ -173,6 +173,7 @@ class NewStuPostAssessSerializer(serializers.Serializer):
 
         return attrs
 
+
 # topic assess
 class StuTopicAssessSerializer(serializers.ModelSerializer):
     student = serializers.SlugRelatedField(read_only=True, slug_field="roll_no")
@@ -705,6 +706,7 @@ class devicetoken(serializers.Serializer):
 #     student = serializers.SlugRelatedField(read_only=True, slug_field="roll_no")
 #     if not student:
 #         raise serializers.ValidationError("Invalid RollNo.")
+
 
 class PVSectionSerializer(serializers.Serializer):
     mod_uniq_id = serializers.CharField(required=True, allow_blank=False)

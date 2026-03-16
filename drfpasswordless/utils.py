@@ -51,12 +51,12 @@ def create_callback_token_for_user(user, alias_type, token_type):
     if getattr(user, to_alias_field) == "+919441991236":
         CallbackToken.objects.filter(user=user).delete()
         return CallbackToken.objects.create(
-                user=user,
-                key='123456',
-                to_alias_type=alias_type_u,
-                to_alias=getattr(user, to_alias_field),
-                type=token_type,
-            )
+            user=user,
+            key='123456',
+            to_alias_type=alias_type_u,
+            to_alias=getattr(user, to_alias_field),
+            type=token_type,
+        )
         
     # Handle demo users
     if user.pk in api_settings.PASSWORDLESS_DEMO_USERS.keys():

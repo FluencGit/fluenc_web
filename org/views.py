@@ -693,7 +693,8 @@ def stupostassess(request):
 
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-       
+    
+    
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def fasRetakeCount(request, stu_id, fas_id):
@@ -713,6 +714,7 @@ def fasRetakeCount(request, stu_id, fas_id):
 
     serializer = StuModAssessSerializer(latest_record)
     return Response(serializer.data)
+
 
 # used
 # topic assess/practice
@@ -925,6 +927,7 @@ def student_convertaudiototext(request):
                         data={"language": "english"},
                         timeout=120,
                     )
+
                     if response.status_code == 200:
                         transcription_result = response.json()
                         result = transcription_result.get("text", "").strip()
@@ -1349,6 +1352,7 @@ def getunregisteredstudentinfo(request):
 
         return HttpResponse(json_object, content_type="application/json")
 
+
 # used
 # permission required
 @api_view(["GET"])
@@ -1425,16 +1429,10 @@ def insertstudentinfo(request):
         app_deviceid=request.data.get("app_deviceid")
     ).count()
 
-    logger.info(f"{request.data.get('app_deviceid')},{request.data.get('rollno')}")
-    logger.info(f"devce_id_count {studentappdevicid}")
-
     if studentappdevicid > 0:
         is_student_app_id_match = Student.objects.filter(
             app_deviceid=request.data.get("app_deviceid")
         ).exclude(email=request.data.get("email")).count()
-        logger.info(
-            f"student object : {Student.objects.filter(app_deviceid=request.data.get('app_deviceid'))}"
-        )
         if is_student_app_id_match > 0:
             obj = {}
             obj["status"] = "Your device is already registered with us. Please login with correct details."
@@ -1587,6 +1585,7 @@ def insertstudentinfo(request):
         json_object = json.dumps(obj, indent=4)
         return HttpResponse(json_object, content_type="application/json")
 
+
 # used -- login required
 @api_view(["POST", "PUT"])
 @permission_classes((AllowAny,))
@@ -1728,6 +1727,7 @@ def updatestudentinfo(request):
         json_object = json.dumps(obj, indent=4)
         return HttpResponse(json_object, content_type="application/json")
 
+
 # used
 @api_view(["GET"])
 @permission_classes((AllowAny,))
@@ -1840,6 +1840,7 @@ def terms(request):
 
     serializer = TermsSerializer(terms)
     return Response(serializer.data)
+
 
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 import anthropic
@@ -2283,6 +2284,7 @@ transcription_lock = Lock()
 LEMONFOX_API_URL = os.getenv("LEMONFOX_API_URL")
 LEMONFOX_API_KEY = os.getenv("LEMONFOX_API_KEY")
 
+# used
 @api_view(["GET", "POST"])
 @parser_classes([FormParser, MultiPartParser])       
 def student_audio_transcription(request):
@@ -2501,7 +2503,7 @@ def student_audio_transcription(request):
         else:
             logger.error(serializer.errors)
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-                      
+               
 # single api by loading the model in our server
 # @api_view(["GET", "POST"])
 # @parser_classes([FormParser, MultiPartParser])
@@ -2955,6 +2957,18 @@ class InstFilter(django_filters.FilterSet):
         lookup_expr="icontains", label="Unique Id contains"
     )
 
+    ordering = django_filters.OrderingFilter(
+        fields=(
+            ("title", "title"),    # sort alphabetically
+            ("created", "created") # sort by latest
+        ),
+        field_labels={
+            "title": "Alphabetical",
+            "created": "Latest",
+        },
+        label="Sort by"
+    )
+
     class Meta:
         model = Institution
         fields = ["title", "uniq_id"]
@@ -2987,6 +3001,9 @@ def list_institution(request):
     # filter
     f = InstFilter(request.GET, queryset=qs)
 
+    # Appling filter for sorting by alphabets and latest inst
+    filtered_qs = f.qs
+
     # pagination
     paginator = Paginator(f.qs, 10)  # Show 10 contacts per page.
 
@@ -2996,6 +3013,164 @@ def list_institution(request):
 
     context = {"page_obj": page_obj, "filter": f}
     return render(request, "org/list_institution.html", context)
+
+from django.template.loader import render_to_string
+@permission_required("org.view_institution", raise_exception=True)
+@login_required
+def list_students(request):
+    inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
+    stu_qs = Student.objects.all()
+
+    search_query = request.GET.get("q", "").strip()
+    institution_id = request.GET.get("institution")
+    dept_id = request.GET.get("dept")
+    domain_id = request.GET.get("domain")
+
+    stu_qs = Student.objects.select_related("institution", "dept")
+
+    if limit_inst:
+        stu_qs = stu_qs.filter(institution_id__in=inst_ids)
+    
+    if search_query:
+        stu_qs = stu_qs.filter(
+            Q(full_name__icontains=search_query) |
+            Q(roll_no__icontains=search_query)
+        )
+    #Filter by Institution
+    if institution_id:
+        stu_qs = stu_qs.filter(institution_id=institution_id)
+
+    #Filter by Department
+    if dept_id:
+        stu_qs = stu_qs.filter(dept_id=dept_id)
+
+    #Filter by Domain (via Dept)
+    if domain_id:
+        stu_qs = stu_qs.filter(dept__domain_id=domain_id)
+
+
+    stu_qs = stu_qs.annotate(
+        mod_count=Count("mod_progs"),
+        iscoursecompleted = Exists(
+            StuModTopicProg.objects.filter(
+                student = OuterRef("pk"),
+                mod_uniq_id__endswith = "fas"
+            )
+        ),
+        mod_progress=Count(
+            "mod_progs",
+            filter=Q(mod_progs__topic_uniq_id__endswith="as") &
+                   ~Q(mod_progs__topic_uniq_id__endswith="fas")
+        ),
+        fas_score=StuModTopicProg.objects.filter(
+            student=OuterRef("pk"),
+            mod_uniq_id__endswith="fas"
+        ).values("score")[:1]
+    )
+
+    modules = [f"m{i}as" for i in range(1, 11)]
+
+    for stu in stu_qs:
+        mod_scores = {}
+        for mod in modules:
+            score = (
+                StuModTopicProg.objects.filter(
+                    student=stu,
+                    topic_uniq_id__endswith=mod
+                )
+                .values_list("score", flat=True)
+                .first()
+            )
+            try:
+                mod_scores[mod.replace("as", "")] = int(score) if score else 0
+            except ValueError:
+                mod_scores[mod.replace("as", "")] = 0
+        stu.module_scores = json.dumps(mod_scores)
+
+        # --- Student Module Progress Percentage Calculation ---
+        module_progress = {}
+        module_list = [f"m{i}" for i in range(1, 11)]  # m1 to m10
+        topic_suffixes = ["t1", "t2", "t3", "pv", "as"]
+
+        # Optional: define any special topic replacements per module
+        special_topic_map = {
+            "m2": {"t2": "t2in"},  # If mod_uniq_id endswith 'm2' → use 't2in' instead of 't2'
+        }
+
+        for mod in module_list:
+            completed_topics = [
+                c for c in StuModTopicProg.objects.filter(
+                    student=stu,
+                    mod_uniq_id__icontains=mod
+                ).values_list("topic_uniq_id", flat=True)
+                if c
+            ]
+
+            done = 0
+            for t in topic_suffixes:
+                # Apply special rule if the module has one
+                match_suffix = (
+                    special_topic_map.get(mod, {}).get(t, t)
+                )  # Get special suffix if defined, else keep original
+
+                # Check if any topic_uniq_id ends with this suffix
+                if any((c or "").endswith(match_suffix) for c in completed_topics):
+                    done += 1
+
+            total = len(topic_suffixes)
+            percentage = round((done / total) * 100, 2) if total else 0
+
+            module_progress[mod] = percentage
+
+            # Save as JSON for frontend use
+            stu.module_progress = json.dumps(module_progress)
+
+
+    # Filtering-----
+    # Institutions
+    if limit_inst:
+        institutions = Institution.objects.filter(id__in=inst_ids)
+    else:
+        institutions = Institution.objects.all()
+
+    # Domains
+    if limit_inst:
+        # only domains under allowed institutions
+        domains = Industry.objects.filter(institution__id__in=inst_ids).distinct()
+    elif institution_id:
+        domains = Industry.objects.filter(institution__id=institution_id).distinct()
+    else:
+        domains = Industry.objects.all()
+
+    # Departments
+    if institution_id and domain_id:
+        depts = Dept.objects.filter(institution_id=institution_id, domain_id=domain_id)
+    elif institution_id:
+        depts = Dept.objects.filter(institution_id=institution_id)
+    elif domain_id:
+        depts = Dept.objects.filter(domain_id=domain_id)
+    elif limit_inst:
+        # only depts under allowed institutions
+        depts = Dept.objects.filter(institution_id__in=inst_ids)
+    else:
+        depts = Dept.objects.all()
+
+    # Apply dept-level restrictions
+    if limit_dept:
+        depts = depts.filter(id__in=dept_ids)
+
+
+    context = {
+        "stu_qs": stu_qs,
+        "institutions": institutions,
+        "depts": depts,
+        "domains": domains,
+        "search_query": search_query,
+        "selected_institution": institution_id,
+        "selected_dept": dept_id,
+        "selected_domain": domain_id,
+        }
+    return render(request, "org/list_students.html", context)
 
 
 @permission_required("org.delete_institution", raise_exception=True)
@@ -4243,164 +4418,160 @@ def detail_inst_stu(request, pk):
     if limit_inst and not (int(pk) in inst_ids):
         raise PermissionDenied
 
-    spec = [
-        "title",
-        "slug",
-        "description",
-        "line1",
-        "line2",
-        "area",
-        "area_code",
-        "city",
-        "city_code",
-        {
-            "state_prov": ["title", "code"],
-        },
-        "pincode",
-        "pan_no",
-        "gst_no",
-        "contact",
-        "email",
-        "ph",
-        "logo",
-        {
-            "domains": [
-                "title",
-            ],
-        },
-        "uniq_id",
-        "paid_ind",
-        "created",
-        "modified",
-        {
-            "students": [
-                "id",
-                "full_name",
-                "email",
-                "ph",
-                "gender",
-                "age_range",
-                "year_of_study",
-                "roll_no",
-                {
-                    "dept": ["title", "paid_ind", {"domain": ["title"]}],
-                },
-                "agreed_to_terms",
-                "paid_ind",
-                "user_id",
-                {"prog_count": pairs.count("mod_topic_progs")},
-            ]
-        },
-        {
-            "depts": [
-                "id",
-                "title",
-                "slug",
-                "description",
-                "paid_ind",
-                {"domain": ["title"]},
-                {
-                    "dept_pricing": [
-                        "id",
-                        "price",
-                        "disc_perc",
-                        {"intra_st_taxes": ["title", "perc"]},
-                        {"inter_st_taxes": ["title", "perc"]},
-                    ]
-                },
-            ]
-        },
-        {
-            "inst_pricing": [
-                pairs.filter(institution__isnull=False, dept__isnull=True),
-                "id",
-                "price",
-                "disc_perc",
-                {"intra_st_taxes": ["title", "perc"]},
-                {"inter_st_taxes": ["title", "perc"]},
-            ]
-        },
-    ]
-    prepare, project = specs.process(spec)
-    queryset = prepare(Institution.objects.filter(pk=pk))
-    resp = {"insts": [project(inst) for inst in queryset]}
-
-    # pricing ***
-    spec2 = [
-        "id",
-        "price",
-        "disc_perc",
-        {"intra_st_taxes": ["title", "perc"]},
-        {"inter_st_taxes": ["title", "perc"]},
-    ]
-
-    prepare2, project2 = specs.process(spec2)
-    qs2 = prepare2(Pricing.objects.filter(institution=None))
-    resp.update({"pricing": [project2(p) for p in qs2]})
-
-    # return render(
-    #     "book_list.html",
-    #     {"books": [project(book) for book in queryset]},
-    # )
-
     inst = Institution.objects.get(pk=pk)
 
-    pricing_qs = Pricing.objects.filter(Q(institution=inst) | Q(institution=None))
+    stu_qs = Student.objects.filter(institution_id=inst)
 
-    pricing = None
-    if pricing_qs:
-        tmp_qs = list(
-            filter(lambda x: x.institution is not None and x.dept is None, pricing_qs)
+    search_query = request.GET.get("q", "").strip()
+    institution_id = request.GET.get("institution")
+    dept_id = request.GET.get("dept")
+    domain_id = request.GET.get("domain")
+
+    stu_qs = stu_qs.select_related("institution", "dept")
+
+    if limit_inst:
+        stu_qs = stu_qs.filter(institution_id__in=inst_ids)
+    
+    if search_query:
+        stu_qs = stu_qs.filter(
+            Q(full_name__icontains=search_query) |
+            Q(roll_no__icontains=search_query)
         )
-        if not tmp_qs:
-            tmp_qs = list(filter(lambda x: x.institution is None, pricing_qs))
-        if tmp_qs:
-            pricing = tmp_qs[0]
+    #Filter by Institution
+    if institution_id:
+        stu_qs = stu_qs.filter(institution_id=institution_id)
 
-    dept_pricings = []
-    if pricing:
-        dept_pricings = [p for p in pricing_qs if p.id != pricing.id]
+    #Filter by Department
+    if dept_id:
+        stu_qs = stu_qs.filter(dept_id=dept_id)
+
+    #Filter by Domain (via Dept)
+    if domain_id:
+        stu_qs = stu_qs.filter(dept__domain_id=domain_id)
+
+
+    stu_qs = stu_qs.annotate(
+        mod_count=Count("mod_progs"),
+        iscoursecompleted = Exists(
+            StuModTopicProg.objects.filter(
+                student = OuterRef("pk"),
+                mod_uniq_id__endswith = "fas"
+            )
+        ),
+        mod_progress=Count(
+            "mod_progs",
+            filter=Q(mod_progs__topic_uniq_id__endswith="as") &
+                   ~Q(mod_progs__topic_uniq_id__endswith="fas")
+        ),
+        fas_score=StuModTopicProg.objects.filter(
+            student=OuterRef("pk"),
+            mod_uniq_id__endswith="fas"
+        ).values("score")[:1]
+    )
+
+    modules = [f"m{i}as" for i in range(1, 11)]
+
+    for stu in stu_qs:
+        mod_scores = {}
+        for mod in modules:
+            score = (
+                StuModTopicProg.objects.filter(
+                    student=stu,
+                    topic_uniq_id__endswith=mod
+                )
+                .values_list("score", flat=True)
+                .first()
+            )
+            try:
+                mod_scores[mod.replace("as", "")] = int(score) if score else 0
+            except ValueError:
+                mod_scores[mod.replace("as", "")] = 0
+        stu.module_scores = json.dumps(mod_scores)
+
+        # --- Student Module Progress Percentage Calculation ---
+        module_progress = {}
+        module_list = [f"m{i}" for i in range(1, 11)]  # m1 to m10
+        topic_suffixes = ["t1", "t2", "t3", "pv", "as"]
+
+        # Optional: define any special topic replacements per module
+        special_topic_map = {
+            "m2": {"t2": "t2in"},  # If mod_uniq_id endswith 'm2' → use 't2in' instead of 't2'
+        }
+
+        for mod in module_list:
+            completed_topics = [
+                c for c in StuModProg.objects.filter(
+                    student=stu,
+                    mod_uniq_id__icontains=mod
+                ).values_list("topic_uniq_id", flat=True)
+                if c
+            ]
+
+            done = 0
+            for t in topic_suffixes:
+                # Apply special rule if the module has one
+                match_suffix = (
+                    special_topic_map.get(mod, {}).get(t, t)
+                )  # Get special suffix if defined, else keep original
+
+                # Check if any topic_uniq_id ends with this suffix
+                if any((c or "").endswith(match_suffix) for c in completed_topics):
+                    done += 1
+
+            total = len(topic_suffixes)
+            percentage = round((done / total) * 100, 2) if total else 0
+
+            module_progress[mod] = percentage
+
+            # Save as JSON for frontend use
+            stu.module_progress = json.dumps(module_progress)
+    
+    # Filtering-----
+    # Institutions
+    if limit_inst:
+        institutions = Institution.objects.filter(id__in=inst_ids)
     else:
-        dept_pricings = [p for p in pricing_qs]
-    dept_pricing_dict = {p.dept_id: p for p in dept_pricings}
-    depts = Dept.objects.annotate(num_students=Count("stu_dept")).filter(institution=pk)
+        institutions = Institution.objects.filter(title=inst)
+        institution_id = institutions.values_list("id", flat=True).first()
 
+    # Domains
+    if limit_inst:
+        # only domains under allowed institutions
+        domains = Industry.objects.filter(institution__id__in=inst_ids).distinct()
+    elif institution_id:
+        domains = Industry.objects.filter(institution__id=institution_id).distinct()
+    else:
+        domains = Industry.objects.all()
+
+    # Departments
+    if institution_id and domain_id:
+        depts = Dept.objects.filter(institution_id=institution_id, domain_id=domain_id)
+    elif institution_id:
+        depts = Dept.objects.filter(institution_id=institution_id)
+    elif domain_id:
+        depts = Dept.objects.filter(domain_id=domain_id)
+    elif limit_inst:
+        # only depts under allowed institutions
+        depts = Dept.objects.filter(institution_id__in=inst_ids)
+    else:
+        depts = Dept.objects.all()
+
+    # Apply dept-level restrictions
     if limit_dept:
         depts = depts.filter(id__in=dept_ids)
 
-    dept_tup = []
-    for d in depts:
-        d_price = dept_pricing_dict.get(d.id)
-        dept_tup.append((d, d_price))
-
-    #
-    students = Student.objects.filter(institution=inst)
-    if limit_dept:
-        students = students.filter(dept_id__in=dept_ids)
-
-    students = students.annotate(Count("mod_topic_progs"))
-
-    # filter
-    f = StuFilter(request.GET, queryset=students)
-
-    # pagination
-    paginator = Paginator(f.qs, 10)  # Show 10 contacts per page.
-
-    page_number = request.GET.get("page")
-    page_obj = paginator.get_page(page_number)
-    # return render(request, "list.html", {"page_obj": page_obj})
-
-    # context = {"page_obj": page_obj, "filter": f}
 
     context = {
         "curr_tab": "detail_inst_stu",
-        "stu_count": students.count(),
         "inst": inst,
-        "students": students,
-        "dept_tup": dept_tup,
-        "pricing": pricing,
-        "page_obj": page_obj,
-        "filter": f,
+        "stu_qs": stu_qs,
+        "institutions": institutions,
+        "depts": depts,
+        "domains": domains,
+        "search_query": search_query,
+        "selected_institution": institution_id,
+        "selected_dept": dept_id,
+        "selected_domain": domain_id,
     }
     return render(request, "org/detail_inst_stu.html", context)
 
@@ -4413,102 +4584,7 @@ def detail_institution(request, pk):
     inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
     if limit_inst and not (int(pk) in inst_ids):
         raise PermissionDenied
-
-    spec = [
-        "title",
-        "slug",
-        "description",
-        "line1",
-        "line2",
-        "area",
-        "area_code",
-        "city",
-        "city_code",
-        {
-            "state_prov": ["title", "code"],
-        },
-        "pincode",
-        "pan_no",
-        "gst_no",
-        "contact",
-        "email",
-        "ph",
-        "logo",
-        {
-            "domains": [
-                "title",
-            ],
-        },
-        "uniq_id",
-        "paid_ind",
-        "created",
-        "modified",
-        {
-            "students": [
-                "id",
-                "full_name",
-                "email",
-                "ph",
-                "gender",
-                "age_range",
-                "year_of_study",
-                "roll_no",
-                {
-                    "dept": ["title", "paid_ind", {"domain": ["title"]}],
-                },
-                "agreed_to_terms",
-                "paid_ind",
-            ]
-        },
-        {
-            "depts": [
-                "id",
-                "title",
-                "slug",
-                "description",
-                "paid_ind",
-                {"domain": ["title"]},
-                {
-                    "dept_pricing": [
-                        "id",
-                        "price",
-                        "disc_perc",
-                        {"intra_st_taxes": ["title", "perc"]},
-                        {"inter_st_taxes": ["title", "perc"]},
-                    ]
-                },
-            ]
-        },
-        {
-            "inst_pricing": [
-                pairs.filter(institution__isnull=False, dept__isnull=True),
-                "id",
-                "price",
-                "disc_perc",
-                {"intra_st_taxes": ["title", "perc"]},
-                {"inter_st_taxes": ["title", "perc"]},
-            ]
-        },
-    ]
-    prepare, project = specs.process(spec)
-    queryset = prepare(Institution.objects.filter(pk=pk))
-    resp = {"insts": [project(inst) for inst in queryset]}
-
-    # pricing ***
-    spec2 = [
-        "id",
-        "price",
-        "disc_perc",
-        {"intra_st_taxes": ["title", "perc"]},
-        {"inter_st_taxes": ["title", "perc"]},
-    ]
-
-    prepare2, project2 = specs.process(spec2)
-    qs2 = prepare2(Pricing.objects.filter(institution=None))
-    resp.update({"pricing": [project2(p) for p in qs2]})
-
-    logger.debug(resp)
-
+    
     inst = Institution.objects.get(pk=pk)
 
     pricing_qs = Pricing.objects.filter(Q(institution=inst) | Q(institution=None))
@@ -4539,6 +4615,61 @@ def detail_institution(request, pk):
         dept_tup.append((d, d_price))
 
     students = Student.objects.filter(institution=inst)
+    
+    today = datetime.now().date()
+    # active students
+    act_stu_count = students.filter(start_dt__lte=today, end_dt__gte=today).count()
+
+    # active students today
+    act_stu_today_count = students.filter(last_seen__date=today).count()
+
+    # expired students
+    expired_stu_count = students.filter(end_dt__lt=today).count()
+
+    # not paid students
+    np_stu_count = students.filter(Q(paid_ind="np")|Q(paid_ind=None)).count()
+
+    completed_students = students.filter(
+        mod_topic_progs__mod_uniq_id__endswith="fas"
+    ).distinct()
+
+    course_completed_stu_count = completed_students.count()
+
+    # Students expiring in next 30, 15, 7 days
+    # 7 days group
+    expiry_7_days_students = students.filter(
+        end_dt__gte=today, end_dt__lte=today + timedelta(days=7)
+    )
+
+    # 15 days group (exclude 7 days)
+    expiry_15_days_students = students.filter(
+        end_dt__gt=today + timedelta(days=7), end_dt__lte=today + timedelta(days=15)
+    )
+
+    # 30 days group (exclude 15 days)
+    expiry_30_days_students = students.filter(
+        end_dt__gt=today + timedelta(days=15), end_dt__lte=today + timedelta(days=30)
+    )
+
+
+    expiry_data = {
+        "expiry_7": {
+            "count": expiry_7_days_students.count(),
+            "students": list(expiry_7_days_students.values_list("id", flat=True)),
+            "next_7_days_date": (today + timedelta(days=7)).strftime("%d-%m-%Y"),
+        },
+        "expiry_15": {
+            "count": expiry_15_days_students.count(),
+            "students": list(expiry_15_days_students.values_list("id", flat=True)),
+            "next_15_days_date": (today + timedelta(days=15)).strftime("%d-%m-%Y"),
+        },
+        "expiry_30": {
+            "count": expiry_30_days_students.count(),
+            "students": list(expiry_30_days_students.values_list("id", flat=True)),
+            "next_30_days_date": (today + timedelta(days=30)).strftime("%d-%m-%Y"),
+        }
+    }
+
     if limit_dept:
         students = students.filter(dept_id__in=dept_ids)
     context = {
@@ -4548,6 +4679,13 @@ def detail_institution(request, pk):
         "students": students,
         "dept_tup": dept_tup,
         "pricing": pricing,
+        "act_stu_count": act_stu_count,
+        "act_stu_today_count": act_stu_today_count,
+        "course_completed_stu_count":course_completed_stu_count,
+        "expired_stu_count": expired_stu_count,
+        "np_stu_count": np_stu_count,
+        "expiry_data_json": json.dumps(expiry_data),
+        "limit_inst": limit_inst, 
     }
     return render(request, "org/detail_institution.html", context)
 
@@ -6501,7 +6639,10 @@ def update_inst_passpercent(request, inst):
     }
     return render(request, "org/create_passpercent.html", context)
 
-
+from django.db.models.functions import ExtractYear, ExtractMonth
+import calendar
+from django.db.models import Count, Q, Exists, OuterRef
+from django.utils.timezone import now
 @permission_required("org.view_dashboard", raise_exception=True)
 @login_required
 def home_page(request):
@@ -6509,21 +6650,176 @@ def home_page(request):
 
     inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
 
-    # revenue ****
+    # -----------------------
+    # Institution Filter 
+    # -----------------------
+    selected_inst_id = request.GET.get("institution", None)
+
+    if selected_inst_id == "":  # All institutions selected
+        request.session.pop("dashboard_selected_inst_id", None)
+        selected_inst_id = None
+    elif selected_inst_id is not None:
+        try:
+            request.session["dashboard_selected_inst_id"] = int(selected_inst_id)
+        except ValueError:
+            request.session.pop("dashboard_selected_inst_id", None)
+            selected_inst_id = None
+    else:
+        selected_inst_id = request.session.get("dashboard_selected_inst_id")
+
+    # Institution queryset for dropdown
+    inst_qs = Institution.objects.all()
+    if limit_inst:
+        inst_qs = inst_qs.filter(id__in=inst_ids)
+
+    # Narrow scope if institution selected
+    if selected_inst_id:
+        inst_ids = [int(selected_inst_id)]
+        dept_ids = list(
+            Dept.objects.filter(institution_id=selected_inst_id).values_list("id", flat=True)
+        )
+        limit_inst = True
+        limit_dept = True
+
+    # if all institutions then remain domain and department unfiltered
+    if selected_inst_id is None:
+        selected_domain_id = None
+        selected_dept_id = None
+        request.session.pop("dashboard_selected_domain_id", None)
+        request.session.pop("dashboard_selected_dept_id", None)
+
+
+
+    # -----------------------
+    # Domain Filter
+    # -----------------------
+    selected_domain_id = request.GET.get("domain", None)
+    if selected_domain_id == "":
+        request.session.pop("dashboard_selected_domain_id", None)
+        selected_domain_id = None
+    elif selected_domain_id is not None:
+        try:
+            request.session["dashboard_selected_domain_id"] = int(selected_domain_id)
+        except ValueError:
+            request.session.pop("dashboard_selected_domain_id", None)
+            selected_domain_id = None
+    else:
+        selected_domain_id = request.session.get("dashboard_selected_domain_id")
+
+    # Domain queryset for dropdown
+    dom_qs_drop_down = Industry.objects.all()
+
+    if selected_inst_id:
+        dom_qs_drop_down = dom_qs_drop_down.filter(dept__institution_id=selected_inst_id)
+
+    # Apply department limit if necessary
+    if limit_dept:
+        dom_qs_drop_down = dom_qs_drop_down.filter(dept__id__in=dept_ids)
+        
+    
+    if selected_domain_id:
+        # Narrow scope if domain selected
+        dom_ids = [int(selected_domain_id)]
+        dept_ids = list(Dept.objects.filter(domain_id=selected_domain_id).values_list("id", flat=True))
+        limit_dept = True
+    dom_qs_drop_down = dom_qs_drop_down.distinct()
+
+    dom_count = dom_qs_drop_down.count()
+
+    # -----------------------
+    # Department Filter
+    # -----------------------
+    selected_dept_id = request.GET.get("department", None)
+
+    if selected_dept_id == "":  # All departments selected
+        request.session.pop("dashboard_selected_dept_id", None)
+        selected_dept_id = None
+    elif selected_dept_id is not None:
+        try:
+            request.session["dashboard_selected_dept_id"] = int(selected_dept_id)
+        except ValueError:
+            request.session.pop("dashboard_selected_dept_id", None)
+            selected_dept_id = None
+    else:
+        selected_dept_id = request.session.get("dashboard_selected_dept_id")
+
+    dept_qs = Dept.objects.all()
+
+    # Case 1: If institution selected → filter departments under it
+    if selected_inst_id:
+        dept_qs = dept_qs.filter(institution_id=selected_inst_id)
+
+    # Case 2: If institution + domain selected → filter under both
+    if selected_inst_id and selected_domain_id:
+        dept_qs = dept_qs.filter(
+            institution_id=selected_inst_id,
+            domain_id=selected_domain_id
+        )
+
+    # Case 3: If department selected → narrow scope
+    if selected_dept_id:
+        dept_ids = [int(selected_dept_id)]
+        dept_qs = dept_qs.filter(id__in=dept_ids)
+        limit_dept = True
+    else:
+        dept_ids = list(dept_qs.values_list("id", flat=True))
+
+    dept_count = dept_qs.count()
+
+    # -----------------------
+    # Year Filter
+    # -----------------------
+    selected_year = request.GET.get("year", str(now().year))
+
+    #-----------------------
+    # Revenue 
+    #-----------------------
     revenue = 0
     user_role_set = set(request.user.groups.values_list("name", flat=True))
     revenue_role_set = set(["super_admin", "finance", "sales", "sales_external"])
     show_revenue = user_role_set & revenue_role_set
+    revenue_by_year = {}
+    chart_data_list = json.dumps([])
+
     if show_revenue or request.user.is_superuser:
         # Invoice Approval amount added to revenue
         inv_qs = InvoiceApproval.objects.filter(status="onboarded")
         if limit_inst:
             inv_qs = inv_qs.filter(institution_id__in=inst_ids)
+        if limit_dept:
+            inv_qs = inv_qs.filter(dept_id__in=dept_ids)
+        if selected_domain_id:
+            inv_qs = inv_qs.filter(dept__domain_id=selected_domain_id)
         inv = inv_qs.aggregate(Sum("amount"))
         try:
             revenue += inv.get("amount__sum", 0)
         except:
             pass
+
+        invoice_data = (
+            inv_qs
+            .annotate(year=ExtractYear("modified"), month=ExtractMonth("modified"))
+            .values("year", "month")
+            .annotate(total_price=Sum("amount"))
+            .order_by("year", "month")
+        )
+
+        # Build dictionary by year
+        for item in invoice_data:
+            year = item["year"]
+            month_num = item["month"]
+            month_name = calendar.month_abbr[month_num]  # Jan, Feb, ...
+
+            if year not in revenue_by_year:
+                # Initialize months with 0 so graph doesn’t skip
+                revenue_by_year[year] = [
+                    {"month": calendar.month_abbr[m], "price": 0} for m in range(1, 13)
+                ]
+
+            # Replace value for this month
+            for entry in revenue_by_year[year]:
+                if entry["month"] == month_name:
+                    entry["price"] = float(item["total_price"])
         
         # Order amount added to revenue (converted from paise to rupees)
 
@@ -6540,24 +6836,107 @@ def home_page(request):
         #     ]
         # )
         
+        # Razorpay amount added to revenue
         razorpay_orders = Order.objects.filter(razorpay_payment_id__isnull=False)
+        if limit_inst:
+            razorpay_orders = razorpay_orders.filter(student__institution_id__in=inst_ids)
+        if limit_dept:
+            razorpay_orders = razorpay_orders.filter(student__dept_id__in=dept_ids)
+        if selected_domain_id:
+            razorpay_orders = razorpay_orders.filter(student__dept__domain_id=selected_domain_id)
+
         ord_sum = razorpay_orders.aggregate(total_sum=Sum("final_price"))["total_sum"] or 0
         revenue += ord_sum
 
+        # Group by year and month
+        revenue_data = (
+            razorpay_orders
+            .annotate(year=ExtractYear("modified"), month=ExtractMonth("modified"))
+            .values("year", "month")
+            .annotate(total_price=Sum("final_price"))
+            .order_by("year", "month")
+        )
 
-        # Add cash payment_amount for revenue
-        cash_payments_sum = CashPayments.objects.aggregate(Sum("amount"))
+        # Build dictionary by year
+        for item in revenue_data:
+            year = item["year"]
+            month_num = item["month"]
+            month_name = calendar.month_abbr[month_num]  # Jan, Feb, ...
+
+            if year not in revenue_by_year:
+                # Initialize months with 0 so graph doesn’t skip
+                revenue_by_year[year] = [
+                    {"month": calendar.month_abbr[m], "price": 0} for m in range(1, 13)
+                ]
+
+            # Replace value for this month
+            for entry in revenue_by_year[year]:
+                if entry["month"] == month_name:
+                    entry["price"] += float(item["total_price"])
+                    break
+
+        
+        # Add cash payment amount for revenue
+        cash_payments_qs = CashPayments.objects.all()
+        if limit_inst:
+            cash_payments_qs = cash_payments_qs.filter(student__institution_id__in=inst_ids)
+        if limit_dept:
+            cash_payments_qs = cash_payments_qs.filter(student__dept_id__in=dept_ids)
+        if selected_domain_id:
+            cash_payments_qs = cash_payments_qs.filter(student__dept__domain_id=selected_domain_id)
+        cash_payments_sum = cash_payments_qs.aggregate(Sum("amount"))
+        
         try:
             revenue += cash_payments_sum.get("amount__sum", 0) or 0
         except:
             pass
+        
+        cash_data = (
+            cash_payments_qs
+            .annotate(year=ExtractYear("created_at"), month=ExtractMonth("created_at"))
+            .values("year", "month")
+            .annotate(total_price=Sum("amount"))
+            .order_by("year", "month")
+        )
 
+        for item in cash_data:
+            year = item["year"]
+            month_num = item["month"]
+            month_name = calendar.month_abbr[month_num]  # Jan, Feb, ...
 
+            if year not in revenue_by_year:
+                # Initialize months with 0 so graph doesn’t skip
+                revenue_by_year[year] = [
+                    {"month": calendar.month_abbr[m], "price": 0} for m in range(1, 13)
+                ]
+
+            # Replace value for this month
+            for entry in revenue_by_year[year]:
+                if entry["month"] == month_name:
+                    entry["price"] += float(item["total_price"])
+                    break
+
+        # Selected year and relevant chart data
+        selected_year = int(request.GET.get("year", datetime.now().year))
+        chart_data = revenue_by_year.get(selected_year, [])
+        chart_data_list = json.dumps([{"label": d["month"], "y": d["price"]} for d in chart_data])
+    
+    total_revenue = []
+    for year, records in revenue_by_year.items():
+        year_total = sum(item['price'] for item in records)
+        total_revenue.append({'label': str(year), 'y': year_total})
+    
     # inst *******
     inst_qs = Institution.objects.all()
     if limit_inst:
         inst_qs = inst_qs.filter(id__in=inst_ids)
     inst_count = inst_qs.count()
+
+    chart_stu_qs = Student.objects.all()
+    if limit_inst:
+        chart_stu_qs = chart_stu_qs.filter(institution_id__in=inst_ids)
+    if limit_dept:
+        chart_stu_qs = chart_stu_qs.filter(dept_id__in=dept_ids)
 
     # domains
     dom_qs = Industry.objects.all()
@@ -6568,6 +6947,138 @@ def home_page(request):
     dom_set = set([d.title for d in dom_qs])
     dom_count = len(dom_set)
     doms = dom_qs.annotate(Count("dept__stu_dept"))
+    total_stu_in_domains = {dom.title:dom.dept__stu_dept__count for dom in doms}
+
+    # ---------------------------------------------------------------------
+    # Student start date and course completed details for Student Progress
+    # ---------------------------------------------------------------------
+
+    # Step 1: Subquery to check if a student has any "fas" module
+    completed_qs = StuModTopicProg.objects.filter(
+        student=OuterRef("pk"),
+        mod_uniq_id__endswith="fas"
+    )
+
+    started_qs = chart_stu_qs.annotate(
+        has_started=Exists(
+            StuModProg.objects.filter(student=OuterRef("pk"), mod_uniq_id__endswith="m1")
+        )
+    )
+
+    # Step 2: Get domains with total & completed students
+    doms = dom_qs.annotate(
+        total_students=Count("dept__stu_dept", distinct=True),
+        completed_students=Count(
+            "dept__stu_dept",
+            filter=Q(dept__stu_dept__in=chart_stu_qs.annotate(
+                has_completed=Exists(completed_qs)
+            ).filter(has_completed=True)),
+            distinct=True
+        ),
+        started_students=Count(
+            "dept__stu_dept",
+            filter=Q(dept__stu_dept__in=started_qs.filter(has_started=True)),
+            distinct=True
+        )
+    )
+
+    # Step 3: Calculate %
+    domain_chart_data = []
+    domain_start_count = []
+    for dom in doms:
+        if dom.total_students > 0:
+            percentage = (dom.completed_students / dom.total_students) * 100
+            started_percentage = (dom.started_students / dom.total_students) * 100
+        else:
+            percentage = 0
+            started_percentage = 0
+        domain_chart_data.append({
+            "label": dom.title,
+            "y": round(percentage, 2)
+        })
+        domain_start_count.append({
+            "label": dom.title,
+            "y": round(started_percentage, 2)
+        })
+        
+    domain_stats = []
+
+    for dom in doms:  # doms contains total, started, completed
+        total = dom.total_students
+        completed = dom.completed_students
+        started = dom.started_students
+
+        # Calculate percentages
+        if total > 0:
+            completed_pct = (completed / total) * 100
+            started_not_completed_pct = ((started - completed) / total) * 100
+            not_started_pct = ((total - started) / total) * 100
+        else:
+            completed_pct = started_not_completed_pct = not_started_pct = 0
+        domain_stats.append({
+            "label": dom.title,
+            "total_students": total,
+            "completed_students": completed,
+            "started_students": started,
+            "completed_pct": round(completed_pct, 2),
+            "started_not_completed_pct": round(started_not_completed_pct, 2),
+            "not_started_pct": round(not_started_pct, 2)
+        })
+
+    # ------------------------------------------
+    # Course Completion Status for all students
+    # ------------------------------------------
+
+    # Aggregate totals across all domains
+    total_students = sum(dom.total_students for dom in doms)
+    total_completed = sum(dom.completed_students for dom in doms)
+    total_started = sum(dom.started_students for dom in doms)
+
+    # Calculate overall percentages
+    if total_students > 0:
+        completed_pct = (total_completed / total_students) * 100
+        inprogress_pct = ((total_started - total_completed) / total_students) * 100
+        not_started_pct = ((total_students - total_started) / total_students) * 100
+    else:
+        completed_pct = inprogress_pct = not_started_pct = 0
+
+    # Prepare data for chart
+    overall_data = [
+        {"label": "Completed", "y": round(completed_pct, 2),"color":"#0b5394"},
+        {"label": "InProgress", "y": round(inprogress_pct, 2), "color":"rgba(0, 100, 0, 5)"},
+        {"label": "Not Started", "y": round(not_started_pct, 2), "color":"rgba(211, 211, 211, 1)"},
+    ]
+
+    # ------------------------------------------
+    # institutions with not-started students
+    # ------------------------------------------
+    today = datetime.now().date()
+    
+    insts = Institution.objects.annotate(
+        total_students=Count("students", distinct=True),
+        started_students=Count(
+            "students",
+            filter=Exists(
+                StuModProg.objects.filter(
+                    student=OuterRef("students__id"),
+                    mod_uniq_id__endswith="m1"
+                )
+            ),
+            distinct=True
+        ),
+    )
+
+    inst_stu_course_details = []
+    for inst in insts:
+        not_started_count = inst.total_students - inst.started_students
+        inst_stu_course_details.append({
+            "institution_id": inst.id,
+            "institution": inst.title,
+            "total_students": inst.total_students,
+            "course_started_students": inst.started_students,
+            "not_started_students": not_started_count
+        })
+            
 
     # departments
     dept_qs = Dept.objects.all()
@@ -6588,11 +7099,32 @@ def home_page(request):
     pp_stu_count = stu_qs.filter(paid_ind="pp").count()
     np_stu_count = stu_qs.filter(paid_ind="np").count()
 
-    today = datetime.now().date()
-
+    # Active students
     act_stu_count = stu_qs.filter(start_dt__lte=today, end_dt__gte=today).count()
 
+    # active students today
+    act_stu_today_count = stu_qs.filter(last_seen__date=today).count()
+
+    # Students who have not logged in since last 5 days
+    five_days_ago = now() - timedelta(days=5)
+    inactive_students = stu_qs.filter(Q(last_seen__lt=five_days_ago) | Q(last_seen__isnull=True),end_dt__gte=today)
+    inactive_students_count = inactive_students.count()
+
     expired_stu_count = stu_qs.filter(end_dt__lt=today).count()
+
+    # Base expired students
+    expired_students_qs = stu_qs.filter(end_dt__lt=today)
+
+    # Completed expired students
+    completed_expired_count = expired_students_qs.annotate(
+        has_completed=Exists(completed_qs)
+    ).filter(has_completed=True).count()
+
+    # Not completed expired students
+    not_completed_expired_count = expired_students_qs.annotate(
+        has_completed=Exists(completed_qs)
+    ).filter(has_completed=False).count()
+
 
     # aging
     expiry_qs = Student.objects.filter(
@@ -6608,6 +7140,28 @@ def home_page(request):
     # Earnings from Order
     earnings = Order.objects.exclude(pg_order_resp=None).aggregate(Sum("final_price"))
 
+    # If only one institution, select it automatically (mainly for inst-admins)
+    if inst_count == 1 and not selected_inst_id and limit_inst :
+        single_inst = inst_qs.first()
+        selected_inst_id = single_inst.id
+        request.session["dashboard_selected_inst_id"] = single_inst.id
+
+    # Students expiring in next 30, 15, 7 days
+    # 7 days group
+    expiry_7_days_students = stu_qs.filter(
+        end_dt__gte=today, end_dt__lte=today + timedelta(days=7)
+    )
+
+    # 15 days group (exclude 7 days)
+    expiry_15_days_students = stu_qs.filter(
+        end_dt__gt=today + timedelta(days=7), end_dt__lte=today + timedelta(days=15)
+    )
+
+    # 30 days group (exclude 15 days)
+    expiry_30_days_students = stu_qs.filter(
+        end_dt__gt=today + timedelta(days=15), end_dt__lte=today + timedelta(days=30)
+    )
+
     context = {
         "revenue": revenue,
         "inst_count": inst_count,
@@ -6618,8 +7172,29 @@ def home_page(request):
         "dom_count": dom_count,
         "doms": doms,
         "act_stu_count": act_stu_count,
+        "act_stu_today_count": act_stu_today_count,
+        "inactive_students_count":inactive_students_count,
         "expired_stu_count": expired_stu_count,
+        "completed_expired_count": completed_expired_count,
+        "not_completed_expired_count": not_completed_expired_count,
         "expiry_in_30days": expiry_in_30days,
+        "years": sorted(revenue_by_year.keys()),
+        "year": selected_year,
+        "chart_data": chart_data_list,
+        "total_revenue": json.dumps(total_revenue),
+        "domain_chart_data": json.dumps(domain_chart_data),
+        "course_completion_data": json.dumps(overall_data),
+        "inst_stu_course_details":inst_stu_course_details,
+        "institutions": inst_qs,
+        "departments": dept_qs,
+        "domains": dom_qs_drop_down,
+        "selected_inst_id": int(selected_inst_id) if selected_inst_id else None,
+        "selected_domain_id": int(selected_domain_id) if selected_domain_id else None,
+        "selected_dept_id": int(selected_dept_id) if selected_dept_id else None,
+        "show_revenue": bool(show_revenue or request.user.is_superuser),
+        "expiry_7_days_students": expiry_7_days_students.count(),
+        "expiry_15_days_students":expiry_15_days_students.count(),
+        "expiry_30_days_students":expiry_30_days_students.count(),
     }
     return render(request, "org/home.html", context)
 
@@ -7812,24 +8387,91 @@ def normalize_mod_topic_name(mod_uniq_id, topic_uniq_id):
 
 class RptParamForm(forms.Form):
     # TODO: Define form fields here
-    institution = forms.ModelChoiceField(
-        queryset=Institution.objects.filter(status="onboarded"), required=False
+    # ✅ New multi-select for column choices
+    COLUMN_CHOICES = [
+        ("name", "Name"),
+        ("roll_number", "Roll Number"),
+        ("department", "Department"),
+        ("year", "Year of Study"),
+        ("registered", "Registered"),
+        ("paid", "Paid"),
+        ("course_started", "Course started"),
+        ("course_completed", "Course Completed"),
+        ("start_date", "Start Date"),
+        ("expiry_date", "Expiry Date"),
+        ("status", "Status (Active/Expired)"),
+        ("login","Last Login")
+    ]
+    Select_columns = forms.MultipleChoiceField(
+        choices=COLUMN_CHOICES,
+        required=False,
+        widget=forms.SelectMultiple(attrs={
+            "id": "columns-select",  
+            "class": "hidden",  
+        }),
     )
-    institution.widget.attrs.update(
-        {"hx-post": ".", "hx-target": "body", "hx-trigger": "change"}
+    select_institution = forms.ModelChoiceField(
+        queryset=Institution.objects.filter(status="onboarded"), required=False, empty_label="Select Institution",initial=None)
+
+    select_domain = forms.ModelChoiceField(queryset=Industry.objects.all(), required=False, empty_label="Select Domain",initial=None)
+
+    select_department = forms.ModelChoiceField(queryset=Dept.objects.all(), required=False, empty_label="Select Department",initial=None)
+    student_search = forms.CharField(
+        required=False, 
+        label="Student Name", 
+        widget=forms.TextInput(attrs={
+            "placeholder": "Search students...",
+            "class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"
+        })
     )
 
-    domain = forms.ModelChoiceField(queryset=Industry.objects.all(), required=False)
+    STATUS_CHOICES1 = [
+        ("all", "All"),
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
 
-    dept = forms.ModelChoiceField(queryset=Dept.objects.none(), required=False)
+    status_filter1 = forms.ChoiceField(
+        choices=STATUS_CHOICES1,
+        widget=forms.RadioSelect,
+        required=False,
+        initial="all",
+    )
+
+    STATUS_CHOICES2 = [
+        ("all", "All"),
+        ("expired", "Expired"),
+        ("not_expired", "Not Expired"),
+    ]
+
+    status_filter2 = forms.ChoiceField(
+        choices=STATUS_CHOICES2,
+        widget=forms.RadioSelect,
+        required=False,
+        initial="all",
+    )
+
+    year_of_study = forms.ChoiceField(
+        choices=[],
+        required=False,
+        label="Year of Study",
+        widget=forms.Select(attrs={
+            "class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"
+        })
+    )
+    
     students = forms.ModelMultipleChoiceField(
         queryset=Student.objects.none(), required=False
     )
 
     def __init__(self, *args, **kwargs):
         inst_id = None
+        dom_id = None
         if "institution" in kwargs:
             inst_id = kwargs.pop("institution")
+        if "domain" in kwargs:    
+            dom_id = kwargs.pop("domain")
+
 
         # data owner check
         inst_ids = kwargs.pop("inst_ids")
@@ -7840,20 +8482,337 @@ class RptParamForm(forms.Form):
         super().__init__(*args, **kwargs)
 
         if limit_inst:
-            inst_qs = self.fields["institution"].queryset
+            inst_qs = self.fields["select_institution"].queryset
             inst_qs = inst_qs.filter(id__in=inst_ids)
-            self.fields["institution"].queryset = inst_qs
+            self.fields["select_institution"].queryset = inst_qs
 
-        if inst_id:
-            dept_qs = Dept.objects.filter(institution_id=inst_id)
+        if inst_id and dom_id:
+            domains_qs = Industry.objects.filter(institution=inst_id)
+            dept_qs = Dept.objects.filter(institution_id=inst_id, domain_id=dom_id)
+
             if limit_dept:
                 dept_qs = dept_qs.filter(id__in=dept_ids)
-            self.fields["dept"].queryset = dept_qs
-
-            stu_qs = Student.objects.filter(institution_id=inst_id)
+            self.fields["select_domain"].queryset = domains_qs
+            self.fields["select_department"].queryset = dept_qs
+        elif inst_id:
+            dept_qs = Dept.objects.filter(institution_id=inst_id)
+            domains_qs = Industry.objects.filter(institution=inst_id)
             if limit_dept:
-                stu_qs = stu_qs.filter(dept_id__in=dept_ids)
-            self.fields["students"].queryset = stu_qs
+                dept_qs = dept_qs.filter(id__in=dept_ids)
+            self.fields["select_domain"].queryset = domains_qs
+            self.fields["select_department"].queryset = dept_qs
+
+            # stu_qs = Student.objects.filter(institution_id=inst_id)
+            # if limit_dept:
+            #     stu_qs = stu_qs.filter(dept_id__in=dept_ids)
+            # self.fields["students"].queryset = stu_qs
+        
+        # Populate year_of_study dynamically from Student table
+        year_qs = Student.objects.all().values_list('year_of_study', flat=True).distinct().order_by('year_of_study')
+        YEAR_CHOICES = [("", "Select Year")] + [(y, y) for y in year_qs if y]
+        self.fields['year_of_study'].choices = YEAR_CHOICES
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+class StuAssessScoreForm(forms.Form):
+    # TODO: Define form fields here
+    # ✅ New multi-select for column choices
+    COLUMN_CHOICES = [
+        ("name", "Name"),
+        ("roll_number", "Roll Number"),
+        ("department", "Department"),
+        ("current_module", "Current Module"),
+        ("current_module_progress", "Current Module Progress"),
+        ("m1", "Module 1"),
+        ("m2", "Module 2"),
+        ("m3", "Module 3"),
+        ("m4", "Module 4"),
+        ("m5", "Module 5"),
+        ("m6", "Module 6"),
+        ("m7", "Module 7"),
+        ("m8", "Module 8"),
+        ("m9", "Module 9"),
+        ("m10", "Module 10"),
+        ("fas", "Final Assessment"),
+    ]
+    Select_columns = forms.MultipleChoiceField(
+        choices=COLUMN_CHOICES,
+        required=False,
+        widget=forms.SelectMultiple(attrs={
+            "id": "columns-select",  
+            "class": "hidden",  
+        }),
+    )
+    select_institution = forms.ModelChoiceField(
+        queryset=Institution.objects.filter(status="onboarded"), required=False, empty_label="Select Institution",initial=None)
+
+    select_domain = forms.ModelChoiceField(queryset=Industry.objects.all(), required=False, empty_label="Select Domain",initial=None)
+
+    select_department = forms.ModelChoiceField(queryset=Dept.objects.all(), required=False, empty_label="Select Department",initial=None)
+    student_search = forms.CharField(
+        required=False, 
+        label="Student Name", 
+        widget=forms.TextInput(attrs={
+            "placeholder": "Search students...",
+            "class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"
+        })
+    )
+
+    STATUS_CHOICES1 = [
+        ("all", "All"),
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
+
+    status_filter1 = forms.ChoiceField(
+        choices=STATUS_CHOICES1,
+        widget=forms.RadioSelect,
+        required=False,
+        initial="all",
+    )
+
+    STATUS_CHOICES2 = [
+        ("all", "All"),
+        ("expired", "Expired"),
+        ("not_expired", "Not Expired"),
+    ]
+
+    status_filter2 = forms.ChoiceField(
+        choices=STATUS_CHOICES2,
+        widget=forms.RadioSelect,
+        required=False,
+        initial="all",
+    )
+
+    year_of_study = forms.ChoiceField(
+        choices=[],
+        required=False,
+        label="Year of Study",
+        widget=forms.Select(attrs={
+            "class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"
+        })
+    )
+    
+    students = forms.ModelMultipleChoiceField(
+        queryset=Student.objects.none(), required=False
+    )
+
+    def __init__(self, *args, **kwargs):
+        inst_id = None
+        dom_id = None
+        if "institution" in kwargs:
+            inst_id = kwargs.pop("institution")
+        if "domain" in kwargs:    
+            dom_id = kwargs.pop("domain")
+
+
+        # data owner check
+        inst_ids = kwargs.pop("inst_ids")
+        dept_ids = kwargs.pop("dept_ids")
+        limit_inst = kwargs.pop("limit_inst")
+        limit_dept = kwargs.pop("limit_dept")
+
+        super().__init__(*args, **kwargs)
+
+        if limit_inst:
+            inst_qs = self.fields["select_institution"].queryset
+            inst_qs = inst_qs.filter(id__in=inst_ids)
+            self.fields["select_institution"].queryset = inst_qs
+
+        if inst_id and dom_id:
+            domains_qs = Industry.objects.filter(institution=inst_id)
+            dept_qs = Dept.objects.filter(institution_id=inst_id, domain_id=dom_id)
+
+            if limit_dept:
+                dept_qs = dept_qs.filter(id__in=dept_ids)
+            self.fields["select_domain"].queryset = domains_qs
+            self.fields["select_department"].queryset = dept_qs
+        elif inst_id:
+            dept_qs = Dept.objects.filter(institution_id=inst_id)
+            domains_qs = Industry.objects.filter(institution=inst_id)
+            if limit_dept:
+                dept_qs = dept_qs.filter(id__in=dept_ids)
+            self.fields["select_domain"].queryset = domains_qs
+            self.fields["select_department"].queryset = dept_qs
+
+            # stu_qs = Student.objects.filter(institution_id=inst_id)
+            # if limit_dept:
+            #     stu_qs = stu_qs.filter(dept_id__in=dept_ids)
+            # self.fields["students"].queryset = stu_qs
+
+        # Populate year_of_study dynamically from Student table
+        year_qs = Student.objects.all().values_list('year_of_study', flat=True).distinct().order_by('year_of_study')
+        YEAR_CHOICES = [("", "Select Year")] + [(y, y) for y in year_qs if y]
+        self.fields['year_of_study'].choices = YEAR_CHOICES
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+class StuTimeTakenForm(forms.Form):
+    # TODO: Define form fields here
+    # ✅ New multi-select for column choices
+    COLUMN_CHOICES = [
+        ("name", "Name"),
+        ("roll_number", "Roll Number"),
+        ("department", "Department"),
+
+        ("m1_time_taken", "Module 1 – Time Taken (hrs)"),
+        ("m1_attempts", "Module 1 – Attempts"),
+
+        ("m2_time_taken", "Module 2 – Time Taken (hrs)"),
+        ("m2_attempts", "Module 2 – Attempts"),
+
+        ("m3_time_taken", "Module 3 – Time Taken (hrs)"),
+        ("m3_attempts", "Module 3 – Attempts"),
+
+        ("m4_time_taken", "Module 4 – Time Taken (hrs)"),
+        ("m4_attempts", "Module 4 – Attempts"),
+
+        ("m5_time_taken", "Module 5 – Time Taken (hrs)"),
+        ("m5_attempts", "Module 5 – Attempts"),
+
+        ("m6_time_taken", "Module 6 – Time Taken (hrs)"),
+        ("m6_attempts", "Module 6 – Attempts"),
+
+        ("m7_time_taken", "Module 7 – Time Taken (hrs)"),
+        ("m7_attempts", "Module 7 – Attempts"),
+
+        ("m8_time_taken", "Module 8 – Time Taken (hrs)"),
+        ("m8_attempts", "Module 8 – Attempts"),
+
+        ("m9_time_taken", "Module 9 – Time Taken (hrs)"),
+        ("m9_attempts", "Module 9 – Attempts"),
+
+        ("m10_time_taken", "Module 10 – Time Taken (hrs)"),
+        ("m10_attempts", "Module 10 – Attempts"),
+
+        ("fas_time_taken", "Final Assessment – Time Taken (hrs)"),
+        ("fas_attempts", "Final Assessment – Attempts"),
+    ]
+    Select_columns = forms.MultipleChoiceField(
+        choices=COLUMN_CHOICES,
+        required=False,
+        widget=forms.SelectMultiple(attrs={
+            "id": "columns-select",  
+            "class": "hidden",  
+        }),
+    )
+    select_institution = forms.ModelChoiceField(
+        queryset=Institution.objects.filter(status="onboarded"), required=False, empty_label="Select Institution",initial=None)
+
+    select_domain = forms.ModelChoiceField(queryset=Industry.objects.all(), required=False, empty_label="Select Domain",initial=None)
+
+    select_department = forms.ModelChoiceField(queryset=Dept.objects.all(), required=False, empty_label="Select Department",initial=None)
+    student_search = forms.CharField(
+        required=False, 
+        label="Student Name", 
+        widget=forms.TextInput(attrs={
+            "placeholder": "Search students...",
+            "class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"
+        })
+    )
+
+    STATUS_CHOICES1 = [
+        ("all", "All"),
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
+
+    status_filter1 = forms.ChoiceField(
+        choices=STATUS_CHOICES1,
+        widget=forms.RadioSelect,
+        required=False,
+        initial="all",
+    )
+
+    STATUS_CHOICES2 = [
+        ("all", "All"),
+        ("expired", "Expired"),
+        ("not_expired", "Not Expired"),
+    ]
+
+    status_filter2 = forms.ChoiceField(
+        choices=STATUS_CHOICES2,
+        widget=forms.RadioSelect,
+        required=False,
+        initial="all",
+    )
+
+    year_of_study = forms.ChoiceField(
+        choices=[],
+        required=False,
+        label="Year of Study",
+        widget=forms.Select(attrs={
+            "class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"
+        })
+    )
+    
+    students = forms.ModelMultipleChoiceField(
+        queryset=Student.objects.none(), required=False
+    )
+
+    def __init__(self, *args, **kwargs):
+        inst_id = None
+        dom_id = None
+        if "institution" in kwargs:
+            inst_id = kwargs.pop("institution")
+        if "domain" in kwargs:    
+            dom_id = kwargs.pop("domain")
+
+
+        # data owner check
+        inst_ids = kwargs.pop("inst_ids")
+        dept_ids = kwargs.pop("dept_ids")
+        limit_inst = kwargs.pop("limit_inst")
+        limit_dept = kwargs.pop("limit_dept")
+
+        super().__init__(*args, **kwargs)
+
+        if limit_inst:
+            inst_qs = self.fields["select_institution"].queryset
+            inst_qs = inst_qs.filter(id__in=inst_ids)
+            self.fields["select_institution"].queryset = inst_qs
+
+        if inst_id and dom_id:
+            domains_qs = Industry.objects.filter(institution=inst_id)
+            dept_qs = Dept.objects.filter(institution_id=inst_id, domain_id=dom_id)
+
+            if limit_dept:
+                dept_qs = dept_qs.filter(id__in=dept_ids)
+            self.fields["select_domain"].queryset = domains_qs
+            self.fields["select_department"].queryset = dept_qs
+        elif inst_id:
+            dept_qs = Dept.objects.filter(institution_id=inst_id)
+            domains_qs = Industry.objects.filter(institution=inst_id)
+            if limit_dept:
+                dept_qs = dept_qs.filter(id__in=dept_ids)
+            self.fields["select_domain"].queryset = domains_qs
+            self.fields["select_department"].queryset = dept_qs
+
+            # stu_qs = Student.objects.filter(institution_id=inst_id)
+            # if limit_dept:
+            #     stu_qs = stu_qs.filter(dept_id__in=dept_ids)
+            # self.fields["students"].queryset = stu_qs
+
+        # Populate year_of_study dynamically from Student table
+        year_qs = Student.objects.all().values_list('year_of_study', flat=True).distinct().order_by('year_of_study')
+        YEAR_CHOICES = [("", "Select Year")] + [(y, y) for y in year_qs if y]
+        self.fields['year_of_study'].choices = YEAR_CHOICES
 
         for fld in self.fields:
             if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
@@ -7866,42 +8825,283 @@ class RptParamForm(forms.Form):
                 )
 
 
-def prepare_stu_mas(
-    inst_id, dom_id, dept_id, stu_ids, inst_ids, dept_ids, limit_inst, limit_dept
-):
-    spec = [
-        "id",
-        "full_name",
-        {"institution": ["title", "uniq_id"]},
-        {"dept": ["title", {"domain": "title"}]},
-        {
-            "mod_topic_progs": [
-                pairs.filter(topic_uniq_id__endswith="as"),
-                "mod_uniq_id",
-                "topic_uniq_id",
-                "value",
-                "score",
-                "rwscore",
-                "lsscore",
-            ]
-        },
-    ]
-    today = datetime.now().date()
+class StuModProgForm(forms.Form):
+    select_institution = forms.ModelChoiceField(
+        queryset=Institution.objects.filter(status="onboarded"), required=False, empty_label="Select Institution",initial=None)
 
-    qs = Student.objects.filter(
-        paid_ind="pp",
-        start_dt__lte=today,
-        end_dt__gte=today,
-        institution__status="onboarded",
+    select_domain = forms.ModelChoiceField(queryset=Industry.objects.all(), required=False, empty_label="Select Domain",initial=None)
+
+    select_department = forms.ModelChoiceField(queryset=Dept.objects.all(), required=False, empty_label="Select Department",initial=None)
+    # student_search = forms.CharField(
+    #     required=False, 
+    #     label="Student Name", 
+    #     widget=forms.TextInput(attrs={
+    #         "placeholder": "Search students...",
+    #         "class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"
+    #     })
+    # )
+
+    STATUS_CHOICES1 = [
+        ("all", "All"),
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
+
+    status_filter1 = forms.ChoiceField(
+        choices=STATUS_CHOICES1,
+        widget=forms.RadioSelect,
+        required=False,
+        initial="all",
     )
+
+    STATUS_CHOICES2 = [
+        ("all", "All"),
+        ("expired", "Expired"),
+        ("not_expired", "Not Expired"),
+    ]
+
+    status_filter2 = forms.ChoiceField(
+        choices=STATUS_CHOICES2,
+        widget=forms.RadioSelect,
+        required=False,
+        initial="all",
+    )
+
+    year_of_study = forms.ChoiceField(
+        choices=[],
+        required=False,
+        label="Year of Study",
+        widget=forms.Select(attrs={
+            "class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"
+        })
+    )
+
+    date_filter = forms.DateField(
+        required=False,
+        widget=forms.DateInput(attrs={
+            "type": "date",
+            "class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"
+        }),
+        initial=datetime.now().date()
+    )
+    
+    # students = forms.ModelMultipleChoiceField(
+    #     queryset=Student.objects.none(), required=False
+    # )
+
+    def __init__(self, *args, **kwargs):
+        inst_id = None
+        dom_id = None
+        if "institution" in kwargs:
+            inst_id = kwargs.pop("institution")
+        if "domain" in kwargs:    
+            dom_id = kwargs.pop("domain")
+
+
+        # data owner check
+        inst_ids = kwargs.pop("inst_ids")
+        dept_ids = kwargs.pop("dept_ids")
+        limit_inst = kwargs.pop("limit_inst")
+        limit_dept = kwargs.pop("limit_dept")
+
+        super().__init__(*args, **kwargs)
+
+        if limit_inst:
+            inst_qs = self.fields["select_institution"].queryset
+            inst_qs = inst_qs.filter(id__in=inst_ids)
+            self.fields["select_institution"].queryset = inst_qs
+
+        if inst_id and dom_id:
+            domains_qs = Industry.objects.filter(institution=inst_id)
+            dept_qs = Dept.objects.filter(institution_id=inst_id, domain_id=dom_id)
+
+            if limit_dept:
+                dept_qs = dept_qs.filter(id__in=dept_ids)
+            self.fields["select_domain"].queryset = domains_qs
+            self.fields["select_department"].queryset = dept_qs
+        elif inst_id:
+            dept_qs = Dept.objects.filter(institution_id=inst_id)
+            domains_qs = Industry.objects.filter(institution=inst_id)
+            if limit_dept:
+                dept_qs = dept_qs.filter(id__in=dept_ids)
+            self.fields["select_domain"].queryset = domains_qs
+            self.fields["select_department"].queryset = dept_qs
+
+            # stu_qs = Student.objects.filter(institution_id=inst_id)
+            # if limit_dept:
+            #     stu_qs = stu_qs.filter(dept_id__in=dept_ids)
+            # self.fields["students"].queryset = stu_qs
+
+        # Populate year_of_study dynamically from Student table
+        year_qs = Student.objects.all().values_list('year_of_study', flat=True).distinct().order_by('year_of_study')
+        YEAR_CHOICES = [("", "Select Year")] + [(y, y) for y in year_qs if y]
+        self.fields['year_of_study'].choices = YEAR_CHOICES
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+class StuScoreForm(forms.Form):
+    # TODO: Define form fields here
+    # ✅ New multi-select for column choices
+    COLUMN_CHOICES = [
+        ("name", "Name"),
+        ("roll_number", "Roll Number"),
+        ("department", "Department"),
+        ("m1", "Module 1"),
+        ("m2", "Module 2"),
+        ("m3", "Module 3"),
+        ("m4", "Module 4"),
+        ("m5", "Module 5"),
+        ("m6", "Module 6"),
+        ("m7", "Module 7"),
+        ("m8", "Module 8"),
+        ("m9", "Module 9"),
+        ("m10", "Module 10"),
+        ("fas", "Final Assessment"),
+    ]
+    Select_columns = forms.MultipleChoiceField(
+        choices=COLUMN_CHOICES,
+        required=False,
+        widget=forms.SelectMultiple(attrs={
+            "id": "columns-select",  
+            "class": "hidden",  
+        }),
+    )
+    select_institution = forms.ModelChoiceField(
+        queryset=Institution.objects.filter(status="onboarded"), required=False, empty_label="Select Institution",initial=None)
+
+    select_domain = forms.ModelChoiceField(queryset=Industry.objects.all(), required=False, empty_label="Select Domain",initial=None)
+
+    select_department = forms.ModelChoiceField(queryset=Dept.objects.all(), required=False, empty_label="Select Department",initial=None)
+    student_search = forms.CharField(
+        required=False, 
+        label="Student Name", 
+        widget=forms.TextInput(attrs={
+            "placeholder": "Search students...",
+            "class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"
+        })
+    )
+
+    STATUS_CHOICES1 = [
+        ("all", "All"),
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
+
+    status_filter1 = forms.ChoiceField(
+        choices=STATUS_CHOICES1,
+        widget=forms.RadioSelect,
+        required=False,
+        initial="all",
+    )
+
+    STATUS_CHOICES2 = [
+        ("all", "All"),
+        ("expired", "Expired"),
+        ("not_expired", "Not Expired"),
+    ]
+
+    status_filter2 = forms.ChoiceField(
+        choices=STATUS_CHOICES2,
+        widget=forms.RadioSelect,
+        required=False,
+        initial="all",
+    )
+
+    year_of_study = forms.ChoiceField(
+        choices=[],
+        required=False,
+        label="Year of Study",
+        widget=forms.Select(attrs={
+            "class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"
+        })
+    )
+
+    include_rw_ls = forms.BooleanField(
+        required=False,
+        label="RW & LS",
+        widget=forms.CheckboxInput(attrs={"class": "h-4 w-4"}),
+    )
+    
+    students = forms.ModelMultipleChoiceField(
+        queryset=Student.objects.none(), required=False
+    )
+
+    def __init__(self, *args, **kwargs):
+        inst_id = None
+        dom_id = None
+        if "institution" in kwargs:
+            inst_id = kwargs.pop("institution")
+        if "domain" in kwargs:    
+            dom_id = kwargs.pop("domain")
+
+
+        # data owner check
+        inst_ids = kwargs.pop("inst_ids")
+        dept_ids = kwargs.pop("dept_ids")
+        limit_inst = kwargs.pop("limit_inst")
+        limit_dept = kwargs.pop("limit_dept")
+
+        super().__init__(*args, **kwargs)
+
+        if limit_inst:
+            inst_qs = self.fields["select_institution"].queryset
+            inst_qs = inst_qs.filter(id__in=inst_ids)
+            self.fields["select_institution"].queryset = inst_qs
+
+        if inst_id and dom_id:
+            domains_qs = Industry.objects.filter(institution=inst_id)
+            dept_qs = Dept.objects.filter(institution_id=inst_id, domain_id=dom_id)
+
+            if limit_dept:
+                dept_qs = dept_qs.filter(id__in=dept_ids)
+            self.fields["select_domain"].queryset = domains_qs
+            self.fields["select_department"].queryset = dept_qs
+        elif inst_id:
+            dept_qs = Dept.objects.filter(institution_id=inst_id)
+            domains_qs = Industry.objects.filter(institution=inst_id)
+            if limit_dept:
+                dept_qs = dept_qs.filter(id__in=dept_ids)
+            self.fields["select_domain"].queryset = domains_qs
+            self.fields["select_department"].queryset = dept_qs
+
+            # stu_qs = Student.objects.filter(institution_id=inst_id)
+            # if limit_dept:
+            #     stu_qs = stu_qs.filter(dept_id__in=dept_ids)
+            # self.fields["students"].queryset = stu_qs
+
+        # Populate year_of_study dynamically from Student table
+        year_qs = Student.objects.all().values_list('year_of_study', flat=True).distinct().order_by('year_of_study')
+        YEAR_CHOICES = [("", "Select Year")] + [(y, y) for y in year_qs if y]
+        self.fields['year_of_study'].choices = YEAR_CHOICES
+
+        for fld in self.fields:
+            if isinstance(self.fields[fld].widget, forms.widgets.SelectMultiple):
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-40 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+            else:
+                self.fields[fld].widget.attrs.update(
+                    {"class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"}
+                )
+
+
+def prepare_stu_mas(inst_id, dom_id, dept_id, student_search,stu_ids, inst_ids, dept_ids, limit_inst, limit_dept,status_filter1="all",status_filter2="all",year_of_study=None):
+    today = datetime.now().date()
+    five_days_ago = datetime.now() - timedelta(days=5)
+    qs = Student.objects.filter( institution__status="onboarded")
 
     if limit_inst:
         qs = qs.filter(institution_id__in=inst_ids)
-
     if limit_dept:
         qs = qs.filter(dept_id__in=dept_ids)
-
-    # qs = Student.objects.all()
     if inst_id:
         qs = qs.filter(institution_id=inst_id)
     if dept_id:
@@ -7910,47 +9110,92 @@ def prepare_stu_mas(
         qs = qs.filter(dept__domain_id=dom_id)
     if stu_ids:
         qs = qs.filter(id__in=stu_ids)
+    if student_search:
+        qs = qs.filter(full_name__icontains=student_search)
+    
+    if status_filter2 == "expired":
+        qs = qs.filter(end_dt__lt=today)
+    elif status_filter2 == "not_expired":
+        qs = qs.filter(end_dt__gte=today)
 
-    prepare, project = specs.process(spec)
-    queryset = prepare(qs)
+    if status_filter1 == "active":
+        qs = qs.filter(end_dt__gte=today, last_seen__gte=five_days_ago)
+    elif status_filter1 == "inactive":
+        qs = qs.filter(Q(last_seen__lt=five_days_ago) | Q(last_seen__isnull=True) | Q(start_dt__isnull=True))
 
-    scores = {
-        "scores": [project(instance) for instance in queryset],
-    }
-    # *********
+    if year_of_study:
+        qs = qs.filter(year_of_study=year_of_study)
 
-    for s in scores.get("scores"):
-        s["m_dict"] = {}
-        for m in s.get("mod_topic_progs", []):
-            if m.get("mod_uniq_id"):
-                s["m_dict"][m.get("mod_uniq_id")] = m
+    students_list = []
+    # define the suffixes you care about
+    def get_current_module(student):
+        latest = student.mod_progs.filter(
+            topic_uniq_id__isnull=False
+        ).order_by("-created").first()
 
-    uniq_mod_set = set()
-    for s in scores.get("scores"):
-        for m in s.get("mod_topic_progs", []):
-            if m.get("mod_uniq_id"):
-                uniq_mod_set.add(m.get("mod_uniq_id"))
+        if (student.paid_ind != "pp"):
+            return "Registered"
+        elif latest and latest.mod_uniq_id:
+            mod = re.search(r'\d+',latest.mod_uniq_id)
+            if mod:
+                return f"Module {int(mod.group())}"
+            else:
+                return "Course Completed"
+        else:
+            return "Course Not Started"
+    
+    def get_current_module_progress(student):
+        latest = student.mod_progs.filter(
+            topic_uniq_id__isnull=False
+        ).order_by("-created").first()
+        mod_percentage = 0
+        if latest and latest.mod_uniq_id:
+            match = re.search(r'\d+',latest.mod_uniq_id)
+            if match:
+                mod_number = match.group() 
+                mod = f"m{mod_number}"
+            else:
+                mod = "fas"
+            mod_progress = student.mod_topic_progs.filter(mod_uniq_id__icontains=mod)
+            if mod or mod_progress:
+                for mod_s in mod_progress:
+                    if int(mod_s.value) and int(mod_s.value) >= int(percentage):
+                        mod_percentage = mod_s.value
+                return mod_percentage
+            else:
+                return ""
+        else:
+            return ""
+            
+    # Topic suffixes for progress check
+    module_list = [f"m{i}" for i in range(1, 11)] + ["fas"]
 
-    uniq_mods = sorted(list(uniq_mod_set), key=normalize_mod_name)
-    logger.info(uniq_mods)
-
-    for s in scores.get("scores"):
-        s["reorder_scores"] = [
-            {"mod": uniq_mod_id, "prog": {}} for uniq_mod_id in uniq_mods
-        ]
-
-        for mod_score in s["reorder_scores"]:
-            mod_score["prog"] = s["m_dict"].get(mod_score["mod"])
-
-    # ************
-
-    scores.update(
-        {
-            "uniq_mods": uniq_mods,
+    for s in qs:
+        student_data = {
+            "name": s.full_name,
+            "roll_number": getattr(s, "roll_no", ""),
+            "department": s.dept.title if s.dept else "",
+            "current_module": get_current_module(s),
+            "current_module_progress": get_current_module_progress(s),
         }
-    )
 
-    return scores
+        # --- Module Progress Calculation ---
+        module_progress = {}
+        for mod in module_list:
+            mod_progress = s.mod_topic_progs.filter(mod_uniq_id__icontains=mod)
+            percentage = 0
+            for mod_s in mod_progress:
+                if int(mod_s.value) and int(mod_s.value) >= int(percentage):
+                    percentage = mod_s.value
+                    module_progress[mod] = percentage
+ 
+        # Add all module progresses to student_data
+        student_data.update(module_progress)
+        students_list.append(student_data)
+
+
+    return students_list
+
 
 
 def prepare_revenue(
@@ -8533,7 +9778,6 @@ def dom_rev_report(request):
 @permission_required("org.view_institution", raise_exception=True)
 @login_required
 def stu_mas_report(request):
-    #
     inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
 
     inst_id = None
@@ -8541,148 +9785,291 @@ def stu_mas_report(request):
     dept_id = None
     stu_ids = []
 
+    selected_columns = []
+    students_data = []
+    table_data = [] 
     scores = {}
 
     if request.method == "POST":
-        # this is for chained dropdown
-        inst_id = request.POST.get("institution")
-        try:
-            Institution.objects.get(pk=inst_id)
-        except Exception as e:
-            inst_id = None
-        #
-        form = RptParamForm(
-            request.POST,
-            institution=inst_id,
-            inst_ids=inst_ids,
-            dept_ids=dept_ids,
-            limit_inst=limit_inst,
-            limit_dept=limit_dept,
-        )
-        if form.is_valid():
-            cd = form.cleaned_data
-
-            dom = cd.get("domain")
-            dept = cd.get("dept")
-            students = cd.get("students")
-            if dom:
-                dom_id = dom.id
-
-            if dept:
-                dept_id = dept.id
-
-            if students:
-                stu_ids = [s.id for s in students]
-
-            scores = prepare_stu_mas(
+        action = request.POST.get("submit")
+        if action == "Clear Filters":
+            selected_columns = request.POST.getlist("Select_columns", [])
+            form = StuAssessScoreForm(
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+                initial={"Select_columns": selected_columns},
+            )
+            students_data = prepare_stu_mas(
                 inst_id,
                 dom_id,
                 dept_id,
-                stu_ids,
+                "",
+                [],
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+                status_filter1="all",
+                status_filter2="all",
+            )
+
+            table_data = []
+            for stu in students_data:
+                row = [stu.get(col, "") for col in selected_columns]
+                table_data.append(row)
+        elif action == "Clear All Columns":
+            form = StuAssessScoreForm(
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+            selected_columns = []
+            students_data = []
+            table_data = []
+        else:
+            inst_id = request.POST.get("select_institution")
+            dom_id = request.POST.get("select_domain")
+            dept_id = request.POST.get("select_department")
+            student_search = request.POST.get("student_search", "").strip()
+            status_filter1 = request.POST.get("status_filter1", "all")
+            status_filter2 = request.POST.get("status_filter2", "all")
+            year_of_study = request.POST.get("year_of_study",None)
+            student_ids = request.POST.getlist("students")
+
+            form = StuAssessScoreForm(
+                request.POST,
+                institution=inst_id,
+                domain=dom_id,
                 inst_ids=inst_ids,
                 dept_ids=dept_ids,
                 limit_inst=limit_inst,
                 limit_dept=limit_dept,
             )
 
-            if request.POST.get("submit", "search") == "Download":
+            if form.is_valid():
+                cd = form.cleaned_data
 
-                def get_header_row(scores):
-                    row1 = ["Student"] + flatten(
-                        [
-                            (mod.upper(), mod.upper(), mod.upper())
-                            for mod in scores.get("uniq_mods", [])
-                        ]
+                dom = cd.get("select_domain")
+                dept = cd.get("select_department")
+                students = cd.get("students")
+                selected_columns = cd.get("Select_columns", [])
+
+                if dom and dom.id:
+                    dom_id = dom.id
+                if dept:
+                    dept_id = dept.id
+                if students:
+                    stu_ids = [s.id for s in students]
+
+                students_data = prepare_stu_mas(
+                    inst_id,
+                    dom_id,
+                    dept_id,
+                    student_search,
+                    stu_ids,
+                    inst_ids=inst_ids,
+                    dept_ids=dept_ids,
+                    limit_inst=limit_inst,
+                    limit_dept=limit_dept,
+                    status_filter1=status_filter1,
+                    status_filter2=status_filter2,
+                    year_of_study=year_of_study
+                )
+                for stu in students_data:
+                    row = []
+                    for col in selected_columns:
+                        row.append(stu.get(col, ""))
+                    table_data.append(row)
+
+                if request.POST.get("submit", "search") == "Download CSV":
+
+                    def get_header_row(students_data):
+                        row = []
+                        for col in selected_columns:
+                            row.append(dict(StuAssessScoreForm.COLUMN_CHOICES).get(col, col))
+                        return [row]
+
+                    def get_row(stu):
+                        row = []
+                        for col in selected_columns:
+                            row.append(stu.get(col, ""))
+                        return row
+
+                    return download_csv(students_data, "stu_login", get_header_row, get_row)
+                elif request.POST.get("submit") == "Export PDF":
+                    buffer = BytesIO()
+                    doc = SimpleDocTemplate(
+                        buffer,
+                        pagesize=landscape(A4),
+                        rightMargin=20,
+                        leftMargin=20,
+                        topMargin=30,
+                        bottomMargin=30,
                     )
+                    elements = []
 
-                    row2 = [""] + flatten(
-                        [("RW", "LS", "") for mod in scores.get("uniq_mods", [])]
-                    )
+                    styles = getSampleStyleSheet()
 
-                    return [row1, row2]
+                    # 🔹 Define a smaller style for table content
+                    small_style = styles["Normal"]
+                    small_style.fontSize = 8
+                    small_style.leading = 10   # line height
 
-                def get_row(score):
-                    row = [score.get("full_name")] + flatten(
-                        [
-                            (
-                                try_get(s, ["prog", "rwscore"]),
-                                try_get(s, ["prog", "lsscore"]),
-                                try_get(s, ["prog", "score"]),
-                            )
-                            for s in score.get("reorder_scores", [])
-                        ]
-                    )
+                    elements.append(Paragraph("Students Progress Report", styles["Title"]))
+                    elements.append(Spacer(1, 20))
 
-                    return row
+                    # Build header + rows
+                    header_row = [Paragraph(dict(StuAssessScoreForm.COLUMN_CHOICES).get(col, col), styles["Heading5"]) for col in selected_columns]
+                    data_rows = [
+                        [Paragraph(str(stu.get(col, "")), small_style) for col in selected_columns]
+                        for stu in students_data
+                    ]
 
-                return download_csv(scores, "stu_mod_assess", get_header_row, get_row)
+                    table_data = [header_row] + data_rows
 
-        else:
-            pass
+                    # 🔹 Calculate available width
+                    page_width, page_height = landscape(A4)
+                    available_width = page_width - doc.leftMargin - doc.rightMargin
+                    col_count = len(header_row) if header_row else 1
+                    col_widths = [available_width / col_count] * col_count
+
+                    # 🔹 Create table with repeat header rows
+                    table = Table(table_data, colWidths=col_widths, repeatRows=1)
+
+                    # 🔹 Styling
+                    table.setStyle(TableStyle([
+                        ("BACKGROUND", (0, 0), (-1, 0), colors.lightblue),
+                        ("TEXTCOLOR", (0, 0), (-1, 0), colors.whitesmoke),
+                        ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+                        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                        ("FONTSIZE", (0, 1), (-1, -1), 8),  # reduce font size for content
+                        ("BOTTOMPADDING", (0, 0), (-1, 0), 12),
+                        ("BACKGROUND", (0, 1), (-1, -1), colors.whitesmoke),
+                        ("GRID", (0, 0), (-1, -1), 0.5, colors.black),
+                        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                    ]))
+
+                    elements.append(table)
+
+                    doc.build(elements)
+                    pdf = buffer.getvalue()
+                    buffer.close()
+
+                    response = HttpResponse(content_type="application/pdf")
+                    response["Content-Disposition"] = 'attachment; filename="student_report.pdf"'
+                    response.write(pdf)
+                    return response
 
     else:
-        form = RptParamForm(
+        form = StuAssessScoreForm(
             inst_ids=inst_ids,
             dept_ids=dept_ids,
             limit_inst=limit_inst,
             limit_dept=limit_dept,
         )
 
-    context = {"curr_tab": "stu_mas_report", "form": form}
-    context.update(scores)
-    # context.update()
+    context = {
+        "curr_tab": "stu_mas_report",
+        "form": form,
+        "selected_columns": selected_columns,
+        "students_data": students_data,
+        "table_data": table_data, 
+    }
     return render(request, "org/stu_mas_report.html", context)
 
 
-def prepare_stu_login(
-    inst_id, dom_id, dept_id, stu_ids, inst_ids, dept_ids, limit_inst, limit_dept
-):
-    spec = [
-        "id",
-        "full_name",
-        "user_id",
-        {"institution": ["id", "title", "uniq_id"]},
-        {"dept": ["id", "title", {"domain": "title"}]},
-        {
-            "mod_topic_progs": [
-                # pairs.filter(topic_uniq_id__endswith="t1"),
-                "mod_uniq_id",
-                "topic_uniq_id",
-                "value",
-                "score",
-                "rwscore",
-                "lsscore",
-            ]
-        },
-    ]
+
+def prepare_stu_mod_progress(inst_id, dom_id, dept_id, stu_ids, inst_ids, dept_ids, limit_inst, limit_dept, status_filter1="all",status_filter2="all",year_of_study=None,selected_date=None):
     today = datetime.now().date()
-
-    inst_qs = Institution.objects.filter(status="onboarded")
-    if limit_inst:
-        inst_qs = inst_qs.filter(id__in=inst_ids)
-
-    inst_onboard_lst = inst_qs.values_list("id", "title")
-
-    inst_onboard_set = set(list(inst_onboard_lst))
-
-    # expired_users_count = Student.objects.filter(
-    #     paid_ind="pp",
-    #     end_dt__lt=today,
-    #     institution__status="onboarded",
-    # ).count()
-
-    qs = Student.objects.filter(
-        paid_ind="pp",
-        institution__status="onboarded",
-    )
+    five_days_ago = datetime.now() - timedelta(days=5)
+    qs = Student.objects.filter(paid_ind="pp", institution__status="onboarded")
+    if selected_date:
+        qs = qs.filter(start_dt__lte=selected_date)
 
     if limit_inst:
         qs = qs.filter(institution_id__in=inst_ids)
-
     if limit_dept:
         qs = qs.filter(dept_id__in=dept_ids)
+    if inst_id:
+        qs = qs.filter(institution_id=inst_id)
+    if dom_id:
+        qs = qs.filter(dept__domain_id=dom_id)
+    if dept_id:
+        qs = qs.filter(dept_id=dept_id)
+    if stu_ids:
+        qs = qs.filter(id__in=stu_ids)
 
-    # qs = Student.objects.all()
+    if status_filter2 == "expired":
+        qs = qs.filter(end_dt__lt=today)
+    elif status_filter2 == "not_expired":
+        qs = qs.filter(end_dt__gte=today)
+
+    if status_filter1 == "active":
+        qs = qs.filter(end_dt__gte=today, last_seen__gte=five_days_ago)
+    elif status_filter1 == "inactive":
+        qs = qs.filter(Q(last_seen__lt=five_days_ago) | Q(last_seen__isnull=True) | Q(start_dt__isnull=True))
+
+    if year_of_study:
+        qs = qs.filter(year_of_study=year_of_study)
+
+
+    total_students = qs.count()
+    modules = [f"module-{i}" for i in range(1, 11)] + ["final assessment"]
+    table_data = []
+
+    # Total students enrolled row
+    table_data.append({"module": "Total Students Enrolled", "status": None, "count": total_students, "bg_module": "", "bg_row": "bg-pink-100","colspan": 2})
+
+    # Empty row after total students
+    table_data.append({"module": "", "status": "", "count": "", "bg_module": ""})
+
+    for i, mod in enumerate(modules):
+        suffix = f"m{i+1}" if mod != "final assessment" else "fas"
+
+        # Apply date-based filter to module progress if date is selected
+        progress_filter = Q(mod_progs__mod_uniq_id__endswith=suffix)
+        completed_filter = (
+            Q(mod_topic_progs__mod_uniq_id__endswith="fas")
+            if mod == "final assessment"
+            else Q(mod_topic_progs__topic_uniq_id__endswith=f"m{i+1}as")
+        )
+        
+        if selected_date:
+            progress_filter &= Q(mod_progs__created__date__lte=selected_date)
+            completed_filter &= Q(mod_topic_progs__created__date__lte=selected_date)
+
+        # Completed students
+        completed_qs = qs.filter(completed_filter).distinct()
+        completed_count = completed_qs.count()
+
+        # In progress (started but not completed)
+        inprogress_qs = qs.filter(progress_filter).distinct().exclude(id__in=completed_qs)
+        inprogress_count = inprogress_qs.count()
+
+        # Yet to start (not in progress or completed)
+        yet_to_start_count = qs.exclude(id__in=inprogress_qs).exclude(id__in=completed_qs).count()
+
+        # Table data (unchanged)
+        table_data.append({"module": mod, "status": "yet to start", "count": yet_to_start_count, "bg_module": "bg-green-100", "rowspan": 3,"bg_row": ""})
+        table_data.append({"module": None, "status": "inprogress", "count": inprogress_count, "bg_module": "","bg_row": ""})
+        table_data.append({"module": None, "status": "completed", "count": completed_count, "bg_module": "","bg_row": ""})
+        table_data.append({"module": "", "status": "", "count": "", "bg_module": ""})
+
+    return table_data
+
+
+def prepare_inactive_stu_login(inst_id, dom_id, dept_id, student_search,stu_ids, inst_ids, dept_ids, limit_inst, limit_dept,status_filter1="all",status_filter2="all",year_of_study=None):
+    today = datetime.now().date()
+    five_days_ago = datetime.now() - timedelta(days=5)
+    qs = Student.objects.filter(institution__status="onboarded")
+
+    if limit_inst:
+        qs = qs.filter(institution_id__in=inst_ids)
+    if limit_dept:
+        qs = qs.filter(dept_id__in=dept_ids)
     if inst_id:
         qs = qs.filter(institution_id=inst_id)
     if dept_id:
@@ -8691,587 +10078,248 @@ def prepare_stu_login(
         qs = qs.filter(dept__domain_id=dom_id)
     if stu_ids:
         qs = qs.filter(id__in=stu_ids)
-
-    qs0 = qs.filter(end_dt__lt=today)
-    qs = qs.filter(start_dt__lte=today, end_dt__gte=today)
-
-    prepare, project = specs.process(spec)
-    queryset = prepare(qs)
-
-    scores = {
-        "scores": [project(instance) for instance in queryset],
-    }
-
-    # expired users
-    queryset2 = prepare(qs0)
-
-    scores2 = {
-        "scores2": [project(instance) for instance in queryset2],
-    }
-
-    expired_stu_inst_dict = collections.defaultdict(int)
-
-    for s in scores2.get("scores2"):
-        expired_stu_inst_dict[s["institution"]["id"]] += 1
-
-    # curr logged in users
-    from drfpasswordless.utils import validate_token_age
-
-    # tk_users_qs = CallbackToken.objects.filter(is_active=True)
-    # tk_user_set = set(tk.user_id for tk in tk_users_qs if validate_token_age(tk))
-    tk_users = CallbackToken.objects.filter(is_active=True).values_list(
-        "user_id", flat=True
-    )
-    tk_user_set = set(tk_users)
-
-    # active in 30 min window
-    now = datetime.now()
-    qs = StuModTopicProg.objects.filter(
-        created__gte=now - timedelta(minutes=30), created__lte=now
-    )
-    if limit_inst:
-        qs = qs.filter(student__institution_id__in=inst_ids)
-    if limit_dept:
-        qs = qs.filter(student__dept_id__in=dept_ids)
-    users_actv_last_30_mins_set = set(qs.values_list("student__user_id", flat=True))
-
-    #
-    tk_user_set = tk_user_set & users_actv_last_30_mins_set
-
-    # *********
-
-    uniq_inst_set = set()
-
-    yet_to_start_stu_inst_dict = collections.defaultdict(int)
-    unreg_stu_inst_dict = collections.defaultdict(int)
-    inactive_stu_inst_dict = collections.defaultdict(int)
-    course_comp_stu_inst_dict = collections.defaultdict(int)
-
-    inst_dict = {}
-    for s in scores.get("scores"):
-        s["m_dict"] = {}
-
-        # if s.get("user_id") in tk_user_set:
-        progs = s.get("mod_topic_progs", [])
-        mods = sorted(
-            progs,
-            key=lambda x: normalize_mod_topic_name(
-                x.get("mod_uniq_id"), x.get("topic_uniq_id")
-            ),
-        )
-
-        mod = None
-        if mods:
-            mod = mods[-1]
-
-            if mod.get("topic_uniq_id").endswith("fas"):
-                course_comp_stu_inst_dict[s["institution"]["id"]] += 1
-            else:
-                if s.get("user_id") in tk_user_set:
-                    mod_uniq_id = mod.get("mod_uniq_id")
-                    s["m_dict"][mod_uniq_id] = mod
-
-                    inst_id = s["institution"]["id"]
-
-                    if not inst_dict.get(inst_id):
-                        inst_dict[inst_id] = {}
-                        inst_dict[inst_id][mod_uniq_id] = [mod]
-                    else:
-                        if not inst_dict[inst_id].get(mod_uniq_id):
-                            inst_dict[inst_id][mod_uniq_id] = [mod]
-                        else:
-                            inst_dict[inst_id][mod_uniq_id].append(mod)
-
-                else:
-                    inactive_stu_inst_dict[s["institution"]["id"]] += 1
-
-            uniq_inst_set.add((s["institution"]["id"], s["institution"]["title"]))
-        else:
-            uniq_inst_set.add((s["institution"]["id"], s["institution"]["title"]))
-
-            if not s.get("user_id"):
-                unreg_stu_inst_dict[s["institution"]["id"]] += 1
-            else:
-                yet_to_start_stu_inst_dict[s["institution"]["id"]] += 1
-
-        # for m in s.get("mod_topic_progs", []):
-        #     if m.get("mod_uniq_id"):
-        #         s["m_dict"][m.get("mod_uniq_id")] = m
-
-    uniq_insts = sorted(list(uniq_inst_set | inst_onboard_set), key=lambda x: x[1])
-
-    uniq_mod_set = set()
-    for s in scores.get("scores"):
-        for m in s.get("mod_topic_progs", []):
-            if m.get("mod_uniq_id"):
-                uniq_mod_set.add(m.get("mod_uniq_id"))
-
-    uniq_mods = sorted(list(uniq_mod_set), key=normalize_mod_name)
-    logger.info(uniq_mods)
-
-    # for s in scores.get("scores"):
-    #     s["reorder_scores"] = [
-    #         {"mod": uniq_mod_id, "prog": {}} for uniq_mod_id in uniq_mods
-    #     ]
-
-    #     for mod_score in s["reorder_scores"]:
-    #         mod_score["prog"] = s["m_dict"].get(mod_score["mod"])
-
-    inst_data = []
-
-    for inst_id, inst_title in uniq_insts:
-        inst_data.append(
-            {
-                "id": inst_id,
-                "title": inst_title,
-                "reorder_scores": [
-                    {
-                        "mod": uniq_mod_id,
-                        "count": len(inst_dict[inst_id].get(uniq_mod_id, []))
-                        if inst_id in inst_dict
-                        else 0,
-                    }
-                    for uniq_mod_id in uniq_mods
-                ],
-            }
-        )
-
-    # **********
-
-    for data in inst_data:
-        data.get("reorder_scores").append(
-            {
-                "mod": "inactive_students",
-                "count": inactive_stu_inst_dict.get(data.get("id"), 0),
-            }
-        )
-        data.get("reorder_scores").append(
-            {
-                "mod": "unreg_students",
-                "count": unreg_stu_inst_dict.get(data.get("id"), 0),
-            }
-        )
-        data.get("reorder_scores").append(
-            {
-                "mod": "yet_to_start_course",
-                "count": yet_to_start_stu_inst_dict.get(data.get("id"), 0),
-            }
-        )
-        data.get("reorder_scores").append(
-            {
-                "mod": "course_completed_count",
-                "count": course_comp_stu_inst_dict.get(data.get("id"), 0),
-            }
-        )
-
-        # expired users
-        data.get("reorder_scores").append(
-            {
-                "mod": "expired_count",
-                "count": expired_stu_inst_dict.get(data.get("id"), 0),
-            }
-        )
-
-    # row total
-    for data in inst_data:
-        inst_tot = sum(
-            [score.get("count", 0) for score in data.get("reorder_scores", [])]
-        )
-
-        data.get("reorder_scores").append({"mod": "Total", "count": inst_tot})
-
-    # cols
-    uniq_mods += [
-        "inactive_students",
-        "unreg_students",
-        "yet_to_start_course",
-        "course_completed_count",
-        "expired_count",
-        "Total",
-    ]
-    # col total
-
-    col_tots = [{"mod": m, "count": 0} for m in uniq_mods]
-
-    for data in inst_data:
-        scores = data.get("reorder_scores", [])
-
-        for t, s in zip(col_tots, scores):
-            t["count"] += s.get("count", 0)
-
-    inst_data.append(
-        {
-            "reorder_scores": col_tots,
-            "id": -1,
-            "title": "Column Totals",
-        }
-    )
-
-    # ************
-
-    resp = {}
-    resp.update(
-        {
-            "uniq_mods": uniq_mods,
-            "scores": inst_data,
-        }
-    )
-
-    return resp
-
-
-def prepare_inactive_stu_login(
-    inst_id,
-    dom_id,
-    dept_id,
-    stu_ids,
-    inst_ids,
-    dept_ids,
-    limit_inst,
-    limit_dept,
-):
-    spec = [
-        "id",
-        "full_name",
-        "user_id",
-        {"institution": ["id", "title", "uniq_id"]},
-        {"dept": ["id", "title", {"domain": "title"}]},
-        {
-            "mod_topic_progs": [
-                # pairs.filter(topic_uniq_id__endswith="t1"),
-                "mod_uniq_id",
-                "topic_uniq_id",
-                "value",
-                "score",
-                "rwscore",
-                "lsscore",
-            ]
-        },
-    ]
-    today = datetime.now().date()
-
-    inst_qs = Institution.objects.filter(status="onboarded")
-
-    if limit_inst:
-        inst_qs = inst_qs.filter(id__in=inst_ids)
-
-    inst_onboard_lst = inst_qs.values_list("id", "title")
-
-    # print(inst_onboard_lst)
-
-    inst_onboard_set = set(list(inst_onboard_lst))
-
-    # print(inst_onboard_set)
-
-    # expired_users_count = Student.objects.filter(
-    #     paid_ind="pp",
-    #     end_dt__lt=today,
-    #     institution__status="onboarded",
-    # ).count()
-
-    qs = Student.objects.filter(
-        paid_ind="pp",
-        institution__status="onboarded",
-    )
-
-    if limit_inst:
-        qs = qs.filter(institution_id__in=inst_ids)
-    if limit_dept:
-        qs = qs.filter(dept_id__in=dept_ids)
-
-    # qs = Student.objects.all()
-    if inst_id:
-        qs = qs.filter(institution_id=inst_id)
-    if dept_id:
-        qs = qs.filter(dept_id=dept_id)
-    if dom_id:
-        qs = qs.filter(dept__domain_id=dom_id)
-    if stu_ids:
-        qs = qs.filter(id__in=stu_ids)
-
-    qs0 = qs.filter(end_dt__lt=today)
-    qs = qs.filter(start_dt__lte=today, end_dt__gte=today)
-
-    prepare, project = specs.process(spec)
-    queryset = prepare(qs)
-
-    scores = {
-        "scores": [project(instance) for instance in queryset],
-    }
-
-    # expired users
-    queryset2 = prepare(qs0)
-
-    scores2 = {
-        "scores2": [project(instance) for instance in queryset2],
-    }
-
-    expired_stu_inst_dict = collections.defaultdict(int)
-
-    for s in scores2.get("scores2"):
-        expired_stu_inst_dict[s["institution"]["id"]] += 1
-
-    # curr logged in users
-    # tk_users = CallbackToken.objects.filter(is_active=True).values_list(
-    #     "user_id", flat=True
-    # )
-    # tk_user_set = set(tk_users)
-    # *********
-
-    uniq_inst_set = set()
-
-    yet_to_start_stu_inst_dict = collections.defaultdict(int)
-    unreg_stu_inst_dict = collections.defaultdict(int)
-    course_comp_stu_inst_dict = collections.defaultdict(int)
-
-    inst_dict = {}
-    for s in scores.get("scores"):
-        s["m_dict"] = {}
-
-        # if s.get("user_id") in tk_user_set:
-        progs = s.get("mod_topic_progs", [])
-        mods = sorted(
-            # filter(lambda y: y.get("topic_uniq_id").endswith("fas"), progs),
-            progs,
-            key=lambda x: normalize_mod_topic_name(
-                x.get("mod_uniq_id"), x.get("topic_uniq_id")
-            ),
-        )
-        mod = None
-        if mods:
-            mod = mods[-1]
-            if mod.get("topic_uniq_id").endswith("fas"):
-                course_comp_stu_inst_dict[s["institution"]["id"]] += 1
-
-            else:
-                mod_uniq_id = mod.get("mod_uniq_id")
-                s["m_dict"][mod_uniq_id] = mod
-
-                inst_id = s["institution"]["id"]
-
-                if not inst_dict.get(inst_id):
-                    inst_dict[inst_id] = {}
-                    inst_dict[inst_id][mod_uniq_id] = [mod]
-                else:
-                    if not inst_dict[inst_id].get(mod_uniq_id):
-                        inst_dict[inst_id][mod_uniq_id] = [mod]
-                    else:
-                        inst_dict[inst_id][mod_uniq_id].append(mod)
-
-            uniq_inst_set.add((s["institution"]["id"], s["institution"]["title"]))
-        else:
-            uniq_inst_set.add((s["institution"]["id"], s["institution"]["title"]))
-
-            if not s.get("user_id"):
-                unreg_stu_inst_dict[s["institution"]["id"]] += 1
-            else:
-                yet_to_start_stu_inst_dict[s["institution"]["id"]] += 1
-
-        # for m in s.get("mod_topic_progs", []):
-        #     if m.get("mod_uniq_id"):
-        #         s["m_dict"][m.get("mod_uniq_id")] = m
-
-    uniq_insts = sorted(list(uniq_inst_set | inst_onboard_set), key=lambda x: x[1])
-
-    uniq_mod_set = set()
-    for s in scores.get("scores"):
-        for m in s.get("mod_topic_progs", []):
-            if m.get("mod_uniq_id"):
-                uniq_mod_set.add(m.get("mod_uniq_id"))
-
-    uniq_mods = sorted(list(uniq_mod_set), key=normalize_mod_name)
-    logger.info(uniq_mods)
-
-    # for s in scores.get("scores"):
-    #     s["reorder_scores"] = [
-    #         {"mod": uniq_mod_id, "prog": {}} for uniq_mod_id in uniq_mods
-    #     ]
-
-    #     for mod_score in s["reorder_scores"]:
-    #         mod_score["prog"] = s["m_dict"].get(mod_score["mod"])
-
-    inst_data = []
-
-    for inst_id, inst_title in uniq_insts:
-        inst_data.append(
-            {
-                "id": inst_id,
-                "title": inst_title,
-                "reorder_scores": [
-                    {
-                        "mod": uniq_mod_id,
-                        "count": len(inst_dict[inst_id].get(uniq_mod_id, []))
-                        if inst_id in inst_dict
-                        else 0,
-                    }
-                    for uniq_mod_id in uniq_mods
-                ],
-            }
-        )
-
-    # **********
-
-    for data in inst_data:
-        data.get("reorder_scores").append(
-            {
-                "mod": "unreg_students",
-                "count": unreg_stu_inst_dict.get(data.get("id"), 0),
-            }
-        )
-        data.get("reorder_scores").append(
-            {
-                "mod": "yet_to_start_course",
-                "count": yet_to_start_stu_inst_dict.get(data.get("id"), 0),
-            }
-        )
-        data.get("reorder_scores").append(
-            {
-                "mod": "course_completed_count",
-                "count": course_comp_stu_inst_dict.get(data.get("id"), 0),
-            }
-        )
-
-        # expired users
-        data.get("reorder_scores").append(
-            {
-                "mod": "expired_count",
-                "count": expired_stu_inst_dict.get(data.get("id"), 0),
-            }
-        )
-
-    # total
-    for data in inst_data:
-        inst_tot = sum(
-            [score.get("count", 0) for score in data.get("reorder_scores", [])]
-        )
-
-        data.get("reorder_scores").append({"mod": "Total", "count": inst_tot})
-
-    # cols
-    uniq_mods += [
-        "unreg_students",
-        "yet_to_start_course",
-        "course_completed_count",
-        "expired_count",
-        "Total",
-    ]
-    # col total
-
-    col_tots = [{"mod": m, "count": 0} for m in uniq_mods]
-
-    for data in inst_data:
-        scores = data.get("reorder_scores", [])
-
-        for t, s in zip(col_tots, scores):
-            t["count"] += s.get("count", 0)
-
-    inst_data.append(
-        {
-            "reorder_scores": col_tots,
-            "id": -1,
-            "title": "Column Totals",
-        }
-    )
-    # ************
-
-    resp = {}
-    resp.update(
-        {
-            "uniq_mods": uniq_mods,  # + ["yet_to_start_course", "unreg_students", "expired_count", "Total"],
-            "scores": inst_data,
-        }
-    )
-
-    return resp
+    if student_search:
+        qs = qs.filter(full_name__icontains=student_search)
+  
+    if status_filter2 == "expired":
+        qs = qs.filter(end_dt__lt=today)
+    elif status_filter2 == "not_expired":
+        qs = qs.filter(end_dt__gte=today)
+
+    if status_filter1 == "active":
+        qs = qs.filter(end_dt__gte=today, last_seen__gte=five_days_ago)
+    elif status_filter1 == "inactive":
+        qs = qs.filter(Q(last_seen__lt=five_days_ago) | Q(last_seen__isnull=True) | Q(start_dt__isnull=True))
+
+    if year_of_study:
+        qs = qs.filter(year_of_study=year_of_study)
+
+
+    students_list = []
+    for s in qs:
+        students_list.append({
+            "name": s.full_name,
+            "roll_number": getattr(s, "roll_no", ""),
+            "department": s.dept.title if s.dept else "",
+            "year": getattr(s, "year_of_study", ""),
+            "registered": "Yes" if s.user_id else "No",
+            "paid": "Yes" if s.paid_ind == "pp" else "No",
+            "course_started": "Yes" if s.mod_progs.exists() else "No",
+            "course_completed": "Yes" if s.mod_topic_progs.filter(topic_uniq_id__endswith="fas").exists() else "No",
+            "start_date":getattr(s, "start_dt", ""),
+            "expiry_date": s.end_dt,
+            "status": "Active" if s.end_dt and s.end_dt >= today else "Expired",
+            "login": s.last_seen if s.last_seen else "",
+        })
+
+    return students_list
 
 
 @permission_required("org.view_institution", raise_exception=True)
 @login_required
-def stu_login_report(request):
+def stu_mod_progress_report(request):
     inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
 
     inst_id = None
     dom_id = None
     dept_id = None
+    selected_date = None
+    year_of_study = None
     stu_ids = []
 
+    form = StuModProgForm(
+        inst_ids=inst_ids,
+        dept_ids=dept_ids,
+        limit_inst=limit_inst,
+        limit_dept=limit_dept,
+    )
+    status_filter1 = "all"
+    status_filter2 = "all"
+
+    students_data = []
+    table_data = [] 
     scores = {}
 
     if request.method == "POST":
-        # this is for chained dropdown
-        inst_id = request.POST.get("institution")
-        try:
-            Institution.objects.get(pk=inst_id)
-        except Exception as e:
-            inst_id = None
-        #
-        form = RptParamForm(
-            request.POST,
-            institution=inst_id,
-            inst_ids=inst_ids,
-            dept_ids=dept_ids,
-            limit_inst=limit_inst,
-            limit_dept=limit_dept,
-        )
-        if form.is_valid():
-            cd = form.cleaned_data
+        action = request.POST.get("submit")
+        if action == "Clear Filters":
+            table_data = prepare_stu_mod_progress(
+                    inst_id,
+                    dom_id,
+                    dept_id,
+                    # student_search,
+                    stu_ids,
+                    "",
+                    "",
+                    limit_inst=limit_inst,
+                    limit_dept=limit_dept,
+                    status_filter1="all",
+                    status_filter2="all",
+                    year_of_study= None,
+                    selected_date= None,
+                )
 
-            dom = cd.get("domain")
-            dept = cd.get("dept")
-            students = cd.get("students")
-            if dom:
-                dom_id = dom.id
+        else:
+            inst_id = request.POST.get("select_institution")
+            dom_id = request.POST.get("select_domain")
+            dept_id = request.POST.get("select_department")
+            # student_search = request.POST.get("student_search", "").strip()
+            status_filter1 = request.POST.get("status_filter1", "all")
+            status_filter2 = request.POST.get("status_filter2", "all")
+            year_of_study = request.POST.get("year_of_study",None)
+            selected_date = request.POST.get("date_filter", None)
+            # student_ids = request.POST.getlist("students")
 
-            if dept:
-                dept_id = dept.id
-
-            if students:
-                stu_ids = [s.id for s in students]
-
-            scores = prepare_stu_login(
-                inst_id,
-                dom_id,
-                dept_id,
-                stu_ids,
+            form = StuModProgForm(
+                request.POST,
+                institution=inst_id,
+                domain=dom_id,
                 inst_ids=inst_ids,
                 dept_ids=dept_ids,
                 limit_inst=limit_inst,
                 limit_dept=limit_dept,
             )
-            if request.POST.get("submit", "search") == "Download":
 
-                def get_header_row(scores):
-                    row = ["Institution"] + [
-                        mod.upper() for mod in scores.get("uniq_mods", [])
+            if form.is_valid():
+                cd = form.cleaned_data
+
+                dom = cd.get("select_domain")
+                dept = cd.get("select_department")
+                students = cd.get("students")
+                # selected_columns = cd.get("Select_columns", [])
+
+                if dom and dom.id:
+                    dom_id = dom.id
+                if dept:
+                    dept_id = dept.id
+                if students:
+                    stu_ids = [s.id for s in students]
+
+                table_data = prepare_stu_mod_progress(
+                    inst_id,
+                    dom_id,
+                    dept_id,
+                    # student_search,
+                    stu_ids,
+                    inst_ids=inst_ids,
+                    dept_ids=dept_ids,
+                    limit_inst=limit_inst,
+                    limit_dept=limit_dept,
+                    status_filter1=status_filter1,
+                    status_filter2=status_filter2,
+                    year_of_study=year_of_study,
+                    selected_date=selected_date
+                )
+                
+                if request.POST.get("submit", "search") == "Download CSV":
+                    def get_header_row(table_data):
+                        return [["Module No.", "Status", "Count"]]
+
+                    def get_row(row):
+                        return [
+                            row.get("module") if row.get("module") is not None else "",
+                            row.get("status"),
+                            row.get("count"),
+                        ]
+
+                    return download_csv(table_data, f"Module Progress Weekly Update {selected_date}", get_header_row, get_row)
+                elif request.POST.get("submit") == "Export PDF":
+                    buffer = BytesIO()
+                    doc = SimpleDocTemplate(
+                        buffer,
+                        pagesize=landscape(A4),
+                        rightMargin=20,
+                        leftMargin=20,
+                        topMargin=30,
+                        bottomMargin=30,
+                    )
+                    elements = []
+
+                    styles = getSampleStyleSheet()
+
+                    # 🔹 Define a smaller style for table content
+                    small_style = styles["Normal"]
+                    small_style.fontSize = 8
+                    small_style.leading = 10   # line height
+
+                    elements.append(Paragraph("Students Progress Report", styles["Title"]))
+                    elements.append(Spacer(1, 20))
+
+                    # Build header + rows
+                    header_row = [Paragraph(h, styles["Heading5"]) for h in ["Module No.", "Status", "Count"]]
+                    data_rows = [
+                        [
+                            Paragraph(str(row.get("module") if row.get("module") is not None else ""), small_style),
+                            Paragraph(str(row.get("status")), small_style),
+                            Paragraph(str(row.get("count")), small_style)
+                        ]
+                        for row in table_data
                     ]
 
-                    return [row]
+                    table_data = [header_row] + data_rows
 
-                def get_row(score):
-                    row = [score.get("title")] + [
-                        s.get("count") if s.get("count", 0) > 0 else ""
-                        for s in score.get("reorder_scores", [])
-                    ]
+                    # 🔹 Calculate available width
+                    page_width, page_height = landscape(A4)
+                    available_width = page_width - doc.leftMargin - doc.rightMargin
+                    col_count = len(header_row) if header_row else 1
+                    col_widths = [available_width / col_count] * col_count
 
-                    return row
+                    # 🔹 Create table with repeat header rows
+                    table = Table(table_data, colWidths=col_widths, repeatRows=1)
 
-                return download_csv(scores, "active_stu_login", get_header_row, get_row)
+                    # 🔹 Styling
+                    table.setStyle(TableStyle([
+                        ("BACKGROUND", (0, 0), (-1, 0), colors.lightblue),
+                        ("TEXTCOLOR", (0, 0), (-1, 0), colors.whitesmoke),
+                        ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+                        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                        ("FONTSIZE", (0, 1), (-1, -1), 8),  # reduce font size for content
+                        ("BOTTOMPADDING", (0, 0), (-1, 0), 12),
+                        ("BACKGROUND", (0, 1), (-1, -1), colors.whitesmoke),
+                        ("GRID", (0, 0), (-1, -1), 0.5, colors.black),
+                        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                    ]))
 
-        else:
-            pass
+                    elements.append(table)
+
+                    doc.build(elements)
+                    pdf = buffer.getvalue()
+                    buffer.close()
+
+                    response = HttpResponse(content_type="application/pdf")
+                    response["Content-Disposition"] = 'attachment; filename="student_report.pdf"'
+                    response.write(pdf)
+                    return response
 
     else:
-        form = RptParamForm(
+        table_data = prepare_stu_mod_progress(
+            inst_id,
+            dom_id,
+            dept_id,
+            stu_ids,
             inst_ids=inst_ids,
             dept_ids=dept_ids,
             limit_inst=limit_inst,
             limit_dept=limit_dept,
+            status_filter1=status_filter1,
+            status_filter2=status_filter2,
         )
 
-    context = {"curr_tab": "stu_login_report", "form": form}
-    context.update(scores)
-    return render(request, "org/stu_login_report.html", context)
 
+    context = {
+        "curr_tab": "stu_mod_progress_report",
+        "form": form,
+        "table_data": table_data,
+        "today_date": datetime.now().strftime("%d-%b-%Y"),
+    }
+    return render(request, "org/stu_mod_progress_report.html", context)
+
+from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
+from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib import colors
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from io import BytesIO
+from django.http import HttpResponse
 
 @permission_required("org.view_institution", raise_exception=True)
 @login_required
@@ -9283,70 +10331,185 @@ def inactive_stu_login_report(request):
     dept_id = None
     stu_ids = []
 
+    selected_columns = []
+    students_data = []
+    table_data = [] 
     scores = {}
 
     if request.method == "POST":
-        # this is for chained dropdown
-        inst_id = request.POST.get("institution")
-        try:
-            Institution.objects.get(pk=inst_id)
-        except Exception as e:
-            inst_id = None
-        #
-        form = RptParamForm(
-            request.POST,
-            institution=inst_id,
-            inst_ids=inst_ids,
-            dept_ids=dept_ids,
-            limit_inst=limit_inst,
-            limit_dept=limit_dept,
-        )
-        if form.is_valid():
-            cd = form.cleaned_data
-
-            dom = cd.get("domain")
-            dept = cd.get("dept")
-            students = cd.get("students")
-            if dom:
-                dom_id = dom.id
-
-            if dept:
-                dept_id = dept.id
-
-            if students:
-                stu_ids = [s.id for s in students]
-
-            scores = prepare_inactive_stu_login(
+        action = request.POST.get("submit")
+        if action == "Clear Filters":
+            selected_columns = request.POST.getlist("Select_columns", [])
+            form = RptParamForm(
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+                initial={"Select_columns": selected_columns},
+            )
+            students_data = prepare_inactive_stu_login(
                 inst_id,
                 dom_id,
                 dept_id,
-                stu_ids,
+                "",
+                [],
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+                status_filter1="all",
+                status_filter2="all",
+                year_of_study = None,
+            )
+
+            table_data = []
+            for stu in students_data:
+                row = [stu.get(col, "") for col in selected_columns]
+                table_data.append(row)
+        elif action == "Clear All Columns":
+            form = RptParamForm(
                 inst_ids=inst_ids,
                 dept_ids=dept_ids,
                 limit_inst=limit_inst,
                 limit_dept=limit_dept,
             )
-            if request.POST.get("submit", "search") == "Download":
-
-                def get_header_row(scores):
-                    row = ["Institution"] + [
-                        mod.upper() for mod in scores.get("uniq_mods", [])
-                    ]
-
-                    return [row]
-
-                def get_row(score):
-                    row = [score.get("title")] + [
-                        s.get("count", 0) if s.get("count", 0) > 0 else ""
-                        for s in score.get("reorder_scores", [])
-                    ]
-
-                    return row
-
-                return download_csv(scores, "stu_login", get_header_row, get_row)
+            selected_columns = []
+            students_data = []
+            table_data = []
 
         else:
-            pass
+            inst_id = request.POST.get("select_institution")
+            dom_id = request.POST.get("select_domain")
+            dept_id = request.POST.get("select_department")
+            student_search = request.POST.get("student_search", "").strip()
+            status_filter1 = request.POST.get("status_filter1", "all")
+            status_filter2 = request.POST.get("status_filter2", "all")
+            year_of_study = request.POST.get("year_of_study",None)
+            student_ids = request.POST.getlist("students")
+
+            form = RptParamForm(
+                request.POST,
+                institution=inst_id,
+                domain=dom_id,
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+
+            if form.is_valid():
+                cd = form.cleaned_data
+
+                dom = cd.get("select_domain")
+                dept = cd.get("select_department")
+                students = cd.get("students")
+                selected_columns = cd.get("Select_columns", [])
+
+                if dom and dom.id:
+                    dom_id = dom.id
+                if dept:
+                    dept_id = dept.id
+                if students:
+                    stu_ids = [s.id for s in students]
+
+                students_data = prepare_inactive_stu_login(
+                    inst_id,
+                    dom_id,
+                    dept_id,
+                    student_search,
+                    stu_ids,
+                    inst_ids=inst_ids,
+                    dept_ids=dept_ids,
+                    limit_inst=limit_inst,
+                    limit_dept=limit_dept,
+                    status_filter1=status_filter1,
+                    status_filter2=status_filter2,
+                    year_of_study=year_of_study
+                )
+                for stu in students_data:
+                    row = []
+                    for col in selected_columns:
+                        row.append(stu.get(col, ""))
+                    table_data.append(row)
+
+                if request.POST.get("submit", "search") == "Download CSV":
+
+                    def get_header_row(students_data):
+                        row = []
+                        for col in selected_columns:
+                            row.append(dict(RptParamForm.COLUMN_CHOICES).get(col, col))
+                        return [row]
+
+                    def get_row(stu):
+                        row = []
+                        for col in selected_columns:
+                            row.append(stu.get(col, ""))
+                        return row
+
+                    return download_csv(students_data, "stu_login", get_header_row, get_row)
+                elif request.POST.get("submit") == "Export PDF":
+                    buffer = BytesIO()
+                    doc = SimpleDocTemplate(
+                        buffer,
+                        pagesize=landscape(A4),
+                        rightMargin=20,
+                        leftMargin=20,
+                        topMargin=30,
+                        bottomMargin=30,
+                    )
+                    elements = []
+
+                    styles = getSampleStyleSheet()
+
+                    # 🔹 Define a smaller style for table content
+                    small_style = styles["Normal"]
+                    small_style.fontSize = 8
+                    small_style.leading = 10   # line height
+
+                    elements.append(Paragraph("Student Login Status Report", styles["Title"]))
+                    elements.append(Spacer(1, 20))
+
+                    # Build header + rows
+                    header_row = [Paragraph(dict(RptParamForm.COLUMN_CHOICES).get(col, col), styles["Heading5"]) for col in selected_columns]
+                    data_rows = [
+                        [Paragraph(str(stu.get(col, "")), small_style) for col in selected_columns]
+                        for stu in students_data
+                    ]
+
+                    table_data = [header_row] + data_rows
+
+                    # 🔹 Calculate available width
+                    page_width, page_height = landscape(A4)
+                    available_width = page_width - doc.leftMargin - doc.rightMargin
+                    col_count = len(header_row) if header_row else 1
+                    col_widths = [available_width / col_count] * col_count
+
+                    # 🔹 Create table with repeat header rows
+                    table = Table(table_data, colWidths=col_widths, repeatRows=1)
+
+                    # 🔹 Styling
+                    table.setStyle(TableStyle([
+                        ("BACKGROUND", (0, 0), (-1, 0), colors.lightblue),
+                        ("TEXTCOLOR", (0, 0), (-1, 0), colors.whitesmoke),
+                        ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+                        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                        ("FONTSIZE", (0, 1), (-1, -1), 8),  # reduce font size for content
+                        ("BOTTOMPADDING", (0, 0), (-1, 0), 12),
+                        ("BACKGROUND", (0, 1), (-1, -1), colors.whitesmoke),
+                        ("GRID", (0, 0), (-1, -1), 0.5, colors.black),
+                        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                    ]))
+
+                    elements.append(table)
+
+                    doc.build(elements)
+                    pdf = buffer.getvalue()
+                    buffer.close()
+
+                    response = HttpResponse(content_type="application/pdf")
+                    response["Content-Disposition"] = 'attachment; filename="student_report.pdf"'
+                    response.write(pdf)
+                    return response
 
     else:
         form = RptParamForm(
@@ -9356,54 +10519,25 @@ def inactive_stu_login_report(request):
             limit_dept=limit_dept,
         )
 
-    context = {"curr_tab": "inactive_stu_login_report", "form": form}
-    context.update(scores)
+    context = {
+        "curr_tab": "inactive_stu_login_report",
+        "form": form,
+        "selected_columns": selected_columns,
+        "students_data": students_data,
+        "table_data": table_data, 
+    }
     return render(request, "org/stu_login_report.html", context)
 
 
-def prepare_stu_mod_comp(
-    inst_id,
-    dom_id,
-    dept_id,
-    stu_ids,
-    inst_ids,
-    dept_ids,
-    limit_inst,
-    limit_dept,
-):
-    spec = [
-        "id",
-        "full_name",
-        {"institution": ["id", "title", "uniq_id"]},
-        {"dept": ["id", "title", {"domain": "title"}]},
-        {
-            "mod_topic_progs": [
-                pairs.filter(topic_uniq_id__endswith="as", value="100"),
-                "mod_uniq_id",
-                "topic_uniq_id",
-                "value",
-                "score",
-                "rwscore",
-                "lsscore",
-            ]
-        },
-    ]
-
+def prepare_stu_score_report(inst_id, dom_id, dept_id, student_search,stu_ids, inst_ids, dept_ids, limit_inst, limit_dept,status_filter1="all",status_filter2="all",year_of_study=None,split_rw_ls=False):
     today = datetime.now().date()
-
-    qs = Student.objects.filter(
-        paid_ind="pp",
-        start_dt__lte=today,
-        end_dt__gte=today,
-        institution__status="onboarded",
-    )
+    five_days_ago = datetime.now() - timedelta(days=5)
+    qs = Student.objects.filter(paid_ind="pp", institution__status="onboarded")
 
     if limit_inst:
         qs = qs.filter(institution_id__in=inst_ids)
-
     if limit_dept:
         qs = qs.filter(dept_id__in=dept_ids)
-
     if inst_id:
         qs = qs.filter(institution_id=inst_id)
     if dept_id:
@@ -9412,172 +10546,79 @@ def prepare_stu_mod_comp(
         qs = qs.filter(dept__domain_id=dom_id)
     if stu_ids:
         qs = qs.filter(id__in=stu_ids)
+    if student_search:
+        qs = qs.filter(full_name__icontains=student_search)
+    
+    if status_filter2 == "expired":
+        qs = qs.filter(end_dt__lt=today)
+    elif status_filter2 == "not_expired":
+        qs = qs.filter(end_dt__gte=today)
 
-    prepare, project = specs.process(spec)
-    queryset = prepare(qs)
+    if status_filter1 == "active":
+        qs = qs.filter(end_dt__gte=today, last_seen__gte=five_days_ago)
+    elif status_filter1 == "inactive":
+        qs = qs.filter(Q(last_seen__lt=five_days_ago) | Q(last_seen__isnull=True) | Q(start_dt__isnull=True))
 
-    scores = {
-        "scores": [project(instance) for instance in queryset],
-    }
-    # *********
+    if year_of_study:
+        qs = qs.filter(year_of_study=year_of_study)
 
-    stu_count_dict = collections.defaultdict(int)
+    students_list = []
+    # define the suffixes you care about
+    module_suffixes = ["m1as", "m2as", "m3as", "m4as", "m5as","m6as", "m7as", "m8as", "m9as", "m10as", "fas"]
+    # def get_current_module(student):
+    #     latest = student.mod_progs.filter(
+    #         topic_uniq_id__isnull=False
+    #     ).order_by("-created").first()
 
-    for s in scores.get("scores"):
-        stu_count_dict[s["dept"]["id"]] += 1
+    #     if latest and latest.mod_uniq_id:
+    #         mod = re.search(r'\d+',latest.mod_uniq_id)
+    #         if mod:
+    #             return f"Module {int(mod.group())}"
+    #         else:
+    #             return "Final Assessment"
+    #     else:
+    #         return "Course not started"
+            
 
-    # dept_qs = Dept.objects.all()
-    # if inst_id:
-    #     dept_qs = dept_qs.filter(institution_id=inst_id)
-    # dept_qs = dept_qs.annotate(Count("student"))
-
-    dept_dict = {}
-
-    uniq_dept_set = set()
-    for s in scores.get("scores"):
-        # s["m_dict"] = {}
-
-        tmp_set = set()
-        for m in s.get("mod_topic_progs", []):
-            tmp_tup = (
-                m.get("mod_uniq_id"),
-                m.get("topic_uniq_id"),
-                m.get("value"),
-            )
-
-            if tmp_tup not in tmp_set:
-                tmp_set.add(
-                    (
-                        m.get("mod_uniq_id"),
-                        m.get("topic_uniq_id"),
-                        m.get("value"),
-                    )
-                )
-
-                mod_uniq_id = m.get("mod_uniq_id")
-
-                # if mod_uniq_id:
-                #     s["m_dict"][mod_uniq_id] = m
-                dept_id = s["dept"]["id"]
-                if not dept_dict.get(dept_id):
-                    dept_dict[dept_id] = {}
-                    dept_dict[dept_id][mod_uniq_id] = [m]
-                else:
-                    try:
-                        dept_dict[dept_id][mod_uniq_id].append(m)
-                    except Exception as e:
-                        dept_dict[dept_id][mod_uniq_id] = [m]
-
-            uniq_dept_set.add(
-                (
-                    s["dept"]["id"],
-                    s["dept"]["title"],
-                    s["institution"]["title"],
-                )
-            )
-
-    # dept list in y direction
-    uniq_depts = sorted(list(uniq_dept_set), key=lambda x: x[0])
-    logger.info(uniq_depts)
-
-    # mod list in x direction
-    uniq_mod_set = set()
-    for s in scores.get("scores"):
-        for m in s.get("mod_topic_progs", []):
-            if m.get("mod_uniq_id"):
-                uniq_mod_set.add(m.get("mod_uniq_id"))
-
-    uniq_mods = sorted(list(uniq_mod_set), key=normalize_mod_name)
-    logger.info(uniq_mods)
-
-    dept_data = []
-    for dept_id, dept_title, inst_title in uniq_depts:
-        dept_data.append(
-            {
-                "id": dept_id,
-                "title": dept_title,
-                "institution": inst_title,
-                "reorder_scores": [
-                    {
-                        "mod": uniq_mod_id,
-                        "count": round(
-                            (
-                                len(dept_dict[dept_id].get(uniq_mod_id, []))
-                                / stu_count_dict[dept_id]
-                            )
-                            * 100,
-                            0,
-                        ),
-                    }
-                    for uniq_mod_id in uniq_mods
-                ],
-            }
-        )
-
-    # for s in scores.get("scores"):
-    #     s["reorder_scores"] = [
-    #         {"mod": uniq_mod_id, "prog": {}} for uniq_mod_id in uniq_mods
-    #     ]
-    #     for mod_score in s["reorder_scores"]:
-    #         mod_score["prog"] = s["m_dict"].get(mod_score["mod"])
-
-    resp = {}
-
-    # ************
-    resp.update(
-        {
-            "uniq_mods": uniq_mods,
-            # "uniq_depts": uniq_depts,
-            # "dept_dict": dept_dict,
-            "scores": dept_data,
+    for s in qs:
+        topic_progs = s.mod_topic_progs.filter(topic_uniq_id__isnull=False)
+        student_data = {
+            "name": s.full_name,
+            "roll_number": getattr(s, "roll_no", ""),
+            "department": s.dept.title if s.dept else "",
         }
-    )
 
-    return resp
+        for suffix in module_suffixes:
+            prog = topic_progs.filter(topic_uniq_id__endswith=suffix).first()
+            total_score = prog.score if prog else ""
+            rw_score = prog.rwscore if prog else ""
+            ls_score = prog.lsscore if prog else ""
+
+            if split_rw_ls:
+                key_base = suffix.replace("as", "") if suffix != "fas" else "fas"
+                student_data[f"{key_base}_RW"] = rw_score
+                student_data[f"{key_base}_LS"] = ls_score
+                student_data[f"{key_base}_Total"] = total_score
+            else:
+                key = suffix.replace("as", "") if suffix != "fas" else "fas"
+                student_data[key] = total_score
+
+        students_list.append(student_data)
 
 
-def prepare_stu_mod_comp_dom_wise(
-    inst_id,
-    dom_id,
-    dept_id,
-    stu_ids,
-    inst_ids,
-    dept_ids,
-    limit_inst,
-    limit_dept,
-):
-    spec = [
-        "id",
-        "full_name",
-        {"institution": ["id", "title", "uniq_id"]},
-        {"dept": ["id", "title", {"domain": ["id", "title"]}]},
-        {
-            "mod_topic_progs": [
-                pairs.filter(topic_uniq_id__endswith="as", value="100"),
-                "mod_uniq_id",
-                "topic_uniq_id",
-                "value",
-                "score",
-                "rwscore",
-                "lsscore",
-            ]
-        },
-    ]
+    return students_list
 
+
+
+def prepare_stu_time_taken_report(inst_id, dom_id, dept_id, student_search,stu_ids, inst_ids, dept_ids, limit_inst, limit_dept,status_filter1="all",status_filter2="all",year_of_study=None):
     today = datetime.now().date()
-
-    qs = Student.objects.filter(
-        paid_ind="pp",
-        start_dt__lte=today,
-        end_dt__gte=today,
-        institution__status="onboarded",
-    )
+    five_days_ago = datetime.now() - timedelta(days=5)
+    qs = Student.objects.filter( institution__status="onboarded")
 
     if limit_inst:
         qs = qs.filter(institution_id__in=inst_ids)
     if limit_dept:
         qs = qs.filter(dept_id__in=dept_ids)
-
     if inst_id:
         qs = qs.filter(institution_id=inst_id)
     if dept_id:
@@ -9586,121 +10627,141 @@ def prepare_stu_mod_comp_dom_wise(
         qs = qs.filter(dept__domain_id=dom_id)
     if stu_ids:
         qs = qs.filter(id__in=stu_ids)
+    if student_search:
+        qs = qs.filter(full_name__icontains=student_search)
+    
+    if status_filter2 == "expired":
+        qs = qs.filter(end_dt__lt=today)
+    elif status_filter2 == "not_expired":
+        qs = qs.filter(end_dt__gte=today)
 
-    prepare, project = specs.process(spec)
-    queryset = prepare(qs)
+    if status_filter1 == "active":
+        qs = qs.filter(end_dt__gte=today, last_seen__gte=five_days_ago)
+    elif status_filter1 == "inactive":
+        qs = qs.filter(Q(last_seen__lt=five_days_ago) | Q(last_seen__isnull=True) | Q(start_dt__isnull=True))
 
-    scores = {
-        "scores": [project(instance) for instance in queryset],
-    }
-    # *********
+    if year_of_study:
+        qs = qs.filter(year_of_study=year_of_study)
 
-    stu_count_dict = collections.defaultdict(int)
+    students_list = []
+    # modules to consider (m1..m10 + final assessment 'fas')
+    module_list = [f"m{i}" for i in range(1, 11)] + ["fas"]
 
-    for s in scores.get("scores"):
-        stu_count_dict[s["dept"]["domain"]["id"]] += 1
-
-    # dept_qs = Dept.objects.all()
-    # if inst_id:
-    #     dept_qs = dept_qs.filter(institution_id=inst_id)
-    # dept_qs = dept_qs.annotate(Count("student"))
-
-    dept_dict = {}
-
-    uniq_dept_set = set()
-    for s in scores.get("scores"):
-        # s["m_dict"] = {}
-        tmp_set = set()
-
-        for m in s.get("mod_topic_progs", []):
-            tmp_tup = (
-                m.get("mod_uniq_id"),
-                m.get("topic_uniq_id"),
-                m.get("value"),
-            )
-
-            if tmp_tup not in tmp_set:
-                tmp_set.add(
-                    (
-                        m.get("mod_uniq_id"),
-                        m.get("topic_uniq_id"),
-                        m.get("value"),
-                    )
-                )
-
-                mod_uniq_id = m.get("mod_uniq_id")
-
-                # if mod_uniq_id:
-                #     s["m_dict"][mod_uniq_id] = m
-                dept_id = s["dept"]["domain"]["id"]
-                if not dept_dict.get(dept_id):
-                    dept_dict[dept_id] = {}
-                    dept_dict[dept_id][mod_uniq_id] = [m]
-                else:
-                    try:
-                        dept_dict[dept_id][mod_uniq_id].append(m)
-                    except Exception as e:
-                        dept_dict[dept_id][mod_uniq_id] = [m]
-
-            uniq_dept_set.add((s["dept"]["domain"]["id"], s["dept"]["domain"]["title"]))
-
-    # dept list in y direction
-    uniq_depts = sorted(list(uniq_dept_set), key=lambda x: x[0])
-    logger.info(uniq_depts)
-
-    # mod list in x direction
-    uniq_mod_set = set()
-    for s in scores.get("scores"):
-        for m in s.get("mod_topic_progs", []):
-            if m.get("mod_uniq_id"):
-                uniq_mod_set.add(m.get("mod_uniq_id"))
-
-    uniq_mods = sorted(list(uniq_mod_set), key=normalize_mod_name)
-    logger.info(uniq_mods)
-
-    dept_data = []
-    for dept_id, dept_title in uniq_depts:
-        dept_data.append(
-            {
-                "id": dept_id,
-                "title": dept_title,
-                "reorder_scores": [
-                    {
-                        "mod": uniq_mod_id,
-                        "count": round(
-                            (
-                                len(dept_dict[dept_id].get(uniq_mod_id, []))
-                                / stu_count_dict[dept_id]
-                            )
-                            * 100,
-                            0,
-                        ),
-                    }
-                    for uniq_mod_id in uniq_mods
-                ],
-            }
-        )
-
-    # for s in scores.get("scores"):
-    #     s["reorder_scores"] = [
-    #         {"mod": uniq_mod_id, "prog": {}} for uniq_mod_id in uniq_mods
-    #     ]
-    #     for mod_score in s["reorder_scores"]:
-    #         mod_score["prog"] = s["m_dict"].get(mod_score["mod"])
-
-    resp = {}
-
-    # ************
-    resp.update(
-        {
-            "uniq_mods": uniq_mods,
-            # "uniq_depts": uniq_depts,
-            # "dept_dict": dept_dict,
-            "scores": dept_data,
+    for s in qs:
+        student_data = {
+            "name": s.full_name,
+            "roll_number": getattr(s, "roll_no", ""),
+            "department": s.dept.title if s.dept else "",
         }
-    )
 
-    return resp
+        # --- New: add time_taken (hours) and attempts for each module ---
+        for mod in module_list:
+            time_key = f"{mod}_time_taken"
+            attempts_key = f"{mod}_attempts"
+
+            # default values
+            student_data[time_key] = ""
+            student_data[attempts_key] = 0
+
+            # Time taken calculation:
+            # start: topic_uniq_id endswith 't1'
+            # end: topic_uniq_id endswith 'fas'
+            try:
+                # Use related_name on StuModProg: s.mod_progs
+                # Use case-insensitive endswith - emulate by filtering using __iendswith if available
+                start_rec = s.mod_progs.filter(mod_uniq_id__endswith=mod, topic_uniq_id__endswith=f"{mod}t1").order_by("created").first()
+                end_rec = s.mod_progs.filter(mod_uniq_id__endswith=mod, topic_uniq_id__endswith=f"{mod}as").order_by("created").first()
+
+                if start_rec and end_rec and getattr(start_rec, "created", None) and getattr(end_rec, "created", None):
+                    delta = end_rec.created - start_rec.created
+                    total_minutes = int(delta.total_seconds() // 60)
+
+                    hours = total_minutes // 60
+                    minutes = total_minutes % 60
+
+                    if hours > 0 and minutes > 0:
+                        student_data[time_key] = f"{hours} hours {minutes} min"
+                    elif hours > 0:
+                        student_data[time_key] = f"{hours} hours"
+                    else:
+                        student_data[time_key] = f"{minutes} min"
+                else:
+                    student_data[time_key] = ""
+
+            except Exception:
+                # if anything goes wrong, keep blank
+                student_data[time_key] = ""
+
+            # Attempts calculation:
+            # Use related_name mod_assess (StuModAssess) attached to Student as s.mod_assess
+            # Attempts calculation
+            max_retake = 0
+            try:
+                assess_qs = s.mod_assess.filter(stu_mod_prog__mod_uniq_id__icontains=mod)
+
+                # fallback
+                if not assess_qs.exists():
+                    assess_qs = s.mod_assess.filter(
+                        Q(assess_uniq_id__icontains=mod) |
+                        Q(uniq_id__icontains=mod)
+                    )
+
+                for a in assess_qs:
+                    retake_val = 0
+                    try:
+                        # if assess JSON exists
+                        if a.assess:
+                            if isinstance(a.assess, dict):
+                                retake_val = (
+                                    a.assess.get("retakeCount")
+                                    or a.assess.get("retakecount")
+                                    or a.assess.get("retake_count")
+                                    or 0
+                                )
+                            elif isinstance(a.assess, list):
+                                for item in a.assess:
+                                    if isinstance(item, dict):
+                                        candidate = (
+                                            item.get("retakeCount")
+                                            or item.get("retakecount")
+                                            or item.get("retake_count")
+                                        )
+                                        if candidate is not None:
+                                            retake_val = candidate
+                                            break
+                    except Exception:
+                        retake_val = 0
+
+                    # check model field retakeCount if exists
+                    if hasattr(a, "retakeCount"):
+                        try:
+                            rc = int(getattr(a, "retakeCount") or 0)
+                            if rc > (retake_val or 0):
+                                retake_val = rc
+                        except Exception:
+                            pass
+
+                    # convert to int safely
+                    try:
+                        rint = int(retake_val or 0)
+                    except Exception:
+                        try:
+                            rint = int(float(retake_val))
+                        except Exception:
+                            rint = 0
+
+                    if rint > max_retake:
+                        max_retake = rint
+
+            except Exception:
+                max_retake = 0
+
+            # ✅ If no attempts → show EMPTY STRING instead of 0
+            student_data[attempts_key] = max_retake if max_retake > 0 else ""
+
+        students_list.append(student_data)
+
+    return students_list
 
 
 def prepare_stu_mod_comp_inst_wise(
@@ -9912,7 +10973,7 @@ def try_get_int_or_blank(val):
 
 @permission_required("org.view_institution", raise_exception=True)
 @login_required
-def stu_mod_comp_report(request):
+def stu_score_report(request):
     inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
 
     inst_id = None
@@ -9920,89 +10981,311 @@ def stu_mod_comp_report(request):
     dept_id = None
     stu_ids = []
 
+    selected_columns = []
+    students_data = []
+    table_data = [] 
+    table_headers = []
+    split_rw_ls = None
     scores = {}
+    module_map = {
+        "m1": "Module 1",
+        "m2": "Module 2",
+        "m3": "Module 3",
+        "m4": "Module 4",
+        "m5": "Module 5",
+        "m6": "Module 6",
+        "m7": "Module 7",
+        "m8": "Module 8",
+        "m9": "Module 9",
+        "m10": "Module 10",
+        "fas": "Final Assessment"
+    }
 
     if request.method == "POST":
-        # this is for chained dropdown
-        inst_id = request.POST.get("institution")
-        try:
-            Institution.objects.get(pk=inst_id)
-        except Exception as e:
-            inst_id = None
-        #
-        form = RptParamForm(
-            request.POST,
-            institution=inst_id,
-            inst_ids=inst_ids,
-            dept_ids=dept_ids,
-            limit_inst=limit_inst,
-            limit_dept=limit_dept,
-        )
-        if form.is_valid():
-            cd = form.cleaned_data
-
-            dom = cd.get("domain")
-            dept = cd.get("dept")
-            students = cd.get("students")
-            if dom:
-                dom_id = dom.id
-
-            if dept:
-                dept_id = dept.id
-
-            if students:
-                stu_ids = [s.id for s in students]
-
-            scores = prepare_stu_mod_comp(
+        action = request.POST.get("submit")
+        split_rw_ls = request.POST.get("split_rw_ls") == "on"
+        if action == "Clear Filters":
+            selected_columns = request.POST.getlist("Select_columns", [])
+            form = StuScoreForm(
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+                initial={"Select_columns": selected_columns},
+            )
+            students_data = prepare_stu_score_report(
                 inst_id,
                 dom_id,
                 dept_id,
-                stu_ids,
+                "",
+                [],
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,         
+            )
+
+            for col in selected_columns:    
+                table_headers.append(dict(StuScoreForm.COLUMN_CHOICES).get(col, col).title())
+
+            for stu in students_data:
+                row = []
+                for col in selected_columns:
+                    if split_rw_ls and col in module_map:
+                        row.extend([stu.get(f"{col}_RW",""), stu.get(f"{col}_LS",""), stu.get(f"{col}_Total","")])
+                    else:
+                        row.append(stu.get(col,""))
+                table_data.append(row)
+        elif action == "Clear All Columns":
+            form = StuScoreForm(
                 inst_ids=inst_ids,
                 dept_ids=dept_ids,
                 limit_inst=limit_inst,
                 limit_dept=limit_dept,
             )
-            if request.POST.get("submit", "search") == "Download":
-
-                def get_header_row(scores):
-                    row = ["Institution", "Dept"] + [
-                        mod.upper() for mod in scores.get("uniq_mods", [])
-                    ]
-
-                    return [row]
-
-                def get_row(score):
-                    row = [score.get("institution"), score.get("title")] + [
-                        s.get("count", 0) if s.get("count", 0) > 0 else ""
-                        for s in score.get("reorder_scores", [])
-                    ]
-
-                    return row
-
-                return download_csv(
-                    scores, "stu_mod_comp_dept_wise", get_header_row, get_row
-                )
-
+            selected_columns = []
+            students_data = []
+            table_data = []
         else:
-            pass
+            inst_id = request.POST.get("select_institution")
+            dom_id = request.POST.get("select_domain")
+            dept_id = request.POST.get("select_department")
+            student_search = request.POST.get("student_search", "").strip()
+            status_filter1 = request.POST.get("status_filter1", "all")
+            status_filter2 = request.POST.get("status_filter2", "all")
+            year_of_study = request.POST.get("year_of_study",None)
+            split_rw_ls = request.POST.get("include_rw_ls", False)
+            student_ids = request.POST.getlist("students")
+
+            form = StuScoreForm(
+                request.POST,
+                institution=inst_id,
+                domain=dom_id,
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+
+            if form.is_valid():
+                cd = form.cleaned_data
+
+                dom = cd.get("select_domain")
+                dept = cd.get("select_department")
+                students = cd.get("students")
+                selected_columns = cd.get("Select_columns", [])
+
+                if dom and dom.id:
+                    dom_id = dom.id
+                if dept:
+                    dept_id = dept.id
+                if students:
+                    stu_ids = [s.id for s in students]
+
+                students_data = prepare_stu_score_report(
+                    inst_id,
+                    dom_id,
+                    dept_id,
+                    student_search,
+                    stu_ids,
+                    inst_ids=inst_ids,
+                    dept_ids=dept_ids,
+                    limit_inst=limit_inst,
+                    limit_dept=limit_dept,
+                    status_filter1=status_filter1,
+                    status_filter2=status_filter2,
+                    year_of_study=year_of_study,
+                    split_rw_ls=split_rw_ls
+                )
+                
+                # Build table_data and headers
+                for col in selected_columns:
+                    if split_rw_ls and col in module_map:
+                        table_headers.extend([f"{module_map[col]} (RW)", f"{module_map[col]} (LS)", f"{module_map[col]} (Total)",])
+                    else:
+                        table_headers.append(dict(StuScoreForm.COLUMN_CHOICES).get(col, col).title())
+
+                for stu in students_data:
+                    row = []
+                    for col in selected_columns:
+                        if split_rw_ls and col in module_map:
+                            row.extend([stu.get(f"{col}_RW",""), stu.get(f"{col}_LS",""), stu.get(f"{col}_Total","")])
+                        else:
+                            row.append(stu.get(col,""))
+                    table_data.append(row)
+
+                if request.POST.get("submit", "search") == "Download CSV":
+
+                    def get_header_row(students_data):
+                        row = []
+                        for col in selected_columns:
+                            if split_rw_ls and col in module_map:
+                                row.extend([
+                                    f"{module_map[col]} (RW)",
+                                    f"{module_map[col]} (LS)",
+                                    f"{module_map[col]} (Total)"
+                                ])
+                            else:
+                                row.append(dict(StuScoreForm.COLUMN_CHOICES).get(col, col))
+                        return [row]
+
+                    def get_row(stu):
+                        row = []
+                        for col in selected_columns:
+                            if split_rw_ls and col in module_map:
+                                row.extend([
+                                    stu.get(f"{col}_RW", ""),
+                                    stu.get(f"{col}_LS", ""),
+                                    stu.get(f"{col}_Total", "")
+                                ])
+                            else:
+                                row.append(stu.get(col, ""))
+                        return row
+
+                    return download_csv(students_data, "stu_score_report", get_header_row, get_row)
+                elif request.POST.get("submit") == "Export PDF":
+                    buffer = BytesIO()
+                    doc = SimpleDocTemplate(
+                        buffer,
+                        pagesize=landscape(A4),
+                        rightMargin=10,
+                        leftMargin=10,
+                        topMargin=15,
+                        bottomMargin=15,
+                    )
+                    elements = []
+
+                    styles = getSampleStyleSheet()
+
+                    # ---------- TITLE ----------
+                    title_style = ParagraphStyle(
+                        name="Title",
+                        parent=styles["Title"],
+                        fontSize=16,
+                        alignment=1,  # center
+                        spaceAfter=10,
+                    )
+                    elements.append(Paragraph("Students Score Report", title_style))
+
+                    # ---------- SMALL CONTENT STYLE ----------
+                    small_style = ParagraphStyle(
+                        name="SmallContent",
+                        parent=styles["Normal"],
+                        fontSize=6.5,
+                        leading=7.5,
+                    )
+
+                    header_style = ParagraphStyle(
+                        name="HeaderStyle",
+                        parent=styles["Heading5"],
+                        fontSize=7,
+                        leading=8,
+                        alignment=1  # center
+                    )
+
+                    # Build header + rows
+                    header_row = []
+                    for col in selected_columns:
+                        if split_rw_ls and col in module_map:
+                            header_row.extend([
+                                Paragraph(f"{module_map[col]} (RW)", header_style),
+                                Paragraph(f"{module_map[col]} (LS)", header_style),
+                                Paragraph(f"{module_map[col]} (Total)", header_style),
+                            ])
+                        else:
+                            header_row.append(
+                                Paragraph(dict(StuScoreForm.COLUMN_CHOICES).get(col, col), header_style)
+                            )
+
+                    # Build data rows
+                    data_rows = []
+                    for stu in students_data:
+                        row = []
+                        for col in selected_columns:
+                            if split_rw_ls and col in module_map:
+                                row.extend([
+                                    Paragraph(str(stu.get(f"{col}_RW", "")), small_style),
+                                    Paragraph(str(stu.get(f"{col}_LS", "")), small_style),
+                                    Paragraph(str(stu.get(f"{col}_Total", "")), small_style),
+                                ])
+                            else:
+                                row.append(Paragraph(str(stu.get(col, "")), small_style))
+                        data_rows.append(row)
+
+                    table_data = [header_row] + data_rows
+
+                    # ---------- FIX COLUMN WIDTHS ----------
+                    page_width, _ = landscape(A4)
+                    usable_width = page_width - (10 + 10)  # margins
+
+                    col_count = len(header_row)
+                    min_col_width = 15  # prevents shrink to unreadable sizes
+                    col_width = max(min_col_width, usable_width / col_count)
+
+                    col_widths = [col_width] * col_count
+
+                    # ---------- BUILD TABLE ----------
+                    table = Table(
+                        table_data,
+                        colWidths=col_widths,
+                        repeatRows=1,   # repeat header on each page
+                    )
+
+                    # ---------- STYLING ----------
+                    table.setStyle(TableStyle([
+                        ("BACKGROUND", (0, 0), (-1, 0), colors.lightblue),
+                        ("TEXTCOLOR", (0, 0), (-1, 0), colors.black),
+
+                        ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+                        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+
+                        # REMOVE extra padding (this solves missing data!)
+                        ("LEFTPADDING", (0, 0), (-1, -1), 1),
+                        ("RIGHTPADDING", (0, 0), (-1, -1), 1),
+                        ("TOPPADDING", (0, 0), (-1, -1), 1),
+                        ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+
+                        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                        ("FONTSIZE", (0, 0), (-1, 0), 7),
+                        ("FONTSIZE", (0, 1), (-1, -1), 6.3),
+
+                        ("GRID", (0, 0), (-1, -1), 0.25, colors.grey),
+                    ]))
+
+
+                    elements.append(table)
+
+                    doc.build(elements)
+                    pdf = buffer.getvalue()
+                    buffer.close()
+
+                    response = HttpResponse(content_type="application/pdf")
+                    response["Content-Disposition"] = 'attachment; filename="student_report.pdf"'
+                    response.write(pdf)
+                    return response
 
     else:
-        form = RptParamForm(
+        form = StuScoreForm(
             inst_ids=inst_ids,
             dept_ids=dept_ids,
             limit_inst=limit_inst,
             limit_dept=limit_dept,
         )
-
-    context = {"curr_tab": "stu_mod_comp_report", "form": form}
-    context.update(scores)
-    return render(request, "org/stu_mod_comp_report.html", context)
+    
+    context = {
+        "curr_tab": "stu_score_report",
+        "form": form,
+        "selected_columns": selected_columns,
+        "students_data": students_data,
+        "table_data": table_data,
+        "table_headers": table_headers,
+    }
+    return render(request, "org/stu_score_report.html", context)
 
 
 @permission_required("org.view_institution", raise_exception=True)
 @login_required
-def stu_mod_comp_report_dom_wise(request):
+def stu_time_taken_report(request):
     inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
 
     inst_id = None
@@ -10010,83 +11293,272 @@ def stu_mod_comp_report_dom_wise(request):
     dept_id = None
     stu_ids = []
 
+    selected_columns = []
+    students_data = []
+    table_data = [] 
     scores = {}
+    module_list = [f"m{i}" for i in range(1, 11)] + ["fas"]
+
+    def expand_selected_columns(cols):
+        expanded = []
+        for c in cols:
+            if c in module_list:
+                expanded.append(f"{c}_time_taken")
+                expanded.append(f"{c}_attempts")
+            else:
+                expanded.append(c)
+        return expanded
+
+    def pretty_label(col):
+        # human readable header for CSV/PDF
+        if col.endswith("_time_taken"):
+            mod = col.split("_")[0]
+            if mod == "fas":
+                return "Final Assessment time taken (hrs)"
+            return f"Module {mod[1:]} time taken (hrs)" if mod.startswith("m") else f"{mod} time taken (hrs)"
+        if col.endswith("_attempts"):
+            mod = col.split("_")[0]
+            if mod == "fas":
+                return "Final Assessment no. of attempts"
+            return f"Module {mod[1:]} no. of attempts" if mod.startswith("m") else f"{mod} no. of attempts"
+        # fallback to label from form choices
+        return dict(StuTimeTakenForm.COLUMN_CHOICES).get(col, col)
 
     if request.method == "POST":
-        # this is for chained dropdown
-        inst_id = request.POST.get("institution")
-        try:
-            Institution.objects.get(pk=inst_id)
-        except Exception as e:
-            inst_id = None
-        #
-        form = RptParamForm(
-            request.POST,
-            institution=inst_id,
-            inst_ids=inst_ids,
-            dept_ids=dept_ids,
-            limit_inst=limit_inst,
-            limit_dept=limit_dept,
-        )
-        if form.is_valid():
-            cd = form.cleaned_data
-
-            dom = cd.get("domain")
-            dept = cd.get("dept")
-            students = cd.get("students")
-            if dom:
-                dom_id = dom.id
-
-            if dept:
-                dept_id = dept.id
-
-            if students:
-                stu_ids = [s.id for s in students]
-
-            scores = prepare_stu_mod_comp_dom_wise(
+        action = request.POST.get("submit")
+        if action == "Clear Filters":
+            selected_columns = request.POST.getlist("Select_columns", [])
+            form = StuTimeTakenForm(
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+                initial={"Select_columns": selected_columns},
+            )
+            students_data = prepare_stu_time_taken_report(
                 inst_id,
                 dom_id,
                 dept_id,
-                stu_ids,
+                "",
+                [],
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+                status_filter1="all",
+                status_filter2="all",
+            )
+
+            # use expanded columns for table display
+            expanded_cols = expand_selected_columns(selected_columns)
+            table_data = []
+            for stu in students_data:
+                row = [stu.get(col, "") for col in expanded_cols]
+                table_data.append(row)
+            selected_columns = expanded_cols
+        elif action == "Clear All Columns":
+            form = StuTimeTakenForm(
                 inst_ids=inst_ids,
                 dept_ids=dept_ids,
                 limit_inst=limit_inst,
                 limit_dept=limit_dept,
             )
-            if request.POST.get("submit", "search") == "Download":
-
-                def get_header_row(scores):
-                    row = ["Domain"] + [
-                        mod.upper() for mod in scores.get("uniq_mods", [])
-                    ]
-
-                    return [row]
-
-                def get_row(score):
-                    row = [score.get("title")] + [
-                        s.get("count", 0) if s.get("count", 0) > 0 else ""
-                        for s in score.get("reorder_scores", [])
-                    ]
-
-                    return row
-
-                return download_csv(
-                    scores, "stu_mod_comp_dom_wise", get_header_row, get_row
-                )
+            selected_columns = []
+            students_data = []
+            table_data = []
         else:
-            pass
+            inst_id = request.POST.get("select_institution")
+            dom_id = request.POST.get("select_domain")
+            dept_id = request.POST.get("select_department")
+            student_search = request.POST.get("student_search", "").strip()
+            status_filter1 = request.POST.get("status_filter1", "all")
+            status_filter2 = request.POST.get("status_filter2", "all")
+            year_of_study = request.POST.get("year_of_study",None)
+            student_ids = request.POST.getlist("students")
+
+            form = StuTimeTakenForm(
+                request.POST,
+                institution=inst_id,
+                domain=dom_id,
+                inst_ids=inst_ids,
+                dept_ids=dept_ids,
+                limit_inst=limit_inst,
+                limit_dept=limit_dept,
+            )
+
+            if form.is_valid():
+                cd = form.cleaned_data
+
+                dom = cd.get("select_domain")
+                dept = cd.get("select_department")
+                students = cd.get("students")
+                selected_columns = cd.get("Select_columns", [])
+
+                if dom and dom.id:
+                    dom_id = dom.id
+                if dept:
+                    dept_id = dept.id
+                if students:
+                    stu_ids = [s.id for s in students]
+
+                students_data = prepare_stu_time_taken_report(
+                    inst_id,
+                    dom_id,
+                    dept_id,
+                    student_search,
+                    stu_ids,
+                    inst_ids=inst_ids,
+                    dept_ids=dept_ids,
+                    limit_inst=limit_inst,
+                    limit_dept=limit_dept,
+                    status_filter1=status_filter1,
+                    status_filter2=status_filter2,
+                    year_of_study=year_of_study
+                )
+                # expand the selected module columns into 2 columns each
+                expanded_cols = expand_selected_columns(selected_columns)
+
+                table_data = []
+                for stu in students_data:
+                    row = []
+                    for col in expanded_cols:
+                        val = stu.get(col, "")
+                        # format floats nicely (two decimal places)
+                        if isinstance(val, float):
+                            try:
+                                val = round(val, 2)
+                            except Exception:
+                                pass
+                        row.append(val)
+                    table_data.append(row)
+
+                if request.POST.get("submit", "search") == "Download CSV":
+
+                    def get_header_row(students_data):
+                        row = []
+                        for col in selected_columns:
+                            row.append(dict(StuTimeTakenForm.COLUMN_CHOICES).get(col, col))
+                        return [row]
+
+                    def get_row(stu):
+                        row = []
+                        for col in selected_columns:
+                            row.append(stu.get(col, ""))
+                        return row
+
+                    return download_csv(students_data, "students_time_taken_and_number_of_attempts_report", get_header_row, get_row)
+                elif request.POST.get("submit") == "Export PDF":
+                    buffer = BytesIO()
+                    doc = SimpleDocTemplate(
+                        buffer,
+                        pagesize=landscape(A4),
+                        rightMargin=10,
+                        leftMargin=10,
+                        topMargin=15,
+                        bottomMargin=15,
+                    )
+                    elements = []
+
+                    styles = getSampleStyleSheet()
+
+                    # ---------- TITLE ----------
+                    title_style = ParagraphStyle(
+                        name="Title",
+                        parent=styles["Title"],
+                        fontSize=16,
+                        alignment=1,  # center
+                        spaceAfter=10,
+                    )
+                    elements.append(Paragraph("Students Time Taken and Number Of Attempts Report", title_style))
+
+                    # ---------- SMALL CONTENT STYLE ----------
+                    small_style = ParagraphStyle(
+                        name="SmallContent",
+                        parent=styles["Normal"],
+                        fontSize=6.5,
+                        leading=7.5,
+                    )
+
+                    header_style = ParagraphStyle(
+                        name="HeaderStyle",
+                        parent=styles["Heading5"],
+                        fontSize=7,
+                        leading=8,
+                        alignment=1  # center
+                    )
+
+                    # Build header + rows
+                    header_row = [Paragraph(dict(StuTimeTakenForm.COLUMN_CHOICES).get(col, col), styles["Heading5"]) for col in selected_columns]
+                    data_rows = [
+                        [Paragraph(str(stu.get(col, "")), small_style) for col in selected_columns]
+                        for stu in students_data
+                    ]
+
+                    table_data = [header_row] + data_rows
+
+                    # ---------- FIX COLUMN WIDTHS ----------
+                    page_width, _ = landscape(A4)
+                    usable_width = page_width - (10 + 10)  # margins
+
+                    col_count = len(header_row)
+                    min_col_width = 15  # prevents shrink to unreadable sizes
+                    col_width = max(min_col_width, usable_width / col_count)
+
+                    col_widths = [col_width] * col_count
+
+                    # 🔹 Create table with repeat header rows
+                    table = Table(table_data, colWidths=col_widths, repeatRows=1)
+
+                    # 🔹 Styling
+                    table.setStyle(TableStyle([
+                        ("BACKGROUND", (0, 0), (-1, 0), colors.lightblue),
+                        ("TEXTCOLOR", (0, 0), (-1, 0), colors.black),
+
+                        ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+                        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+
+                        # REMOVE extra padding (this solves missing data!)
+                        ("LEFTPADDING", (0, 0), (-1, -1), 1),
+                        ("RIGHTPADDING", (0, 0), (-1, -1), 1),
+                        ("TOPPADDING", (0, 0), (-1, -1), 1),
+                        ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+
+                        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                        ("FONTSIZE", (0, 0), (-1, 0), 7),
+                        ("FONTSIZE", (0, 1), (-1, -1), 6.3),
+
+                        ("GRID", (0, 0), (-1, -1), 0.25, colors.grey),
+                    ]))
+
+                    elements.append(table)
+
+                    doc.build(elements)
+                    pdf = buffer.getvalue()
+                    buffer.close()
+
+                    response = HttpResponse(content_type="application/pdf")
+                    response["Content-Disposition"] = 'attachment; filename="student_report.pdf"'
+                    response.write(pdf)
+                    return response
+                # for UI rendering, set selected_columns to expanded_cols so template headers match table_data
+                selected_columns = expanded_cols
 
     else:
-        form = RptParamForm(
+        form = StuTimeTakenForm(
             inst_ids=inst_ids,
             dept_ids=dept_ids,
             limit_inst=limit_inst,
             limit_dept=limit_dept,
         )
 
-    context = {"curr_tab": "stu_mod_comp_report_dom_wise", "form": form}
-    context.update(scores)
-    return render(request, "org/stu_mod_comp_report_dom_wise.html", context)
+    context = {
+        "curr_tab": "stu_time_taken_report",
+        "form": form,
+        "selected_columns": selected_columns,
+        "students_data": students_data,
+        "table_data": table_data, 
+    }
+    return render(request, "org/student_time_taken_and_no_of_attempts_report.html", context)
 
 
 @permission_required("org.view_institution", raise_exception=True)
@@ -10707,9 +12179,19 @@ def download_csv(scores, rpt, get_header_row, get_row):
 
     for row in get_header_row(scores):
         writer.writerow(row)
+    
+    if isinstance(scores, dict) and "scores" in scores:
+        iterable = scores["scores"]
+    else:
+        # Otherwise assume it's already a list of dicts (like students_data)
+        iterable = scores
 
-    for score in scores.get("scores", []):
-        writer.writerow(get_row(score))
+    # Write data rows
+    for item in iterable:
+        writer.writerow(get_row(item))
+
+    # for score in scores.get("scores", []):
+    #     writer.writerow(get_row(score))
 
     # writer.writerow(["First row", "Foo", "Bar", "Baz"])
     # writer.writerow(["Second row", "A", "B", "C", '"Testing"', "Here's a quote"])
@@ -10803,6 +12285,7 @@ def list_suadm_notifications(request):
         "page_obj": page_obj,
     }
     return render(request, "org/list_suadm_notifications.html", context)
+
 
 class DataDumpFilterForm(forms.Form):
     Select_columns = forms.MultipleChoiceField(
@@ -11207,7 +12690,6 @@ def data_dump(request):
         return download_csv(scores, file_name, get_header_row, get_row)
 
     return render(request, "org/data_dump.html", {"curr_tab": "data_dump", "form": form})
-
 
     # this is for chained dropdown
     # inst_id = request.POST.get("institution")
@@ -11784,7 +13266,6 @@ def safe_claude_call(client, prompt, system_msg, max_tokens=500, messages=None):
             else :
                 # print(f"Haiku failed after {max_retries} retries. Returning error response.")
                 return JsonResponse({"error": "Retry after a minute"}, status=500, headers={"Retry-After": "60"})
-
 
 
 @api_view(["POST"])
@@ -12373,6 +13854,7 @@ def get_lpa_assessment_result(request):
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
 
+#new view
 @api_view(["POST"])
 def student_pv_audio_evaluation(request):
     student = Student.objects.get(user=request.user)
@@ -12837,7 +14319,6 @@ def build_corrected_text(passage_text, word_quality_list, bad_pause_map,threshol
             html += (" " if html else "") + part
 
     return html
-
 
 import re
 from collections import Counter

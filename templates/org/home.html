@@ -6,42 +6,117 @@
 
 {% block content %}
 
-
-
-  <div  class="w-full bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
-    <div class=" p-4 bg-white rounded-lg md:p-8 dark:bg-gray-800"   >
-      <dl class="grid max-w-screen-xl grid-cols-1 md:grid-cols-3 gap-8 p-4 mx-auto text-gray-900 dark:text-white sm:p-8">
-        <div class="flex flex-col items-center justify-center">
-          <dt class="mb-2 text-3xl font-extrabold">{{inst_count}}</dt>
-          <dd class="text-gray-500 dark:text-gray-400">Institutions</dd>
-        </div>
-        <div class="flex flex-col items-center justify-center">
-          <dt class="mb-2 text-3xl font-extrabold">{{dept_count}}</dt>
-          <dd class="text-gray-500 dark:text-gray-400">Departments</dd>
-        </div>
-        <div class="flex flex-col items-center justify-center space-y-4" >
-          <div>
-
-            <dt class="mb-2 text-3xl font-extrabold">{{stu_count}}</dt>
-            <dd class="text-gray-500 dark:text-gray-400">Students</dd>
-          </div>
-          <div class="flex flex-row space-x-4 items-center justify-center">
-
-            <div class="flex flex-col items-center justify-center">
-              <dt class="mb-2 text-3xl font-extrabold">{{pp_stu_count}}</dt>
-              <dd class="text-gray-500 dark:text-gray-400">Paid Students</dd>
-            </div>
-            <div class="flex flex-col items-center justify-center">
-              <dt class="mb-2 text-3xl font-extrabold">{{np_stu_count}}</dt>
-              <dd class="text-gray-500 dark:text-gray-400">Unpaid Students</dd>
-            </div>
-          </div>
-        </div>
-      </dl>
+<form method="get" class="mb-4 flex space-x-4">
+  <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-8 p-4 mx-auto text-gray-900 dark:text-white margin-sm sm:p-0">
+    <!-- Institution Dropdown -->
+    <div>
+      <!-- <label for="institution">Select Institution:</label> -->
+      <select id="institution" name="institution" onchange="this.form.submit()" class="rounded-lg border border-gray-300 px-3 py-1 w-72 h-10">
+        <option value="">All Institutions</option>
+        {% for inst in institutions %}
+          <option value="{{ inst.id }}" {% if inst.id == selected_inst_id %}selected{% endif %}>
+            {{ inst.title }}
+          </option>
+        {% endfor %}
+      </select>
     </div>
-  </div>
 
-  <div  class="w-full bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-4">
+    <!-- Domain Dropdown -->
+    <div>
+      <select id="domain" name="domain" onchange="this.form.submit()" class="rounded-lg border border-gray-300 px-3 py-1 w-72 h-10">
+        <option value="">All Domains</option>
+        {% for dom in domains %}
+          <option value="{{ dom.id }}" {% if dom.id == selected_domain_id %}selected{% endif %}>{{ dom.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+
+    <!-- Department Dropdown -->
+    <div>
+      <select id="department" name="department" onchange="this.form.submit()" 
+        class="rounded-lg border border-gray-300 px-3 py-1 w-72 h-10">
+        <option value="">All Departments</option>
+        {% for dept in departments %}
+          <option value="{{ dept.id }}" {% if dept.id == selected_dept_id %}selected{% endif %}>
+            {{ dept.title }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+  </div>
+  
+</form>
+
+
+  <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-8 p-4 mx-auto text-gray-900 dark:text-white margin-sm sm:p-0">
+    <div class="flex flex-col items-center justify-center bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 h-40">
+      <dt class="mb-2 text-3xl font-extrabold">{{inst_count}}</dt>
+      <dd class="text-gray-500 dark:text-gray-400">Institutions</dd>
+    </div>
+    <div class="flex flex-col items-center justify-center bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
+      <dt class="mb-2 text-3xl font-extrabold">{{dept_count}}</dt>
+      <dd class="text-gray-500 dark:text-gray-400">Departments</dd>
+    </div>
+    <div class="flex flex-col items-center justify-center bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
+      <dt class="mb-2 text-3xl font-extrabold">{{stu_count}}</dt>
+      <dd class="text-gray-500 dark:text-gray-400">Students</dd>
+    </div>
+    <div class="flex flex-col items-center justify-center bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
+      <dt class="mb-2 text-3xl font-extrabold">{{pp_stu_count}}</dt>
+      <dd class="text-gray-500 dark:text-gray-400">Paid Students</dd>
+    </div>
+    <div class="flex flex-col items-center justify-center bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
+      <dt class="mb-2 text-3xl font-extrabold">{{np_stu_count}}</dt>
+      <dd class="text-gray-500 dark:text-gray-400">Unpaid Students</dd>
+    </div>
+    <!-- <div class="flex flex-col items-center justify-center">
+      <dt class="mb-2 text-3xl font-extrabold">{{dept_count}}</dt>
+      <dd class="text-gray-500 dark:text-gray-400">Departments</dd>
+    </div> -->
+    <!-- <div class="flex flex-col items-center justify-center space-y-4" >
+      <div>
+
+        <dt class="mb-2 text-3xl font-extrabold">{{stu_count}}</dt>
+        <dd class="text-gray-500 dark:text-gray-400">Students</dd>
+      </div>
+      <div class="flex flex-row space-x-4 items-center justify-center">
+
+        <div class="flex flex-col items-center justify-center">
+          <dt class="mb-2 text-3xl font-extrabold">{{pp_stu_count}}</dt>
+          <dd class="text-gray-500 dark:text-gray-400">Paid Students</dd>
+        </div>
+        <div class="flex flex-col items-center justify-center">
+          <dt class="mb-2 text-3xl font-extrabold">{{np_stu_count}}</dt>
+          <dd class="text-gray-500 dark:text-gray-400">Unpaid Students</dd>
+        </div>
+      </div>
+    </div> -->
+  </div>
+  {% if show_revenue %}
+    <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-4 p-4 mx-auto text-gray-900 dark:text-white margin-sm sm:p-0">
+      <div class="col-span-3 md:col-span-3 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-5 p-5">
+        <form method="get" class="mb-4">
+          <label for="year">Select Year:</label>
+          <select id="year" name="year" onchange="this.form.submit()" class="rounded-lg border border-gray-300 px-3 py-1">
+            {% for y in years %}
+              <option value="{{ y }}" {% if y == year %} selected {% endif %}>{{ y }}</option>
+            {% endfor %}
+          </select>
+        </form>
+
+        <div id="chartContainer" data-chart='{{ chart_data|safe }}' style="height: 370px; width: 100%;"></div>
+      </div>  
+
+      <div class="w-full col-span-2 md:col-span-2 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-5 p-5 flex flex-col justify-between">
+        <h2 class="text-xl font-semibold mb-2">Total Revenue: ₹ {{ revenue|floatformat:"0" }}</h2>
+        <div id="totalRevenueChart" data-chart='{{ total_revenue|safe }}' style="height: 350px; width: 100%;"></div>
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- <div  class="w-full bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-4">
     <div class=" p-4 bg-white rounded-lg md:p-8 dark:bg-gray-800"   >
       <dl class="grid max-w-screen-xl grid-cols-1 md:grid-cols-3 gap-8 p-4 mx-auto text-gray-900 dark:text-white sm:p-8">
 
@@ -60,35 +135,125 @@
 
       </dl>
     </div>
+  </div> -->
+  <div class="w-full grid grid-cols-1 md:grid-cols-4 gap-4 p-4 mx-auto text-gray-900 dark:text-white margin-sm sm:p-0">
+    <div class="col-span-2 md:col-span-2 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-5 p-5">
+      <h2 class="text-xl font-semibold mb-4">Student Progress</h2>
+      <div id="domainProgressChart" data-chart='{{ domain_chart_data|safe }}' style="height: 370px; width: 100%;"></div>
+    </div>
+    <div class="col-span-2 md:col-span-2 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-5 p-5">
+      <div id="courseCompletionChart" data-chart='{{ course_completion_data|safe }}' style="height: 370px; width: 100%;"></div>
+    </div>
   </div>
 
-  <div  class="w-full bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-4">
-    <div class=" p-4 bg-white rounded-lg md:p-8 dark:bg-gray-800"   >
-      <dl class="grid max-w-screen-xl grid-cols-1 md:grid-cols-3 gap-8 p-4 mx-auto text-gray-900 dark:text-white sm:p-8">
+  <!-- <div  class="w-full grid grid-cols-1 md:grid-cols-3 gap-8 p-4 mx-auto text-gray-900 dark:text-white margin-sm sm:p-0 mt-5 p-5">
+    <div class="flex flex-col items-center justify-center bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 h-60">
+      <dt class="mb-2 text-3xl font-extrabold">{{act_stu_count}}</dt>
+      <dd class="text-gray-500 dark:text-gray-400">Active students</dd>
+    </div>
+    <div class="flex flex-col items-center justify-center bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 h-60">
+      <dt class="mb-2 text-3xl font-extrabold">{{expired_stu_count}}</dt>
+      <dd class="text-gray-500 dark:text-gray-400">Course Expired</dd>
+    </div>
 
-        <div class="flex flex-col items-center justify-center">
+    <div class="flex flex-col items-center justify-center bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 h-60">
+      <dt class="mb-2 text-3xl font-extrabold">{{expiry_in_30days}}</dt>
+      <dd class="text-gray-500 dark:text-gray-400">Students for whom course expiring in next 30 days</dd>
+    </div>
+  </div> -->
 
-          <dt class="mb-2 text-3xl font-extrabold">{{act_stu_count}}</dt>
-          <dd class="text-gray-500 dark:text-gray-400">Active students</dd>
+  <div class="w-full p-4 mx-auto text-gray-900 dark:text-white mt-5">
+    <h2 class="text-2xl font-bold mb-4">Alerts</h2>
+    <div class="space-y-4">  
+      <!-- Active Students -->
+      <div class="flex items-center bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-4">
+        <span class="text-xl mr-2">•</span>
+        <span class="text-xl">Active Students {{act_stu_count}}</span>&nbsp;&nbsp;
+      </div>
+
+      <!-- Active Students today -->
+      <div class="flex items-center bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-4">
+        <span class="text-xl mr-2">•</span>
+        <span class="text-xl">Active Students Today {{act_stu_today_count}}</span>&nbsp;&nbsp;
+      </div>
+
+      <!-- Inactive Students -->
+      <div class="flex items-center bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-4">
+        <span class="text-xl mr-2">•</span>
+        <span class="text-xl">Inactive Students in the Past 5 Days {{inactive_students_count|default:0}}</span>&nbsp;&nbsp;
+      </div>
+
+      <!-- Expiring Students Summary -->
+      <div class="flex flex-col bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-4">
+        <h3 class="text-xl mb-2">
+          <span class="text-xl mr-2">•</span>Students Expiring Soon
+        </h3>
+        <div class="space-y-1 text-gray-700 dark:text-gray-300 ml-5">
+          <p>⚠️ <span class="font-medium">{{ expiry_7_days_studentst| default:0 }}</span> students expiring in next <b>7 days</b></p>
+          <p>⚠️ <span class="font-medium">{{ expiry_15_days_students| default:0 }}</span> students expiring in next <b>15 days</b></p>
+          <p>⚠️ <span class="font-medium">{{ expiry_30_days_students| default:0 }}</span> students expiring in next <b>30 days</b></p>
         </div>
-        <div class="flex flex-col items-center justify-center">
+      </div>
 
-          <dt class="mb-2 text-3xl font-extrabold">{{expired_stu_count}}</dt>
-          <dd class="text-gray-500 dark:text-gray-400">Course Expired</dd>
+      <!-- Institution Alert Card -->
+      {% if not selected_inst_id and inst_count|default:0 > 1 or selected_inst_id %}
+        <div id="institution-alert" class="border border-gray-200 rounded-lg p-4 cursor-pointer select-none relative">
+          
+          <h2 class="text-xl flex justify-between items-center">
+            <div>
+              <span class="text-xl mr-2">•</span>
+              {% if selected_inst_id %}
+                Institution has not started the Course
+              {% else %}
+                Institutions have not started the Course
+              {% endif %}
+            </div>
+            <!-- Arrow Icon -->
+            <svg id="arrow-icon" class="w-6 h-6 text-gray-600 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </h2>
+
+          <!-- Hidden content -->
+          <div id="institution-details" class="mt-4 hidden">
+            <ul class="space-y-2">
+              {% for inst in inst_stu_course_details %}
+                {% if not selected_inst_id or inst.institution_id == selected_inst_id %}
+                  <li class="p-2 bg-white rounded shadow">
+                    <strong>{{ inst.institution }}:</strong>
+                    Total Students: {{ inst.total_students }},
+                    Course Started: {{ inst.course_started_students }},
+                    Not Started: {{ inst.not_started_students }},
+                  </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
         </div>
+      {% endif %}
 
-        <div class="flex flex-col items-center justify-center">
-          <dt class="mb-2 text-3xl font-extrabold">{{expiry_in_30days}}</dt>
-          <dd class="text-gray-500 dark:text-gray-400">Students for whom course expiring in next 30 days</dd>
+
+      <!-- Expired Students -->
+      <div class="flex flex-col bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-4">
+        <h3 class="text-xl mb-2">
+          <span class="text-xl mr-2">•</span>Course Expired Students: {{ expired_stu_count }}
+        </h3>
+        <div class="space-y-1 text-gray-700 dark:text-gray-300 ml-5">
+          <p>
+            ✅ <span class="font-medium">{{ completed_expired_count }}</span> students expired <span class="italic">after completing the course</span>
+          </p>
+          <p>
+            ⚠️ <span class="font-medium">{{ not_completed_expired_count }}</span> students expired <span class="italic">without completing the course</span>
+          </p>
         </div>
-
-      </dl>
+      </div>
 
     </div>
   </div>
 
 
-  <div  class="w-full bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-4">
+
+  <!-- <div  class="w-full bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-4">
     <div class=" p-4 bg-white rounded-lg md:p-8 dark:bg-gray-800"   >
       <dl class="grid max-w-screen-xl grid-cols-1 md:grid-cols-1 gap-8 p-4 mx-auto text-gray-900 dark:text-white sm:p-8">
 
@@ -102,7 +267,127 @@
       </dl>
 
     </div>
-  </div>
+  </div> -->
+
+<script src="https://cdn.canvasjs.com/canvasjs.min.js"></script>
+<script>
+  window.onload = function () {
+    // Render Revenue Chart (only if element exists)
+    var chartContainer = document.getElementById("chartContainer");
+    if (chartContainer) {
+      var chartData = JSON.parse(chartContainer.dataset.chart);
+      var chart = new CanvasJS.Chart("chartContainer", {
+        animationEnabled: true,
+        theme: "light2",
+        title: { text: "Revenue ({{ year }})" },
+        axisY: { title: "Revenue (Rs)" },
+        axisX: { title: "Months" },
+        data: [{
+          type: "area",
+          indexLabelFontSize: 20,
+          dataPoints: chartData,
+          color: "#0b5394",
+          lineColor: "#0b5394",   
+          markerType: "circle",  
+          markerSize: 5,        
+          markerColor: "#0b5394",    
+        }]
+      });
+      chart.render();
+    }
+
+    // Render Total Revenue Chart (only if element exists)
+    var totalRevenueChart = document.getElementById("totalRevenueChart");
+    if (totalRevenueChart) {
+      var totalRevenueData = JSON.parse(totalRevenueChart.dataset.chart);
+      var chart2 = new CanvasJS.Chart("totalRevenueChart", {
+          animationEnabled: true,
+          theme: "light2",
+          title: { text: "Revenue by Year", fontFamily: "Tahoma" },
+          axisY: { title: "Revenue (Rs)" },
+          axisX: { title: "Years" },
+          data: [{
+              type: "column",
+              indexLabel: "{y}",
+              indexLabelFontSize: 14,
+              dataPoints: totalRevenueData,
+              color: "#0b5394"
+          }]
+      });
+      chart2.render();
+    }
+
+    // ✅ Student Progress charts always run
+    var domainData = JSON.parse(document.getElementById("domainProgressChart").dataset.chart);
+    var chart3 = new CanvasJS.Chart("domainProgressChart", {
+      animationEnabled: true,
+      theme: "light2",
+      axisY: {
+        maximum: 100,
+        gridThickness: 0,
+        tickThickness: 0,
+        labelFormatter: function() { return ""; }
+      },
+      data: [{
+        type: "bar",
+        indexLabel: "{y}%",
+        indexLabelPlacement: "outside",
+        indexLabelFontSize: 14,
+        dataPoints: domainData,
+        color: "#0b5394",
+      }]
+    });
+    chart3.render();
+
+    var courseCompletionData = JSON.parse(document.getElementById("courseCompletionChart").dataset.chart);
+    var chart4 = new CanvasJS.Chart("courseCompletionChart", {
+      theme: "light2",
+      animationEnabled: true,
+      title: {
+        text: "Course Completion",
+        dockInsidePlotArea: true,
+        verticalAlign: "center",
+        maxWidth: 150,
+        fontSize: 22
+      },
+      legend: {
+        verticalAlign: "center",
+        horizontalAlign: "right",
+        fontSize: 18,
+        itemTextFormatter: function(e) {
+          return e.dataPoint.label + " - " + e.dataPoint.y.toFixed(1) + "%";
+        }
+      },
+      data: [{
+        type: "doughnut",
+        indexLabel: "{label} - {y}",
+        yValueFormatString: "#,##0.0\"%\"",
+        startAngle: 270,
+        showInLegend: true,  
+        indexLabel: "",   
+        indexLabelPlacement: "outside", 
+        toolTipContent: "{label} - {y}%", 
+        dataPoints: courseCompletionData
+      }]
+    });
+    chart4.render();
+
+
+  }
+
+  const alertDiv = document.getElementById('institution-alert');
+  const detailsDiv = document.getElementById('institution-details');
+
+  // Single click: toggle visibility
+  alertDiv.addEventListener('click', () => {
+    detailsDiv.classList.toggle('hidden');
+  });
+
+  // Double click: hide the card completely
+  alertDiv.addEventListener('dblclick', () => {
+    alertDiv.style.display = 'none';
+  });
+</script>
 
 
 {% endblock content %}

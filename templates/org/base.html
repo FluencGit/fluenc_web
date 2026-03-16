@@ -113,7 +113,12 @@
 
             {% if perms.org.view_institution %}
 
-              <li class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"><a href="{% url 'stu_mas_report' %}">Reports</a></li>
+              <li class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"><a href="{% url 'list_students' %}">Students</a></li>
+            {% endif %}
+
+            {% if perms.org.view_institution %}
+
+              <li class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"><a href="{% url 'inactive_stu_login_report' %}">Reports</a></li>
             {% endif %}
 
             <li>
