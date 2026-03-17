@@ -47,15 +47,16 @@
     </div>
   </div>
 
-  <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-4 p-4">
-
+  <!-- <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-4 p-4"> -->
+  <!-- <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-4 px-4 pt-2"> -->
+  <div class="w-full flex gap-4 px-4 pt-2">
     <!-- Left side: Student list -->
-    <div class="col-span-4 bg-white">
-
+    <!-- <div class="col-span-4 bg-white"> -->
+    <div class="col-span-4 bg-white w-full">
       <!-- Student rows -->
       <div class="space-y-2" id="students-container">
         {% for stu in stu_qs %}
-          <div class="student-card bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow p-4 hover:shadow-lg transition cursor-pointer"
+          <div class="student-card w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow p-4 hover:shadow-lg transition cursor-pointer"
           data-id = "{{stu.id}}"
               data-mod-progress = "{{stu.mod_progress}}" 
               data-ass-score = "{{stu.fas_score}}" 
