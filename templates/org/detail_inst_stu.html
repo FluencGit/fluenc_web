@@ -17,11 +17,11 @@
   </section>
 
   <div class="w-full">
-    <!-- Sticky filter bar (now full width inside padded container) -->
-    <div class="sticky top-14 bg-white z-10">
-      <div class="flex justify-between">
-        <h5 class="text-2xl font-semibold pl-4">Students</h5>
-        <div class="pl-4 flex gap-4">
+    <!-- Sticky filter bar (now with flex-wrap and fixed-width search) -->
+    <div class="sticky top-14 bg-white z-10 py-2 px-4 border-b">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h5 class="text-2xl font-semibold">Students</h5>
+        <div class="flex flex-wrap items-center gap-2">
           <!-- Institution filter -->
           <select id="institution-filter" class="border px-2 py-1 rounded w-56">
             {% for inst in institutions %}
@@ -51,7 +51,8 @@
             {% endfor %}
           </select>
 
-          <div class="px-2" style="width: 25%;">
+          <!-- Search input with fixed width -->
+          <div class="w-64">
             <input type="text" placeholder="Search by name, roll no, etc."
               id="student-search"
               value="{{ search_query }}"
@@ -198,9 +199,9 @@
   </div>
 </div>
 
-<!-- Fixed right panel (outside the padded container) -->
+<!-- Fixed right panel (outside the padded container) with higher z-index -->
 <div id="fixed-right-panel"
-     class="fixed right-0 top-20 h-[90vh] w-[350px]
+     class="fixed right-0 top-20 h-[90vh] w-[350px] z-20
             bg-white border border-gray-200 rounded-lg shadow
             dark:bg-gray-800 dark:border-gray-700 p-4
             overflow-y-auto break-words">
@@ -225,6 +226,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
+  // (JavaScript unchanged - keep as is)
   document.querySelectorAll('.student-row').forEach(row => {
     row.addEventListener('click', function() {
       let studentId = this.dataset.id;
