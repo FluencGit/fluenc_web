@@ -145,18 +145,18 @@
 
           <div class="flex justify-center mt-2"><span class="text-1xl font-semibold">Modules Progress:</span></div>
           <div class="flex justify-center">
-            <canvas id="studentModulesProgressChart-{{ stu.id }}" style="width: 300px; height: 200px;"></canvas>
+            <canvas id="studentModulesProgressChart-{{ stu.id }}" style="width: 300px; height: 140px;"></canvas>
           </div>
 
           <div class="flex justify-center mt-2"><span class="text-1xl font-semibold">Modules Assessment Scores:</span></div>
           <div class="flex justify-center">
-            <canvas id="studentModulesChart-{{ stu.id }}" style="width: 300px; height: 200px;"></canvas>
+            <canvas id="studentModulesChart-{{ stu.id }}" style="width: 300px; height: 100px;"></canvas>
           </div>
 
           {% if stu.fas_score %}
             <div class="flex justify-center mt-7"><span class="text-1xl font-semibold">Assessment Score:</span></div>
             <div>
-              <canvas id="studentAssessScoreChart-{{ stu.id }}" style="width: 150px; height: 160px;"></canvas>
+              <canvas id="studentAssessScoreChart-{{ stu.id }}" style="width: 150px; height: 100px;"></canvas>
             </div>
           {% endif %}
           
@@ -205,15 +205,32 @@
     </div>
 
     <!-- Right side: Detail panel -->
-    <div class="col-span-1">
-      <div class="bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-4" style="width: 350px; height: 780px; position: fixed; right: 0rem; top: 9rem;">    
+    <!-- <div class="col-span-1"> -->
+      <!-- <div class="bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-4" style="width: 350px; height: 780px; position: fixed; right: 0rem; top: 9rem;">     -->
         <!-- Scrollable inner content -->
-        <div id="student-details" style="height: 100%; overflow-y: auto;">
-          <p class="text-gray-500 dark:text-gray-300 text-center">Select a student to view details.</p>
-        </div>
-      </div>
-    </div>
+        <!-- <div id="student-details" style="height: 100%; overflow-y: auto;"> -->
+          <!-- <p class="text-gray-500 dark:text-gray-300 text-center">Select a student to view details.</p> -->
+        <!-- </div> -->
+      <!-- </div> -->
+    <!-- </div> -->
+     
+    <div id="fixed-right-panel"
 
+     class="fixed right-0 top-[10vh] h-[90vh] w-[350px] 
+
+            bg-white border border-gray-200 rounded-lg shadow 
+
+            dark:bg-gray-800 dark:border-gray-700 p-4 
+
+            overflow-y-auto break-words">
+    <div id="student-details">
+    <p class="text-gray-500 dark:text-gray-300 text-center">
+
+          Select a student to view details.
+    </p>
+    </div>
+    
+  </div>
   </div>
 </div>
 
