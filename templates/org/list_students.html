@@ -47,25 +47,31 @@
     </div>
   </div>
 
-  <!-- Main content area (student list) -->
-  <div class="w-full p-4">
-    <div class="bg-white space-y-2">
-      {% for stu in stu_qs %}
-        <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow p-4 hover:shadow-lg transition cursor-pointer"
-          data-id="{{ stu.id }}"
-          data-mod-progress="{{ stu.mod_progress }}" 
-          data-ass-score="{{ stu.fas_score }}" 
-          data-module-scores='{{ stu.module_scores }}'
-          data-module-progress='{{ stu.module_progress }}'
-          onclick="showStudentDetails(this)">
+  <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-4 p-4">
 
-          <!-- Top: Avatar + name + roll -->
-          <div class="flex items-center mb-3">
-            {% if stu.gender == "f" %}
-              <img src="{% static 'girl.png' %}" alt="Girl" class="w-12 h-12 rounded-full mr-3">
-            {% else %}
-              <img src="{% static 'boy.png' %}" alt="Boy" class="w-12 h-12 rounded-full mr-3">
-            {% endif %}
+    <!-- Left side: Student list -->
+    <div class="col-span-4 bg-white">
+
+      <!-- Student rows -->
+      <div class="space-y-2" id="students-container">
+        {% for stu in stu_qs %}
+          <div class="student-card bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow p-4 hover:shadow-lg transition cursor-pointer"
+          data-id = "{{stu.id}}"
+              data-mod-progress = "{{stu.mod_progress}}" 
+              data-ass-score = "{{stu.fas_score}}" 
+              data-module-scores='{{ stu.module_scores }}'
+              data-module-progress='{{ stu.module_progress }}'
+              onclick="showStudentDetails(this)">
+
+            <!-- Top: Avatar + name + roll -->
+            <div class="flex items-center mb-3">
+              {% if stu.gender == "f" %}
+                <img src="{% static 'girl.png' %}" alt="Girl" class="w-12 h-12 rounded-full mr-3">
+              {% elif stu.gender == "m" %}
+                <img src="{% static 'boy.png' %}" alt="Boy" class="w-12 h-12 rounded-full mr-3">
+              {% else%}
+                <img src="{% static 'others.png' %}" alt="others" class="w-12 h-12 rounded-full mr-3">
+              {% endif %}
 
             <div>
               <a class="text-lg font-semibold hover:underline underline-offset-2 hover:decoration-black-900" href="{% url 'detail_student' pk=stu.id inst=stu.institution_id %}">{{ stu.full_name }}</a>
@@ -103,14 +109,17 @@
           </div>
         </div>
 
-        <!-- Hidden details template (copied to right panel on click) -->
-        <div id="student-{{ stu.id }}" class="hidden">
-          <div class="flex items-center justify-center mb-2">
-            {% if stu.gender == "f" %}
-              <img src="{% static 'girl.png' %}" alt="Girl" class="w-12 h-13 rounded-full mr-3">
-            {% else %}
-              <img src="{% static 'boy.png' %}" alt="Boy" class="w-12 h-13 rounded-full mr-3">
-            {% endif %}
+        <!-- Hidden details -->
+        <div id="student-{{ stu.id }}" class="hidden justify-center">
+          <div class="flex items-center justify-center mb-2 ">
+              {% if stu.gender == "f" %}
+                <img src="{% static 'girl.png' %}" alt="Girl" class="w-12 h-13 rounded-full mr-3">
+              {% elif stu.gender == "m" %}
+                <img src="{% static 'boy.png' %}" alt="Boy" class="w-12 h-13 rounded-full mr-3">
+              {% else %}
+                <img src="{% static 'others.png' %}" alt="others" class="w-12 h-13 rounded-full mr-3">
+              {% endif %}
+
             <div>
               <a class="text-2xl font-semibold hover:underline">{{ stu.full_name }}</a>
               <p class="text-sm text-gray-500 dark:text-gray-300">Roll No.: {{ stu.roll_no }}</p>
@@ -135,9 +144,47 @@
             </div>
           {% endif %}
         </div>
+
+
       {% endfor %}
+      </div>
+       <!-- Pagination -->
+      <div class="flex justify-center mt-6 gap-2">
+
+        {% if page_obj.has_previous %}
+        <a href="?page=1{% if search_query %}&q={{search_query}}{% endif %}
+        {% if selected_institution %}&institution={{selected_institution}}{% endif %}
+        {% if selected_dept %}&dept={{selected_dept}}{% endif %}
+        {% if selected_domain %}&domain={{selected_domain}}{% endif %}"
+        class="px-3 py-1 border rounded bg-white">First</a>
+
+        <a href="?page={{page_obj.previous_page_number}}{% if search_query %}&q={{search_query}}{% endif %}
+        {% if selected_institution %}&institution={{selected_institution}}{% endif %}
+        {% if selected_dept %}&dept={{selected_dept}}{% endif %}
+        {% if selected_domain %}&domain={{selected_domain}}{% endif %}"
+        class="px-3 py-1 border rounded bg-white">Prev</a>
+        {% endif %}
+
+        <span class="px-3 py-1 border rounded bg-gray-200">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+        <a href="?page={{page_obj.next_page_number}}{% if search_query %}&q={{search_query}}{% endif %}
+        {% if selected_institution %}&institution={{selected_institution}}{% endif %}
+        {% if selected_dept %}&dept={{selected_dept}}{% endif %}
+        {% if selected_domain %}&domain={{selected_domain}}{% endif %}"
+        class="px-3 py-1 border rounded bg-white">Next</a>
+
+        <a href="?page={{page_obj.paginator.num_pages}}{% if search_query %}&q={{search_query}}{% endif %}
+        {% if selected_institution %}&institution={{selected_institution}}{% endif %}
+        {% if selected_dept %}&dept={{selected_dept}}{% endif %}
+        {% if selected_domain %}&domain={{selected_domain}}{% endif %}"
+        class="px-3 py-1 border rounded bg-white">Last</a>
+        {% endif %}
+
+      </div>
     </div>
-  </div>
 
   <!-- Fixed right panel – aligned with filter row, fixed height, internal scroll -->
   <!-- <div id="fixed-right-panel" 

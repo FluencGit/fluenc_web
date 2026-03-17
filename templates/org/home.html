@@ -9,9 +9,8 @@
 <form method="get" class="mb-4 flex space-x-4">
   <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-8 p-4 mx-auto text-gray-900 dark:text-white margin-sm sm:p-0">
     <!-- Institution Dropdown -->
-    <div>
       <!-- <label for="institution">Select Institution:</label> -->
-      <select id="institution" name="institution" onchange="this.form.submit()" class="rounded-lg border border-gray-300 px-3 py-1 w-72 h-10">
+      <select id="institution" name="institution" onchange="this.form.submit()" class="rounded-lg border border-gray-300 px-3 py-1 w-100 h-10">
         <option value="">All Institutions</option>
         {% for inst in institutions %}
           <option value="{{ inst.id }}" {% if inst.id == selected_inst_id %}selected{% endif %}>
@@ -19,23 +18,19 @@
           </option>
         {% endfor %}
       </select>
-    </div>
 
     <!-- Domain Dropdown -->
-    <div>
-      <select id="domain" name="domain" onchange="this.form.submit()" class="rounded-lg border border-gray-300 px-3 py-1 w-72 h-10">
+      <select id="domain" name="domain" onchange="this.form.submit()" class="rounded-lg border border-gray-300 px-3 py-1 w-100 h-10">
         <option value="">All Domains</option>
         {% for dom in domains %}
           <option value="{{ dom.id }}" {% if dom.id == selected_domain_id %}selected{% endif %}>{{ dom.title }}</option>
         {% endfor %}
       </select>
-    </div>
 
 
     <!-- Department Dropdown -->
-    <div>
       <select id="department" name="department" onchange="this.form.submit()" 
-        class="rounded-lg border border-gray-300 px-3 py-1 w-72 h-10">
+        class="rounded-lg border border-gray-300 px-3 py-1 w-100 h-10">
         <option value="">All Departments</option>
         {% for dept in departments %}
           <option value="{{ dept.id }}" {% if dept.id == selected_dept_id %}selected{% endif %}>
@@ -43,7 +38,6 @@
           </option>
         {% endfor %}
       </select>
-    </div>
 
   </div>
   
