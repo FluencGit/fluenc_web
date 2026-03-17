@@ -2,11 +2,15 @@
 {% load static %}
 {% block content %}
 
-<div class="w-full">
-  <div class="sticky top-10 bg-white z-10 w-[79.9%]">
+<!-- Main container with right padding equal to fixed panel width -->
+<div class="w-full pr-[350px] relative">
+
+  <!-- Sticky header (title + filters + search) -->
+  <div class="sticky top-10 bg-white z-10">
     <h5 class="text-2xl font-semibold p-4">Students</h5>
-    <div class="pl-4 flex gap-4">
-      <!--Institution -->
+
+    <!-- Filter row -->
+    <div id="filter-row" class="pl-4 flex gap-4">
       <select id="institution-filter" class="border px-2 py-1 rounded w-56">
         <option value="">All Institutions</option>
         {% for inst in institutions %}
@@ -16,7 +20,6 @@
         {% endfor %}
       </select>
 
-      <!--Domain -->
       <select id="domain-filter" class="border px-2 py-1 rounded w-56">
         <option value="">All Domains</option>
         {% for dom in domains %}
@@ -26,7 +29,6 @@
         {% endfor %}
       </select>
 
-      <!--Department -->
       <select id="dept-filter" class="border px-2 py-1 rounded w-56">
         <option value="">All Departments</option>
         {% for dept in depts %}
@@ -37,7 +39,7 @@
       </select>
     </div>
 
-    <div class="px-4 pb-2 mt-2" style="width: 100%;">
+    <div class="px-4 pb-2 mt-2">
       <input type="text" placeholder="Search by name, roll no, etc." 
         id="student-search"
         value="{{ search_query }}"
@@ -45,141 +47,145 @@
     </div>
   </div>
 
-  <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-4 p-4">
+  <!-- Main content area (student list) -->
+  <div class="w-full p-4">
+    <div class="bg-white space-y-2">
+      {% for stu in stu_qs %}
+        <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow p-4 hover:shadow-lg transition cursor-pointer"
+          data-id="{{ stu.id }}"
+          data-mod-progress="{{ stu.mod_progress }}" 
+          data-ass-score="{{ stu.fas_score }}" 
+          data-module-scores='{{ stu.module_scores }}'
+          data-module-progress='{{ stu.module_progress }}'
+          onclick="showStudentDetails(this)">
 
-    <!-- Left side: Student list -->
-    <div class="col-span-4 bg-white">
+          <!-- Top: Avatar + name + roll -->
+          <div class="flex items-center mb-3">
+            {% if stu.gender == "f" %}
+              <img src="{% static 'girl.png' %}" alt="Girl" class="w-12 h-12 rounded-full mr-3">
+            {% else %}
+              <img src="{% static 'boy.png' %}" alt="Boy" class="w-12 h-12 rounded-full mr-3">
+            {% endif %}
 
-      <!-- Student rows -->
-      <div class="space-y-2">
-        {% for stu in stu_qs %}
-          <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow p-4 hover:shadow-lg transition cursor-pointer"
-          data-id = "{{stu.id}}"
-              data-mod-progress = "{{stu.mod_progress}}" 
-              data-ass-score = "{{stu.fas_score}}" 
-              data-module-scores='{{ stu.module_scores }}'
-              data-module-progress='{{ stu.module_progress }}'
-              onclick="showStudentDetails(this)">
-
-            <!-- Top: Avatar + name + roll -->
-            <div class="flex items-center mb-3">
-              {% if stu.gender == "f" %}
-                <img src="{% static 'girl.png' %}" alt="Girl" class="w-12 h-12 rounded-full mr-3">
-              {% else %}
-                <img src="{% static 'boy.png' %}" alt="Boy" class="w-12 h-12 rounded-full mr-3">
-              {% endif %}
-
-              <div>
-                <a class="text-lg font-semibold hover:underline underline-offset-2 hover:decoration-black-900" href="{% url 'detail_student' pk=stu.id inst=stu.institution_id %}">{{ stu.full_name }}</a>
-                <p class="text-sm text-gray-500 dark:text-gray-300">Roll No.: {{ stu.roll_no }}</p>
-              </div>
+            <div>
+              <a class="text-lg font-semibold hover:underline underline-offset-2 hover:decoration-black-900" href="{% url 'detail_student' pk=stu.id inst=stu.institution_id %}">{{ stu.full_name }}</a>
+              <p class="text-sm text-gray-500 dark:text-gray-300">Roll No.: {{ stu.roll_no }}</p>
             </div>
-
-            <!-- Middle: Info grid -->
-            <div class="grid grid-cols-4 gap-2 text-sm text-gray-700 dark:text-gray-300 student-row" >
-              <p><span class="font-medium">Email:</span> {{ stu.email }}</p>
-              <p><span class="font-medium">Phone:</span> {{ stu.ph }}</p>
-              <p><span class="font-medium">Registered:</span> {% if stu.user_id %}Yes{% else %}No{% endif %}</p>
-              <p>
-                <span class="font-medium">Paid:</span>
-                {% if stu.paid_ind == "pp" %}
-                    Yes
-                {% elif stu.paid_ind == "np" %}
-                    No
-                {% else %}
-                    -
-                {% endif %}
-              </p>
-              <p><span class="font-medium">Dept:</span> {{ stu.dept }}</p>
-              <p><span class="font-medium">Course Start:</span> {{ stu.start_dt|date:"d-m-Y" }}</p>
-              <p><span class="font-medium">Course End:</span> {{ stu.end_dt|date:"d-m-Y" }}</p>
-              <p><span class="font-medium">Course Status:</span> 
-                {% if stu.iscoursecompleted %}
-                  <span class="text-red-600 text-sm font-medium">Completed</span>
-                {% elif stu.mod_count > 0 %}
-                  <span class="text-green-600 text-sm font-medium">On Track</span>
-                {% else %}
-                  <span class="text-gray-500 text-sm font-medium">Not Started</span>
-                {% endif %}
-              </p>
-            </div>
-
           </div>
 
-        <!-- Hidden details -->
-        <div id="student-{{ stu.id }}" class="hidden justify-center">
-          <div class="flex items-center justify-center mb-2 ">
-              {% if stu.gender == "f" %}
-                <img src="{% static 'girl.png' %}" alt="Girl" class="w-12 h-13 rounded-full mr-3">
+          <!-- Middle: Info grid -->
+          <div class="grid grid-cols-4 gap-2 text-sm text-gray-700 dark:text-gray-300">
+            <p><span class="font-medium">Email:</span> {{ stu.email }}</p>
+            <p><span class="font-medium">Phone:</span> {{ stu.ph }}</p>
+            <p><span class="font-medium">Registered:</span> {% if stu.user_id %}Yes{% else %}No{% endif %}</p>
+            <p>
+              <span class="font-medium">Paid:</span>
+              {% if stu.paid_ind == "pp" %}
+                  Yes
+              {% elif stu.paid_ind == "np" %}
+                  No
               {% else %}
-                <img src="{% static 'boy.png' %}" alt="Boy" class="w-12 h-13 rounded-full mr-3">
+                  -
               {% endif %}
+            </p>
+            <p><span class="font-medium">Dept:</span> {{ stu.dept }}</p>
+            <p><span class="font-medium">Course Start:</span> {{ stu.start_dt|date:"d-m-Y" }}</p>
+            <p><span class="font-medium">Course End:</span> {{ stu.end_dt|date:"d-m-Y" }}</p>
+            <p><span class="font-medium">Course Status:</span> 
+              {% if stu.iscoursecompleted %}
+                <span class="text-red-600 text-sm font-medium">Completed</span>
+              {% elif stu.mod_count > 0 %}
+                <span class="text-green-600 text-sm font-medium">On Track</span>
+              {% else %}
+                <span class="text-gray-500 text-sm font-medium">Not Started</span>
+              {% endif %}
+            </p>
+          </div>
+        </div>
 
+        <!-- Hidden details template (copied to right panel on click) -->
+        <div id="student-{{ stu.id }}" class="hidden">
+          <div class="flex items-center justify-center mb-2">
+            {% if stu.gender == "f" %}
+              <img src="{% static 'girl.png' %}" alt="Girl" class="w-12 h-13 rounded-full mr-3">
+            {% else %}
+              <img src="{% static 'boy.png' %}" alt="Boy" class="w-12 h-13 rounded-full mr-3">
+            {% endif %}
             <div>
               <a class="text-2xl font-semibold hover:underline">{{ stu.full_name }}</a>
               <p class="text-sm text-gray-500 dark:text-gray-300">Roll No.: {{ stu.roll_no }}</p>
             </div>
           </div>
           <hr class="h-2 mb-2">
-          <!-- <div class="flex justify-center"><span class="text-1xl font-semibold">Module Progress:</span></div>
-          <div>
-            <canvas id="studentProgressChart-{{ stu.id }}" style="width: 60px; height: 190px;"></canvas>
-          </div> -->
 
           <div class="flex justify-center mt-2"><span class="text-1xl font-semibold">Modules Progress:</span></div>
           <div class="flex justify-center">
-            <canvas id="studentModulesProgressChart-{{ stu.id }}" style="width: 300px; height: 200px;"></canvas>
+            <canvas id="studentModulesProgressChart-{{ stu.id }}" style="width: 100px; height: 140px;"></canvas>
           </div>
 
           <div class="flex justify-center mt-2"><span class="text-1xl font-semibold">Modules Assessment Scores:</span></div>
           <div class="flex justify-center">
-            <canvas id="studentModulesChart-{{ stu.id }}" style="width: 300px; height: 200px;"></canvas>
+            <canvas id="studentModulesChart-{{ stu.id }}" style="width: 300px; height: 100px;"></canvas>
           </div>
 
           {% if stu.fas_score %}
             <div class="flex justify-center mt-7"><span class="text-1xl font-semibold">Final Assessment Score:</span></div>
-            <div>
-              <canvas id="studentAssessScoreChart-{{ stu.id }}" style="width: 150px; height: 160px;"></canvas>
+            <div class="flex justify-center">
+              <canvas id="studentAssessScoreChart-{{ stu.id }}" style="width: 150px; height: 100px;"></canvas>
             </div>
           {% endif %}
-          
         </div>
-
-
-        {% endfor %}
-      </div>
+      {% endfor %}
     </div>
-
-    <!-- Right side: Detail panel -->
-    <div class="col-span-1">
-      <div class="bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-4" style="width: 350px; height: 780px; position: fixed; right: 0rem; top: 9rem;">    
-        <!-- Scrollable inner content -->
-        <div id="student-details" style="height: 100%; overflow-y: auto;">
-          <p class="text-gray-500 dark:text-gray-300 text-center">Select a student to view details.</p>
-        </div>
-      </div>
-    </div>
-
   </div>
+
+  <!-- Fixed right panel – aligned with filter row, fixed height, internal scroll -->
+  <!-- <div id="fixed-right-panel" 
+       class="fixed right-0 w-[350px] bg-whitrighte border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-4"
+       style="top: 100px; height: 600px; overflow-y: auto; word-wrap: break-word;">
+    <div id="student-details">
+      <p class="text-gray-500 dark:text-gray-300 text-center">Select a student to view details.</p>
+    </div>
+  </div> -->
+
+  <div id="fixed-right-panel"
+
+     class="fixed right-0 top-[10vh] h-[90vh] w-[350px] 
+
+            bg-white border border-gray-200 rounded-lg shadow 
+
+            dark:bg-gray-800 dark:border-gray-700 p-4 
+
+            overflow-y-auto break-words">
+    <div id="student-details">
+    <p class="text-gray-500 dark:text-gray-300 text-center">
+
+          Select a student to view details.
+    </p>
+    </div>
+    
+  </div>
+ 
 </div>
 
 <style>
-  /* Hide scrollbar for Webkit browsers (Chrome, Safari) */
-  #student-details::-webkit-scrollbar {
-    display: none;
+  /* Optional subtle scrollbar */
+  #fixed-right-panel::-webkit-scrollbar {
+    width: 6px;
+  }
+  #fixed-right-panel::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+  }
+  /* Ensure long words break */
+  #fixed-right-panel {
+    word-break: break-word;
   }
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-  document.querySelectorAll('.student-row').forEach(row => {
-    row.addEventListener('click', function() {
-      let studentId = this.dataset.id;
-      console.log("Clicked student ID:", studentId);
-      showStudentDetails(studentId);
-    });
-  });
-
+  // Filter functions
   function applyFilters() {
     const search = document.getElementById("student-search").value;
     const institution = document.getElementById("institution-filter").value;
@@ -197,22 +203,20 @@
 
   document.getElementById("student-search").addEventListener("keyup", function() {
     clearTimeout(this._timer);
-    this._timer = setTimeout(applyFilters, 500); // debounce
+    this._timer = setTimeout(applyFilters, 500);
   });
   document.getElementById("institution-filter").addEventListener("change", applyFilters);
   document.getElementById("dept-filter").addEventListener("change", applyFilters);
   document.getElementById("domain-filter").addEventListener("change", applyFilters);
-  
+
+  // Show student details in right panel (chart creation unchanged)
   function showStudentDetails(el) {
     let studentId = el.dataset.id;
-    let no_of_modules_completed = parseInt(el.dataset.modProgress) || 0;
-    let no_of_modules_completed_percentage = no_of_modules_completed > 0 ? Math.round((no_of_modules_completed / 10) * 100) : 0;
     let stu_ass_score = parseInt(el.dataset.assScore) || 0;
 
     let detailsBlock = document.getElementById("student-" + studentId);
     if (!detailsBlock) return;
 
-    // Insert hidden details into side panel
     document.getElementById("student-details").innerHTML = detailsBlock.innerHTML;
 
     // --- Module Progress Chart ---
@@ -240,36 +244,37 @@
                     }]
                 },
                 options: {
-                    responsive: false,
+                    responsive: true,
+                    maintainAspectRatio: false,
                     plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                const value = context.raw; // bar value
-                                const status = value === 100 ? 'Completed' : 'In Progress';
-                                return `${value}% - ${status}`;
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = context.raw;
+                                    const status = value === 100 ? 'Completed' : 'In Progress';
+                                    return `${value}% - ${status}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(score) {
+                                    if (score <= 0) return '0';
+                                    if (score <= 20) return 't1';
+                                    if (score <= 40) return 't2';
+                                    if (score <= 60) return 't3';
+                                    if (score <= 80) return 'pv';
+                                    return 'ass';
+                                }
                             }
                         }
                     }
-                },
-                scales: {
-                  y: {
-                    beginAtZero: true,
-                    max: 100,  // keep max 100 since your scores are percentages
-                    ticks: {
-                        callback: function(score) {
-                            if (score <= 0) return '0';
-                            if (score <= 20) return 't1';
-                            if (score <= 40) return 't2';
-                            if (score <= 60) return 't3';
-                            if (score <= 80) return 'pv';
-                            return 'ass';
-                        }
-                    }
-                  }
                 }
-              }
             });
         } else {
             modulesProgressChart.insertAdjacentHTML("beforebegin", `<p class="text-gray-500 text-sm">No module scores available</p>`);
@@ -309,8 +314,7 @@
                     ctx.restore();
                 }
             }]
-      });
-      
+        });
     }
 
     // --- Module Scores Bar Chart ---
@@ -340,7 +344,7 @@
                 options: {
                     responsive: false,
                     plugins: {
-                        legend: { display: false }  // <-- hides the legend
+                        legend: { display: false }
                     },
                     scales: { y: { beginAtZero: true, max: 100 } }
                 }
@@ -350,11 +354,7 @@
             modulesChart.remove();
         }
     }
-
-
-}
-
-
+  }
 </script>
 
 {% endblock content %}
