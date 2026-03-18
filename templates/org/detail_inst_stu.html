@@ -2,27 +2,27 @@
 {% load static %}
 {% block content %}
 
+<!-- Main content wrapper with right padding to accommodate fixed panel -->
+<div class="main-content-padded pr-[320px]">
   <section>
-
     {% include "org/_inst_tabs.html" %}
 
     <div class="grid grid-cols-1 gap-y-4 p-4">
-
       <div class="grid grid-cols-1 md:grid-cols-3">
         <div><span class="font-semibold">Title:</span> {{inst.title}}</div>
         <div><span class="font-semibold">Id:</span> {{inst.uniq_id}}</div>
         <div><span class="font-semibold">Status:</span> {{inst.status}}</div>
       </div>
-
     </div>
   </section>
 
-  <div class="w-full ">
-    <div class="sticky top-14 bg-white z-10 w-[79.9%]">
-      <div class="flex justify-between" >
-        <h5 class="text-2xl font-semibold pl-4">Students</h5>
-        <div class="pl-4 flex gap-4">
-          <!--Institution -->
+  <div class="w-full">
+    <!-- Sticky filter bar (now with flex-wrap and fixed-width search) -->
+    <div class="sticky top-14 bg-white z-10 py-2 px-4 border-b">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h5 class="text-2xl font-semibold">Students</h5>
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Institution filter -->
           <select id="institution-filter" class="border px-2 py-1 rounded w-56">
             {% for inst in institutions %}
               <option value="{{ inst.id }}" {% if inst.id|stringformat:"s" == selected_institution %}selected{% endif %}>
@@ -31,7 +31,7 @@
             {% endfor %}
           </select>
 
-          <!--Domain -->
+          <!-- Domain filter -->
           <select id="domain-filter" class="border px-2 py-1 rounded w-56">
             <option value="">All Domains</option>
             {% for dom in domains %}
@@ -41,7 +41,7 @@
             {% endfor %}
           </select>
 
-          <!--Department -->
+          <!-- Department filter -->
           <select id="dept-filter" class="border px-2 py-1 rounded w-56">
             <option value="">All Departments</option>
             {% for dept in depts %}
@@ -51,30 +51,28 @@
             {% endfor %}
           </select>
 
-          <div class="px-2" style="width: 25%;">
-            <input type="text" placeholder="Search by name, roll no, etc." 
+          <!-- Search input with fixed width -->
+          <div class="w-64">
+            <input type="text" placeholder="Search by name, roll no, etc."
               id="student-search"
               value="{{ search_query }}"
               class="w-full px-3 py-2 border rounded-md text-sm text-gray-700 dark:text-gray-300 dark:bg-gray-200" />
           </div>
         </div>
+      </div>
     </div>
-    
-  </div>
 
-  <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-4 p-4">
-
-    <!-- Left side: Student list -->
-    <div class="col-span-4 bg-white">
-
-      <!-- Student rows -->
-      <div class="space-y-2">
-        {% for stu in stu_qs %}
+    <!-- Student list (full width inside padded container) -->
+    <div class="w-full grid grid-cols-1 gap-4 p-4">
+      <div class="bg-white">
+        <!-- Student rows -->
+        <div class="space-y-2">
+          {% for stu in stu_qs %}
           <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow p-4 hover:shadow-lg transition cursor-pointer"
-            data-id = "{{stu.id}}"
-            data-mod-progress = "{{stu.mod_progress}}" 
+            data-id="{{ stu.id }}"
+            data-mod-progress="{{ stu.mod_progress }}"
             data-module-scores='{{ stu.module_scores }}'
-            data-ass-score = "{{stu.fas_score}}" 
+            data-ass-score="{{ stu.fas_score }}"
             data-module-progress='{{ stu.module_progress }}'
             onclick="showStudentDetails(this)">
 
@@ -122,12 +120,11 @@
                 {% endif %}
               </p>
             </div>
-
           </div>
 
-        <!-- Hidden details -->
-        <div id="student-{{ stu.id }}" class="hidden justify-center">
-          <div class="flex items-center justify-center mb-2 ">
+          <!-- Hidden details block for each student (used by right panel) -->
+          <div id="student-{{ stu.id }}" class="hidden justify-center">
+            <div class="flex items-center justify-center mb-2">
               {% if stu.gender == "f" %}
                 <img src="{% static 'girl.png' %}" alt="Girl" class="w-12 h-13 rounded-full mr-3">
               {% elif stu.gender == "m" %}
@@ -136,96 +133,100 @@
                 <img src="{% static 'others.png' %}" alt="others" class="w-12 h-13 rounded-full mr-3">
               {% endif %}
 
-            <div>
-              <a class="text-2xl font-semibold hover:underline">{{ stu.full_name }}</a>
-              <p class="text-sm text-gray-500 dark:text-gray-300">Roll No.: {{ stu.roll_no }}</p>
+              <div>
+                <a class="text-2xl font-semibold hover:underline">{{ stu.full_name }}</a>
+                <p class="text-sm text-gray-500 dark:text-gray-300">Roll No.: {{ stu.roll_no }}</p>
+              </div>
             </div>
-          </div>
-          <hr class="h-2 mb-2">
+            <hr class="h-2 mb-2">
 
-          <div class="flex justify-center mt-2"><span class="text-1xl font-semibold">Modules Progress:</span></div>
-          <div class="flex justify-center">
-            <canvas id="studentModulesProgressChart-{{ stu.id }}" style="width: 300px; height: 200px;"></canvas>
-          </div>
-
-          <div class="flex justify-center mt-2"><span class="text-1xl font-semibold">Modules Assessment Scores:</span></div>
-          <div class="flex justify-center">
-            <canvas id="studentModulesChart-{{ stu.id }}" style="width: 300px; height: 200px;"></canvas>
-          </div>
-
-          {% if stu.fas_score %}
-            <div class="flex justify-center mt-7"><span class="text-1xl font-semibold">Assessment Score:</span></div>
-            <div>
-              <canvas id="studentAssessScoreChart-{{ stu.id }}" style="width: 150px; height: 160px;"></canvas>
+            <div class="flex justify-center mt-2"><span class="text-1xl font-semibold">Modules Progress:</span></div>
+            <div class="flex justify-center">
+              <canvas id="studentModulesProgressChart-{{ stu.id }}" style="width: 300px; height: 140px;"></canvas>
             </div>
+
+            <div class="flex justify-center mt-2"><span class="text-1xl font-semibold">Modules Assessment Scores:</span></div>
+            <div class="flex justify-center">
+              <canvas id="studentModulesChart-{{ stu.id }}" style="width: 300px; height: 100px;"></canvas>
+            </div>
+
+            {% if stu.fas_score %}
+              <div class="flex justify-center mt-7"><span class="text-1xl font-semibold">Assessment Score:</span></div>
+              <div>
+                <canvas id="studentAssessScoreChart-{{ stu.id }}" style="width: 150px; height: 100px;"></canvas>
+              </div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        <div class="flex justify-center mt-6 gap-2">
+          {% if page_obj.has_previous %}
+          <a href="?page=1{% if search_query %}&q={{search_query}}{% endif %}
+            {% if selected_institution %}&institution={{selected_institution}}{% endif %}
+            {% if selected_dept %}&dept={{selected_dept}}{% endif %}
+            {% if selected_domain %}&domain={{selected_domain}}{% endif %}"
+            class="px-3 py-1 border rounded bg-white">First</a>
+
+          <a href="?page={{page_obj.previous_page_number}}{% if search_query %}&q={{search_query}}{% endif %}
+            {% if selected_institution %}&institution={{selected_institution}}{% endif %}
+            {% if selected_dept %}&dept={{selected_dept}}{% endif %}
+            {% if selected_domain %}&domain={{selected_domain}}{% endif %}"
+            class="px-3 py-1 border rounded bg-white">Prev</a>
           {% endif %}
-          
-        </div>
 
+          <span class="px-3 py-1 border rounded bg-gray-200">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+          </span>
 
-        {% endfor %}
-      </div>
+          {% if page_obj.has_next %}
+          <a href="?page={{page_obj.next_page_number}}{% if search_query %}&q={{search_query}}{% endif %}
+            {% if selected_institution %}&institution={{selected_institution}}{% endif %}
+            {% if selected_dept %}&dept={{selected_dept}}{% endif %}
+            {% if selected_domain %}&domain={{selected_domain}}{% endif %}"
+            class="px-3 py-1 border rounded bg-white">Next</a>
 
-       <!-- Pagination -->
-      <div class="flex justify-center mt-6 gap-2">
-
-        {% if page_obj.has_previous %}
-        <a href="?page=1{% if search_query %}&q={{search_query}}{% endif %}
-        {% if selected_institution %}&institution={{selected_institution}}{% endif %}
-        {% if selected_dept %}&dept={{selected_dept}}{% endif %}
-        {% if selected_domain %}&domain={{selected_domain}}{% endif %}"
-        class="px-3 py-1 border rounded bg-white">First</a>
-
-        <a href="?page={{page_obj.previous_page_number}}{% if search_query %}&q={{search_query}}{% endif %}
-        {% if selected_institution %}&institution={{selected_institution}}{% endif %}
-        {% if selected_dept %}&dept={{selected_dept}}{% endif %}
-        {% if selected_domain %}&domain={{selected_domain}}{% endif %}"
-        class="px-3 py-1 border rounded bg-white">Prev</a>
-        {% endif %}
-
-        <span class="px-3 py-1 border rounded bg-gray-200">
-        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-        </span>
-
-        {% if page_obj.has_next %}
-        <a href="?page={{page_obj.next_page_number}}{% if search_query %}&q={{search_query}}{% endif %}
-        {% if selected_institution %}&institution={{selected_institution}}{% endif %}
-        {% if selected_dept %}&dept={{selected_dept}}{% endif %}
-        {% if selected_domain %}&domain={{selected_domain}}{% endif %}"
-        class="px-3 py-1 border rounded bg-white">Next</a>
-
-        <a href="?page={{page_obj.paginator.num_pages}}{% if search_query %}&q={{search_query}}{% endif %}
-        {% if selected_institution %}&institution={{selected_institution}}{% endif %}
-        {% if selected_dept %}&dept={{selected_dept}}{% endif %}
-        {% if selected_domain %}&domain={{selected_domain}}{% endif %}"
-        class="px-3 py-1 border rounded bg-white">Last</a>
-        {% endif %}
-
-      </div>
-    </div>
-
-    <!-- Right side: Detail panel -->
-    <div class="col-span-1">
-      <div class="bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-4" style="width: 350px; height: 780px; position: fixed; right: 0rem; top: 9rem;">    
-        <!-- Scrollable inner content -->
-        <div id="student-details" style="height: 100%; overflow-y: auto;">
-          <p class="text-gray-500 dark:text-gray-300 text-center">Select a student to view details.</p>
+          <a href="?page={{page_obj.paginator.num_pages}}{% if search_query %}&q={{search_query}}{% endif %}
+            {% if selected_institution %}&institution={{selected_institution}}{% endif %}
+            {% if selected_dept %}&dept={{selected_dept}}{% endif %}
+            {% if selected_domain %}&domain={{selected_domain}}{% endif %}"
+            class="px-3 py-1 border rounded bg-white">Last</a>
+          {% endif %}
         </div>
       </div>
     </div>
-
   </div>
 </div>
 
+<!-- Fixed right panel (outside the padded container) with higher z-index -->
+<div id="fixed-right-panel"
+     class="fixed right-0 top-20 h-[90vh] w-[350px] z-20
+            bg-white border border-gray-200 rounded-lg shadow
+            dark:bg-gray-800 dark:border-gray-700 p-4
+            overflow-y-auto break-words">
+  <div id="student-details">
+    <p class="text-gray-500 dark:text-gray-300 text-center">
+      Select a student to view details.
+    </p>
+  </div>
+</div>
+
+<!-- Responsive adjustments: hide panel and remove padding on smaller screens -->
 <style>
-  /* Hide scrollbar for Webkit browsers (Chrome, Safari) */
-  #student-details::-webkit-scrollbar {
-    display: none;
+  @media (max-width: 1024px) {
+    #fixed-right-panel {
+      display: none;
+    }
+    .main-content-padded {
+      padding-right: 0;
+    }
   }
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
+  // (JavaScript unchanged - keep as is)
   document.querySelectorAll('.student-row').forEach(row => {
     row.addEventListener('click', function() {
       let studentId = this.dataset.id;
@@ -255,7 +256,7 @@
   document.getElementById("institution-filter").addEventListener("change", applyFilters);
   document.getElementById("dept-filter").addEventListener("change", applyFilters);
   document.getElementById("domain-filter").addEventListener("change", applyFilters);
-  
+
   function showStudentDetails(el) {
     let studentId = el.dataset.id;
     let no_of_modules_completed = parseInt(el.dataset.modProgress) || 0;
@@ -403,7 +404,6 @@
         }
     }
 }
-
-
 </script>
+
 {% endblock content %}
