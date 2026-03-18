@@ -6270,9 +6270,11 @@ def update_coursedur(request):
         if form.is_valid():
             try:
                 if course_dur:
-                    course_dur.update(**form.cleaned_data)
+                    for key, value in form.cleaned_data.items():
+                        setattr(course_dur, key, value)
+                    course_dur.save()
                 else:
-                    CourseDuration(**form.cleaned_data).create()
+                    CourseDuration.objects.create(**form.cleaned_data)
 
                 messages.success(request, "Course Duration created successfully.")
                 return HttpResponseRedirect(reverse("home"))
@@ -6300,6 +6302,8 @@ def update_coursedur(request):
 @permission_required("org.change_courseduration", raise_exception=True)
 @login_required
 def update_inst_coursedur(request, inst):
+    course_dur_inst = None
+    course_dur_platform = None
     inst_ids, dept_ids, limit_inst, limit_dept = get_inst_by_role(request.user)
     if limit_inst and not (int(inst) in inst_ids):
         raise PermissionDenied
@@ -6383,8 +6387,12 @@ def get_department_duration(request):
         institution = department.institution
         institution_duration = 0  
 
+        course_dur_inst = None
+        course_dur_platform = None
+        course_dur = 0
+
         qs = CourseDuration.objects.filter(Q(institution=institution) | Q(institution=None))
-        if qs:
+        if qs.exists():
             tmp_qs = list(filter(lambda x: x.institution is not None, qs))
             if tmp_qs:
                 course_dur_inst = tmp_qs[0]
@@ -6398,8 +6406,7 @@ def get_department_duration(request):
             elif course_dur_platform:
                 course_dur = course_dur_platform.duration_in_days
         if course_dur:
-            institution_duration = course_dur
-
+            institution_duration = course_dur if course_dur else 0
         return JsonResponse({
             "duration_in_days": department.duration_in_days,
             "institution_duration": institution_duration
@@ -6420,7 +6427,10 @@ def update_dept_coursedur(request, inst):
 
     students = Student.objects.filter(institution=inst)
     qs = CourseDuration.objects.filter(Q(institution=inst_obj) | Q(institution=None))
-    if qs:
+    course_dur_inst = None
+    course_dur_platform = None
+    course_dur = 0
+    if qs.exists():
         tmp_qs = list(filter(lambda x: x.institution is not None, qs))
         if tmp_qs:
             course_dur_inst = tmp_qs[0]
