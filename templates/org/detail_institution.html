@@ -8,32 +8,32 @@
     {% include "org/_inst_tabs.html" %}
     <div class="margin-sm sm:p-5">
 
-      <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-4 p-4 mx-auto text-gray-900 dark:text-white margin-sm sm:p-0 mb-5">
-        <div class="col-span-2 md:col-span-2 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-5 p-4 h-40">
-          <div class="mb-3 text-xl font-semibold">Summary at a Glance</div>
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mt-1">
-            <div class="flex flex-col items-center justify-center bg-white border-gray-100 rounded-lg shadow dark:bg-gray-100">
+      <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-4 p-4 mx-auto text-gray-900 dark:text-white margin-sm sm:p-0 mb-2">
+        <div class="col-span-2 md:col-span-2 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-2 p-4 h-40">
+          <div class="mb-2 text-xl font-semibold">Summary at a Glance</div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+            <div class="flex flex-col items-center justify-center bg-white border-gray-100 rounded-lg shadow dark:bg-gray-100 p-2">
               <dt class="mb-3 text-2xl font-extrabold">{{stu_count}}</dt>
-              <dd class="mb-3">Total Students</dd>
+              <dd class="mb-2 whitespace-nowrap text-sm">Total Students</dd>
             </div>
-            <div class="flex flex-col items-center justify-center bg-white border-gray-100 rounded-lg shadow dark:bg-gray-100">
+            <div class="flex flex-col items-center justify-center bg-white border-gray-100 rounded-lg shadow dark:bg-gray-100 p-2">
               <dt class="mb-3 text-2xl font-extrabold">{{act_stu_count}}</dt>
-              <dd class="mb-3">Active Students</dd>
+              <dd class="mb-2 whitespace-nowrap text-sm">Active Students</dd>
             </div>
-            <div class="flex flex-col items-center justify-center bg-white border-gray-100 rounded-lg shadow dark:bg-gray-100 ">
+            <div class="flex flex-col items-center justify-center bg-white border-gray-100 rounded-lg shadow dark:bg-gray-100 p-2">
               <dt class="mb-3 text-2xl font-extrabold">{{expired_stu_count}}</dt>
-              <dd class="mb-3">Expired Students</dd>
+              <dd class="mb-2 whitespace-nowrap text-sm">Expired Students</dd>
             </div>
-            <div class="flex flex-col items-center justify-center bg-white border-gray-100 rounded-lg shadow dark:bg-gray-100">
+            <div class="flex flex-col items-center justify-center bg-white border-gray-100 rounded-lg shadow dark:bg-gray-100 p-2">
               <dt class="mb-3 text-2xl font-extrabold">{{np_stu_count}}</dt>
-              <dd class="mb-3" >Unpaid Students</dd>
+              <dd class="mb-2 whitespace-nowrap text-sm" >Unpaid Students</dd>
             </div>
           </div>
         </div>
         
         
 
-        <div class="w-full col-span-3 md:col-span-3 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-5 p-1 h-40">
+        <div class="w-full col-span-3 md:col-span-3 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 mt-2 p-1 h-40">
           <div class="grid grid-cols-1 md:grid-cols-4">
             <div class="flex flex-col items-center justify-center mt-0">
               <dd class="mb-2">Active students Today</dd>
@@ -83,7 +83,7 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mt-3 border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-5">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mt-1 border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-5">
         <div class="col-span-2 md:col-span-2"><span class="font-semibold mr-2 text-xl font-extrabold">General Info</span></div>
         <div class="col-span-2 md:col-span-2"><span class="font-semibold mr-2">Id:</span> {{inst.uniq_id}}</div>
         <div ><span class="font-semibold mr-2">Status:</span>
@@ -315,7 +315,7 @@
         beforeDraw(chart) {
           const {ctx, width} = chart;
           ctx.restore();
-          const fontSize = (width / 2).toFixed(2);
+          const fontSize = (width / 3).toFixed(2);
           ctx.font = fontSize + "px sans-serif";
           // ctx.fillStyle = color;
           ctx.textBaseline = "middle";
