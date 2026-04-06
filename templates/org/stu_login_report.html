@@ -1,6 +1,10 @@
 {% extends "org/base.html" %}
 
-
+<!-- {% if rollup_error %}
+  <script>
+    alert("{{ rollup_error }}");
+  </script>
+{% endif %} -->
 
 {% block content %}
 
@@ -28,11 +32,11 @@
        
       <div class="grid grid-cols-1 gap-4 mt-2 mb-4">
         <div class="grid grid-cols-1 md:grid-cols-5 gap-4">  
-          {{ form.student_search }}
-          {{ form.year_of_study }}
-          {{ form.select_institution }}
-          {{ form.select_domain }}
-          {{ form.select_department }}
+          {% include "org/_fld.html" with fld=form.student_search %}
+          {% include "org/_fld.html" with fld=form.year_of_study %}
+          {% include "org/_fld.html" with fld=form.select_institution %}
+          {% include "org/_fld.html" with fld=form.select_domain %}
+          {% include "org/_fld.html" with fld=form.select_department %}
           <!-- {% include "org/_fld.html" with fld=form.students %} -->
 
         </div>
@@ -71,6 +75,13 @@
               {% endfor %}
             </div>
         </div>
+
+        <!-- Vertical line separator -->
+        <div class="w-px h-6 bg-gray-400 mx-2"></div>
+        <div>
+          <label><input type="checkbox" name="{{form.view_mode.name}}" value="true" {% if form.view_mode.value %}checked{% endif %} class="h-4 w-4"> Rollups View</label>
+        </div>
+
       </div>
 
       <div class="flex flex-wrap gap-2">
@@ -83,44 +94,86 @@
   </form>
 
   <div class="p-3 w-full">
-  <h2 class="text-lg font-semibold mb-4">Student Login Status Report</h2>
-  <!-- Scrollable container -->
-  <div class="overflow-x-auto  border-gray-200 rounded">
-    <table class="border border-collapse min-w-max">
-      <thead>
-        <tr>
-          {% for col in selected_columns %}
-            <th class="border border-gray-300 text-left px-4 py-2 whitespace-nowrap bg-gray-50">
-              {% if col == "name" %} Name
-              {% elif col == "roll_number" %} Roll Number
-              {% elif col == "department" %} Department
-              {% elif col == "year" %} Year of Study
-              {% elif col == "registered" %} Registered
-              {% elif col == "paid" %} Paid
-              {% elif col == "course_started" %} Course started
-              {% elif col == "course_completed" %} Course Completed
-              {% elif col == "start_date" %} Start Date
-              {% elif col == "expiry_date" %} Expiry Date
-              {% elif col == "status" %} Status (Active/Expired)
-              {% elif col == "login" %} Last Login
-              {% endif %}
-            </th>
-          {% endfor %}
-        </tr>
-      </thead>
-      <tbody>
-        {% for row in table_data %}
-          <tr class="hover:bg-gray-50">
-            {% for cell in row %}
-              <td class="border border-gray-300 px-4 py-2">{{ cell }}</td>
-            {% endfor %}
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    {% if rollup_error %}
+  <div class="bg-red-100 text-red-700 p-2 rounded mb-3">
+    {{ rollup_error }}
   </div>
-</div>
+{% endif %}
+    {% if view_mode %}
+      <!-- <div class="flex gap-4"> -->
+        <!-- LEFT SIDE: ROLLUP TABLE -->
+        <div class="w- full overflow-auto">
+            <h2 class="text-lg font-semibold mb-4">Student Login Status Report</h2>
+            <table class="border border-collapse min-w-max">
+                {% for row in rollup_table %}
+                    {% if forloop.first %}
+                        <tr class="hover:bg-gray-50">
+                            {% for col in row %}
+                                <th class="border border-gray-300 text-left px-4 py-2 whitespace-nowrap bg-gray-50">{{ col }}</th>
+                            {% endfor %}
+                        </tr>
+                    {% else %}
+                        <tr class="rollup-row hover:bg-gray-100 cursor-pointer">
+                            {% for col in row %}
+                                <td class="border p-2">{{ col }}</td>
+                            {% endfor %}
+                        </tr>
+                    {% endif %}
+                {% endfor %}
+            </table>
+        </div>
 
+        <!-- RIGHT SIDE DRILLDOWN PANEL -->
+        <div id="drilldownPanel" class="w-full overflow-auto hidden">
+            <h2 class="text-lg font-semibold mb-4 mt-7">Drilldown Details</h2>
+
+            <table id="drilldownTable" class="w-full border border-gray-400 text-sm">
+                <thead id="drilldownHead" class="bg-gray-100"></thead>
+                <tbody id="drilldownBody"></tbody>
+            </table>
+        </div>
+
+    <!-- </div> -->
+
+    {% else %}
+      <h2 class="text-lg font-semibold mb-4">Student Login Status Report</h2>
+      <!-- NORMAL TABLE -->
+      <div class="overflow-x-auto  border-gray-200 rounded">
+        <table class="border border-collapse min-w-max">
+          <thead>
+            <tr>
+              {% for col in selected_columns %}
+                <th class="border border-gray-300 text-left px-4 py-2 whitespace-nowrap bg-gray-50">
+                  {% if col == "name" %} Name
+                  {% elif col == "roll_number" %} Roll Number
+                  {% elif col == "department" %} Department
+                  {% elif col == "year" %} Year of Study
+                  {% elif col == "registered" %} Registered
+                  {% elif col == "paid" %} Paid
+                  {% elif col == "course_started" %} Course started
+                  {% elif col == "course_completed" %} Course Completed
+                  {% elif col == "start_date" %} Start Date
+                  {% elif col == "expiry_date" %} Expiry Date
+                  {% elif col == "status" %} Status (Active/Expired)
+                  {% elif col == "login" %} Last Login
+                  {% endif %}
+                </th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in table_data %}
+              <tr class="hover:bg-gray-50">
+                {% for cell in row %}
+                  <td class="border border-gray-300 px-4 py-2">{{ cell }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
 
   <style>
   /* Ensure content doesn't overflow */
@@ -169,6 +222,10 @@
     border-radius: 0.375rem;
     padding: 0.25rem 0.5rem;
     margin: 0.125rem;
+  }
+
+  .selected-row {
+    background-color: rgba(143, 141, 141,0.3)  !important;  /* amber-200 */
   }
   </style>
 

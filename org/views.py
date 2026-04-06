@@ -152,6 +152,7 @@ import math
 CUST_USER = get_user_model()
 from django.apps import apps
 import logging
+from django.db.models import Min
 
 logger = logging.getLogger(__name__)
 
@@ -8433,12 +8434,21 @@ class RptParamForm(forms.Form):
             "class": "hidden",  
         }),
     )
-    select_institution = forms.ModelChoiceField(
-        queryset=Institution.objects.filter(status="onboarded"), required=False, empty_label="Select Institution",initial=None)
+    # Single selection
+    # select_institution = forms.ModelChoiceField(
+    #     queryset=Institution.objects.filter(status="onboarded"), required=False, empty_label="Select Institution",initial=None)
 
-    select_domain = forms.ModelChoiceField(queryset=Industry.objects.all(), required=False, empty_label="Select Domain",initial=None)
+    # select_domain = forms.ModelChoiceField(queryset=Industry.objects.all(), required=False, empty_label="Select Domain",initial=None)
 
-    select_department = forms.ModelChoiceField(queryset=Dept.objects.all(), required=False, empty_label="Select Department",initial=None)
+    # select_department = forms.ModelChoiceField(queryset=Dept.objects.all(), required=False, empty_label="Select Department",initial=None)
+    
+    # Multiple selection
+    select_institution = forms.ModelMultipleChoiceField(
+        queryset=Institution.objects.filter(status="onboarded"), required=False, widget=forms.SelectMultiple(attrs={"size": 4, "style": "height: 80px;"}))
+
+    select_domain = forms.ModelMultipleChoiceField(queryset=Industry.objects.all(), required=False, widget=forms.SelectMultiple(attrs={"size": 4, "style": "height: 80px;"}))
+
+    select_department = forms.ModelMultipleChoiceField(queryset=Dept.objects.all(), required=False, widget=forms.SelectMultiple(attrs={"size": 4, "style": "height: 80px;"}))
     student_search = forms.CharField(
         required=False, 
         label="Student Name", 
@@ -8474,17 +8484,19 @@ class RptParamForm(forms.Form):
         initial="all",
     )
 
-    year_of_study = forms.ChoiceField(
+    year_of_study = forms.MultipleChoiceField(
         choices=[],
         required=False,
         label="Year of Study",
-        widget=forms.Select(attrs={
-            "class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"
-        })
+        widget=forms.SelectMultiple(attrs={"size": 4, "style": "height: 80px;"})
     )
     
     students = forms.ModelMultipleChoiceField(
         queryset=Student.objects.none(), required=False
+    )
+    view_mode = forms.BooleanField(
+        widget=forms.CheckboxInput(attrs={"class": "h-4 w-4"}),
+        required=False,
     )
 
     def __init__(self, *args, **kwargs):
@@ -8503,6 +8515,8 @@ class RptParamForm(forms.Form):
         limit_dept = kwargs.pop("limit_dept")
 
         super().__init__(*args, **kwargs)
+        domains_qs = Industry.objects.all()
+        dept_qs = Dept.objects.all()
 
         if limit_inst:
             inst_qs = self.fields["select_institution"].queryset
@@ -8510,29 +8524,44 @@ class RptParamForm(forms.Form):
             self.fields["select_institution"].queryset = inst_qs
 
         if inst_id and dom_id:
-            domains_qs = Industry.objects.filter(institution=inst_id)
-            dept_qs = Dept.objects.filter(institution_id=inst_id, domain_id=dom_id)
-
+            domains_qs = Industry.objects.filter(institution__in=inst_id)
+            dept_qs = Dept.objects.filter(institution_id__in=inst_id, domain_id__in=dom_id)
             if limit_dept:
                 dept_qs = dept_qs.filter(id__in=dept_ids)
-            self.fields["select_domain"].queryset = domains_qs
-            self.fields["select_department"].queryset = dept_qs
         elif inst_id:
-            dept_qs = Dept.objects.filter(institution_id=inst_id)
-            domains_qs = Industry.objects.filter(institution=inst_id)
+            dept_qs = Dept.objects.filter(institution_id__in=inst_id)
+            domains_qs = Industry.objects.filter(institution__in=inst_id)
             if limit_dept:
                 dept_qs = dept_qs.filter(id__in=dept_ids)
-            self.fields["select_domain"].queryset = domains_qs
-            self.fields["select_department"].queryset = dept_qs
 
             # stu_qs = Student.objects.filter(institution_id=inst_id)
             # if limit_dept:
             #     stu_qs = stu_qs.filter(dept_id__in=dept_ids)
             # self.fields["students"].queryset = stu_qs
+        # For Domains
+        unique_domain_ids = (
+            domains_qs.values('title')
+            .annotate(min_id=Min('id'))
+            .values_list('min_id', flat=True)
+        )
+        domains_qs = Industry.objects.filter(id__in=unique_domain_ids)
+
+        # For Departments
+        unique_dept_ids = (
+            dept_qs.values('title')
+            .annotate(min_id=Min('id'))
+            .values_list('min_id', flat=True)
+        )
+        dept_qs = Dept.objects.filter(id__in=unique_dept_ids)
+
+        # Assign to fields
+        self.fields["select_domain"].queryset = domains_qs
+        self.fields["select_department"].queryset = dept_qs
+
         
         # Populate year_of_study dynamically from Student table
         year_qs = Student.objects.all().values_list('year_of_study', flat=True).distinct().order_by('year_of_study')
-        YEAR_CHOICES = [("", "Select Year")] + [(y, y) for y in year_qs if y]
+        YEAR_CHOICES = [(y, y) for y in year_qs if y]
         self.fields['year_of_study'].choices = YEAR_CHOICES
 
         for fld in self.fields:
@@ -10094,11 +10123,11 @@ def prepare_inactive_stu_login(inst_id, dom_id, dept_id, student_search,stu_ids,
     if limit_dept:
         qs = qs.filter(dept_id__in=dept_ids)
     if inst_id:
-        qs = qs.filter(institution_id=inst_id)
+        qs = qs.filter(institution_id__in=inst_id)
     if dept_id:
-        qs = qs.filter(dept_id=dept_id)
+        qs = qs.filter(dept_id__in=dept_id)
     if dom_id:
-        qs = qs.filter(dept__domain_id=dom_id)
+        qs = qs.filter(dept__domain_id__in=dom_id)
     if stu_ids:
         qs = qs.filter(id__in=stu_ids)
     if student_search:
@@ -10115,7 +10144,7 @@ def prepare_inactive_stu_login(inst_id, dom_id, dept_id, student_search,stu_ids,
         qs = qs.filter(Q(last_seen__lt=five_days_ago) | Q(last_seen__isnull=True) | Q(start_dt__isnull=True))
 
     if year_of_study:
-        qs = qs.filter(year_of_study=year_of_study)
+        qs = qs.filter(year_of_study__in=year_of_study)
 
 
     students_list = []
@@ -10343,6 +10372,86 @@ from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from io import BytesIO
 from django.http import HttpResponse
+from datetime import datetime, timedelta,date
+
+def make_json_safe(data):
+    """Convert all date/datetime objects to ISO strings recursively."""
+    if isinstance(data, dict):
+        return {k: make_json_safe(v) for k, v in data.items()}
+    elif isinstance(data, list):
+        return [make_json_safe(v) for v in data]
+    elif isinstance(data, (date, datetime)):
+        return data.isoformat()
+    return data
+
+def generate_rollup_table(students_data, selected_columns):
+    """
+    students_data = list of dicts returned from prepare_inactive_stu_login()
+    selected_columns = user-selected columns
+    """
+
+    from collections import defaultdict
+    
+
+    # Find the first text column (ex: department, domain, year, etc.)
+    # This becomes the LEFT SIDE category column
+    main_col = selected_columns[0] if selected_columns else None
+
+    if not main_col:
+        return []
+
+    # single selected column case
+    if len(selected_columns) == 1:
+        count_dict = defaultdict(int)
+
+        for stu in students_data:
+            val = stu.get(main_col, "-")
+            count_dict[val] += 1
+
+        # Build table: header + rows
+        header = [main_col, "Count"]
+        rows = [header]
+
+        for val, cnt in sorted(count_dict.items()):
+            rows.append([val, cnt])
+
+        return rows
+
+    # If there are multiple columns, we will pivot the data
+    # Remaining columns become pivot-like rollup columns
+    other_cols = selected_columns[1:]
+
+    rollup_dict = defaultdict(lambda: defaultdict(int))
+
+    # Collect unique values per column
+    unique_values = {col: set() for col in other_cols}
+
+    for stu in students_data:
+        main_value = stu.get(main_col, "-")
+
+        for col in other_cols:
+            val = stu.get(col, "-")
+            rollup_dict[main_value][(col, val)] += 1
+            unique_values[col].add(val)
+
+    # Build header row
+    header = [main_col]
+
+    for col in other_cols:
+        for val in sorted(unique_values[col]):
+            header.append(f"{col} - {val}")
+
+    # Build rows
+    rows = [header]
+
+    for main_val, details in rollup_dict.items():
+        row = [main_val]
+        for col in other_cols:
+            for val in sorted(unique_values[col]):
+                row.append(details.get((col, val), 0))
+        rows.append(row)
+
+    return rows
 
 @permission_required("org.view_institution", raise_exception=True)
 @login_required
@@ -10358,6 +10467,9 @@ def inactive_stu_login_report(request):
     students_data = []
     table_data = [] 
     scores = {}
+    rollup_table = None
+    view_mode = False
+    rollup_error=""
 
     if request.method == "POST":
         action = request.POST.get("submit")
@@ -10401,14 +10513,15 @@ def inactive_stu_login_report(request):
             table_data = []
 
         else:
-            inst_id = request.POST.get("select_institution")
-            dom_id = request.POST.get("select_domain")
-            dept_id = request.POST.get("select_department")
+            inst_id = request.POST.getlist("select_institution")
+            dom_id = request.POST.getlist("select_domain")
+            dept_id = request.POST.getlist("select_department")
             student_search = request.POST.get("student_search", "").strip()
             status_filter1 = request.POST.get("status_filter1", "all")
             status_filter2 = request.POST.get("status_filter2", "all")
-            year_of_study = request.POST.get("year_of_study",None)
+            year_of_study = request.POST.getlist("year_of_study",None)
             student_ids = request.POST.getlist("students")
+            view_mode = request.POST.get("view_mode", False)
 
             form = RptParamForm(
                 request.POST,
@@ -10428,10 +10541,33 @@ def inactive_stu_login_report(request):
                 students = cd.get("students")
                 selected_columns = cd.get("Select_columns", [])
 
-                if dom and dom.id:
-                    dom_id = dom.id
+                # EXPAND DEPARTMENT IDS (based on title)
+                dom_id = []
+                if dom:
+                    selected_titles = [d.title for d in dom]
+
+                    filter_kwargs = {"title__in": selected_titles}
+                    if inst_id:
+                        filter_kwargs["institution__in"] = inst_id
+
+                    dom_id = list(
+                        Industry.objects.filter(**filter_kwargs)
+                        .values_list("id", flat=True)
+                    )
+
+                
+                dept_id = []
                 if dept:
-                    dept_id = dept.id
+                    selected_titles = [d.title for d in dept]
+
+                    filter_kwargs = {"title__in": selected_titles}
+                    if inst_id:
+                        filter_kwargs["institution_id__in"] = inst_id
+
+                    dept_id = list(
+                        Dept.objects.filter(**filter_kwargs)
+                        .values_list("id", flat=True)
+                    )
                 if students:
                     stu_ids = [s.id for s in students]
 
@@ -10455,21 +10591,48 @@ def inactive_stu_login_report(request):
                         row.append(stu.get(col, ""))
                     table_data.append(row)
 
+                request.session["inactive_students_data"] = make_json_safe(students_data)
+
+                DATE_COLUMNS = {"start_date", "expiry_date", "login"}
+                has_date_column = any(col in DATE_COLUMNS for col in selected_columns)
+
+                if view_mode and has_date_column:
+                    # Send flag to template
+                    rollup_error = "Rollup is not supported for date-related fields."
+                    rollup_table = None
+                    view_mode = False 
+                elif view_mode:
+                    rollup_error = ""
+                    rollup_table = generate_rollup_table(students_data, selected_columns)
+                else:
+                    rollup_error = ""
+                    rollup_table = None
+
                 if request.POST.get("submit", "search") == "Download CSV":
 
-                    def get_header_row(students_data):
-                        row = []
-                        for col in selected_columns:
-                            row.append(dict(RptParamForm.COLUMN_CHOICES).get(col, col))
-                        return [row]
+                    if view_mode and rollup_table:
+                        def get_header_row(_):
+                            return [rollup_table[0]]
 
-                    def get_row(stu):
-                        row = []
-                        for col in selected_columns:
-                            row.append(stu.get(col, ""))
-                        return row
+                        def get_row(row):
+                            return row
 
-                    return download_csv(students_data, "stu_login", get_header_row, get_row)
+                        return download_csv(rollup_table[1:], "stu_login", get_header_row, get_row)
+                    else:
+
+                        def get_header_row(students_data):
+                            row = []
+                            for col in selected_columns:
+                                row.append(dict(RptParamForm.COLUMN_CHOICES).get(col, col))
+                            return [row]
+
+                        def get_row(stu):
+                            row = []
+                            for col in selected_columns:
+                                row.append(stu.get(col, ""))
+                            return row
+
+                        return download_csv(students_data, "stu_login", get_header_row, get_row)
                 elif request.POST.get("submit") == "Export PDF":
                     buffer = BytesIO()
                     doc = SimpleDocTemplate(
@@ -10493,11 +10656,23 @@ def inactive_stu_login_report(request):
                     elements.append(Spacer(1, 20))
 
                     # Build header + rows
-                    header_row = [Paragraph(dict(RptParamForm.COLUMN_CHOICES).get(col, col), styles["Heading5"]) for col in selected_columns]
-                    data_rows = [
-                        [Paragraph(str(stu.get(col, "")), small_style) for col in selected_columns]
-                        for stu in students_data
-                    ]
+                    if view_mode and rollup_table:
+                        header_row = [
+                            Paragraph(str(col), styles["Heading5"])
+                            for col in rollup_table[0]
+                        ]
+
+                        # Rows
+                        data_rows = [
+                            [Paragraph(str(cell), small_style) for cell in row]
+                            for row in rollup_table[1:]
+                        ]
+                    else:
+                        header_row = [Paragraph(dict(RptParamForm.COLUMN_CHOICES).get(col, col), styles["Heading5"]) for col in selected_columns]
+                        data_rows = [
+                            [Paragraph(str(stu.get(col, "")), small_style) for col in selected_columns]
+                            for stu in students_data
+                        ]
 
                     table_data = [header_row] + data_rows
 
@@ -10548,6 +10723,9 @@ def inactive_stu_login_report(request):
         "selected_columns": selected_columns,
         "students_data": students_data,
         "table_data": table_data, 
+        "rollup_table": rollup_table,
+        "view_mode" : view_mode,
+        "rollup_error": rollup_error if 'rollup_error' in locals() else "",
     }
     return render(request, "org/stu_login_report.html", context)
 
