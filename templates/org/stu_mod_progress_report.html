@@ -15,11 +15,12 @@
       <div>{{ form.Select_columns }}</div>
       <div class="grid grid-cols-1 md:w-full gap-4 mt-2 mb-5">
         <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
-          {{ form.date_filter }} 
-          {{ form.year_of_study }}
-          {{ form.select_institution }}
-          {{ form.select_domain }}
-          {{ form.select_department }}
+          {% include "org/_fld.html" with fld=form.date_filter %}
+          {% include "org/_fld.html" with fld=form.year_of_study %}
+          {% include "org/_fld.html" with fld=form.select_institution %}
+          {% include "org/_fld.html" with fld=form.select_domain %}
+          {% include "org/_fld.html" with fld=form.select_department %}
+          {% include "org/_fld.html" with fld=form.students %}
           <!-- {% include "org/_fld.html" with fld=form.students %} -->
 
         </div>

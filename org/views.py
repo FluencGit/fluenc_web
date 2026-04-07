@@ -8878,12 +8878,9 @@ class StuTimeTakenForm(forms.Form):
 
 
 class StuModProgForm(forms.Form):
-    select_institution = forms.ModelChoiceField(
-        queryset=Institution.objects.filter(status="onboarded"), required=False, empty_label="Select Institution",initial=None)
-
-    select_domain = forms.ModelChoiceField(queryset=Industry.objects.all(), required=False, empty_label="Select Domain",initial=None)
-
-    select_department = forms.ModelChoiceField(queryset=Dept.objects.all(), required=False, empty_label="Select Department",initial=None)
+    select_institution = forms.ModelMultipleChoiceField( queryset=Institution.objects.filter(status="onboarded"), required=False, widget=forms.SelectMultiple(attrs={"size": 4, "style": "height: 80px;"}))
+    select_domain = forms.ModelMultipleChoiceField(queryset=Industry.objects.all(), required=False, widget=forms.SelectMultiple(attrs={"size": 4, "style": "height: 80px;"}))
+    select_department = forms.ModelMultipleChoiceField(queryset=Dept.objects.all(), required=False, widget=forms.SelectMultiple(attrs={"size": 4, "style": "height: 80px;"}))   
     # student_search = forms.CharField(
     #     required=False, 
     #     label="Student Name", 
@@ -8919,16 +8916,15 @@ class StuModProgForm(forms.Form):
         initial="all",
     )
 
-    year_of_study = forms.ChoiceField(
+    year_of_study = forms.MultipleChoiceField(
         choices=[],
         required=False,
         label="Year of Study",
-        widget=forms.Select(attrs={
-            "class": "h-10 border mt-1 rounded px-4 w-full bg-gray-50"
-        })
+        widget=forms.SelectMultiple(attrs={"size": 4, "style": "height: 80px;"})
     )
 
     date_filter = forms.DateField(
+        label="Select Date", 
         required=False,
         widget=forms.DateInput(attrs={
             "type": "date",
@@ -8957,6 +8953,8 @@ class StuModProgForm(forms.Form):
         limit_dept = kwargs.pop("limit_dept")
 
         super().__init__(*args, **kwargs)
+        domains_qs = Industry.objects.all()
+        dept_qs = Dept.objects.all()
 
         if limit_inst:
             inst_qs = self.fields["select_institution"].queryset
@@ -8964,20 +8962,37 @@ class StuModProgForm(forms.Form):
             self.fields["select_institution"].queryset = inst_qs
 
         if inst_id and dom_id:
-            domains_qs = Industry.objects.filter(institution=inst_id)
-            dept_qs = Dept.objects.filter(institution_id=inst_id, domain_id=dom_id)
+            domains_qs = Industry.objects.filter(institution__in=inst_id)
+            dept_qs = Dept.objects.filter(institution_id__in=inst_id, domain_id__in=dom_id)
 
             if limit_dept:
                 dept_qs = dept_qs.filter(id__in=dept_ids)
-            self.fields["select_domain"].queryset = domains_qs
-            self.fields["select_department"].queryset = dept_qs
+            
         elif inst_id:
-            dept_qs = Dept.objects.filter(institution_id=inst_id)
-            domains_qs = Industry.objects.filter(institution=inst_id)
+            dept_qs = Dept.objects.filter(institution_id__in=inst_id)
+            domains_qs = Industry.objects.filter(institution__in=inst_id)
             if limit_dept:
                 dept_qs = dept_qs.filter(id__in=dept_ids)
-            self.fields["select_domain"].queryset = domains_qs
-            self.fields["select_department"].queryset = dept_qs
+            
+        # For Domains
+        unique_domain_ids = (
+            domains_qs.values('title')
+            .annotate(min_id=Min('id'))
+            .values_list('min_id', flat=True)
+        )
+        domains_qs = Industry.objects.filter(id__in=unique_domain_ids)
+
+        # For Departments
+        unique_dept_ids = (
+            dept_qs.values('title')
+            .annotate(min_id=Min('id'))
+            .values_list('min_id', flat=True)
+        )
+        dept_qs = Dept.objects.filter(id__in=unique_dept_ids)
+
+        # Assign to fields
+        self.fields["select_domain"].queryset = domains_qs
+        self.fields["select_department"].queryset = dept_qs
 
             # stu_qs = Student.objects.filter(institution_id=inst_id)
             # if limit_dept:
@@ -8986,7 +9001,7 @@ class StuModProgForm(forms.Form):
 
         # Populate year_of_study dynamically from Student table
         year_qs = Student.objects.all().values_list('year_of_study', flat=True).distinct().order_by('year_of_study')
-        YEAR_CHOICES = [("", "Select Year")] + [(y, y) for y in year_qs if y]
+        YEAR_CHOICES = [(y, y) for y in year_qs if y]
         self.fields['year_of_study'].choices = YEAR_CHOICES
 
         for fld in self.fields:
@@ -10046,11 +10061,11 @@ def prepare_stu_mod_progress(inst_id, dom_id, dept_id, stu_ids, inst_ids, dept_i
     if limit_dept:
         qs = qs.filter(dept_id__in=dept_ids)
     if inst_id:
-        qs = qs.filter(institution_id=inst_id)
+        qs = qs.filter(institution_id__in=inst_id)
     if dom_id:
-        qs = qs.filter(dept__domain_id=dom_id)
+        qs = qs.filter(dept__domain_id__in=dom_id)
     if dept_id:
-        qs = qs.filter(dept_id=dept_id)
+        qs = qs.filter(dept_id__in=dept_id)
     if stu_ids:
         qs = qs.filter(id__in=stu_ids)
 
@@ -10065,7 +10080,7 @@ def prepare_stu_mod_progress(inst_id, dom_id, dept_id, stu_ids, inst_ids, dept_i
         qs = qs.filter(Q(last_seen__lt=five_days_ago) | Q(last_seen__isnull=True) | Q(start_dt__isnull=True))
 
     if year_of_study:
-        qs = qs.filter(year_of_study=year_of_study)
+        qs = qs.filter(year_of_study__in=year_of_study)
 
 
     total_students = qs.count()
@@ -10078,6 +10093,29 @@ def prepare_stu_mod_progress(inst_id, dom_id, dept_id, stu_ids, inst_ids, dept_i
     # Empty row after total students
     table_data.append({"module": "", "status": "", "count": "", "bg_module": ""})
 
+    # LPA Pre-Assessment
+    completed_qs = qs.filter(
+        stu_pre_ass_prog__status = "completed"
+    ).distinct()
+    completed_count = completed_qs.count()
+
+    inprogress_qs = qs.filter(
+        stu_pre_ass_prog__status = "in_progress"
+    ).distinct()
+    inprogress_count = inprogress_qs.count()
+
+    yet_to_start_count = qs.exclude(
+        id__in = completed_qs
+    ).exclude(
+        id__in = inprogress_qs
+    ).count()
+
+    table_data.append({"module": "LPA Pre Assessment", "status": "yet to start", "count": yet_to_start_count, "bg_module": "bg-green-100", "rowspan": 3,"bg_row": ""})
+    table_data.append({"module": None, "status": "inprogress", "count": inprogress_count, "bg_module": "","bg_row": ""})
+    table_data.append({"module": None, "status": "completed", "count": completed_count, "bg_module": "","bg_row": ""})
+    table_data.append({"module": "", "status": "", "count": "", "bg_module": ""})
+
+    # Modules from 1 to 10 and Final Assessment
     for i, mod in enumerate(modules):
         suffix = f"m{i+1}" if mod != "final assessment" else "fas"
 
@@ -10109,6 +10147,29 @@ def prepare_stu_mod_progress(inst_id, dom_id, dept_id, stu_ids, inst_ids, dept_i
         table_data.append({"module": None, "status": "inprogress", "count": inprogress_count, "bg_module": "","bg_row": ""})
         table_data.append({"module": None, "status": "completed", "count": completed_count, "bg_module": "","bg_row": ""})
         table_data.append({"module": "", "status": "", "count": "", "bg_module": ""})
+
+    # LPA Post-Assessment
+    completed_qs = qs.filter(
+        lpa_assessment__status="completed"
+    ).distinct()
+    completed_count = completed_qs.count()
+
+    inprogress_qs = qs.filter(
+        lpa_assessment__status="in_progress"
+    ).exclude(id__in=completed_qs).distinct()
+    inprogress_count = inprogress_qs.count()
+
+    yet_to_start_count = qs.exclude(
+        id__in=completed_qs
+    ).exclude(
+        id__in=inprogress_qs
+    ).count()
+
+    table_data.append({"module": "LPA Post Assessment", "status": "yet to start", "count": yet_to_start_count, "bg_module": "bg-green-100", "rowspan": 3,"bg_row": ""})
+    table_data.append({"module": None, "status": "inprogress", "count": inprogress_count, "bg_module": "","bg_row": ""})
+    table_data.append({"module": None, "status": "completed", "count": completed_count, "bg_module": "","bg_row": ""})
+    table_data.append({"module": "", "status": "", "count": "", "bg_module": ""})
+
 
     return table_data
 
@@ -10212,13 +10273,13 @@ def stu_mod_progress_report(request):
                 )
 
         else:
-            inst_id = request.POST.get("select_institution")
-            dom_id = request.POST.get("select_domain")
-            dept_id = request.POST.get("select_department")
+            inst_id = request.POST.getlist("select_institution")
+            dom_id = request.POST.getlist("select_domain")
+            dept_id = request.POST.getlist("select_department")
             # student_search = request.POST.get("student_search", "").strip()
             status_filter1 = request.POST.get("status_filter1", "all")
             status_filter2 = request.POST.get("status_filter2", "all")
-            year_of_study = request.POST.get("year_of_study",None)
+            year_of_study = request.POST.getlist("year_of_study",None)
             selected_date = request.POST.get("date_filter", None)
             # student_ids = request.POST.getlist("students")
 
@@ -10240,10 +10301,33 @@ def stu_mod_progress_report(request):
                 students = cd.get("students")
                 # selected_columns = cd.get("Select_columns", [])
 
-                if dom and dom.id:
-                    dom_id = dom.id
+                # EXPAND DEPARTMENT IDS (based on title)
+                dom_id = []
+                if dom:
+                    selected_titles = [d.title for d in dom]
+
+                    filter_kwargs = {"title__in": selected_titles}
+                    if inst_id:
+                        filter_kwargs["institution__in"] = inst_id
+
+                    dom_id = list(
+                        Industry.objects.filter(**filter_kwargs)
+                        .values_list("id", flat=True)
+                    )
+
+
+                dept_id = []
                 if dept:
-                    dept_id = dept.id
+                    selected_titles = [d.title for d in dept]
+
+                    filter_kwargs = {"title__in": selected_titles}
+                    if inst_id:
+                        filter_kwargs["institution_id__in"] = inst_id
+
+                    dept_id = list(
+                        Dept.objects.filter(**filter_kwargs)
+                        .values_list("id", flat=True)
+                    )
                 if students:
                     stu_ids = [s.id for s in students]
 
