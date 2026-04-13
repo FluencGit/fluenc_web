@@ -15,12 +15,12 @@
       <div>{{ form.Select_columns }}</div>
       <div class="grid grid-cols-1 md:w-full gap-4 mt-2 mb-5">
         <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
-          {% include "org/_fld.html" with fld=form.date_filter %}
-          {% include "org/_fld.html" with fld=form.year_of_study %}
-          {% include "org/_fld.html" with fld=form.select_institution %}
-          {% include "org/_fld.html" with fld=form.select_domain %}
-          {% include "org/_fld.html" with fld=form.select_department %}
-          {% include "org/_fld.html" with fld=form.students %}
+          {{ form.date_filter }}
+          {{ form.year_of_study }}
+          {{ form.select_institution }}
+          {{ form.select_domain }}
+          {{ form.select_department }}
+          {{ form.students }}
           <!-- {% include "org/_fld.html" with fld=form.students %} -->
 
         </div>
@@ -133,6 +133,313 @@
       </table>
     </div>
 </div>
+<style>
+    /* multiple selection ui changes */
+  .multi-wrapper {
+    position: relative;
+}
 
+.multi-btn {
+    border: 1px solid gray;
+    padding: 7.5px;
+    border-radius: 6px;
+    background: #f9fafb;
+    cursor: pointer;
+    min-height: 40px;
+    margin-top: 2px;
+    position: relative;
+
+    /* Overflow hidden content */
+    white-space: nowrap;       
+    overflow: hidden;         
+    text-overflow: ellipsis;   
+}
+
+.multi-btn::after {
+    content: "▼";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: #6b7280; /* gray */
+    pointer-events: none;
+}
+
+.multi-dropdown input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+}
+
+.multi-dropdown {
+    display: none;
+    position: absolute;
+    width: 100%;
+    max-height: 220px;
+    overflow-y: auto;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    z-index: 9999;
+    padding: 5px;
+}
+
+.multi-dropdown label {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 5px;
+    cursor: pointer;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.multi-dropdown label:hover {
+    background: #f3f4f6;
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+<script>
+  // Get domains and departments while selecting on institution
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const instField = document.getElementById("id_select_institution");
+      const domainField = document.getElementById("id_select_domain");
+      const deptField = document.getElementById("id_select_department");
+
+      function getSelectedValues(select) {
+          return Array.from(select.selectedOptions).map(opt => opt.value);
+      }
+
+      // Proper multi-value query params
+      function buildParams(instIds, domIds = []) {
+          let params = new URLSearchParams();
+
+          instIds.forEach(id => {
+              params.append("institution_ids[]", id);
+          });
+
+          domIds.forEach(id => {
+              params.append("domain_ids[]", id);
+          });
+
+          return params;
+      }
+
+      // Institution → Domains + Departments
+      function updateFromInstitution() {
+          const instIds = getSelectedValues(instField);
+
+          fetch("{% url 'load_domains_depts' %}?" + buildParams(instIds))
+          .then(res => res.json())
+          .then(data => {
+
+              // ---- Update Domains ----
+              domainField.innerHTML = "";
+              data.domains.forEach(item => {
+                  let option = new Option(item.title, item.id);
+                  domainField.appendChild(option);
+              });
+
+              // ---- Update Departments ----
+              deptField.innerHTML = "";
+              data.departments.forEach(item => {
+                  let option = new Option(item.title, item.id);
+                  deptField.appendChild(option);
+              });
+
+          })
+          .catch(err => console.error(err));
+      }
+
+      // Domain → Departments only
+      function updateDepartmentsOnly() {
+          const instIds = getSelectedValues(instField);
+          const domIds = getSelectedValues(domainField);
+
+          fetch("{% url 'load_domains_depts' %}?" + buildParams(instIds, domIds))
+          .then(res => res.json())
+          .then(data => {
+
+              // ---- Update Departments only ----
+              deptField.innerHTML = "";
+              data.departments.forEach(item => {
+                  let option = new Option(item.title, item.id);
+                  deptField.appendChild(option);
+              });
+
+          })
+          .catch(err => console.error(err));
+      }
+
+      // Events
+      instField.addEventListener("change", updateFromInstitution);
+      domainField.addEventListener("change", updateDepartmentsOnly);
+
+    });
+
+
+
+    // Dropdown fields UI modifications 
+    document.addEventListener("DOMContentLoaded", function () {
+
+    function createMultiSelect(originalSelectId) {
+        const original = document.getElementById(originalSelectId);
+        original.style.display = "none"; // hide original
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "multi-wrapper";
+
+        const btn = document.createElement("div");
+        btn.className = "multi-btn";
+
+        if (original.name === "year_of_study"){
+          filter_title = "Select Year of Study"
+        }
+        else if (original.name === "select_institution"){
+          filter_title = "Select Institution"
+        }else if(original.name === "select_domain"){
+          filter_title = "Select Domain"
+        }else if(original.name === "select_department"){
+          filter_title = "Select Department"
+        } 
+
+        btn.innerText = filter_title;
+
+        const dropdown = document.createElement("div");
+        dropdown.className = "multi-dropdown";
+
+        // Build options
+        function buildOptions() {
+            dropdown.innerHTML = "";
+
+            Array.from(original.options).forEach(opt => {
+                const label = document.createElement("label");
+
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.value = opt.value;
+                checkbox.checked = opt.selected;
+
+                checkbox.addEventListener("change", () => {
+                    opt.selected = checkbox.checked;
+                    updateText();
+
+                    original.dispatchEvent(new Event("change"));
+                });
+
+                label.appendChild(checkbox);
+                label.appendChild(document.createTextNode(opt.text));
+
+                dropdown.appendChild(label);
+            });
+
+            updateText();
+        }
+
+        function updateText() {
+            const selected = Array.from(original.selectedOptions).map(o => o.text);
+            btn.innerText = selected.length ? selected.join(", ") : filter_title ;
+        }
+
+        btn.addEventListener("click", () => {
+            dropdown.style.display =
+                dropdown.style.display === "block" ? "none" : "block";
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!wrapper.contains(e.target)) {
+                dropdown.style.display = "none";
+            }
+        });
+
+        wrapper.appendChild(btn);
+        wrapper.appendChild(dropdown);
+
+        original.parentNode.appendChild(wrapper);
+
+        buildOptions();
+
+        return {
+            refresh: buildOptions
+        };
+    }
+
+    // APPLY TO YOUR FIELDS
+    const yosUI = createMultiSelect("id_year_of_study");
+    const instUI = createMultiSelect("id_select_institution");
+    const domUI = createMultiSelect("id_select_domain");
+    const deptUI = createMultiSelect("id_select_department");
+
+    // HOOK INTO YOUR EXISTING AJAX LOGIC TO REFRESH OPTIONS ON THE FLY
+    function getSelectedValues(select) {
+        return Array.from(select.selectedOptions).map(opt => opt.value);
+    }
+
+    function buildParams(instIds, domIds = []) {
+        let params = new URLSearchParams();
+
+        instIds.forEach(id => params.append("institution_ids[]", id));
+        domIds.forEach(id => params.append("domain_ids[]", id));
+
+        return params;
+    }
+
+    const instField = document.getElementById("id_select_institution");
+    const domainField = document.getElementById("id_select_domain");
+    const deptField = document.getElementById("id_select_department");
+    const yosField = document.getElementById("id_year_of_study");
+
+    // Institution → Domains + Departments
+    instField.addEventListener("change", function () {
+        const instIds = getSelectedValues(instField);
+
+        fetch("{% url 'load_domains_depts' %}?" + buildParams(instIds))
+        .then(res => res.json())
+        .then(data => {
+
+            // Update domain select
+            domainField.innerHTML = "";
+            data.domains.forEach(item => {
+                let opt = new Option(item.title, item.id);
+                domainField.appendChild(opt);
+            });
+
+            // Update dept select
+            deptField.innerHTML = "";
+            data.departments.forEach(item => {
+                let opt = new Option(item.title, item.id);
+                deptField.appendChild(opt);
+            });
+
+            // Refresh UI
+            domUI.refresh();
+            deptUI.refresh();
+        });
+    });
+
+    // Domain → Departments
+    domainField.addEventListener("change", function () {
+        const instIds = getSelectedValues(instField);
+        const domIds = getSelectedValues(domainField);
+
+        fetch("{% url 'load_domains_depts' %}?" + buildParams(instIds, domIds))
+        .then(res => res.json())
+        .then(data => {
+
+            deptField.innerHTML = "";
+            data.departments.forEach(item => {
+                let opt = new Option(item.title, item.id);
+                deptField.appendChild(opt);
+            });
+
+            deptUI.refresh();
+        });
+    });
+
+  });
+</script>
 
 {% endblock content %}
