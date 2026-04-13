@@ -25,7 +25,7 @@
     </div>
 
     <div class="grid grid-cols-1 gap-4 mt-2 mb-4">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-start">
         {{ form.institution }}
         {{ form.department }}
         {{ form.year_of_study }}
@@ -82,7 +82,12 @@
     background: #f9fafb;
     cursor: pointer;
     min-height: 40px;
+    max-height: 40px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     margin-top: 2px;
+    padding-right: 28px;
   }
   .multi-btn::after {
     content: "▼";
