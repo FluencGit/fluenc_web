@@ -71,6 +71,12 @@
               {% endfor %}
             </div>
         </div>
+
+         <!-- Vertical line separator -->
+        <div class="w-px h-6 bg-gray-400 mx-2"></div>
+        <div>
+          <label><input type="checkbox" name="{{form.view_mode.name}}" value="true" {% if form.view_mode.value %}checked{% endif %} class="h-4 w-4"> Rollups View</label>
+        </div>
       </div>
 
       <div class="flex flex-wrap gap-2">
@@ -110,46 +116,86 @@
     </table>
   </div> -->
 
-  <div class="p-3 w-full">
-    <h2 class="text-lg font-semibold mb-4">Student Progress Report</h2>
-    <div class="overflow-x-auto  border-gray-200 rounded">
-      <table class="border border-collapse min-w-max">
-        <thead>
-          <tr>
-            {% for col in selected_columns %}
-              <th class="border border-gray-300 text-left px-4 py-2 whitespace-nowrap bg-gray-50">
-                {% if col == "name" %} Name
-                {% elif col == "roll_number" %} Roll Number
-                {% elif col == "department" %} Department
-                {% elif col == "current_module" %} Current Module
-                {% elif col == "current_module_progress" %} Current Module Progress
-                {% elif col == "m1" %} Module 1
-                {% elif col == "m2" %} Module 2
-                {% elif col == "m3" %} Module 3
-                {% elif col == "m4" %} Module 4
-                {% elif col == "m5" %} Module 5
-                {% elif col == "m6" %} Module 6
-                {% elif col == "m7" %} Module 7
-                {% elif col == "m8" %} Module 8
-                {% elif col == "m9" %} Module 9
-                {% elif col == "m10" %} Module 10
-                {% elif col == "fas" %} Final Assessment
-                {% endif %}
-              </th>
-            {% endfor %}
-          </tr>
-        </thead>
-        <tbody>
-          {% for row in table_data %}
-            <tr class="hover:bg-gray-50">
-              {% for cell in row %}
-                <td class="border border-gray-300 px-4 py-2">{{ cell }}</td>
+  {% if view_mode %}
+      <!-- <div class="flex gap-4"> -->
+        <!-- LEFT SIDE: ROLLUP TABLE -->
+        <div class="w- full overflow-auto">
+            <h2 class="text-lg font-semibold mb-4">Student Progress Report</h2>
+            <table class="border border-collapse min-w-max">
+                {% for row in rollup_table %}
+                    {% if forloop.first %}
+                        <tr class="hover:bg-gray-50">
+                            {% for col in row %}
+                                <th class="border border-gray-300 text-left px-4 py-2 whitespace-nowrap bg-gray-50">{{ col }}</th>
+                            {% endfor %}
+                        </tr>
+                    {% else %}
+                        <tr class="rollup-row hover:bg-gray-100 cursor-pointer">
+                            {% for col in row %}
+                                <td class="border p-2">{{ col }}</td>
+                            {% endfor %}
+                        </tr>
+                    {% endif %}
+                {% endfor %}
+            </table>
+        </div>
+
+        <!-- RIGHT SIDE DRILLDOWN PANEL -->
+        <div id="drilldownPanel" class="w-full overflow-auto hidden">
+            <h2 class="text-lg font-semibold mb-4 mt-7">Drilldown Details</h2>
+
+            <table id="drilldownTable" class="w-full border border-gray-400 text-sm">
+                <thead id="drilldownHead" class="bg-gray-100"></thead>
+                <tbody id="drilldownBody"></tbody>
+            </table>
+        </div>
+
+    <!-- </div> -->
+
+    {% else %}
+      <h2 class="text-lg font-semibold mb-4">Student Progress Report</h2>
+      <!-- NORMAL TABLE -->
+      <div class="overflow-x-auto  border-gray-200 rounded">
+        <table class="border border-collapse min-w-max">
+          <thead>
+            <tr>
+              {% for col in selected_columns %}
+                <th class="border border-gray-300 text-left px-4 py-2 whitespace-nowrap bg-gray-50">
+                  {% if col == "name" %} Name
+                  {% elif col == "roll_number" %} Roll Number
+                  {% elif col == "department" %} Department
+                  {% elif col == "current_module" %} Current Module
+                  {% elif col == "current_module_progress" %} Current Module Progress
+                  {% elif col == "lpa_pre" %} LPA Pre Assessment
+                  {% elif col == "m1" %} Module 1
+                  {% elif col == "m2" %} Module 2
+                  {% elif col == "m3" %} Module 3
+                  {% elif col == "m4" %} Module 4
+                  {% elif col == "m5" %} Module 5
+                  {% elif col == "m6" %} Module 6
+                  {% elif col == "m7" %} Module 7
+                  {% elif col == "m8" %} Module 8
+                  {% elif col == "m9" %} Module 9
+                  {% elif col == "m10" %} Module 10
+                  {% elif col == "fas" %} Final Assessment
+                  {% elif col == "lpa_post" %} LPA Post Assessment
+                  {% endif %}
+                </th>
               {% endfor %}
             </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {% for row in table_data %}
+              <tr class="hover:bg-gray-50">
+                {% for cell in row %}
+                  <td class="border border-gray-300 px-4 py-2">{{ cell }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
   </div>
 
   <style>
@@ -200,6 +246,56 @@
     padding: 0.25rem 0.5rem;
     margin: 0.125rem;
   }
+
+  /* multiple selection ui changes */
+  .multi-wrapper {
+    position: relative;
+}
+
+.multi-btn {
+    border: 1px solid gray;
+    padding: 7.5px;
+    border-radius: 6px;
+    background: #f9fafb;
+    cursor: pointer;
+    min-height: 40px;
+    margin-top: 2px;
+}
+
+.multi-btn::after {
+    content: "▼";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: #6b7280; /* gray */
+    pointer-events: none;
+}
+
+.multi-dropdown {
+    display: none;
+    position: absolute;
+    width: 100%;
+    max-height: 220px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    z-index: 9999;
+    padding: 5px;
+}
+
+.multi-dropdown label {
+    display: flex;
+    gap: 6px;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.multi-dropdown label:hover {
+    background: #f3f4f6;
+}
   </style>
 
 
@@ -223,6 +319,245 @@
         }
       });
     });
+
+    // Get domains and departments while selecting on institution
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const instField = document.getElementById("id_select_institution");
+      const domainField = document.getElementById("id_select_domain");
+      const deptField = document.getElementById("id_select_department");
+
+      function getSelectedValues(select) {
+          return Array.from(select.selectedOptions).map(opt => opt.value);
+      }
+
+      // Proper multi-value query params
+      function buildParams(instIds, domIds = []) {
+          let params = new URLSearchParams();
+
+          instIds.forEach(id => {
+              params.append("institution_ids[]", id);
+          });
+
+          domIds.forEach(id => {
+              params.append("domain_ids[]", id);
+          });
+
+          return params;
+      }
+
+      // Institution → Domains + Departments
+      function updateFromInstitution() {
+          const instIds = getSelectedValues(instField);
+
+          fetch("{% url 'load_domains_depts' %}?" + buildParams(instIds))
+          .then(res => res.json())
+          .then(data => {
+
+              // ---- Update Domains ----
+              domainField.innerHTML = "";
+              data.domains.forEach(item => {
+                  let option = new Option(item.title, item.id);
+                  domainField.appendChild(option);
+              });
+
+              // ---- Update Departments ----
+              deptField.innerHTML = "";
+              data.departments.forEach(item => {
+                  let option = new Option(item.title, item.id);
+                  deptField.appendChild(option);
+              });
+
+          })
+          .catch(err => console.error(err));
+      }
+
+      // Domain → Departments only
+      function updateDepartmentsOnly() {
+          const instIds = getSelectedValues(instField);
+          const domIds = getSelectedValues(domainField);
+
+          fetch("{% url 'load_domains_depts' %}?" + buildParams(instIds, domIds))
+          .then(res => res.json())
+          .then(data => {
+
+              // ---- Update Departments only ----
+              deptField.innerHTML = "";
+              data.departments.forEach(item => {
+                  let option = new Option(item.title, item.id);
+                  deptField.appendChild(option);
+              });
+
+          })
+          .catch(err => console.error(err));
+      }
+
+      // Events
+      instField.addEventListener("change", updateFromInstitution);
+      domainField.addEventListener("change", updateDepartmentsOnly);
+
+    });
+
+
+
+    // Dropdown fields UI modifications 
+    document.addEventListener("DOMContentLoaded", function () {
+
+    function createMultiSelect(originalSelectId) {
+        const original = document.getElementById(originalSelectId);
+        original.style.display = "none"; // hide original
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "multi-wrapper";
+
+        const btn = document.createElement("div");
+        btn.className = "multi-btn";
+
+        if (original.name === "year_of_study"){
+          filter_title = "Select Year of Study"
+        }
+        else if (original.name === "select_institution"){
+          filter_title = "Select Institution"
+        }else if(original.name === "select_domain"){
+          filter_title = "Select Domain"
+        }else if(original.name === "select_department"){
+          filter_title = "Select Department"
+        } 
+
+        btn.innerText = filter_title;
+
+        const dropdown = document.createElement("div");
+        dropdown.className = "multi-dropdown";
+
+        // Build options
+        function buildOptions() {
+            dropdown.innerHTML = "";
+
+            Array.from(original.options).forEach(opt => {
+                const label = document.createElement("label");
+
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.value = opt.value;
+                checkbox.checked = opt.selected;
+
+                checkbox.addEventListener("change", () => {
+                    opt.selected = checkbox.checked;
+                    updateText();
+
+                    original.dispatchEvent(new Event("change"));
+                });
+
+                label.appendChild(checkbox);
+                label.appendChild(document.createTextNode(opt.text));
+
+                dropdown.appendChild(label);
+            });
+
+            updateText();
+        }
+
+        function updateText() {
+            const selected = Array.from(original.selectedOptions).map(o => o.text);
+            btn.innerText = selected.length ? selected.join(", ") : filter_title ;
+        }
+
+        btn.addEventListener("click", () => {
+            dropdown.style.display =
+                dropdown.style.display === "block" ? "none" : "block";
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!wrapper.contains(e.target)) {
+                dropdown.style.display = "none";
+            }
+        });
+
+        wrapper.appendChild(btn);
+        wrapper.appendChild(dropdown);
+
+        original.parentNode.appendChild(wrapper);
+
+        buildOptions();
+
+        return {
+            refresh: buildOptions
+        };
+    }
+
+    // APPLY TO YOUR FIELDS
+    const yosUI = createMultiSelect("id_year_of_study");
+    const instUI = createMultiSelect("id_select_institution");
+    const domUI = createMultiSelect("id_select_domain");
+    const deptUI = createMultiSelect("id_select_department");
+
+    // HOOK INTO YOUR EXISTING AJAX LOGIC TO REFRESH OPTIONS ON THE FLY
+    function getSelectedValues(select) {
+        return Array.from(select.selectedOptions).map(opt => opt.value);
+    }
+
+    function buildParams(instIds, domIds = []) {
+        let params = new URLSearchParams();
+
+        instIds.forEach(id => params.append("institution_ids[]", id));
+        domIds.forEach(id => params.append("domain_ids[]", id));
+
+        return params;
+    }
+
+    const instField = document.getElementById("id_select_institution");
+    const domainField = document.getElementById("id_select_domain");
+    const deptField = document.getElementById("id_select_department");
+    const yosField = document.getElementById("id_year_of_study");
+
+    // Institution → Domains + Departments
+    instField.addEventListener("change", function () {
+        const instIds = getSelectedValues(instField);
+
+        fetch("{% url 'load_domains_depts' %}?" + buildParams(instIds))
+        .then(res => res.json())
+        .then(data => {
+
+            // Update domain select
+            domainField.innerHTML = "";
+            data.domains.forEach(item => {
+                let opt = new Option(item.title, item.id);
+                domainField.appendChild(opt);
+            });
+
+            // Update dept select
+            deptField.innerHTML = "";
+            data.departments.forEach(item => {
+                let opt = new Option(item.title, item.id);
+                deptField.appendChild(opt);
+            });
+
+            // Refresh UI
+            domUI.refresh();
+            deptUI.refresh();
+        });
+    });
+
+    // Domain → Departments
+    domainField.addEventListener("change", function () {
+        const instIds = getSelectedValues(instField);
+        const domIds = getSelectedValues(domainField);
+
+        fetch("{% url 'load_domains_depts' %}?" + buildParams(instIds, domIds))
+        .then(res => res.json())
+        .then(data => {
+
+            deptField.innerHTML = "";
+            data.departments.forEach(item => {
+                let opt = new Option(item.title, item.id);
+                deptField.appendChild(opt);
+            });
+
+            deptUI.refresh();
+        });
+    });
+
+});
   </script>
 
 

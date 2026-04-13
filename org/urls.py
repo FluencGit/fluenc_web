@@ -259,6 +259,7 @@ urlpatterns = [
         name="inactive_stu_login_report",
     ),
     path("stu_score_report/", views.stu_score_report, name="stu_score_report"),
+    path("ajax/load-domains-depts/", views.load_domains_departments, name="load_domains_depts"),
     path(
         "stu_time_taken_report/",
         views.stu_time_taken_report,
