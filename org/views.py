@@ -12858,22 +12858,48 @@ class DataDumpFilterForm(forms.Form):
             }
         ),
     )
-    institution = forms.ModelChoiceField(
+    # institution = forms.ModelChoiceField(
+    #     queryset=Institution.objects.filter(status="onboarded").order_by("title"),
+    #     required=False,
+    #     empty_label="All Institutions",
+    #     widget=forms.Select(attrs={
+    #         "class": "bg-gray-50 border text-sm rounded w-full p-2.5"
+    #     })
+    # )
+    institution = forms.ModelMultipleChoiceField(
         queryset=Institution.objects.filter(status="onboarded").order_by("title"),
         required=False,
-        empty_label="All Institutions",
-        widget=forms.Select(attrs={
-            "class": "bg-gray-50 border text-sm rounded w-full p-2.5"
+        widget=forms.SelectMultiple(attrs={
+            "id": "id_institution",
+            "class": "bg-gray-50 border text-sm rounded w-full p-2.5",
         })
     )
 
-    year_of_study = forms.ChoiceField(
+    department = forms.ModelMultipleChoiceField(
+        queryset=Dept.objects.select_related("domain").order_by("title"),
         required=False,
-        choices=[],
-        widget=forms.Select(attrs={
-            "class": "bg-gray-50 border text-sm rounded w-full p-2.5"
+        widget=forms.SelectMultiple(attrs={
+            "id": "id_department",
+            "class": "bg-gray-50 border text-sm rounded w-full p-2.5",
         })
     )
+
+    year_of_study = forms.MultipleChoiceField(
+        required=False,
+        choices=[],
+        widget=forms.SelectMultiple(attrs={
+            "id": "id_year_of_study",
+            "class": "bg-gray-50 border text-sm rounded w-full p-2.5",
+        })
+    )
+
+    # year_of_study = forms.ChoiceField(
+    #     required=False,
+    #     choices=[],
+    #     widget=forms.Select(attrs={
+    #         "class": "bg-gray-50 border text-sm rounded w-full p-2.5"
+    #     })
+    # )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -12890,7 +12916,7 @@ class DataDumpFilterForm(forms.Form):
         year_choices = [("", "All Years")]
         year_choices += [(year, year) for year in years if year]
 
-        self.fields["year_of_study"].choices = year_choices
+        self.fields["year_of_study"].choices = [(y, y) for y in years if y]
 
 @permission_required("org.view_datadump", raise_exception=True)
 @login_required
@@ -12992,13 +13018,24 @@ def data_dump(request):
                 "year_of_study",
                 "gender",
             ]        
-        inst = form.cleaned_data.get("institution")
-        year = form.cleaned_data.get("year_of_study")
-        scores = prepare_data_dump(
-            inst_id=inst.id if inst else None,
-            year_of_study=year
-        )
+        # inst = form.cleaned_data.get("institution")
+        # year = form.cleaned_data.get("year_of_study")
+        # scores = prepare_data_dump(
+        #     inst_id=inst.id if inst else None,
+        #     year_of_study=year
+        # )
+        inst_qs  = form.cleaned_data.get("institution")
+        dept_qs  = form.cleaned_data.get("department")
+        years    = form.cleaned_data.get("year_of_study")
 
+        inst_ids = list(inst_qs.values_list("id", flat=True)) if inst_qs else None
+        dept_ids = list(dept_qs.values_list("id", flat=True)) if dept_qs else None
+
+        scores = prepare_data_dump(
+            inst_ids=inst_ids,
+            dept_ids=dept_ids,
+            year_of_study=years if years else None,
+        )
         # print(scores)
         all_fixed_cols = [
             ("institution", "INSTITUTION NAME"),
@@ -13209,8 +13246,13 @@ def data_dump(request):
             )
 
             return row + module_data
-        if inst:
-            file_name = f"{inst.title.replace(' ', '_')}_data_dump"
+        # if inst:
+        #     file_name = f"{inst.title.replace(' ', '_')}_data_dump"
+        # new
+        if inst_ids:
+            file_name = "_".join(
+                Institution.objects.filter(id__in=inst_ids).values_list("title", flat=True)
+            ).replace(" ", "_") + "_data_dump"
         else:
             file_name = "data_dump"
         return download_csv(scores, file_name, get_header_row, get_row)
@@ -13289,7 +13331,7 @@ def calc_price(p):
 
     return price
 
-def prepare_data_dump(inst_id=None, year_of_study=None):
+def prepare_data_dump(inst_ids=None, dept_ids=None, year_of_study=None):
     # prcing
     p_qs = Pricing.objects.all()
     price_lst = list(filter(lambda x: x.institution is None and x.dept is None, p_qs))
@@ -13384,12 +13426,19 @@ def prepare_data_dump(inst_id=None, year_of_study=None):
         institution__status="onboarded",
     )
     # Apply filters
-    if inst_id:
-        qs = qs.filter(institution_id=inst_id)
+    # if inst_id:
+    #     qs = qs.filter(institution_id=inst_id)
+
+    # if year_of_study:
+    #     qs = qs.filter(year_of_study=year_of_study)
+    if inst_ids:
+        qs = qs.filter(institution_id__in=inst_ids)
+
+    if dept_ids:
+        qs = qs.filter(dept_id__in=dept_ids)
 
     if year_of_study:
-        qs = qs.filter(year_of_study=year_of_study)
-
+        qs = qs.filter(year_of_study__in=year_of_study)
     # if limit_inst:
     #     qs = qs.filter(institution_id__in=inst_ids)
 

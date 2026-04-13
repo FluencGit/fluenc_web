@@ -1,52 +1,45 @@
 {% extends "org/base.html" %}
 
-
-
 {% block content %}
 
   {% include "org/_tab_reports.html" %}
-
   {% include "org/_non_fld_err.html" with form_non_fld_errors=form.non_field_errors %}
 
-  <h1 class="mt-4 font-semibold">Download Data dump</h1>
+  <h1 class="mt-4 font-semibold">Download Data Dump</h1>
 
   <form action="" method="post" novalidate class="mt-4">
-
     {% csrf_token %}
 
     <div class="p-3 max-w-full">
       <div class="flex items-center gap-2 w-full">
-
         <div class="w-[98%]">
           {{ form.Select_columns }}
         </div>
-
         <div class="flex-1 text-right">
-          <button type="button" id="clear-columns"                  
-                class="w-8 h-8 flex items-center justify-center rounded-full bg-red-500 text-white font-bold text-lg hover:bg-red-600">
+          <button type="button" id="clear-columns"
+                  class="w-8 h-8 flex items-center justify-center rounded-full bg-red-500 text-white font-bold text-lg hover:bg-red-600">
             ×
           </button>
         </div>
-
       </div>
     </div>
+
     <div class="grid grid-cols-1 gap-4 mt-2 mb-4">
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">  
-          {{ form.institution }}
-          {{ form.year_of_study }}
-        </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-start">
+        {{ form.institution }}
+        {{ form.department }}
+        {{ form.year_of_study }}
+      </div>
     </div>
-    
 
-    <input type="submit" name="submit" class="focus:outline-none text-white bg-yellow-400 hover:bg-yellow-500 focus:ring-4 focus:ring-yellow-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:focus:ring-yellow-900" value="Download">
+    <input type="submit" name="submit"
+           class="focus:outline-none text-white bg-yellow-400 hover:bg-yellow-500 focus:ring-4 focus:ring-yellow-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2"
+           value="Download">
   </form>
-  <style>
-  /* Ensure content doesn't overflow */
-  body {
-    overflow-x: hidden;
-  }
 
-  /* TomSelect input and wrapper border */
+  <style>
+  body { overflow-x: hidden; }
+
   #columns-select,
   #columns-select + .ts-wrapper {
     width: 100% !important;
@@ -55,8 +48,6 @@
     border-radius: 0.5rem;
     padding: 0.1rem;
   }
-
-  /* Dropdown list */
   .ts-dropdown {
     z-index: 9999 !important;
     background-color: white;
@@ -66,20 +57,13 @@
     max-height: 250px;
     overflow-y: auto;
   }
-
-  /* Dropdown items */
   .ts-dropdown .ts-option {
     padding: 0.5rem 0.75rem;
     cursor: pointer;
     color: #1a202c;
     border-bottom: 1px solid #e5e7eb;
   }
-
-  .ts-dropdown .ts-option:hover {
-    background-color: #bfdbfe;
-  }
-
-  /* Selected items */
+  .ts-dropdown .ts-option:hover { background-color: #bfdbfe; }
   .ts-wrapper .ts-item {
     background-color: #ffffff;
     color: #0e53dd;
@@ -88,10 +72,58 @@
     padding: 0.25rem 0.5rem;
     margin: 0.125rem;
   }
+
+  /* Multi-select dropdown UI (same as stu_mas_report) */
+  .multi-wrapper { position: relative; }
+  .multi-btn {
+    border: 1px solid gray;
+    padding: 7.5px;
+    border-radius: 6px;
+    background: #f9fafb;
+    cursor: pointer;
+    min-height: 40px;
+    max-height: 40px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-top: 2px;
+    padding-right: 28px;
+  }
+  .multi-btn::after {
+    content: "▼";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: #6b7280;
+    pointer-events: none;
+  }
+  .multi-dropdown {
+    display: none;
+    position: absolute;
+    width: 100%;
+    max-height: 220px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    z-index: 9999;
+    padding: 5px;
+  }
+  .multi-dropdown label {
+    display: flex;
+    gap: 6px;
+    padding: 5px;
+    cursor: pointer;
+  }
+  .multi-dropdown label:hover { background: #f3f4f6; }
   </style>
+
   <script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
   <script>
-    document.addEventListener("DOMContentLoaded", function() {
+    // TomSelect for column picker
+    document.addEventListener("DOMContentLoaded", function () {
       new TomSelect("#columns-select", {
         plugins: ['remove_button'],
         placeholder: "Select columns...",
@@ -100,24 +132,109 @@
         maxItems: null,
         dropdownParent: 'body',
         render: {
-          item: function(data, escape) {
+          item: function (data, escape) {
             return `<div class="border rounded px-2 py-1 mr-1 mb-1 bg-white text-gray-900">${escape(data.text)}</div>`;
           },
-          option: function(data, escape) {
+          option: function (data, escape) {
             return `<div class="px-2 py-1 hover:bg-blue-100 cursor-pointer">${escape(data.text)}</div>`;
           }
         }
       });
-    });
 
-    document.addEventListener("DOMContentLoaded", function() {
-
-    const select = document.querySelector("#columns-select");
-    const tom = select.tomselect;
-
-    document.getElementById("clear-columns").addEventListener("click", function(){
+      const select = document.querySelector("#columns-select");
+      const tom = select.tomselect;
+      document.getElementById("clear-columns").addEventListener("click", function () {
         tom.clear();
+      });
     });
+
+    // Reusable multi-select widget (same pattern as stu_mas_report)
+    document.addEventListener("DOMContentLoaded", function () {
+
+      function createMultiSelect(originalSelectId, filterTitle) {
+        const original = document.getElementById(originalSelectId);
+        if (!original) return null;
+        original.style.display = "none";
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "multi-wrapper";
+
+        const btn = document.createElement("div");
+        btn.className = "multi-btn";
+        btn.innerText = filterTitle;
+
+        const dropdown = document.createElement("div");
+        dropdown.className = "multi-dropdown";
+
+        function buildOptions() {
+          dropdown.innerHTML = "";
+          Array.from(original.options).forEach(opt => {
+            const label = document.createElement("label");
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.value = opt.value;
+            checkbox.checked = opt.selected;
+
+            checkbox.addEventListener("change", () => {
+              opt.selected = checkbox.checked;
+              updateText();
+              original.dispatchEvent(new Event("change"));
+            });
+
+            label.appendChild(checkbox);
+            label.appendChild(document.createTextNode(opt.text));
+            dropdown.appendChild(label);
+          });
+          updateText();
+        }
+
+        function updateText() {
+          const selected = Array.from(original.selectedOptions).map(o => o.text);
+          btn.innerText = selected.length ? selected.join(", ") : filterTitle;
+        }
+
+        btn.addEventListener("click", () => {
+          dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+        });
+
+        document.addEventListener("click", function (e) {
+          if (!wrapper.contains(e.target)) dropdown.style.display = "none";
+        });
+
+        wrapper.appendChild(btn);
+        wrapper.appendChild(dropdown);
+        original.parentNode.appendChild(wrapper);
+        buildOptions();
+
+        return { refresh: buildOptions };
+      }
+
+      const instUI   = createMultiSelect("id_institution", "Select Institution");
+      const deptUI   = createMultiSelect("id_department",  "Select Department");
+      const yosUI    = createMultiSelect("id_year_of_study", "Select Year of Study");
+
+      // Institution → Department chained update
+      const instField = document.getElementById("id_institution");
+      const deptField = document.getElementById("id_department");
+
+      if (instField && deptField) {
+        instField.addEventListener("change", function () {
+          const instIds = Array.from(instField.selectedOptions).map(o => o.value);
+          const params = new URLSearchParams();
+          instIds.forEach(id => params.append("institution_ids[]", id));
+
+          fetch("{% url 'load_domains_depts' %}?" + params)
+            .then(res => res.json())
+            .then(data => {
+              deptField.innerHTML = "";
+              data.departments.forEach(item => {
+                deptField.appendChild(new Option(item.title, item.id));
+              });
+              if (deptUI) deptUI.refresh();
+            })
+            .catch(err => console.error(err));
+        });
+      }
     });
   </script>
 
