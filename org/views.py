@@ -13249,12 +13249,13 @@ def data_dump(request):
         # if inst:
         #     file_name = f"{inst.title.replace(' ', '_')}_data_dump"
         # new
-        if inst_ids:
-            file_name = "_".join(
-                Institution.objects.filter(id__in=inst_ids).values_list("title", flat=True)
-            ).replace(" ", "_") + "_data_dump"
-        else:
-            file_name = "data_dump"
+        # if inst_ids:
+        #     file_name = "_".join(
+        #         Institution.objects.filter(id__in=inst_ids).values_list("title", flat=True)
+        #     ).replace(" ", "_") + "_data_dump"
+        # else:
+        #     file_name = "data_dump"
+        file_name = "data_dump_report_multi"
         return download_csv(scores, file_name, get_header_row, get_row)
 
     return render(request, "org/data_dump.html", {"curr_tab": "data_dump", "form": form})
