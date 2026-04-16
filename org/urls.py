@@ -265,6 +265,7 @@ urlpatterns = [
         views.stu_time_taken_report,
         name="stu_time_taken_report",
     ),
+    path("stu_overall_report/", views.stu_performance_report, name="stu_performance_report"),
     path(
         "stu_mod_comp_report_inst_wise/",
         views.stu_mod_comp_report_inst_wise,
