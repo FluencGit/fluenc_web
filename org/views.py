@@ -14579,10 +14579,9 @@ def claude_pv_section_prompt_evaluation(client, user_text, correct_text, section
         Learner Said:
         {user_text}
 
-        Does the learner's response:
-        - Use all provided sentences?
-        - Keep them in the correct order?
-        - Preserve 65–70%  content similarity?
+        Does the learner's response demonstrate an acceptable attempt 
+        at using the provided sentences with approximately 65-70% content similarity 
+        and reasonable logical flow?
         """
     
     elif section_type == "listen-paraphrase":
